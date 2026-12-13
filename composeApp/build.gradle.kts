@@ -21,7 +21,11 @@ kotlin {
     android {
         namespace = appPackageName
         minSdk = libs.versions.android.minSdk.get().toInt()
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
 
         compilerOptions {
             jvmTarget = JvmTarget.JVM_17
@@ -84,7 +88,6 @@ kotlin {
         }
         named("desktopMain") {
             dependencies {
-                implementation(compose.desktop.currentOs)
                 implementation(libs.kotlinx.coroutinesSwing)
                 implementation(libs.korau.jvm)
                 implementation(libs.korio.jvm)
