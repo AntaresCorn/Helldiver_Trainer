@@ -4,6 +4,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.EnemySizeClass
@@ -129,7 +130,12 @@ class WikiViewModelTest {
                     )
                 } else null,
                 enemy = if (item.kind == WikiKind.ENEMY) {
-                    EnemyDetail(EnemyFaction.TERMINID, EnemySizeClass.HEAVY, "charger")
+                    EnemyDetail(
+                        faction = EnemyFaction.TERMINID,
+                        sizeClass = EnemySizeClass.HEAVY,
+                        familyKey = "charger",
+                        parts = listOf(EnemyPartDetail(partId = "head", nameZh = "头部")),
+                    )
                 } else null,
             )
             return WikiResult.Success(
@@ -338,5 +344,16 @@ class WikiViewModelTest {
         assertNull(vm.uiState.value.query.weaponSlot)
         assertNull(vm.uiState.value.query.weaponClass)
         assertEquals(EnemySizeClass.SMALL, vm.uiState.value.query.enemySizeClass)
+    }
+
+    @Test
+    fun `openInitialTarget opens target entry after index initializes`() = runTest(testDispatcher) {
+        val vm = WikiViewModel(FakeWikiRepository()).apply { searchDebounceMs = 0L }
+        vm.openInitialTarget("hd2.enemy.charger", "head")
+        advanceUntilIdle()
+
+        assertEquals("hd2.enemy.charger", vm.uiState.value.currentDetailId)
+        assertEquals("head", vm.uiState.value.currentDetailEntry?.selectedPartId)
+        assertIs<WikiLoadState.Content<*>>(vm.uiState.value.currentDetailState)
     }
 }

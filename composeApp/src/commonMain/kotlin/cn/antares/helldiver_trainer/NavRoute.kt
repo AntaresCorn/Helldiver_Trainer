@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import cn.antares.helldiver_trainer.ui.ButtonCustomPage
 import cn.antares.helldiver_trainer.ui.LlamatikTestPage
 import cn.antares.helldiver_trainer.ui.LocalFragmentNavController
@@ -47,10 +48,18 @@ object NavRoute {
         object PipeGame : RouteList()
 
         @Serializable
-        object LlamatikTestPage : RouteList()
+        data class LlamatikTestPage(
+            val entryId: String? = null,
+            val partId: String? = null,
+            val partState: String? = null,
+            val goal: String? = null,
+        ) : RouteList()
 
         @Serializable
-        object Wiki : RouteList()
+        data class Wiki(
+            val initialEntryId: String? = null,
+            val initialPartId: String? = null,
+        ) : RouteList()
     }
 
     @Composable
@@ -79,11 +88,21 @@ object NavRoute {
             composable<RouteList.PipeGame> {
                 PipeGameContainer()
             }
-            composable<RouteList.LlamatikTestPage> {
-                LlamatikTestPage()
+            composable<RouteList.LlamatikTestPage> { backStackEntry ->
+                val route = backStackEntry.toRoute<RouteList.LlamatikTestPage>()
+                LlamatikTestPage(
+                    initialEntryId = route.entryId,
+                    initialPartId = route.partId,
+                    initialPartState = route.partState,
+                    initialGoal = route.goal,
+                )
             }
-            composable<RouteList.Wiki> {
-                WikiPage()
+            composable<RouteList.Wiki> { backStackEntry ->
+                val route = backStackEntry.toRoute<RouteList.Wiki>()
+                WikiPage(
+                    initialEntryId = route.initialEntryId,
+                    initialPartId = route.initialPartId,
+                )
             }
         }
     }

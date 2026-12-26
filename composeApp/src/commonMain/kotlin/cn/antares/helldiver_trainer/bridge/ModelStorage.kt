@@ -1,6 +1,6 @@
 package cn.antares.helldiver_trainer.bridge
 
-const val DEFAULT_LLAMATIK_MODEL_FILE = "Qwen3.5-2B-UD-Q4_K_XL.gguf"
+const val DEFAULT_LLAMATIK_MODEL_FILE = "MiniCPM5-2B-Q4_K_M.gguf"
 
 sealed interface ModelFileAccessState {
     data class Ready(val path: String, val sizeBytes: Long) : ModelFileAccessState

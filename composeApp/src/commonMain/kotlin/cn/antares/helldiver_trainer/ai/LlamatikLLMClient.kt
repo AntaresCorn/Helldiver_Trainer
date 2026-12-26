@@ -28,7 +28,7 @@ object LlamatikLLMProvider : LLMProvider(
 )
 
 object LlamatikModels {
-    val Qwen35_2B: LLModel = LLModel(
+    val MiniCPM5_2B: LLModel = LLModel(
         provider = LlamatikLLMProvider,
         id = DEFAULT_LLAMATIK_MODEL_FILE,
         capabilities = listOf(
@@ -42,11 +42,11 @@ object LlamatikModels {
 }
 
 data class LocalModelConfig(
-    val temperature: Float = 0.6f,
+    val temperature: Float = 0.7f,
     val maxTokens: Int = 1024,
     val topP: Float = 0.95f,
-    val topK: Int = 20,
-    val repeatPenalty: Float = 1.0f,
+    val topK: Int = 40,
+    val repeatPenalty: Float = 1.05f,
     val contextLength: Int = 4096,
     val numThreads: Int = 4,
     val useMmap: Boolean = true,
@@ -93,7 +93,7 @@ class LlamatikLLMClient(
 
     override fun llmProvider(): LLMProvider = LlamatikLLMProvider
 
-    override suspend fun models(): List<LLModel> = listOf(LlamatikModels.Qwen35_2B)
+    override suspend fun models(): List<LLModel> = listOf(LlamatikModels.MiniCPM5_2B)
 
     override suspend fun execute(
         prompt: Prompt,
@@ -125,7 +125,8 @@ class LlamatikLLMClient(
             return@callbackFlow
         }
 
-        val fullSystemPrompt = buildSystemPrompt(prompt)
+        val baseSystemPrompt = extractBaseSystemPrompt(prompt)
+        val jsonSchema = (prompt.params.schema as? LLMParams.Schema.JSON)?.schema
         val conversationPairs = prompt.messages.mapNotNull { msg ->
             val text = msg.textContent()
             if (text.isBlank()) return@mapNotNull null
@@ -151,6 +152,9 @@ class LlamatikLLMClient(
 
             @Volatile
             var loopDetected = false
+
+            @Volatile
+            var jsonRepetitionStopped = false
 
             @Volatile
             var loopCutoffIndex = 0
@@ -237,48 +241,41 @@ class LlamatikLLMClient(
                     activeConfig = effectiveConfig
                 }
 
-                val chatMessages = buildList {
-                    if (fullSystemPrompt.isNotBlank()) {
-                        add("system" to fullSystemPrompt)
-                    }
-                    addAll(conversationPairs)
-                }
+                val chatMessages = buildChatMessages(baseSystemPrompt, conversationPairs)
 
-                val rendered = LlamaBridge.applyChatTemplate(
-                    messages = chatMessages,
-                    addAssistantPrefix = true,
-                )
-                if (rendered != null) {
-                    val (finalPrompt, promptOpensThinking) = normalizeThinkingPrompt(rendered)
-                    streamState.promptOpensThinking = promptOpensThinking
-                    LlamaBridge.generateStream(finalPrompt, genStream)
-
-                    if (streamState.loopDetected && !streamState.userCancelled) {
-                        trySend(StreamFrame.TextDelta("\n（检测到重复思考，已自动收敛并输出结论）\n</think>\n"))
-                        val cleanThinking = buildCleanThinkingPrefix(
-                            thinkingText = streamState.thinkingBufferText,
-                            cutoffIndex = streamState.loopCutoffIndex,
-                        )
-                        val continuationPrompt = if (streamState.promptOpensThinking) {
-                            "$finalPrompt$cleanThinking\n</think>\n"
-                        } else {
-                            "$finalPrompt<think>\n$cleanThinking\n</think>\n"
-                        }
-
-                        val replyBuffer = StringBuilder()
-                        var replyStoppedForLoop = false
-                        val replyGenStream = object : GenStream {
-                            override fun onDelta(text: String) {
-                                if (text.isEmpty() || replyStoppedForLoop || streamState.userCancelled) return
-                                trySend(StreamFrame.TextDelta(text))
-                                replyBuffer.append(text)
-                                if (replyBuffer.length >= 160 && hasTailExactRepetition(replyBuffer.toString())) {
-                                    replyStoppedForLoop = true
+                if (jsonSchema != null) {
+                    streamState.promptOpensThinking = false
+                    val jsonBuffer = StringBuilder()
+                    var lastJsonLoopCheckLen = 0
+                    val jsonGenStream = object : GenStream {
+                        override fun onDelta(text: String) {
+                            if (text.isEmpty() || streamState.jsonRepetitionStopped || streamState.userCancelled) return
+                            trySend(StreamFrame.TextDelta(text))
+                            jsonBuffer.append(text)
+                            if (jsonBuffer.length >= 160 &&
+                                jsonBuffer.length - lastJsonLoopCheckLen >= 24
+                            ) {
+                                lastJsonLoopCheckLen = jsonBuffer.length
+                                if (hasTailExactRepetition(jsonBuffer.toString())) {
+                                    streamState.jsonRepetitionStopped = true
                                     cancelGeneration()
                                 }
                             }
+                        }
 
-                            override fun onComplete() {
+                        override fun onComplete() {
+                            streamState.finished = true
+                            trySend(
+                                StreamFrame.End(
+                                    finishReason = "stop",
+                                    metaInfo = ResponseMetaInfo.Empty,
+                                ),
+                            )
+                            close()
+                        }
+
+                        override fun onError(message: String) {
+                            if (streamState.jsonRepetitionStopped && !streamState.userCancelled) {
                                 streamState.finished = true
                                 trySend(
                                     StreamFrame.End(
@@ -287,10 +284,67 @@ class LlamatikLLMClient(
                                     ),
                                 )
                                 close()
+                            } else {
+                                streamState.finished = true
+                                close(IllegalStateException(message))
+                            }
+                        }
+                    }
+
+                    // MiniCPM5-2B 默认开启 Thinking，JSON Schema（GBNF）要求首 token 为 '{'，
+                    // 因此先通过模型原生 ChatML 模板渲染多轮消息并显式闭合空思考块，再走原生 generateJsonStream。
+                    val rendered = LlamaBridge.applyChatTemplate(
+                        messages = chatMessages,
+                        addAssistantPrefix = true,
+                    ) ?: renderChatMlPrompt(
+                        messages = chatMessages,
+                        addAssistantPrefix = true,
+                    )
+                    val finalJsonPrompt = normalizeNoThinkJsonPrompt(rendered)
+                    LlamaBridge.generateJsonStream(
+                        prompt = finalJsonPrompt,
+                        jsonSchema = jsonSchema.toString(),
+                        callback = jsonGenStream,
+                    )
+                } else {
+                    val rendered = LlamaBridge.applyChatTemplate(
+                        messages = chatMessages,
+                        addAssistantPrefix = true,
+                    )
+                    if (rendered != null) {
+                        val (finalPrompt, promptOpensThinking) = normalizeThinkingPrompt(rendered)
+                        streamState.promptOpensThinking = promptOpensThinking
+                        LlamaBridge.generateStream(finalPrompt, genStream)
+
+                        if (streamState.loopDetected && !streamState.userCancelled) {
+                            trySend(StreamFrame.TextDelta("\n（检测到重复思考，已自动收敛并输出结论）\n</think>\n"))
+                            val cleanThinking = buildCleanThinkingPrefix(
+                                thinkingText = streamState.thinkingBufferText,
+                                cutoffIndex = streamState.loopCutoffIndex,
+                            )
+                            val continuationPrompt = if (streamState.promptOpensThinking) {
+                                "$finalPrompt$cleanThinking\n</think>\n\n"
+                            } else {
+                                "$finalPrompt<think>\n$cleanThinking\n</think>\n\n"
                             }
 
-                            override fun onError(message: String) {
-                                if (replyStoppedForLoop && !streamState.userCancelled) {
+                            val replyBuffer = StringBuilder()
+                            var replyStoppedForLoop = false
+                            val replyGenStream = object : GenStream {
+                                override fun onDelta(text: String) {
+                                    if (text.isEmpty() || replyStoppedForLoop || streamState.userCancelled) return
+                                    trySend(StreamFrame.TextDelta(text))
+                                    replyBuffer.append(text)
+                                    if (replyBuffer.length >= 160 && hasTailExactRepetition(
+                                            replyBuffer.toString(),
+                                        )
+                                    ) {
+                                        replyStoppedForLoop = true
+                                        cancelGeneration()
+                                    }
+                                }
+
+                                override fun onComplete() {
                                     streamState.finished = true
                                     trySend(
                                         StreamFrame.End(
@@ -299,37 +353,38 @@ class LlamatikLLMClient(
                                         ),
                                     )
                                     close()
-                                } else {
-                                    streamState.finished = true
-                                    close(IllegalStateException(message))
+                                }
+
+                                override fun onError(message: String) {
+                                    if (replyStoppedForLoop && !streamState.userCancelled) {
+                                        streamState.finished = true
+                                        trySend(
+                                            StreamFrame.End(
+                                                finishReason = "stop",
+                                                metaInfo = ResponseMetaInfo.Empty,
+                                            ),
+                                        )
+                                        close()
+                                    } else {
+                                        streamState.finished = true
+                                        close(IllegalStateException(message))
+                                    }
                                 }
                             }
-                        }
 
-                        LlamaBridge.generateStream(continuationPrompt, replyGenStream)
-                    }
-                } else {
-                    val lastUserIdx = conversationPairs.indexOfLast { it.first == "user" }
-                    val lastUserPrompt = if (lastUserIdx >= 0) {
-                        conversationPairs[lastUserIdx].second
+                            LlamaBridge.generateStream(continuationPrompt, replyGenStream)
+                        }
                     } else {
-                        ""
+                        val (historyContext, lastUserPrompt) = splitConversationForContext(
+                            conversationPairs,
+                        )
+                        LlamaBridge.generateStreamWithContext(
+                            systemPrompt = baseSystemPrompt,
+                            contextBlock = historyContext,
+                            userPrompt = lastUserPrompt,
+                            callback = genStream,
+                        )
                     }
-                    val historyPairs = if (lastUserIdx > 0) {
-                        conversationPairs.subList(0, lastUserIdx)
-                    } else {
-                        emptyList()
-                    }
-                    val historyContext = historyPairs.joinToString("\n") { (role, content) ->
-                        val label = if (role == "user") "User" else "Assistant"
-                        "$label: $content"
-                    }
-                    LlamaBridge.generateStreamWithContext(
-                        systemPrompt = fullSystemPrompt,
-                        contextBlock = historyContext,
-                        userPrompt = lastUserPrompt,
-                        callback = genStream,
-                    )
                 }
             } catch (e: Throwable) {
                 if (!streamState.finished) {
@@ -409,7 +464,7 @@ class LlamatikLLMClient(
         return null
     }
 
-    private fun hasTailExactRepetition(text: String): Boolean {
+    internal fun hasTailExactRepetition(text: String): Boolean {
         val maxPeriod = minOf(120, text.length / 3)
         for (period in 16..maxPeriod) {
             val tailStart = text.length - period
@@ -431,6 +486,78 @@ class LlamatikLLMClient(
         return stripped.substring(0, endIndex).trim().take(500)
     }
 
+    internal fun normalizeNoThinkJsonPrompt(rendered: String): String {
+        val trimmedEnd = rendered.trimEnd()
+        return when {
+            trimmedEnd.endsWith("</think>") -> {
+                if (rendered.endsWith("\n\n")) rendered else "${trimmedEnd}\n\n"
+            }
+
+            trimmedEnd.endsWith("<think>") -> {
+                val prefixBeforeThink = trimmedEnd.removeSuffix("<think>")
+                val normalizedPrefix =
+                    if (prefixBeforeThink.endsWith("\n") || prefixBeforeThink.isEmpty()) {
+                        prefixBeforeThink
+                    } else {
+                        "$prefixBeforeThink\n"
+                    }
+                "${normalizedPrefix}<think>\n\n</think>\n\n"
+            }
+
+            trimmedEnd.endsWith("<|im_start|>assistant") -> {
+                val normalizedPrefix = if (rendered.endsWith("\n")) rendered else "${trimmedEnd}\n"
+                "${normalizedPrefix}<think>\n\n</think>\n\n"
+            }
+
+            else -> rendered
+        }
+    }
+
+    internal fun buildChatMessages(
+        baseSystemPrompt: String,
+        conversationPairs: List<Pair<String, String>>,
+    ): List<Pair<String, String>> = buildList {
+        if (baseSystemPrompt.isNotBlank()) {
+            add("system" to baseSystemPrompt)
+        }
+        val lastUserIdx = conversationPairs.indexOfLast { it.first == "user" }
+        conversationPairs.forEachIndexed { index, (role, content) ->
+            val formatted = if (index == lastUserIdx) {
+                formatUserMessageForChat(content)
+            } else {
+                content
+            }
+            add(role to formatted)
+        }
+    }
+
+    internal fun formatUserMessageForChat(rawUserPrompt: String): String {
+        val (extractedContext, cleanUserPrompt) = extractEmbeddedContext(rawUserPrompt)
+        return if (extractedContext.isNotBlank()) {
+            buildString {
+                append(extractedContext)
+                append("\n\n问题：")
+                append(cleanUserPrompt)
+            }
+        } else {
+            rawUserPrompt
+        }
+    }
+
+    internal fun renderChatMlPrompt(
+        messages: List<Pair<String, String>>,
+        addAssistantPrefix: Boolean = true,
+    ): String = buildString {
+        for ((role, content) in messages) {
+            append("<|im_start|>").append(role).append('\n')
+            append(content.trim())
+            append("<|im_end|>\n")
+        }
+        if (addAssistantPrefix) {
+            append("<|im_start|>assistant\n")
+        }
+    }
+
     private fun normalizeThinkingPrompt(rendered: String): Pair<String, Boolean> {
         val trimmedEnd = rendered.trimEnd()
         return when {
@@ -448,23 +575,56 @@ class LlamatikLLMClient(
         }
     }
 
-    private fun buildSystemPrompt(prompt: Prompt): String {
-        val baseSystem = prompt.messages
+    private fun extractBaseSystemPrompt(prompt: Prompt): String =
+        prompt.messages
             .filter { it.role == Message.Role.System }
             .mapNotNull { msg -> msg.textContent().takeIf { it.isNotBlank() } }
             .joinToString("\n\n")
 
-        val jsonSchema = (prompt.params.schema as? LLMParams.Schema.JSON)?.schema
-        return buildString {
-            if (baseSystem.isNotBlank()) {
-                append(baseSystem)
-            }
-            if (jsonSchema != null) {
-                if (isNotEmpty()) append("\n\n")
-                append("请严格按照以下 JSON Schema 输出单个合法 JSON 对象，不要包含 Markdown 代码块（如 ```json）或额外解释文字：\n")
-                append(jsonSchema.toString())
-            }
+    private fun splitConversationForContext(
+        conversationPairs: List<Pair<String, String>>,
+    ): Pair<String, String> {
+        val lastUserIdx = conversationPairs.indexOfLast { it.first == "user" }
+        val rawLastUserPrompt = if (lastUserIdx >= 0) {
+            conversationPairs[lastUserIdx].second
+        } else {
+            ""
         }
+        val (extractedContext, cleanUserPrompt) = extractEmbeddedContext(rawLastUserPrompt)
+        val historyPairs = if (lastUserIdx > 0) {
+            conversationPairs.subList(0, lastUserIdx)
+        } else {
+            emptyList()
+        }
+        val historyContext = historyPairs.joinToString("\n") { (role, content) ->
+            val label = if (role == "user") "User" else "Assistant"
+            "$label: $content"
+        }
+        val mergedContext = listOfNotNull(
+            historyContext.takeIf { it.isNotBlank() },
+            extractedContext.takeIf { it.isNotBlank() },
+        ).joinToString("\n\n")
+        return mergedContext to cleanUserPrompt
+    }
+
+    private fun extractEmbeddedContext(rawUserPrompt: String): Pair<String, String> {
+        val beginIdx = rawUserPrompt.indexOf(WIKI_CONTEXT_BEGIN_TAG)
+        val endIdx = rawUserPrompt.indexOf(WIKI_CONTEXT_END_TAG)
+        if (beginIdx == -1 || endIdx <= beginIdx) {
+            return "" to rawUserPrompt
+        }
+        val contextPart = rawUserPrompt
+            .substring(beginIdx + WIKI_CONTEXT_BEGIN_TAG.length, endIdx)
+            .trim()
+        val userPart = rawUserPrompt
+            .substring(endIdx + WIKI_CONTEXT_END_TAG.length)
+            .trim()
+        return contextPart to userPart
+    }
+
+    companion object {
+        const val WIKI_CONTEXT_BEGIN_TAG = "[WIKI_CONTEXT_BEGIN]"
+        const val WIKI_CONTEXT_END_TAG = "[WIKI_CONTEXT_END]"
     }
 
     private fun applyGenerateParams(config: LocalModelConfig) {

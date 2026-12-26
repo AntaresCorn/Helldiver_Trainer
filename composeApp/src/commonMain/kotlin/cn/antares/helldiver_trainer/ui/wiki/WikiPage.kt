@@ -10,11 +10,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.QuestionAnswer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -25,10 +28,12 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
+import cn.antares.helldiver_trainer.NavRoute
 import cn.antares.helldiver_trainer.bridge.PlatformBackHandler
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.ui.LocalNavController
+import cn.antares.helldiver_trainer.util.widget.SuperCircleButton
 import cn.antares.helldiver_trainer.util.widget.SuperScaffoldTopBar
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import cn.antares.helldiver_trainer.viewmodel.WikiUiState
@@ -42,10 +47,16 @@ import org.koin.compose.viewmodel.koinViewModel
  */
 @Composable
 fun WikiPage(
+    initialEntryId: String? = null,
+    initialPartId: String? = null,
     vm: WikiViewModel = koinViewModel(),
 ) {
     val navController = LocalNavController.current
     val uiState by vm.uiState.collectAsState()
+
+    LaunchedEffect(initialEntryId, initialPartId) {
+        vm.openInitialTarget(initialEntryId, initialPartId)
+    }
 
     val handleBack: () -> Unit = {
         if (!vm.onBack()) {
@@ -81,6 +92,25 @@ fun WikiPage(
                 SuperScaffoldTopBar(
                     title = topTitle,
                     onBack = handleBack,
+                    actions = {
+                        val activeDetail = uiState.currentDetailEntry
+                        if (activeDetail != null) {
+                            SuperCircleButton(
+                                icon = Icons.Rounded.QuestionAnswer,
+                                contentDescription = "带着当前条目问一问",
+                                onClick = {
+                                    navController.navigate(
+                                        NavRoute.RouteList.LlamatikTestPage(
+                                            entryId = activeDetail.entryId,
+                                            partId = activeDetail.selectedPartId,
+                                            partState = activeDetail.previewState.name,
+                                            goal = activeDetail.goal?.name,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
+                    },
                 )
             },
         ) { innerPadding ->

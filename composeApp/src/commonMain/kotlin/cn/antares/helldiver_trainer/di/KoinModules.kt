@@ -7,6 +7,8 @@ import cn.antares.helldiver_trainer.data.github.datastore.GithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.datastore.createGithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.repository.GithubRepository
 import cn.antares.helldiver_trainer.data.github.repository.GithubRepositoryImpl
+import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantEngine
+import cn.antares.helldiver_trainer.data.wiki.assistant.WikiReplyVerifier
 import cn.antares.helldiver_trainer.data.wiki.datasource.ComposeResourceWikiDataSource
 import cn.antares.helldiver_trainer.data.wiki.datasource.WikiPackDataSource
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
@@ -35,6 +37,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -54,7 +57,7 @@ val ViewModelModule = module {
     viewModelOf(::AppViewModel)
     viewModelOf(::ArrowButtonViewModel)
     viewModelOf(::PipeGameViewModel)
-    viewModelOf(::LlamatikTestViewModel)
+    viewModel { LlamatikTestViewModel(get(), get(), get(), get(), get()) }
     viewModelOf(::WikiViewModel)
 }
 
@@ -93,4 +96,6 @@ val DataModule = module {
     single<PromptExecutor> { MultiLLMPromptExecutor(get<LlamatikLLMClient>()) }
     single<WikiPackDataSource> { ComposeResourceWikiDataSource() }
     single<WikiRepository> { WikiRepositoryImpl(get()) }
+    single { WikiAssistantEngine(get()) }
+    single { WikiReplyVerifier() }
 }

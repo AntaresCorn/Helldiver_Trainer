@@ -1,0 +1,1578 @@
+package cn.antares.helldiver_trainer.data.wiki.assistant
+
+import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
+import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
+import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttackDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WikiFact
+import cn.antares.helldiver_trainer.data.wiki.model.WikiFactStatus
+import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexItem
+import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
+import cn.antares.helldiver_trainer.data.wiki.model.WikiRelationType
+import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
+import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
+import cn.antares.helldiver_trainer.data.wiki.model.formatDisplay
+import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+/**
+ * 资料库问答协调引擎：
+ * 串联 L1-L3 确定性召回、多实体消歧、仓库查数/二期对位推算、富化短编号证据打包与 4K 上下文预算控制。
+ */
+class WikiAssistantEngine(
+    private val repository: WikiRepository,
+) {
+    private val mutex = Mutex()
+    private var cachedParser: WikiQuestionParser? = null
+    private var cachedIndexById: Map<String, WikiIndexItem> = emptyMap()
+
+    suspend fun resolveContextDisplay(
+        entryId: String?,
+        partId: String?,
+        partState: EnemyPartState?,
+        goal: RecommendationGoal?,
+    ): WikiQuestionContext? {
+        if (entryId.isNullOrBlank()) return null
+        val parser = getOrBuildParser()
+        val indexItem = parser?.findItem(entryId)
+        val entryDetail = loadEntryDetailOrNull(entryId)
+        val partNameZh = entryDetail?.enemy?.parts?.firstOrNull { it.partId == partId }?.nameZh
+        return WikiQuestionContext(
+            entryId = entryId,
+            entryNameZh = entryDetail?.nameZh ?: indexItem?.nameZh ?: entryId,
+            entryKind = entryDetail?.kind ?: indexItem?.kind,
+            partId = partId,
+            partNameZh = partNameZh,
+            partState = partState,
+            goal = goal,
+        )
+    }
+
+    suspend fun prepareTurn(
+        question: String,
+        activeContext: WikiQuestionContext?,
+        lastResolvedEntryIds: List<String>,
+        forcedEntryId: String? = null,
+    ): PreparedWikiTurn {
+        val parser = getOrBuildParser()
+        if (parser == null) {
+            return PreparedWikiTurn(
+                intent = WikiQuestionIntent.EXPLAIN,
+                resolvedEntryIds = emptyList(),
+                bindingSource = "离线资料库尚未就绪",
+            )
+        }
+
+        val parsed = parser.parse(question)
+        val fuzzyLabels =
+            parsed.fuzzyMatches.map { "${it.item.nameZh}(${it.score}:${it.matchedBy})" }
+
+        // 若用户点选了消歧胶囊，直接按 forcedEntryId 跳过消歧执行本轮查询。
+        if (!forcedEntryId.isNullOrBlank()) {
+            val forcedItem = parser.findItem(forcedEntryId)
+            if (forcedItem != null) {
+                return buildTurnForEntities(
+                    question = question,
+                    parser = parser,
+                    parsed = parsed,
+                    entityIds = listOf(forcedItem.entryId),
+                    bindingSource = "消歧胶囊选定",
+                    activeContext = activeContext,
+                    fuzzyLabels = fuzzyLabels,
+                )
+            }
+        }
+
+        // L3：分类目录枚举（如“有哪些飞鹰战备”）
+        if (parsed.intent == WikiQuestionIntent.CATALOG_LIST && parsed.catalogFilter != null) {
+            return buildCatalogListTurn(
+                parser = parser,
+                filter = parsed.catalogFilter,
+                activeContext = activeContext,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+
+        // L1 消歧检查：非对比意图且存在歧义候选组时先返回消歧胶囊。
+        if (parsed.intent != WikiQuestionIntent.COMPARE) {
+            val ambiguousGroup = parsed.entityGroups.firstOrNull { it.candidates.size > 1 }
+            if (ambiguousGroup != null) {
+                val options =
+                    ambiguousGroup.candidates.take(MAX_DISAMBIGUATION_OPTIONS).map { item ->
+                        DisambiguationOption(
+                            entryId = item.entryId,
+                            nameZh = item.nameZh,
+                            kind = item.kind,
+                            subtitle = buildOptionSubtitle(item),
+                        )
+                    }
+                return PreparedWikiTurn(
+                    intent = parsed.intent,
+                    resolvedEntryIds = emptyList(),
+                    bindingSource = "待消歧（${ambiguousGroup.spanText}）",
+                    disambiguationPrompt = "检测到「${ambiguousGroup.spanText}」对应多条资料，请点选具体条目：",
+                    disambiguationOptions = options,
+                    fuzzyMatches = fuzzyLabels,
+                )
+            }
+        }
+
+        // 纯方向序列反查（例如 "↑→↓→ 是什么"）
+        if (parsed.entityGroups.isEmpty() && parsed.directionMatches.isNotEmpty()) {
+            if (parsed.directionMatches.size > 1) {
+                val cards = parsed.directionMatches.mapNotNull { item ->
+                    val detail = loadEntryDetailOrNull(item.entryId)
+                    detail?.stratagem?.let { s ->
+                        WikiAssistantCard.StratagemDirectionCard(
+                            entryId = detail.entryId,
+                            nameZh = detail.nameZh,
+                            iconKey = detail.iconKey,
+                            categoryLabel = s.category.labelZh,
+                            directions = s.directions,
+                            verifiedPatch = detail.verifiedPatch,
+                        )
+                    }
+                }
+                val evidences =
+                    parsed.directionMatches.take(MAX_EVIDENCE_COUNT).mapIndexed { idx, item ->
+                        WikiEvidenceItem(
+                            refId = "E${idx + 1}",
+                            entryId = item.entryId,
+                            entryNameZh = item.nameZh,
+                            fieldLabel = "呼叫指令",
+                            displayValue = "${parser.formatDirectionsArrows(item.directions)}（${
+                                parser.formatDirectionsChinese(
+                                    item.directions,
+                                )
+                            }）",
+                        )
+                    }
+                return finalizeTurn(
+                    intent = WikiQuestionIntent.DIRECTIONS,
+                    resolvedEntryIds = parsed.directionMatches.map { it.entryId },
+                    bindingSource = "方向序列精确反查",
+                    cards = cards,
+                    evidences = evidences,
+                    effectiveContext = activeContext,
+                    fuzzyMatches = fuzzyLabels,
+                )
+            }
+            return buildTurnForEntities(
+                question = question,
+                parser = parser,
+                parsed = parsed,
+                entityIds = listOf(parsed.directionMatches.first().entryId),
+                bindingSource = "方向序列反查",
+                activeContext = activeContext,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+
+        // L1 收集显式实体
+        val explicitIds = mutableListOf<String>()
+        for (group in parsed.entityGroups) {
+            if (parsed.intent == WikiQuestionIntent.COMPARE && group.candidates.size > 1) {
+                group.candidates.take(2).forEach { candidate ->
+                    if (candidate.entryId !in explicitIds) explicitIds += candidate.entryId
+                }
+            } else {
+                val first = group.candidates.firstOrNull()
+                if (first != null && first.entryId !in explicitIds) {
+                    explicitIds += first.entryId
+                }
+            }
+        }
+
+        // L2 模糊召回裁决（仅在 L1 无命中时启用）
+        if (explicitIds.isEmpty() && parsed.fuzzyMatches.isNotEmpty()) {
+            val matches = parsed.fuzzyMatches
+            val top1 = matches.first()
+            val top2 = matches.getOrNull(1)
+            val isDominant = top2 == null || (top1.score >= 75 && (top1.score - top2.score) >= 15)
+
+            if (parsed.intent == WikiQuestionIntent.COMPARE && matches.size >= 2) {
+                return buildTurnForEntities(
+                    question = question,
+                    parser = parser,
+                    parsed = parsed,
+                    entityIds = matches.take(2).map { it.item.entryId },
+                    bindingSource = "模糊召回对比（${matches[0].item.nameZh} vs ${matches[1].item.nameZh}）",
+                    activeContext = activeContext,
+                    fuzzyLabels = fuzzyLabels,
+                )
+            }
+
+            if (isDominant) {
+                return buildTurnForEntities(
+                    question = question,
+                    parser = parser,
+                    parsed = parsed,
+                    entityIds = listOf(top1.item.entryId),
+                    bindingSource = "模糊召回（${top1.matchedBy}/${top1.score}）",
+                    activeContext = activeContext,
+                    fuzzyLabels = fuzzyLabels,
+                )
+            }
+
+            // 多条模糊分数相近时弹出消歧胶囊，避免瞎猜选错条目
+            val options = matches.take(MAX_DISAMBIGUATION_OPTIONS).map { m ->
+                DisambiguationOption(
+                    entryId = m.item.entryId,
+                    nameZh = m.item.nameZh,
+                    kind = m.item.kind,
+                    subtitle = "${buildOptionSubtitle(m.item)} · 匹配度 ${m.score}",
+                )
+            }
+            return PreparedWikiTurn(
+                intent = parsed.intent,
+                resolvedEntryIds = emptyList(),
+                bindingSource = "模糊召回待消歧（${parsed.coreQuery}）",
+                disambiguationPrompt = "根据「${parsed.coreQuery}」找到以下相近条目，请点选确认：",
+                disambiguationOptions = options,
+                fuzzyMatches = fuzzyLabels,
+            )
+        }
+
+        // 上下文与受限上轮指代绑定（绝不将全新无关问句硬套到上轮实体）
+        val contextEntryId = activeContext?.entryId?.takeIf { parser.findItem(it) != null }
+        val resolvedIds = mutableListOf<String>()
+        val bindingSource: String
+
+        when {
+            explicitIds.isNotEmpty() -> {
+                resolvedIds += explicitIds
+                if (contextEntryId != null && contextEntryId !in resolvedIds &&
+                    (parsed.hasPronounReference || parsed.intent == WikiQuestionIntent.MATCHUP || parsed.intent == WikiQuestionIntent.COMPARE)
+                ) {
+                    resolvedIds += contextEntryId
+                    bindingSource = "问句显式抽取 + 详情上下文合并"
+                } else {
+                    bindingSource = "问句显式抽取"
+                }
+            }
+
+            contextEntryId != null && (parsed.hasPronounReference || parsed.isShortFollowUp || parsed.coreQuery.isEmpty()) -> {
+                resolvedIds += contextEntryId
+                bindingSource = "详情页上下文绑定"
+            }
+
+            lastResolvedEntryIds.isNotEmpty() && (parsed.hasPronounReference || parsed.isShortFollowUp) -> {
+                resolvedIds += lastResolvedEntryIds.take(2)
+                bindingSource = "上一轮指代延续"
+            }
+
+            else -> {
+                return finalizeTurn(
+                    intent = parsed.intent,
+                    resolvedEntryIds = emptyList(),
+                    bindingSource = "未命中离线资料条目",
+                    cards = emptyList(),
+                    evidences = emptyList(),
+                    effectiveContext = activeContext,
+                    fuzzyMatches = fuzzyLabels,
+                )
+            }
+        }
+
+        return buildTurnForEntities(
+            question = question,
+            parser = parser,
+            parsed = parsed,
+            entityIds = resolvedIds,
+            bindingSource = bindingSource,
+            activeContext = activeContext,
+            fuzzyLabels = fuzzyLabels,
+        )
+    }
+
+    private fun buildCatalogListTurn(
+        parser: WikiQuestionParser,
+        filter: CatalogFilterSpec,
+        activeContext: WikiQuestionContext?,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val matched = parser.allItems().filter { item ->
+            (filter.kind == null || item.kind == filter.kind) &&
+                    (filter.stratagemCategory == null || item.stratagemCategory == filter.stratagemCategory) &&
+                    (filter.weaponSlot == null || item.weaponSlot == filter.weaponSlot) &&
+                    (filter.enemyFaction == null || item.enemyFaction == filter.enemyFaction)
+        }
+        if (matched.isEmpty()) {
+            return finalizeTurn(
+                intent = WikiQuestionIntent.CATALOG_LIST,
+                resolvedEntryIds = emptyList(),
+                bindingSource = "目录过滤（${filter.labelZh}：0 条）",
+                cards = emptyList(),
+                evidences = emptyList(),
+                effectiveContext = activeContext,
+                fuzzyMatches = fuzzyLabels,
+            )
+        }
+
+        val cards = matched.take(MAX_CATALOG_CARDS).map { item ->
+            if (item.kind == WikiKind.STRATAGEM && item.directions.isNotEmpty()) {
+                WikiAssistantCard.StratagemDirectionCard(
+                    entryId = item.entryId,
+                    nameZh = item.nameZh,
+                    iconKey = item.iconKey,
+                    categoryLabel = item.stratagemCategory?.labelZh ?: "战备",
+                    directions = item.directions,
+                    verifiedPatch = null,
+                )
+            } else {
+                WikiAssistantCard.CandidateEntryCard(
+                    entryId = item.entryId,
+                    nameZh = item.nameZh,
+                    kind = item.kind,
+                    iconKey = item.iconKey,
+                    summary = item.summary ?: buildOptionSubtitle(item),
+                )
+            }
+        }
+
+        val namesList = matched.joinToString("、") { item ->
+            if (item.kind == WikiKind.STRATAGEM && item.directions.isNotEmpty()) {
+                "${item.nameZh}(${parser.formatDirectionsArrows(item.directions)})"
+            } else {
+                item.nameZh
+            }
+        }
+        val firstItem = matched.first()
+        val evidences = listOf(
+            WikiEvidenceItem(
+                refId = "E1",
+                entryId = firstItem.entryId,
+                entryNameZh = "${filter.labelZh}目录汇总",
+                fieldLabel = "已收录条目（共 ${matched.size} 条）",
+                displayValue = namesList,
+            ),
+        )
+        return finalizeTurn(
+            intent = WikiQuestionIntent.CATALOG_LIST,
+            resolvedEntryIds = matched.map { it.entryId },
+            bindingSource = "分类目录枚举（${filter.labelZh}）",
+            cards = cards,
+            evidences = evidences,
+            effectiveContext = activeContext,
+            fuzzyMatches = fuzzyLabels,
+        )
+    }
+
+    private suspend fun buildTurnForEntities(
+        question: String,
+        parser: WikiQuestionParser,
+        parsed: ParsedQuestionResult,
+        entityIds: List<String>,
+        bindingSource: String,
+        activeContext: WikiQuestionContext?,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val details = entityIds.mapNotNull { loadEntryDetailOrNull(it) }
+        if (details.isEmpty()) {
+            return finalizeTurn(
+                intent = parsed.intent,
+                resolvedEntryIds = emptyList(),
+                bindingSource = "$bindingSource（详情加载失败）",
+                cards = emptyList(),
+                evidences = emptyList(),
+                effectiveContext = activeContext,
+                fuzzyMatches = fuzzyLabels,
+            )
+        }
+
+        val effectiveIntent = refineIntent(parsed.intent, details, activeContext)
+
+        return when (effectiveIntent) {
+            WikiQuestionIntent.DIRECTIONS -> buildDirectionsTurn(
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = parsed.asksMissingTiming,
+                fuzzyLabels = fuzzyLabels,
+            )
+
+            WikiQuestionIntent.COMPARE -> buildCompareTurn(
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                fuzzyLabels = fuzzyLabels,
+            )
+
+            WikiQuestionIntent.RECOMMEND -> buildRecommendTurn(
+                question = question,
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                requestedPartState = parsed.requestedPartState,
+                requestedGoal = parsed.requestedGoal,
+                fuzzyLabels = fuzzyLabels,
+            )
+
+            WikiQuestionIntent.MATCHUP -> buildMatchupTurn(
+                question = question,
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                requestedPartState = parsed.requestedPartState,
+                requestedGoal = parsed.requestedGoal,
+                fuzzyLabels = fuzzyLabels,
+            )
+
+            WikiQuestionIntent.CATALOG_LIST,
+            WikiQuestionIntent.ATTRIBUTE,
+            WikiQuestionIntent.EXPLAIN,
+                -> buildAttributeOrExplainTurn(
+                intent = effectiveIntent,
+                question = question,
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = parsed.asksMissingTiming,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+    }
+
+    private fun refineIntent(
+        rawIntent: WikiQuestionIntent,
+        details: List<WikiEntryDetail>,
+        activeContext: WikiQuestionContext?,
+    ): WikiQuestionIntent {
+        val hasEnemy = details.any { it.kind == WikiKind.ENEMY }
+        val hasAttacker = details.any { hasWeaponConfigs(it) }
+        return when {
+            rawIntent == WikiQuestionIntent.CATALOG_LIST -> WikiQuestionIntent.EXPLAIN
+            rawIntent == WikiQuestionIntent.COMPARE && details.size == 1 && !hasEnemy -> WikiQuestionIntent.COMPARE
+            rawIntent == WikiQuestionIntent.MATCHUP && hasEnemy && !hasAttacker -> WikiQuestionIntent.RECOMMEND
+            rawIntent == WikiQuestionIntent.RECOMMEND && hasEnemy -> WikiQuestionIntent.RECOMMEND
+            rawIntent == WikiQuestionIntent.DIRECTIONS && details.none { it.kind == WikiKind.STRATAGEM } -> WikiQuestionIntent.ATTRIBUTE
+            rawIntent == WikiQuestionIntent.EXPLAIN && activeContext?.partId != null && hasEnemy && !hasAttacker ->
+                WikiQuestionIntent.EXPLAIN
+
+            else -> rawIntent
+        }
+    }
+
+    private fun buildDirectionsTurn(
+        parser: WikiQuestionParser,
+        details: List<WikiEntryDetail>,
+        bindingSource: String,
+        activeContext: WikiQuestionContext?,
+        asksMissingTiming: Boolean,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val stratagems = details.filter { it.kind == WikiKind.STRATAGEM && it.stratagem != null }
+        if (stratagems.isEmpty()) {
+            return finalizeTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                resolvedEntryIds = emptyList(),
+                bindingSource = bindingSource,
+                cards = emptyList(),
+                evidences = emptyList(),
+                effectiveContext = activeContext,
+                fuzzyMatches = fuzzyLabels,
+            )
+        }
+
+        val cards = mutableListOf<WikiAssistantCard>()
+        val evidences = mutableListOf<WikiEvidenceItem>()
+        for (entry in stratagems) {
+            val s = entry.stratagem ?: continue
+            cards += WikiAssistantCard.StratagemDirectionCard(
+                entryId = entry.entryId,
+                nameZh = entry.nameZh,
+                iconKey = entry.iconKey,
+                categoryLabel = s.category.labelZh,
+                directions = s.directions,
+                verifiedPatch = entry.verifiedPatch,
+            )
+            val arrowText = parser.formatDirectionsArrows(s.directions)
+            val zhDirs = parser.formatDirectionsChinese(s.directions)
+            if (evidences.size < MAX_EVIDENCE_COUNT) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "呼叫指令",
+                    displayValue = "$arrowText（按顺序：$zhDirs）",
+                    verifiedPatch = entry.verifiedPatch,
+                    sourceId = entry.sourceId,
+                )
+            }
+            if (evidences.size < MAX_EVIDENCE_COUNT) {
+                val desc = buildString {
+                    append(s.category.labelZh).append("战备")
+                    entry.nameEn?.let { append("，英文名 ").append(it) }
+                    entry.summary?.takeIf { it.isNotBlank() }?.let { append("；简介：").append(it) }
+                    s.unlockRequirement?.takeIf { it.isNotBlank() }
+                        ?.let { append("；解锁：").append(it) }
+                }
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "定位与简介",
+                    displayValue = desc,
+                    verifiedPatch = entry.verifiedPatch,
+                    sourceId = entry.sourceId,
+                )
+            }
+            val hasAnyKnownTiming = s.cooldownSeconds.status == WikiFactStatus.KNOWN ||
+                    s.callInSeconds.status == WikiFactStatus.KNOWN ||
+                    s.uses.status == WikiFactStatus.KNOWN
+            if (evidences.size < MAX_EVIDENCE_COUNT && (asksMissingTiming || hasAnyKnownTiming)) {
+                val cooldown = formatFactForEvidence(s.cooldownSeconds)
+                val callIn = formatFactForEvidence(s.callInSeconds)
+                val uses = formatFactForEvidence(s.uses)
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "冷却与呼叫时间",
+                    displayValue = "冷却时间: $cooldown; 呼叫时间: $callIn; 使用次数: $uses",
+                    isUnknown = s.cooldownSeconds.status == WikiFactStatus.UNKNOWN ||
+                            s.callInSeconds.status == WikiFactStatus.UNKNOWN,
+                    verifiedPatch = entry.verifiedPatch,
+                    sourceId = entry.sourceId,
+                )
+            }
+        }
+        return finalizeTurn(
+            intent = WikiQuestionIntent.DIRECTIONS,
+            resolvedEntryIds = stratagems.map { it.entryId },
+            bindingSource = bindingSource,
+            cards = cards,
+            evidences = evidences,
+            effectiveContext = activeContext,
+            fuzzyMatches = fuzzyLabels,
+        )
+    }
+
+    private suspend fun buildAttributeOrExplainTurn(
+        intent: WikiQuestionIntent,
+        question: String,
+        parser: WikiQuestionParser,
+        details: List<WikiEntryDetail>,
+        bindingSource: String,
+        activeContext: WikiQuestionContext?,
+        asksMissingTiming: Boolean,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val cards = mutableListOf<WikiAssistantCard>()
+        val evidences = mutableListOf<WikiEvidenceItem>()
+
+        for (entry in details.take(2)) {
+            when (entry.kind) {
+                WikiKind.STRATAGEM -> {
+                    val s = entry.stratagem ?: continue
+                    val arrowText = parser.formatDirectionsArrows(s.directions)
+                    val zhDirs = parser.formatDirectionsChinese(s.directions)
+                    if (s.directions.isNotEmpty()) {
+                        cards += WikiAssistantCard.StratagemDirectionCard(
+                            entryId = entry.entryId,
+                            nameZh = entry.nameZh,
+                            iconKey = entry.iconKey,
+                            categoryLabel = s.category.labelZh,
+                            directions = s.directions,
+                            verifiedPatch = entry.verifiedPatch,
+                        )
+                    }
+                    val facts = mutableListOf<Pair<String, String>>(
+                        "分类" to s.category.labelZh,
+                        "冷却时间" to s.cooldownSeconds.formatDisplay(),
+                        "呼叫时间" to s.callInSeconds.formatDisplay(),
+                        "使用次数" to s.uses.formatDisplay(),
+                    )
+                    s.unlockRequirement?.takeIf { it.isNotBlank() }?.let {
+                        facts += "解锁条件" to it
+                    }
+                    val profile = s.weaponProfile
+                    if (profile != null && profile.configurations.isNotEmpty()) {
+                        val cfg = pickDefaultConfig(profile.configurations)
+                        if (cfg != null) {
+                            facts += "内置武器配置" to cfg.labelZh
+                            facts += "弹匣容量" to cfg.magazineCapacity.formatDisplay()
+                            facts += "射速" to cfg.fireRateRpm.formatDisplay()
+                            cfg.attacks.firstOrNull()?.let { atk ->
+                                facts += "伤害 (${atk.nameZh})" to atk.damage.formatDisplay()
+                                facts += "穿甲等级" to formatArmorPenetration(atk.armorPenetration)
+                            }
+                        }
+                    }
+                    cards += WikiAssistantCard.EntryAttributeCard(
+                        entryId = entry.entryId,
+                        nameZh = entry.nameZh,
+                        kind = entry.kind,
+                        iconKey = entry.iconKey,
+                        subtitle = entry.nameEn ?: s.category.labelZh,
+                        facts = facts,
+                        verifiedPatch = entry.verifiedPatch,
+                    )
+
+                    if (evidences.size < MAX_EVIDENCE_COUNT) {
+                        val overview = buildString {
+                            append(s.category.labelZh).append("战备")
+                            entry.nameEn?.let { append("（").append(it).append("）") }
+                            entry.summary?.takeIf { it.isNotBlank() }
+                                ?.let { append("：").append(it) }
+                            if (s.directions.isNotEmpty()) {
+                                append("；呼叫指令 ").append(arrowText).append("（").append(zhDirs)
+                                    .append("）")
+                            }
+                        }
+                        evidences += WikiEvidenceItem(
+                            refId = "E${evidences.size + 1}",
+                            entryId = entry.entryId,
+                            entryNameZh = entry.nameZh,
+                            fieldLabel = "战备概述与指令",
+                            displayValue = overview,
+                            verifiedPatch = entry.verifiedPatch,
+                        )
+                    }
+                    if (profile != null && evidences.size < MAX_EVIDENCE_COUNT) {
+                        profile.configurations.take(2).forEach { cfg ->
+                            if (evidences.size >= MAX_EVIDENCE_COUNT) return@forEach
+                            val atk = cfg.attacks.firstOrNull()
+                            val summary = buildString {
+                                append("弹匣 ").append(formatFactForEvidence(cfg.magazineCapacity))
+                                append(", 射速 ").append(formatFactForEvidence(cfg.fireRateRpm))
+                                if (atk != null) {
+                                    append(", ").append(formatAttackDetailForEvidence(atk))
+                                }
+                            }
+                            evidences += WikiEvidenceItem(
+                                refId = "E${evidences.size + 1}",
+                                entryId = entry.entryId,
+                                entryNameZh = entry.nameZh,
+                                fieldLabel = "内置武器[${cfg.labelZh}]",
+                                displayValue = summary,
+                                verifiedPatch = entry.verifiedPatch,
+                            )
+                        }
+                    }
+                    val hasAnyKnownTiming = s.cooldownSeconds.status == WikiFactStatus.KNOWN ||
+                            s.callInSeconds.status == WikiFactStatus.KNOWN ||
+                            s.uses.status == WikiFactStatus.KNOWN
+                    if (evidences.size < MAX_EVIDENCE_COUNT && (asksMissingTiming || hasAnyKnownTiming || profile == null)) {
+                        evidences += WikiEvidenceItem(
+                            refId = "E${evidences.size + 1}",
+                            entryId = entry.entryId,
+                            entryNameZh = entry.nameZh,
+                            fieldLabel = "战备参数",
+                            displayValue = "冷却: ${formatFactForEvidence(s.cooldownSeconds)}, " +
+                                    "呼叫: ${formatFactForEvidence(s.callInSeconds)}, " +
+                                    "次数: ${formatFactForEvidence(s.uses)}" +
+                                    (s.unlockRequirement?.takeIf { it.isNotBlank() }
+                                        ?.let { ", 解锁: $it" } ?: ""),
+                            isUnknown = s.cooldownSeconds.status == WikiFactStatus.UNKNOWN,
+                            verifiedPatch = entry.verifiedPatch,
+                        )
+                    }
+                }
+
+                WikiKind.WEAPON -> {
+                    val w = entry.weapon ?: continue
+                    val cfg = pickDefaultConfig(w.configurations)
+                    val facts = mutableListOf<Pair<String, String>>(
+                        "槽位 / 类型" to "${w.slot.labelZh} · ${w.weaponClass.labelZh}",
+                    )
+                    if (cfg != null) {
+                        facts += "配置" to cfg.labelZh
+                        facts += "弹匣容量" to cfg.magazineCapacity.formatDisplay()
+                        facts += "射速" to cfg.fireRateRpm.formatDisplay()
+                        if (cfg.fireModes.isNotEmpty()) {
+                            facts += "射击模式" to cfg.fireModes.joinToString(" / ")
+                        }
+                        cfg.attacks.firstOrNull()?.let { atk ->
+                            facts += "伤害 (${atk.nameZh})" to atk.damage.formatDisplay()
+                            facts += "穿甲等级" to formatArmorPenetration(atk.armorPenetration)
+                        }
+                    }
+                    cards += WikiAssistantCard.EntryAttributeCard(
+                        entryId = entry.entryId,
+                        nameZh = entry.nameZh,
+                        kind = entry.kind,
+                        iconKey = entry.iconKey,
+                        subtitle = entry.nameEn ?: "${w.slot.labelZh} · ${w.weaponClass.labelZh}",
+                        facts = facts,
+                        verifiedPatch = entry.verifiedPatch,
+                    )
+
+                    if (evidences.size < MAX_EVIDENCE_COUNT) {
+                        val introText = buildString {
+                            append("${w.slot.labelZh} · ${w.weaponClass.labelZh}")
+                            entry.nameEn?.let { append("（").append(it).append("）") }
+                            entry.summary?.takeIf { it.isNotBlank() }
+                                ?.let { append("；简介：").append(it) }
+                        }
+                        evidences += WikiEvidenceItem(
+                            refId = "E${evidences.size + 1}",
+                            entryId = entry.entryId,
+                            entryNameZh = entry.nameZh,
+                            fieldLabel = "定位与简介",
+                            displayValue = introText,
+                            verifiedPatch = entry.verifiedPatch,
+                        )
+                    }
+                    if (cfg != null) {
+                        val atk = cfg.attacks.firstOrNull()
+                        if (atk != null && evidences.size < MAX_EVIDENCE_COUNT) {
+                            evidences += WikiEvidenceItem(
+                                refId = "E${evidences.size + 1}",
+                                entryId = entry.entryId,
+                                entryNameZh = entry.nameZh,
+                                fieldLabel = "穿甲与伤害",
+                                displayValue = formatAttackDetailForEvidence(atk),
+                                isUnknown = atk.armorPenetration.status == WikiFactStatus.UNKNOWN,
+                                verifiedPatch = entry.verifiedPatch,
+                            )
+                        }
+                        if (evidences.size < MAX_EVIDENCE_COUNT) {
+                            val ammoText = buildString {
+                                append("配置[").append(cfg.labelZh).append("]: ")
+                                append("弹匣容量 ").append(formatFactForEvidence(cfg.magazineCapacity))
+                                append(", 射速 ").append(formatFactForEvidence(cfg.fireRateRpm))
+                                if (cfg.fireModes.isNotEmpty()) {
+                                    append(", 射击模式 ").append(cfg.fireModes.joinToString("/"))
+                                }
+                            }
+                            evidences += WikiEvidenceItem(
+                                refId = "E${evidences.size + 1}",
+                                entryId = entry.entryId,
+                                entryNameZh = entry.nameZh,
+                                fieldLabel = "弹药与射速",
+                                displayValue = ammoText,
+                                isUnknown = cfg.magazineCapacity.status == WikiFactStatus.UNKNOWN,
+                                verifiedPatch = entry.verifiedPatch,
+                            )
+                        }
+                    }
+                    val relatedRes = repository.related(entry.entryId)
+                    if (relatedRes is WikiResult.Success && relatedRes.data.isNotEmpty() && evidences.size < MAX_EVIDENCE_COUNT) {
+                        val relDesc = relatedRes.data.take(3).joinToString("；") {
+                            "${it.labelZh}: ${it.target.nameZh}"
+                        }
+                        evidences += WikiEvidenceItem(
+                            refId = "E${evidences.size + 1}",
+                            entryId = entry.entryId,
+                            entryNameZh = entry.nameZh,
+                            fieldLabel = "关联条目",
+                            displayValue = relDesc,
+                            verifiedPatch = entry.verifiedPatch,
+                        )
+                    }
+                }
+
+                WikiKind.ENEMY -> {
+                    val e = entry.enemy ?: continue
+                    val mainPool = e.pools.firstOrNull { it.isMain || it.poolId == e.mainPoolId }
+                    val facts = mutableListOf<Pair<String, String>>(
+                        "阵营 / 体型" to "${e.faction.labelZh} · ${e.sizeClass.labelZh}",
+                        "部位数量" to "${e.parts.size} 个",
+                    )
+                    if (mainPool != null) {
+                        facts += "主体血池" to mainPool.maxHealth.formatDisplay()
+                    }
+                    e.parts.take(4).forEach { part ->
+                        facts += "部位·${part.nameZh}" to "护甲 ${formatArmorPenetration(part.armor)}"
+                    }
+                    cards += WikiAssistantCard.EntryAttributeCard(
+                        entryId = entry.entryId,
+                        nameZh = entry.nameZh,
+                        kind = entry.kind,
+                        iconKey = entry.iconKey,
+                        subtitle = entry.nameEn ?: "${e.faction.labelZh} · ${e.sizeClass.labelZh}",
+                        facts = facts,
+                        verifiedPatch = entry.verifiedPatch,
+                    )
+                    if (evidences.size < MAX_EVIDENCE_COUNT) {
+                        val intro = buildString {
+                            append("${e.faction.labelZh} · ${e.sizeClass.labelZh}")
+                            entry.nameEn?.let { append("（").append(it).append("）") }
+                            if (mainPool != null) {
+                                append("，主体血池 ").append(formatFactForEvidence(mainPool.maxHealth))
+                                mainPool.bleedHealth?.let { append("（流血阈值 $it）") }
+                            }
+                            entry.summary?.takeIf { it.isNotBlank() }
+                                ?.let { append("；简介：").append(it) }
+                        }
+                        evidences += WikiEvidenceItem(
+                            refId = "E${evidences.size + 1}",
+                            entryId = entry.entryId,
+                            entryNameZh = entry.nameZh,
+                            fieldLabel = "定位与简介",
+                            displayValue = intro,
+                            verifiedPatch = entry.verifiedPatch,
+                        )
+                    }
+                    val targetPartId = parser.resolvePartId(question, e)
+                        ?: activeContext?.partId?.takeIf { id -> e.parts.any { it.partId == id } }
+                    val prioritizedParts = if (targetPartId != null) {
+                        val chosen = e.parts.firstOrNull { it.partId == targetPartId }
+                        listOfNotNull(chosen) + e.parts.filter { it.partId != targetPartId }
+                    } else {
+                        e.parts
+                    }
+                    if (prioritizedParts.isNotEmpty() && evidences.size < MAX_EVIDENCE_COUNT) {
+                        val poolsById = e.pools.associateBy { it.poolId }
+                        prioritizedParts.take(2).forEach { part ->
+                            if (evidences.size >= MAX_EVIDENCE_COUNT) return@forEach
+                            val poolHp = part.healthPoolRef?.let { poolsById[it]?.maxHealth }
+                            val partText = buildString {
+                                append("护甲 ").append(formatArmorPenetration(part.armor))
+                                if (poolHp != null && poolHp.status == WikiFactStatus.KNOWN) {
+                                    append(", 部位血量 ").append(poolHp.formatDisplay())
+                                }
+                                if (part.durability.status == WikiFactStatus.KNOWN && part.durability.value != null) {
+                                    append(", 耐久 ").append("${(part.durability.value * 100).toInt()}%")
+                                }
+                                if (part.onBreak.isNotEmpty()) {
+                                    append(", 破坏后果: ").append(part.onBreak.joinToString("；") { it.descriptionZh })
+                                }
+                                part.notes?.takeIf { it.isNotBlank() }
+                                    ?.let { append("；").append(it) }
+                            }
+                            evidences += WikiEvidenceItem(
+                                refId = "E${evidences.size + 1}",
+                                entryId = entry.entryId,
+                                entryNameZh = entry.nameZh,
+                                fieldLabel = "部位[${part.nameZh}]",
+                                displayValue = partText,
+                                verifiedPatch = part.verifiedPatch ?: entry.verifiedPatch,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        return finalizeTurn(
+            intent = intent,
+            resolvedEntryIds = details.map { it.entryId },
+            bindingSource = bindingSource,
+            cards = cards,
+            evidences = evidences,
+            effectiveContext = activeContext,
+            fuzzyMatches = fuzzyLabels,
+        )
+    }
+
+    private suspend fun buildCompareTurn(
+        details: List<WikiEntryDetail>,
+        bindingSource: String,
+        activeContext: WikiQuestionContext?,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val pair = resolveComparisonPair(details)
+        if (pair == null) {
+            return buildAttributeOrExplainTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                question = "",
+                parser = getOrBuildParser() ?: return finalizeTurn(
+                    intent = WikiQuestionIntent.COMPARE,
+                    resolvedEntryIds = details.map { it.entryId },
+                    bindingSource = "$bindingSource（缺少第二个可对比条目）",
+                    cards = emptyList(),
+                    evidences = emptyList(),
+                    effectiveContext = activeContext,
+                    fuzzyMatches = fuzzyLabels,
+                ),
+                details = details,
+                bindingSource = "$bindingSource（仅找到单一条目，展示其属性）",
+                activeContext = activeContext,
+                asksMissingTiming = false,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+
+        val (left, right) = pair
+        val leftCfg = extractDefaultConfig(left)
+        val rightCfg = extractDefaultConfig(right)
+
+        if (leftCfg == null || rightCfg == null) {
+            val cards = listOf(left, right).map {
+                WikiAssistantCard.CandidateEntryCard(
+                    entryId = it.entryId,
+                    nameZh = it.nameZh,
+                    kind = it.kind,
+                    iconKey = it.iconKey,
+                    summary = it.summary ?: "该条目暂无武器数值配置，暂不可做数值对比",
+                )
+            }
+            val evidences = listOf(left, right).mapIndexed { idx, it ->
+                WikiEvidenceItem(
+                    refId = "E${idx + 1}",
+                    entryId = it.entryId,
+                    entryNameZh = it.nameZh,
+                    fieldLabel = "数值配置",
+                    displayValue = "待核验（严禁猜测）",
+                    isUnknown = true,
+                    verifiedPatch = it.verifiedPatch,
+                )
+            }
+            return finalizeTurn(
+                intent = WikiQuestionIntent.COMPARE,
+                resolvedEntryIds = listOf(left.entryId, right.entryId),
+                bindingSource = bindingSource,
+                cards = cards,
+                evidences = evidences,
+                effectiveContext = activeContext,
+                fuzzyMatches = fuzzyLabels,
+            )
+        }
+
+        val leftAtk = leftCfg.attacks.firstOrNull()
+        val rightAtk = rightCfg.attacks.firstOrNull()
+        val rows = listOf(
+            compareIntFactRow("弹匣容量", leftCfg.magazineCapacity, rightCfg.magazineCapacity),
+            compareIntFactRow("射速", leftCfg.fireRateRpm, rightCfg.fireRateRpm),
+            compareIntFactRow(
+                "单发伤害",
+                leftAtk?.damage ?: WikiFact.unknown(),
+                rightAtk?.damage ?: WikiFact.unknown(),
+            ),
+            compareIntFactRow(
+                "穿甲等级",
+                leftAtk?.armorPenetration ?: WikiFact.unknown(),
+                rightAtk?.armorPenetration ?: WikiFact.unknown(),
+                prefix = "AP",
+            ),
+        )
+        val patchMismatch = left.verifiedPatch != right.verifiedPatch || left.verifiedPatch == null
+
+        val card = WikiAssistantCard.ComparisonCard(
+            leftEntryId = left.entryId,
+            leftNameZh = left.nameZh,
+            leftConfigLabel = leftCfg.labelZh,
+            leftPatch = left.verifiedPatch,
+            rightEntryId = right.entryId,
+            rightNameZh = right.nameZh,
+            rightConfigLabel = rightCfg.labelZh,
+            rightPatch = right.verifiedPatch,
+            rows = rows,
+            patchMismatch = patchMismatch,
+        )
+
+        val evidences = listOf(
+            WikiEvidenceItem(
+                refId = "E1",
+                entryId = left.entryId,
+                entryNameZh = left.nameZh,
+                fieldLabel = "配置[${leftCfg.labelZh}]",
+                displayValue = formatConfigSummary(leftCfg),
+                verifiedPatch = left.verifiedPatch,
+            ),
+            WikiEvidenceItem(
+                refId = "E2",
+                entryId = right.entryId,
+                entryNameZh = right.nameZh,
+                fieldLabel = "配置[${rightCfg.labelZh}]",
+                displayValue = formatConfigSummary(rightCfg),
+                verifiedPatch = right.verifiedPatch,
+            ),
+            WikiEvidenceItem(
+                refId = "E3",
+                entryId = left.entryId,
+                entryNameZh = "${left.nameZh} vs ${right.nameZh}",
+                fieldLabel = "同配置数值对比",
+                displayValue = rows.joinToString("; ") { "${it.labelZh}: ${it.diffDisplay}" },
+                verifiedPatch = if (patchMismatch) {
+                    "${left.verifiedPatch ?: "待核验"} vs ${right.verifiedPatch ?: "待核验"}"
+                } else {
+                    left.verifiedPatch
+                },
+            ),
+        )
+
+        return finalizeTurn(
+            intent = WikiQuestionIntent.COMPARE,
+            resolvedEntryIds = listOf(left.entryId, right.entryId),
+            bindingSource = bindingSource,
+            cards = listOf(card),
+            evidences = evidences,
+            effectiveContext = activeContext,
+            fuzzyMatches = fuzzyLabels,
+        )
+    }
+
+    private suspend fun resolveComparisonPair(details: List<WikiEntryDetail>): Pair<WikiEntryDetail, WikiEntryDetail>? {
+        val comparable = details.filter { hasWeaponConfigs(it) }
+        if (comparable.size >= 2) {
+            return comparable[0] to comparable[1]
+        }
+        val first = comparable.firstOrNull() ?: return null
+        val relatedRes = repository.related(first.entryId)
+        if (relatedRes is WikiResult.Success) {
+            val variantItem =
+                relatedRes.data.firstOrNull { it.relationType == WikiRelationType.VARIANT_OF }
+            if (variantItem != null) {
+                val other = loadEntryDetailOrNull(variantItem.target.entryId)
+                if (other != null && hasWeaponConfigs(other)) {
+                    return first to other
+                }
+            }
+        }
+        return null
+    }
+
+    private suspend fun buildRecommendTurn(
+        question: String,
+        parser: WikiQuestionParser,
+        details: List<WikiEntryDetail>,
+        bindingSource: String,
+        activeContext: WikiQuestionContext?,
+        requestedPartState: EnemyPartState?,
+        requestedGoal: RecommendationGoal?,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val enemyEntry = details.firstOrNull { it.kind == WikiKind.ENEMY && it.enemy != null }
+            ?: return buildAttributeOrExplainTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                question = question,
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = false,
+                fuzzyLabels = fuzzyLabels,
+            )
+        val enemy = enemyEntry.enemy!!
+        val partId = parser.resolvePartId(question, enemy)
+            ?: activeContext?.partId?.takeIf { id -> enemy.parts.any { it.partId == id } }
+            ?: enemy.parts.firstOrNull()?.partId
+
+        if (partId == null) {
+            return buildAttributeOrExplainTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                question = question,
+                parser = parser,
+                details = listOf(enemyEntry),
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = false,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+
+        val part = enemy.parts.first { it.partId == partId }
+        val state = requestedPartState
+            ?: if (partId == activeContext?.partId && activeContext.partState != null) {
+                activeContext.partState
+            } else if (part.protectedByPartIds.isNotEmpty()) {
+                EnemyPartState.BROKEN
+            } else {
+                EnemyPartState.INTACT
+            }
+        val goal = requestedGoal
+            ?: if (partId == activeContext?.partId && activeContext.goal != null) {
+                activeContext.goal
+            } else {
+                defaultGoalForPart(part, state)
+            }
+
+        val recRes = repository.recommendForPart(
+            partRef = EnemyPartRef(enemyId = enemyEntry.entryId, partId = partId),
+            state = state,
+            goal = goal,
+        )
+        if (recRes !is WikiResult.Success) {
+            return buildAttributeOrExplainTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                question = question,
+                parser = parser,
+                details = listOf(enemyEntry),
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = false,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+
+        val rec = recRes.data
+        val weaponItems = mutableListOf<RecommendedWeaponItem>()
+        rec.curatedRecommendations.forEach { item ->
+            weaponItems += RecommendedWeaponItem(
+                entryId = item.attackOption.ref.entryId,
+                weaponNameZh = item.attackOption.ownerNameZh,
+                configLabel = "${item.attackOption.configLabelZh} · ${item.attackOption.attackNameZh}",
+                verdictLabel = "推荐",
+                reasonZh = item.recommendation.reasonZh,
+                isCurated = true,
+            )
+        }
+        rec.otherViableWeapons.take(4).forEach { viable ->
+            if (weaponItems.none { it.entryId == viable.attackOption.ref.entryId }) {
+                weaponItems += RecommendedWeaponItem(
+                    entryId = viable.attackOption.ref.entryId,
+                    weaponNameZh = viable.attackOption.ownerNameZh,
+                    configLabel = "${viable.attackOption.configLabelZh} · ${viable.attackOption.attackNameZh}",
+                    verdictLabel = viable.evaluation.ruleResult.overallVerdict.labelZh,
+                    reasonZh = viable.evaluation.matchedEvidences.firstOrNull()?.summaryZh
+                        ?: "规则推算: ${viable.evaluation.ruleResult.overallVerdict.labelZh}",
+                    isCurated = false,
+                )
+            }
+        }
+
+        val card = WikiAssistantCard.MatchupRecommendationCard(
+            enemyId = enemyEntry.entryId,
+            enemyNameZh = enemyEntry.nameZh,
+            partId = partId,
+            partNameZh = part.nameZh,
+            partStateLabel = state.labelZh,
+            goalLabel = goal.labelZh,
+            targetPatch = rec.targetPatch,
+            blockedNotice = rec.blockedNoticeZh,
+            items = weaponItems,
+        )
+
+        val evidences = mutableListOf<WikiEvidenceItem>()
+        evidences += WikiEvidenceItem(
+            refId = "E1",
+            entryId = enemyEntry.entryId,
+            entryNameZh = "${enemyEntry.nameZh}·${part.nameZh}",
+            fieldLabel = "部位属性与状态",
+            displayValue = "状态: ${state.labelZh}, 护甲: ${formatArmorPenetration(part.armor)}, 目的: ${goal.labelZh}" +
+                    (rec.blockedNoticeZh?.let { "; 阻挡提示: $it" } ?: ""),
+            verifiedPatch = rec.targetPatch,
+        )
+        weaponItems.take(MAX_EVIDENCE_COUNT - 1).forEach { wItem ->
+            evidences += WikiEvidenceItem(
+                refId = "E${evidences.size + 1}",
+                entryId = wItem.entryId,
+                entryNameZh = wItem.weaponNameZh,
+                fieldLabel = if (wItem.isCurated) "实证推荐武器" else "其它可用武器",
+                displayValue = "${wItem.configLabel} | ${wItem.verdictLabel} | ${wItem.reasonZh}",
+                verifiedPatch = rec.targetPatch,
+            )
+        }
+
+        val updatedContext = WikiQuestionContext(
+            entryId = enemyEntry.entryId,
+            entryNameZh = enemyEntry.nameZh,
+            entryKind = WikiKind.ENEMY,
+            partId = partId,
+            partNameZh = part.nameZh,
+            partState = state,
+            goal = goal,
+        )
+
+        return finalizeTurn(
+            intent = WikiQuestionIntent.RECOMMEND,
+            resolvedEntryIds = listOf(enemyEntry.entryId),
+            bindingSource = bindingSource,
+            cards = listOf(card),
+            evidences = evidences,
+            effectiveContext = updatedContext,
+            fuzzyMatches = fuzzyLabels,
+        )
+    }
+
+    private suspend fun buildMatchupTurn(
+        question: String,
+        parser: WikiQuestionParser,
+        details: List<WikiEntryDetail>,
+        bindingSource: String,
+        activeContext: WikiQuestionContext?,
+        requestedPartState: EnemyPartState?,
+        requestedGoal: RecommendationGoal?,
+        fuzzyLabels: List<String>,
+    ): PreparedWikiTurn {
+        val enemyEntry = details.firstOrNull { it.kind == WikiKind.ENEMY && it.enemy != null }
+        val attackerEntry = details.firstOrNull { hasWeaponConfigs(it) }
+        if (enemyEntry == null || attackerEntry == null) {
+            return if (enemyEntry != null) {
+                buildRecommendTurn(
+                    question = question,
+                    parser = parser,
+                    details = listOf(enemyEntry),
+                    bindingSource = bindingSource,
+                    activeContext = activeContext,
+                    requestedPartState = requestedPartState,
+                    requestedGoal = requestedGoal,
+                    fuzzyLabels = fuzzyLabels,
+                )
+            } else {
+                buildAttributeOrExplainTurn(
+                    intent = WikiQuestionIntent.ATTRIBUTE,
+                    question = question,
+                    parser = parser,
+                    details = details,
+                    bindingSource = bindingSource,
+                    activeContext = activeContext,
+                    asksMissingTiming = false,
+                    fuzzyLabels = fuzzyLabels,
+                )
+            }
+        }
+
+        val enemy = enemyEntry.enemy!!
+        val partId = parser.resolvePartId(question, enemy)
+            ?: activeContext?.partId?.takeIf { id -> enemy.parts.any { it.partId == id } }
+            ?: enemy.parts.firstOrNull()?.partId
+            ?: return buildAttributeOrExplainTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                question = question,
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = false,
+                fuzzyLabels = fuzzyLabels,
+            )
+
+        val part = enemy.parts.first { it.partId == partId }
+        val state = requestedPartState
+            ?: if (partId == activeContext?.partId && activeContext.partState != null) {
+                activeContext.partState
+            } else if (part.protectedByPartIds.isNotEmpty()) {
+                EnemyPartState.BROKEN
+            } else {
+                EnemyPartState.INTACT
+            }
+        val cfg = extractDefaultConfig(attackerEntry)!!
+        val atk = cfg.attacks.first()
+        val evalRes = repository.evaluateMatchup(
+            MatchupEvaluateRequest(
+                partRef = EnemyPartRef(enemyEntry.entryId, partId),
+                partState = state,
+                attackRef = AttackRef(attackerEntry.entryId, cfg.configId, atk.attackId),
+            ),
+        )
+        if (evalRes !is WikiResult.Success) {
+            return buildAttributeOrExplainTurn(
+                intent = WikiQuestionIntent.ATTRIBUTE,
+                question = question,
+                parser = parser,
+                details = details,
+                bindingSource = bindingSource,
+                activeContext = activeContext,
+                asksMissingTiming = false,
+                fuzzyLabels = fuzzyLabels,
+            )
+        }
+
+        val eval = evalRes.data
+        val rule = eval.ruleResult
+        val summary = buildString {
+            append("总体判定: ").append(rule.overallVerdict.labelZh)
+            rule.totalPartDamagePerShot?.let { append("，预估部位伤害/发: ${it.toInt()}") }
+            rule.estimatedShotsToBreak?.let { append("，预估破甲发数: $it 发") }
+            rule.estimatedShotsToKill?.let { append("，预估击杀发数: $it 发") }
+            if (eval.conflictReasonZh != null) {
+                append("（注意: ${eval.conflictReasonZh}）")
+            }
+        }
+        val card = WikiAssistantCard.MatchupRecommendationCard(
+            enemyId = enemyEntry.entryId,
+            enemyNameZh = enemyEntry.nameZh,
+            partId = partId,
+            partNameZh = part.nameZh,
+            partStateLabel = state.labelZh,
+            goalLabel = "单武对位评估",
+            targetPatch = eval.targetPatch,
+            blockedNotice = rule.blockedByPartNamesZh.takeIf { it.isNotEmpty() }
+                ?.let { "当前需先破坏: ${it.joinToString("、")}" },
+            items = listOf(
+                RecommendedWeaponItem(
+                    entryId = attackerEntry.entryId,
+                    weaponNameZh = attackerEntry.nameZh,
+                    configLabel = "${cfg.labelZh} · ${atk.nameZh}",
+                    verdictLabel = rule.overallVerdict.labelZh,
+                    reasonZh = eval.matchedEvidences.firstOrNull()?.summaryZh ?: summary,
+                    isCurated = eval.matchedEvidences.isNotEmpty(),
+                ),
+            ),
+            matchupSummary = summary,
+        )
+
+        val evidences = mutableListOf<WikiEvidenceItem>()
+        evidences += WikiEvidenceItem(
+            refId = "E1",
+            entryId = attackerEntry.entryId,
+            entryNameZh = "${attackerEntry.nameZh} vs ${enemyEntry.nameZh}·${part.nameZh}",
+            fieldLabel = "对位规则推算",
+            displayValue = "$summary（状态: ${state.labelZh}, 护甲: ${formatArmorPenetration(part.armor)}）",
+            verifiedPatch = eval.targetPatch,
+        )
+        rule.componentResults.take(2).forEach { comp ->
+            if (evidences.size >= MAX_EVIDENCE_COUNT) return@forEach
+            evidences += WikiEvidenceItem(
+                refId = "E${evidences.size + 1}",
+                entryId = attackerEntry.entryId,
+                entryNameZh = attackerEntry.nameZh,
+                fieldLabel = "分量[${comp.labelZh}]",
+                displayValue = buildString {
+                    append(comp.verdict.labelZh)
+                    comp.estimatedPartDamage?.let { append(", 部位伤约 ${it.toInt()}") }
+                    if (comp.missingReasons.isNotEmpty()) {
+                        append(", 缺项: ${comp.missingReasons.joinToString("、")}")
+                    }
+                },
+                verifiedPatch = eval.targetPatch,
+            )
+        }
+        eval.matchedEvidences.firstOrNull()?.let { matched ->
+            if (evidences.size < MAX_EVIDENCE_COUNT) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = enemyEntry.entryId,
+                    entryNameZh = enemyEntry.nameZh,
+                    fieldLabel = "实测记录",
+                    displayValue = matched.summaryZh,
+                    verifiedPatch = matched.patchVersion,
+                )
+            }
+        }
+
+        val updatedContext = WikiQuestionContext(
+            entryId = enemyEntry.entryId,
+            entryNameZh = enemyEntry.nameZh,
+            entryKind = WikiKind.ENEMY,
+            partId = partId,
+            partNameZh = part.nameZh,
+            partState = state,
+            goal = requestedGoal ?: activeContext?.goal,
+        )
+
+        return finalizeTurn(
+            intent = WikiQuestionIntent.MATCHUP,
+            resolvedEntryIds = listOf(attackerEntry.entryId, enemyEntry.entryId),
+            bindingSource = bindingSource,
+            cards = listOf(card),
+            evidences = evidences,
+            effectiveContext = updatedContext,
+            fuzzyMatches = fuzzyLabels,
+        )
+    }
+
+    private fun finalizeTurn(
+        intent: WikiQuestionIntent,
+        resolvedEntryIds: List<String>,
+        bindingSource: String,
+        cards: List<WikiAssistantCard>,
+        evidences: List<WikiEvidenceItem>,
+        effectiveContext: WikiQuestionContext?,
+        fuzzyMatches: List<String>,
+    ): PreparedWikiTurn {
+        val boundedEvidences = evidences.take(MAX_EVIDENCE_COUNT)
+        val evidenceText = formatEvidenceBlock(boundedEvidences)
+        return PreparedWikiTurn(
+            intent = intent,
+            resolvedEntryIds = resolvedEntryIds.distinct(),
+            bindingSource = bindingSource,
+            cards = cards,
+            evidences = boundedEvidences,
+            evidenceBlockText = evidenceText,
+            effectiveContext = effectiveContext,
+            fuzzyMatches = fuzzyMatches,
+        )
+    }
+
+    private fun formatEvidenceBlock(evidences: List<WikiEvidenceItem>): String {
+        if (evidences.isEmpty()) return ""
+        val sb = StringBuilder()
+        sb.append("[资料库权威证据]\n")
+        for ((index, ev) in evidences.withIndex()) {
+            val line = buildString {
+                append('[').append(ev.refId).append("] ")
+                append(ev.entryNameZh).append(" | ")
+                append(ev.fieldLabel).append(": ").append(ev.displayValue)
+                if (!ev.condition.isNullOrBlank()) {
+                    append(" | 条件: ").append(ev.condition)
+                }
+                ev.verifiedPatch?.takeIf { it.isNotBlank() }?.let {
+                    append(" | 补丁: ").append(it)
+                }
+            }
+            if (index > 0 && sb.length + line.length + 1 > MAX_EVIDENCE_CHARS) {
+                break
+            }
+            sb.append(line).append('\n')
+        }
+        return sb.toString().trimEnd()
+    }
+
+    private suspend fun getOrBuildParser(): WikiQuestionParser? {
+        cachedParser?.let { return it }
+        return mutex.withLock {
+            cachedParser?.let { return@withLock it }
+            when (val res = repository.search(WikiSearchRequest())) {
+                is WikiResult.Success -> {
+                    val items = res.data.map { it.item }
+                    cachedIndexById = items.associateBy { it.entryId }
+                    WikiQuestionParser(items).also { cachedParser = it }
+                }
+
+                else -> null
+            }
+        }
+    }
+
+    private suspend fun loadEntryDetailOrNull(entryId: String): WikiEntryDetail? {
+        return when (val res = repository.getEntry(entryId)) {
+            is WikiResult.Success -> res.data.detail
+            else -> null
+        }
+    }
+
+    private fun buildOptionSubtitle(item: WikiIndexItem): String = when (item.kind) {
+        WikiKind.STRATAGEM -> listOfNotNull(
+            item.kind.labelZh,
+            item.stratagemCategory?.labelZh,
+        ).joinToString(" · ")
+
+        WikiKind.WEAPON -> listOfNotNull(
+            item.weaponSlot?.labelZh ?: item.kind.labelZh,
+            item.weaponClass?.labelZh,
+        ).joinToString(" · ")
+
+        WikiKind.ENEMY -> listOfNotNull(
+            item.enemyFaction?.labelZh ?: item.kind.labelZh,
+            item.enemySizeClass?.labelZh,
+        ).joinToString(" · ")
+    }
+
+    private fun hasWeaponConfigs(detail: WikiEntryDetail): Boolean =
+        extractDefaultConfig(detail)?.attacks?.isNotEmpty() == true
+
+    private fun extractDefaultConfig(detail: WikiEntryDetail): WeaponConfigDetail? =
+        when (detail.kind) {
+            WikiKind.WEAPON -> pickDefaultConfig(detail.weapon?.configurations.orEmpty())
+            WikiKind.STRATAGEM -> pickDefaultConfig(detail.stratagem?.weaponProfile?.configurations.orEmpty())
+            WikiKind.ENEMY -> null
+        }
+
+    private fun pickDefaultConfig(configs: List<WeaponConfigDetail>): WeaponConfigDetail? =
+        configs.firstOrNull { it.configId == "base" } ?: configs.firstOrNull()
+
+    private fun formatAttackDetailForEvidence(atk: WeaponAttackDetail): String = buildString {
+        append(atk.nameZh).append(": ")
+        append("伤害 ").append(formatFactForEvidence(atk.damage))
+        append(", 穿甲等级 ").append(formatArmorPenetration(atk.armorPenetration))
+        if (atk.components.isNotEmpty()) {
+            val compSummary = atk.components.take(2).joinToString("；") { comp ->
+                buildString {
+                    append(comp.labelZh).append("(").append(comp.componentKind.labelZh).append(" ")
+                    append("普通").append(formatFactForEvidence(comp.normalDamage))
+                    append("/耐久").append(formatFactForEvidence(comp.durableDamage))
+                    append("/").append(formatArmorPenetration(comp.armorPenetration))
+                    comp.outerRadiusMeters?.let { append(", 半径${it}m") }
+                    append(")")
+                }
+            }
+            append("；分量: ").append(compSummary)
+        }
+    }
+
+    private fun formatConfigSummary(cfg: WeaponConfigDetail): String {
+        val atk = cfg.attacks.firstOrNull()
+        return buildString {
+            append("弹匣容量 ").append(formatFactForEvidence(cfg.magazineCapacity))
+            append(", 射速 ").append(formatFactForEvidence(cfg.fireRateRpm))
+            if (atk != null) {
+                append(", 伤害 ").append(formatFactForEvidence(atk.damage))
+                append(", 穿甲 ").append(formatArmorPenetration(atk.armorPenetration))
+            }
+        }
+    }
+
+    private fun compareIntFactRow(
+        labelZh: String,
+        left: WikiFact<Int>,
+        right: WikiFact<Int>,
+        prefix: String = "",
+    ): CompareMetricRow {
+        val leftText =
+            if (prefix.isNotEmpty() && left.status == WikiFactStatus.KNOWN && left.value != null) {
+                "$prefix${left.value}"
+            } else {
+                left.formatDisplay()
+            }
+        val rightText =
+            if (prefix.isNotEmpty() && right.status == WikiFactStatus.KNOWN && right.value != null) {
+                "$prefix${right.value}"
+            } else {
+                right.formatDisplay()
+            }
+        val diffText = if (
+            left.status == WikiFactStatus.KNOWN &&
+            right.status == WikiFactStatus.KNOWN &&
+            left.value != null &&
+            right.value != null &&
+            left.unit == right.unit
+        ) {
+            val diff = right.value - left.value
+            val unitSuffix = when (left.unit) {
+                "rounds" -> " 发"
+                "rpm" -> " 发/分"
+                "seconds" -> " 秒"
+                null -> ""
+                else -> " ${left.unit}"
+            }
+            when {
+                diff == 0 -> "相同（差值 0$unitSuffix）"
+                diff > 0 -> "右侧多 +$diff$unitSuffix"
+                else -> "左侧多 +${-diff}$unitSuffix"
+            }
+        } else {
+            "无法直接计算（含待核验/不适用项）"
+        }
+        return CompareMetricRow(
+            labelZh = labelZh,
+            leftValue = leftText,
+            rightValue = rightText,
+            diffDisplay = diffText,
+        )
+    }
+
+    private fun defaultGoalForPart(
+        part: EnemyPartDetail,
+        state: EnemyPartState,
+    ): RecommendationGoal = when {
+        state == EnemyPartState.BROKEN || part.protectedByPartIds.isNotEmpty() -> RecommendationGoal.ATTACK_EXPOSED
+        (part.armor.value
+            ?: 0) >= 3 && part.onBreak.any { it.targetPartId != null } -> RecommendationGoal.STRIP_ARMOR
+
+        else -> RecommendationGoal.KILL
+    }
+
+    private fun <T> formatFactForEvidence(fact: WikiFact<T>): String =
+        if (fact.status == WikiFactStatus.UNKNOWN) {
+            "待核验（严禁猜测）"
+        } else {
+            fact.formatDisplay()
+        }
+
+    private fun formatArmorPenetration(fact: WikiFact<Int>): String =
+        when (fact.status) {
+            WikiFactStatus.KNOWN -> fact.value?.let(::describeApLevel) ?: "待核验（严禁猜测）"
+            WikiFactStatus.UNKNOWN -> "待核验（严禁猜测）"
+            else -> fact.formatDisplay()
+        }
+
+    private fun describeApLevel(ap: Int): String = when {
+        ap <= 1 -> "AP$ap（无甲穿透）"
+        ap == 2 -> "AP2（轻甲穿透）"
+        ap == 3 -> "AP3（中甲穿透）"
+        ap == 4 -> "AP4（重甲穿透）"
+        else -> "AP$ap（反坦克穿透）"
+    }
+
+    companion object {
+        private const val MAX_EVIDENCE_COUNT = 5
+        private const val MAX_EVIDENCE_CHARS = 1400
+        private const val MAX_DISAMBIGUATION_OPTIONS = 6
+        private const val MAX_CATALOG_CARDS = 8
+    }
+}

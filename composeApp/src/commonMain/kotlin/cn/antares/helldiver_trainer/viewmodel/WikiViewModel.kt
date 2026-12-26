@@ -140,9 +140,41 @@ class WikiViewModel(
     private var searchRequestSeq = 0L
     private var detailRequestSeq = 0L
     private var analysisRequestSeq = 0L
+    private var appliedInitialTarget: Pair<String, String?>? = null
+    private var pendingInitialTarget: Pair<String, String?>? = null
 
     init {
         retryInit()
+    }
+
+    /**
+     * 供从 AI 问答卡片等深链跳转进入资料库时按初始 [entryId] 与可选 [partId] 自动落位详情。
+     */
+    fun openInitialTarget(entryId: String?, partId: String?) {
+        if (entryId.isNullOrBlank()) return
+        val target = entryId to partId
+        if (appliedInitialTarget == target) return
+        appliedInitialTarget = target
+        if (_uiState.value.indexState is WikiLoadState.Content) {
+            pendingInitialTarget = null
+            applyInitialTargetNow(entryId, partId)
+        } else {
+            pendingInitialTarget = target
+        }
+    }
+
+    private fun applyInitialTargetNow(entryId: String, partId: String?) {
+        _uiState.update {
+            it.copy(
+                detailStack = listOf(
+                    DetailStackEntry(
+                        entryId = entryId,
+                        selectedPartId = partId,
+                    ),
+                ),
+            )
+        }
+        loadDetail(entryId)
     }
 
     /**
@@ -164,9 +196,15 @@ class WikiViewModel(
                             kindCounts = counts,
                         )
                     }
-                    val currentQuery = _uiState.value.query
-                    if (!currentQuery.isHomeMode) {
-                        executeSearch(currentQuery, debounce = false)
+                    val pendingTarget = pendingInitialTarget
+                    if (pendingTarget != null) {
+                        pendingInitialTarget = null
+                        applyInitialTargetNow(pendingTarget.first, pendingTarget.second)
+                    } else {
+                        val currentQuery = _uiState.value.query
+                        if (!currentQuery.isHomeMode) {
+                            executeSearch(currentQuery, debounce = false)
+                        }
                     }
                 }
 
