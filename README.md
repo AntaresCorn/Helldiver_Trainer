@@ -36,7 +36,7 @@ Windows：
 
 ## 资源与版权声明
 
-[![GitHub License](https://img.shields.io/github/license/AntaresCorn/Helldiver_Trainer)](https://github.com/AntaresCorn/Helldiver_Trainer/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/AntaresCorn/Helldiver_Trainer/blob/main/LICENSE)
 
 本项目为个人爱好开发及交流使用，所使用玩法、图标、音效等资源版权均归属 [Arrowhead Game Studios](https://www.arrowheadgamestudios.com/)
 
