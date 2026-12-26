@@ -17,10 +17,9 @@ import cn.antares.helldiver_trainer.NavRoute
 import cn.antares.helldiver_trainer.di.DataModule
 import cn.antares.helldiver_trainer.di.GlobalComponentModule
 import cn.antares.helldiver_trainer.di.ViewModelModule
+import cn.antares.helldiver_trainer.util.AppColorScheme
 import cn.antares.helldiver_trainer.util.SharedKVManager
 import cn.antares.helldiver_trainer.util.StratagemStore
-import cn.antares.helldiver_trainer.util.ThemeState
-import cn.antares.helldiver_trainer.util.ThemeState.MyTheme.getColorScheme
 import cn.antares.helldiver_trainer.util.WindowInfoManager
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
@@ -46,11 +45,9 @@ fun App(
         },
     ) {
         koinInject<WindowInfoManager>().Init()
-        InitTheme()
         InitLocalData()
-        val themeState: ThemeState = koinInject()
         Scaffold(modifier = Modifier.systemBarsPadding()) { innerPadding ->
-            MaterialTheme(colorScheme = themeState.currentTheme.getColorScheme()) {
+            MaterialTheme(colorScheme = AppColorScheme) {
                 Box(
                     Modifier.background(MaterialTheme.colorScheme.background).padding(innerPadding),
                 ) {
@@ -62,28 +59,6 @@ fun App(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun InitTheme(
-    sharedKVManager: SharedKVManager = koinInject(),
-    themeState: ThemeState = koinInject(),
-) {
-    LaunchedEffect(Unit) {
-        when (sharedKVManager.getUserFaction()) {
-            SharedKVManager.Companion.UserFaction.HELLDIVER -> themeState.currentTheme =
-                ThemeState.AppTheme.HELLDIVER
-
-            SharedKVManager.Companion.UserFaction.AUTOMATON -> themeState.currentTheme =
-                ThemeState.AppTheme.AUTOMATON
-
-            SharedKVManager.Companion.UserFaction.ILLUMINATE -> themeState.currentTheme =
-                ThemeState.AppTheme.ILLUMINATE
-
-            SharedKVManager.Companion.UserFaction.TERMINID -> themeState.currentTheme =
-                ThemeState.AppTheme.TERMINID
         }
     }
 }

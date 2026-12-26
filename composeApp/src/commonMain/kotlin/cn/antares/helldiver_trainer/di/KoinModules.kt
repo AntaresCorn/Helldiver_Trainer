@@ -14,7 +14,6 @@ import cn.antares.helldiver_trainer.data.wiki.datasource.WikiPackDataSource
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepositoryImpl
 import cn.antares.helldiver_trainer.util.SharedKVManager
-import cn.antares.helldiver_trainer.util.ThemeState
 import cn.antares.helldiver_trainer.util.WindowInfoManager
 import cn.antares.helldiver_trainer.util.WindowInfoManagerImpl
 import cn.antares.helldiver_trainer.viewmodel.AppViewModel
@@ -49,7 +48,6 @@ enum class KoinQualifier {
 val GlobalComponentModule = module {
     singleOf(::WindowInfoManagerImpl) { bind<WindowInfoManager>() }
     singleOf(::SharedKVManager)
-    singleOf(::ThemeState)
 }
 
 val ViewModelModule = module {

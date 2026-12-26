@@ -1,10 +1,7 @@
 package cn.antares.helldiver_trainer.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,12 +10,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Settings
@@ -26,15 +21,12 @@ import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,10 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -53,15 +41,10 @@ import cn.antares.helldiver_trainer.BuildKonfig
 import cn.antares.helldiver_trainer.MR
 import cn.antares.helldiver_trainer.NavRoute
 import cn.antares.helldiver_trainer.bridge.openWebPage
-import cn.antares.helldiver_trainer.ic_automaton
 import cn.antares.helldiver_trainer.ic_github_mark
-import cn.antares.helldiver_trainer.ic_illuminate
-import cn.antares.helldiver_trainer.ic_launcher
-import cn.antares.helldiver_trainer.ic_terminid
 import cn.antares.helldiver_trainer.util.HellUtils
 import cn.antares.helldiver_trainer.util.LinkStore
 import cn.antares.helldiver_trainer.util.SharedKVManager
-import cn.antares.helldiver_trainer.util.ThemeState
 import cn.antares.helldiver_trainer.util.WindowInfoManager
 import cn.antares.helldiver_trainer.util.widget.SuperButton
 import cn.antares.helldiver_trainer.util.widget.SuperDialog
@@ -79,7 +62,6 @@ fun SettingsFragment(
     var stratagemSelectorState by remember { mutableStateOf(kvManager.isStratagemSelectMode()) }
     var showInfiniteModeInfo by remember { mutableStateOf(false) }
     var showCustomStratagemInfo by remember { mutableStateOf(false) }
-    var showDataCreditsDialog by remember { mutableStateOf(false) }
     if (showInfiniteModeInfo) {
         SuperDialog(
             onDismissRequest = { showInfiniteModeInfo = false },
@@ -94,15 +76,6 @@ fun SettingsFragment(
             confirmButtonText = "确认",
             confirmButtonCallback = { showCustomStratagemInfo = false },
             message = "设置后的战备将应用于所有模式\n若更新后加入了新战备，需要进入设置手动勾选才能生效",
-        )
-    }
-    if (showDataCreditsDialog) {
-        SuperDialog(
-            onDismissRequest = { showDataCreditsDialog = false },
-            title = "资料致谢",
-            confirmButtonText = "确认",
-            confirmButtonCallback = { showDataCreditsDialog = false },
-            message = "本应用内置资料库中的敌人解剖图鉴、数值与对位数据参考整理自 helldivers.wiki.gg，遵循 CC BY-NC-SA 4.0 非商业共享协议发布。",
         )
     }
 
@@ -172,8 +145,6 @@ fun SettingsFragment(
                     },
                 )
             }
-            Spacer(modifier = Modifier.size(20.dp))
-            FactionSelector()
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("版本号: ${BuildKonfig.VERSION_NAME}", fontSize = 12.sp)
@@ -186,12 +157,6 @@ fun SettingsFragment(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 UpdateChecker()
-                Spacer(modifier = Modifier.width(12.dp))
-                SuperButton(
-                    "资料致谢",
-                    Icons.Rounded.Info,
-                    onClick = { showDataCreditsDialog = true },
-                )
             }
         }
     }
@@ -284,93 +249,6 @@ private fun BaseSettingItemLayout(
             content()
         }
         HorizontalDivider()
-    }
-}
-
-@Composable
-private fun FactionSelector(
-    sharedKVManager: SharedKVManager = koinInject(),
-    themeState: ThemeState = koinInject(),
-) {
-    val imageSize = 25.dp
-    val imagePadding = 5.dp
-    val tabs = listOf(
-        SharedKVManager.Companion.UserFaction.HELLDIVER to MR.images.ic_launcher,
-        SharedKVManager.Companion.UserFaction.AUTOMATON to MR.images.ic_automaton,
-        SharedKVManager.Companion.UserFaction.TERMINID to MR.images.ic_terminid,
-        SharedKVManager.Companion.UserFaction.ILLUMINATE to MR.images.ic_illuminate,
-    )
-    var selectedIndex by remember {
-        mutableIntStateOf(
-            tabs.indexOfFirst { it.first == sharedKVManager.getUserFaction() }
-                .let { if (it == -1) 0 else it },
-        )
-    }
-
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Row {
-            PrimaryTabRow(
-                selectedIndex,
-                modifier = Modifier.weight(1f)
-                    .border(
-                        2.dp,
-                        MaterialTheme.colorScheme.primary,
-                        RoundedCornerShape(50),
-                    ),
-                containerColor = Color.Transparent,
-                divider = {},
-                indicator = {
-                    Box(
-                        modifier = Modifier.fillMaxSize()
-                            .tabIndicatorOffset(selectedIndex)
-                            .background(Color.White.copy(alpha = 0.2f), RoundedCornerShape(50)),
-                    )
-                },
-                tabs = {
-                    tabs.forEachIndexed { index, (factionName, factionImage) ->
-                        Image(
-                            painterResource(factionImage),
-                            contentDescription = null,
-                            modifier = Modifier.padding(vertical = imagePadding).height(imageSize)
-                                .clickable(
-                                    indication = null,
-                                    interactionSource = remember { MutableInteractionSource() },
-                                ) {
-                                    selectedIndex = index
-                                    sharedKVManager.setUserFaction(factionName)
-                                    themeState.currentTheme = when (factionName) {
-                                        SharedKVManager.Companion.UserFaction.HELLDIVER -> ThemeState.AppTheme.HELLDIVER
-                                        SharedKVManager.Companion.UserFaction.AUTOMATON -> ThemeState.AppTheme.AUTOMATON
-                                        SharedKVManager.Companion.UserFaction.TERMINID -> ThemeState.AppTheme.TERMINID
-                                        SharedKVManager.Companion.UserFaction.ILLUMINATE -> ThemeState.AppTheme.ILLUMINATE
-                                        else -> ThemeState.AppTheme.HELLDIVER
-                                    }
-                                },
-                        )
-                    }
-                },
-            )
-        }
-        Spacer(Modifier.size(10.dp))
-        Text(
-            buildAnnotatedString {
-                append("我是 ")
-                withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) {
-                    append(
-                        when (tabs[selectedIndex].first) {
-                            SharedKVManager.Companion.UserFaction.HELLDIVER -> "绝地潜兵"
-                            SharedKVManager.Companion.UserFaction.AUTOMATON -> "机器人"
-                            SharedKVManager.Companion.UserFaction.TERMINID -> "终结族"
-                            SharedKVManager.Companion.UserFaction.ILLUMINATE -> "光能者"
-                            else -> "绝地潜兵"
-                        },
-                    )
-                }
-                append(" !")
-            },
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-        )
     }
 }
 
