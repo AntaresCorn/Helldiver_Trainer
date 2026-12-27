@@ -2,6 +2,7 @@ package cn.antares.helldiver_trainer.wiki
 
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
@@ -172,6 +173,15 @@ class WikiViewModelTest {
             WikiResult.Missing(enemyId)
 
         override suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun getEnemyDefaults(): WikiResult<EnemyDefaultsPack> =
+            WikiResult.Missing("enemy_defaults")
+
+        override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
             WikiResult.Missing(assetKey)
 
         override suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation> =

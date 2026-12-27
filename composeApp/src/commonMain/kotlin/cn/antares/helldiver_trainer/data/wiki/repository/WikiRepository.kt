@@ -2,6 +2,7 @@ package cn.antares.helldiver_trainer.data.wiki.repository
 
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
@@ -35,6 +36,15 @@ interface WikiRepository {
 
     /** 按底图 assetKey 读取校验后的 WebP 字节数组。 */
     suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray>
+
+    /** 懒加载敌人默认元素伤害倍率与状态效果基线配置。 */
+    suspend fun getEnemyDefaults(): WikiResult<EnemyDefaultsPack>
+
+    /** 按敌人立绘 assetKey 读取 WebP 字节数组。 */
+    suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray>
+
+    /** 按敌人攻击武器配图 assetKey 读取 WebP 字节数组。 */
+    suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray>
 
     /** 对指定敌人部位与攻击方式执行规则推算与实测冲突仲裁。 */
     suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation>

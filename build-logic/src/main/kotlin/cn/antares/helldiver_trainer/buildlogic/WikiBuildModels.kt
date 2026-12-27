@@ -213,6 +213,167 @@ data class EnemyPartOverrideInput(
 )
 
 @Serializable
+data class WikiQuoteRecord(
+    val textZh: String,
+    val attributionZh: String? = null,
+    val sourceId: String? = null,
+)
+
+@Serializable
+data class WikiChangeLogRecord(
+    val patchVersion: String,
+    val date: String? = null,
+    val changeType: String,
+    val descriptionZh: String,
+    val sourceId: String? = null,
+)
+
+@Serializable
+data class ElementalDefaultRecord(
+    val elementId: String,
+    val labelZh: String,
+    val defaultMultiplier: Double = 1.0,
+)
+
+@Serializable
+data class StatusEffectDefaultRecord(
+    val statusId: String,
+    val labelZh: String,
+    val minThreshold: Double,
+    val maxThreshold: Double,
+    val damageMultiplier: Double = 1.0,
+    val durationMultiplier: Double = 1.0,
+)
+
+@Serializable
+data class StatusEffectBaselineRecord(
+    val baselineId: String,
+    val labelZh: String,
+    val entries: List<StatusEffectDefaultRecord> = emptyList(),
+)
+
+@Serializable
+data class EnemyDefaultsFile(
+    val elementalDefaults: List<ElementalDefaultRecord> = emptyList(),
+    val statusBaselines: List<StatusEffectBaselineRecord> = emptyList(),
+    val statusFormulaNoteZh: String = "",
+    val partTableFootnotesZh: List<String> = emptyList(),
+    val sourceId: String,
+)
+
+@Serializable
+data class EnemyDefaultsOutput(
+    val elementalDefaults: List<ElementalDefaultRecord> = emptyList(),
+    val statusBaselines: List<StatusEffectBaselineRecord> = emptyList(),
+    val statusFormulaNoteZh: String = "",
+    val partTableFootnotesZh: List<String> = emptyList(),
+    val sources: Map<String, WikiSourceRecord> = emptyMap(),
+)
+
+@Serializable
+data class EnemySpawningRuleRecord(
+    val minDifficulty: Int? = null,
+    val textZh: String,
+)
+
+@Serializable
+data class EnemySpawningRecord(
+    val summaryParagraphs: List<String> = emptyList(),
+    val spawnTags: List<String> = emptyList(),
+    val difficultyRules: List<EnemySpawningRuleRecord> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class EnemyBehaviorRecord(
+    val paragraphs: List<String> = emptyList(),
+    val traits: List<String> = emptyList(),
+    val canCallReinforcements: Boolean? = null,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class ElementalMultiplierOverrideRecord(
+    val elementId: String,
+    val multiplier: Double,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class EnemyElementalProfileRecord(
+    val useDefaultBaseline: Boolean = true,
+    val overrides: List<ElementalMultiplierOverrideRecord> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class StatusEffectOverrideRecord(
+    val statusId: String,
+    val minThreshold: Double? = null,
+    val maxThreshold: Double? = null,
+    val damageMultiplier: Double? = null,
+    val durationMultiplier: Double? = null,
+    val immune: Boolean = false,
+    val isExtra: Boolean = false,
+    val labelZh: String? = null,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class EnemyStatusEffectProfileRecord(
+    val baselineId: String,
+    val overrides: List<StatusEffectOverrideRecord> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class EnemyAttackComponentRecord(
+    val componentId: String,
+    val labelZh: String? = null,
+    val damageType: String,
+    val standardDamage: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val durableDamage: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val armorPenetrationAngles: List<Int> = emptyList(),
+    val staggerForce: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val pushForce: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val demolitionForce: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val innerRadiusMeters: Double? = null,
+    val outerRadiusMeters: Double? = null,
+    val shockwaveRadiusMeters: Double? = null,
+    val damageSummaryZh: String? = null,
+    val inflictedStatusEffects: List<String> = emptyList(),
+    val notes: String? = null,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class EnemyAttackRecord(
+    val attackId: String,
+    val nameZh: String,
+    val imageAssetKey: String? = null,
+    val descriptionZh: String? = null,
+    val isPrimary: Boolean = false,
+    val components: List<EnemyAttackComponentRecord> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+@Serializable
+data class EnemyTacticalTipRecord(
+    val textZh: String,
+    val subTips: List<String> = emptyList(),
+    val relatedEntryIds: List<String> = emptyList(),
+    val sourceId: String? = null,
+)
+
+@Serializable
 data class EnemyInputData(
     val faction: String,
     val sizeClass: String,
@@ -223,6 +384,19 @@ data class EnemyInputData(
     val poolOverrides: List<EnemyHealthPoolOverrideInput> = emptyList(),
     val parts: List<EnemyPartInput> = emptyList(),
     val partOverrides: List<EnemyPartOverrideInput> = emptyList(),
+    val subFactionZh: String? = null,
+    val infoboxDescriptionZh: String? = null,
+    val minDifficulty: WikiFactRecord<Int>? = null,
+    val staggerThreshold: WikiFactRecord<Int>? = null,
+    val pushThreshold: WikiFactRecord<Int>? = null,
+    val spawning: EnemySpawningRecord? = null,
+    val behavior: EnemyBehaviorRecord? = null,
+    val elementalProfile: EnemyElementalProfileRecord? = null,
+    val statusEffectProfile: EnemyStatusEffectProfileRecord? = null,
+    val attacks: List<EnemyAttackRecord> = emptyList(),
+    val replaceAttacks: Boolean = false,
+    val tacticalTips: List<EnemyTacticalTipRecord> = emptyList(),
+    val replaceTacticalTips: Boolean = false,
 )
 
 /**
@@ -243,6 +417,10 @@ data class WikiEntryInput(
     val weapon: WeaponInputData? = null,
     val enemy: EnemyInputData? = null,
     val relations: List<WikiRelationInput> = emptyList(),
+    val portraitAssetKey: String? = null,
+    val quote: WikiQuoteRecord? = null,
+    val overviewZh: String? = null,
+    val changeHistory: List<WikiChangeLogRecord> = emptyList(),
 )
 
 @Serializable
@@ -405,6 +583,10 @@ data class ValidatedContent(
     val anatomyAssetFilesByKey: Map<String, File>,
     val evidences: List<MatchEvidenceRecord>,
     val recommendations: List<PartRecommendationRecord>,
+    val enemyDefaults: EnemyDefaultsFile? = null,
+    val portraitAssetFilesByKey: Map<String, File> = emptyMap(),
+    val enemyWeaponAssetFilesByKey: Map<String, File> = emptyMap(),
+    val expandedEnemyDetailsById: Map<String, EnemyDetailOutput> = emptyMap(),
 )
 
 // --- 输出 JSON 模型（写入 composeResources/files/wiki/） ---
@@ -425,6 +607,9 @@ data class WikiManifestOutput(
     val anatomyAssetPaths: Map<String, String> = emptyMap(),
     val evidencePath: String,
     val recommendationsPath: String,
+    val enemyDefaultsPath: String? = null,
+    val portraitAssetPaths: Map<String, String> = emptyMap(),
+    val enemyWeaponAssetPaths: Map<String, String> = emptyMap(),
 )
 
 @Serializable
@@ -441,6 +626,7 @@ data class WikiIndexItemOutput(
     val nameEn: String? = null,
     val summary: String? = null,
     val iconKey: String? = null,
+    val portraitAssetKey: String? = null,
     val stratagemCategory: String? = null,
     val weaponSlot: String? = null,
     val weaponClass: String? = null,
@@ -484,6 +670,17 @@ data class EnemyDetailOutput(
     val mainPoolId: String? = null,
     val pools: List<EnemyHealthPoolInput> = emptyList(),
     val parts: List<EnemyPartInput>,
+    val subFactionZh: String? = null,
+    val infoboxDescriptionZh: String? = null,
+    val minDifficulty: WikiFactRecord<Int>? = null,
+    val staggerThreshold: WikiFactRecord<Int>? = null,
+    val pushThreshold: WikiFactRecord<Int>? = null,
+    val spawning: EnemySpawningRecord? = null,
+    val behavior: EnemyBehaviorRecord? = null,
+    val elementalProfile: EnemyElementalProfileRecord? = null,
+    val statusEffectProfile: EnemyStatusEffectProfileRecord? = null,
+    val attacks: List<EnemyAttackRecord> = emptyList(),
+    val tacticalTips: List<EnemyTacticalTipRecord> = emptyList(),
 )
 
 @Serializable
@@ -495,6 +692,10 @@ data class WikiEntryDetailOutput(
     val aliases: List<WikiAliasRecord> = emptyList(),
     val summary: String? = null,
     val iconKey: String? = null,
+    val portraitAssetKey: String? = null,
+    val quote: WikiQuoteRecord? = null,
+    val overviewZh: String? = null,
+    val changeHistory: List<WikiChangeLogRecord> = emptyList(),
     val sourceId: String,
     val verifiedPatch: String? = null,
     val stratagem: StratagemInputData? = null,

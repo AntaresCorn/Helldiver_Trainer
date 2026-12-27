@@ -1,11 +1,13 @@
 package cn.antares.helldiver_trainer.ui.wiki
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -13,14 +15,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,9 +39,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,8 +59,10 @@ import cn.antares.helldiver_trainer.data.wiki.model.WeaponDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
 import cn.antares.helldiver_trainer.data.wiki.model.WikiRelatedItem
+import cn.antares.helldiver_trainer.data.wiki.model.WikiRelationType
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.data.wiki.model.formatDisplay
+import cn.antares.helldiver_trainer.viewmodel.EnemyDetailTab
 import cn.antares.helldiver_trainer.viewmodel.WikiDetailBundle
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 
@@ -64,11 +76,13 @@ fun WikiDetailPane(
     onOpenRelated: (String) -> Unit,
     modifier: Modifier = Modifier,
     isWideScreen: Boolean = false,
+    selectedEnemyTab: EnemyDetailTab = EnemyDetailTab.ENCYCLOPEDIA,
     selectedViewId: String? = null,
     selectedPartId: String? = null,
     previewState: EnemyPartState = EnemyPartState.INTACT,
     goal: RecommendationGoal = RecommendationGoal.KILL,
     selectedAttackRef: AttackRef? = null,
+    onSelectEnemyTab: (EnemyDetailTab) -> Unit = {},
     onSelectView: (String) -> Unit = {},
     onSelectPart: (String) -> Unit = {},
     onSelectGoal: (RecommendationGoal) -> Unit = {},
@@ -76,6 +90,8 @@ fun WikiDetailPane(
     onOpenRecommendedAttack: (AttackRef) -> Unit = {},
     onRetryAnalysis: () -> Unit = {},
     onLoadAnatomyImageBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
+    onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
+    onLoadEnemyWeaponImageBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
 ) {
     when (detailState) {
         null -> {
@@ -106,22 +122,21 @@ fun WikiDetailPane(
             val detail = bundle.entry.detail
             val related = bundle.related
             val enemy = detail.enemy
-            val showInteractiveAnatomy = detail.kind == WikiKind.ENEMY &&
-                    enemy != null &&
-                    (bundle.anatomy != null || (!bundle.anatomyMissing && bundle.anatomyError != null))
 
-            if (showInteractiveAnatomy) {
-                InteractiveEnemyDetailPane(
+            if (detail.kind == WikiKind.ENEMY && enemy != null) {
+                EnemyDetailContent(
                     bundle = bundle,
                     detail = detail,
                     enemy = enemy,
                     related = related,
                     isWideScreen = isWideScreen,
+                    selectedTab = selectedEnemyTab,
                     selectedViewId = selectedViewId,
                     selectedPartId = selectedPartId,
                     previewState = previewState,
                     goal = goal,
                     selectedAttackRef = selectedAttackRef,
+                    onSelectTab = onSelectEnemyTab,
                     onSelectView = onSelectView,
                     onSelectPart = onSelectPart,
                     onSelectGoal = onSelectGoal,
@@ -130,6 +145,8 @@ fun WikiDetailPane(
                     onOpenRecommendedAttack = onOpenRecommendedAttack,
                     onRetryAnalysis = onRetryAnalysis,
                     onLoadAnatomyImageBytes = onLoadAnatomyImageBytes,
+                    onLoadPortraitBytes = onLoadPortraitBytes,
+                    onLoadEnemyWeaponImageBytes = onLoadEnemyWeaponImageBytes,
                     modifier = modifier,
                 )
             } else {
@@ -140,44 +157,13 @@ fun WikiDetailPane(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     IdentitySection(detail)
-                    if (detail.kind == WikiKind.ENEMY && enemy != null) {
-                        WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
-                            Column(
-                                modifier = Modifier.padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Text(
-                                    text = "常查字段",
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                EnemyStats(enemy)
-                            }
-                        }
-                        if (enemy.parts.isNotEmpty()) {
-                            val selectedPart =
-                                enemy.parts.firstOrNull { it.partId == selectedPartId }
-                            PartRecommendationSection(
-                                selectedPart = selectedPart,
-                                goal = goal,
-                                recommendationState = bundle.recommendationState,
-                                onSelectGoal = onSelectGoal,
-                                onOpenRecommendedAttack = onOpenRecommendedAttack,
-                                onRetry = onRetryAnalysis,
-                            )
-                            EnemyMatchupAnalyzerSection(
-                                availableAttacks = bundle.availableAttacks,
-                                selectedAttackRef = selectedAttackRef,
-                                matchupState = bundle.matchupState,
-                                onSelectAttack = onSelectAttack,
-                                onRetry = onRetryAnalysis,
-                            )
-                        }
-                    } else {
-                        StatsSection(detail)
-                    }
-                    SummaryAndRelationsSection(detail, related, onOpenRelated)
+                    StatsSection(detail)
+                    SummaryAndRelationsSection(
+                        detail = detail,
+                        related = related,
+                        onOpenRelated = onOpenRelated,
+                        onLoadPortraitBytes = onLoadPortraitBytes,
+                    )
                     SourcesSection(bundle)
                     Spacer(Modifier.height(12.dp))
                 }
@@ -187,17 +173,19 @@ fun WikiDetailPane(
 }
 
 @Composable
-private fun InteractiveEnemyDetailPane(
+private fun EnemyDetailContent(
     bundle: WikiDetailBundle,
     detail: WikiEntryDetail,
     enemy: EnemyDetail,
     related: List<WikiRelatedItem>,
     isWideScreen: Boolean,
+    selectedTab: EnemyDetailTab,
     selectedViewId: String?,
     selectedPartId: String?,
     previewState: EnemyPartState,
     goal: RecommendationGoal,
     selectedAttackRef: AttackRef?,
+    onSelectTab: (EnemyDetailTab) -> Unit,
     onSelectView: (String) -> Unit,
     onSelectPart: (String) -> Unit,
     onSelectGoal: (RecommendationGoal) -> Unit,
@@ -206,13 +194,23 @@ private fun InteractiveEnemyDetailPane(
     onOpenRecommendedAttack: (AttackRef) -> Unit,
     onRetryAnalysis: () -> Unit,
     onLoadAnatomyImageBytes: suspend (String) -> WikiResult<ByteArray>,
+    onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray>,
+    onLoadEnemyWeaponImageBytes: suspend (String) -> WikiResult<ByteArray>,
     modifier: Modifier = Modifier,
 ) {
+    val poolsById = remember(enemy.pools) { enemy.pools.associateBy { it.poolId } }
     val partsById = remember(enemy.parts) { enemy.parts.associateBy { it.partId } }
     val selectedPart = remember(enemy.parts, selectedPartId) {
         enemy.parts.firstOrNull { it.partId == selectedPartId }
     }
-    val listState = remember(detail.entryId) { LazyListState() }
+    val hasInteractiveAnatomy =
+        bundle.anatomy != null || (!bundle.anatomyMissing && bundle.anatomyError != null)
+    val nonVariantRelated = remember(related) {
+        related.filter { it.relationType != WikiRelationType.VARIANT_OF }
+    }
+    val footnotes = bundle.enemyDefaults?.partTableFootnotesZh.orEmpty()
+
+    val anatomyListState = remember(detail.entryId) { LazyListState() }
     var stickyHeaderHeightPx by remember { mutableIntStateOf(0) }
     var pendingScrollPartId by remember { mutableStateOf<String?>(null) }
     var scrollNonce by remember { mutableIntStateOf(0) }
@@ -230,11 +228,11 @@ private fun InteractiveEnemyDetailPane(
 
         if (isWideScreen) {
             // 宽屏右侧列表项顺序: 0=parts_header, 1..N=parts
-            listState.animateScrollToItem(index = 1 + partIdx, scrollOffset = 0)
+            anatomyListState.animateScrollToItem(index = 1 + partIdx, scrollOffset = 0)
         } else {
-            // 窄屏列表项顺序: 0=identity, 1=sticky_viewer, 2=parts_header, 3..N=parts
-            listState.animateScrollToItem(
-                index = 3 + partIdx,
+            // 窄屏列表项顺序: 0=profile_header, 1=enemy_tabs, 2=sticky_viewer, 3=parts_header, 4..N=parts
+            anatomyListState.animateScrollToItem(
+                index = 4 + partIdx,
                 scrollOffset = -stickyHeaderHeightPx,
             )
         }
@@ -246,50 +244,473 @@ private fun InteractiveEnemyDetailPane(
             modifier = modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            IdentitySection(detail)
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                EnemyAnatomyViewer(
-                    anatomy = bundle.anatomy,
-                    anatomyError = bundle.anatomyError,
-                    selectedViewId = selectedViewId,
-                    selectedPartId = selectedPartId,
-                    previewState = previewState,
-                    onSelectView = onSelectView,
-                    onTapPartFromImage = handleTapFromImage,
-                    onLoadImageBytes = onLoadAnatomyImageBytes,
-                    onRetryAnatomy = onRetryAnalysis,
-                    modifier = Modifier.weight(0.46f),
-                )
+            EnemyProfileHeaderCard(
+                detail = detail,
+                enemy = enemy,
+                enemyDefaults = bundle.enemyDefaults,
+                isWideScreen = true,
+                onLoadPortraitBytes = onLoadPortraitBytes,
+            )
+            EnemyDetailTabBar(
+                selectedTab = selectedTab,
+                onSelectTab = onSelectTab,
+            )
+            when (selectedTab) {
+                EnemyDetailTab.ENCYCLOPEDIA -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        item(key = "quote_overview") {
+                            EnemyQuoteAndOverviewCard(detail = detail)
+                        }
+                        item(key = "spawning_behavior_row") {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(IntrinsicSize.Min),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                EnemySpawningCard(
+                                    spawning = enemy.spawning,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight(),
+                                )
+                                EnemyBehaviorCard(
+                                    behavior = enemy.behavior,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight(),
+                                )
+                            }
+                        }
+                        item(key = "quick_parts") {
+                            EnemyQuickPartsBridgeCard(
+                                parts = enemy.parts,
+                                poolsById = poolsById,
+                                onOpenAnatomyTab = { onSelectTab(EnemyDetailTab.ANATOMY_MATCHUP) },
+                            )
+                        }
+                        item(key = "elemental") {
+                            EnemyElementalGridCard(
+                                enemy = enemy,
+                                enemyDefaults = bundle.enemyDefaults,
+                            )
+                        }
+                        item(key = "status_effects") {
+                            EnemyStatusEffectsCard(
+                                entryId = detail.entryId,
+                                enemy = enemy,
+                                enemyDefaults = bundle.enemyDefaults,
+                            )
+                        }
+                        item(key = "weaponry") {
+                            EnemyWeaponrySection(
+                                attacks = enemy.attacks,
+                                onLoadEnemyWeaponImageBytes = onLoadEnemyWeaponImageBytes,
+                            )
+                        }
+                        item(key = "tactical") {
+                            EnemyTacticalInfoCard(
+                                tacticalTips = enemy.tacticalTips,
+                                resolvedRelatedEntryNames = bundle.resolvedRelatedEntryNames,
+                                onOpenRelated = onOpenRelated,
+                            )
+                        }
+                        item(key = "variants") {
+                            EnemyVariantsGalleryCard(
+                                related = related,
+                                isWideScreen = true,
+                                onLoadPortraitBytes = onLoadPortraitBytes,
+                                onOpenRelated = onOpenRelated,
+                            )
+                        }
+                        item(key = "change_history") {
+                            EnemyChangeHistoryCard(
+                                entryId = detail.entryId,
+                                changeHistory = detail.changeHistory,
+                            )
+                        }
+                        if (nonVariantRelated.isNotEmpty()) {
+                            item(key = "other_relations") {
+                                EnemyOtherRelationsCard(
+                                    relations = nonVariantRelated,
+                                    onOpenRelated = onOpenRelated,
+                                    onLoadPortraitBytes = onLoadPortraitBytes,
+                                )
+                            }
+                        }
+                        item(key = "sources") {
+                            SourcesSection(bundle)
+                        }
+                        item(key = "bottom_spacer") {
+                            Spacer(Modifier.height(12.dp))
+                        }
+                    }
+                }
+
+                EnemyDetailTab.ANATOMY_MATCHUP -> {
+                    if (hasInteractiveAnatomy) {
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            EnemyAnatomyViewer(
+                                anatomy = bundle.anatomy,
+                                anatomyError = bundle.anatomyError,
+                                selectedViewId = selectedViewId,
+                                selectedPartId = selectedPartId,
+                                previewState = previewState,
+                                onSelectView = onSelectView,
+                                onTapPartFromImage = handleTapFromImage,
+                                onLoadImageBytes = onLoadAnatomyImageBytes,
+                                onRetryAnatomy = onRetryAnalysis,
+                                modifier = Modifier.weight(0.46f),
+                            )
+                            LazyColumn(
+                                state = anatomyListState,
+                                modifier = Modifier
+                                    .weight(0.54f)
+                                    .fillMaxHeight(),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                item(key = "parts_header") {
+                                    Text(
+                                        text = "部位列表（点击图片或列表切换部位）",
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
+                                itemsIndexed(
+                                    items = enemy.parts,
+                                    key = { _, part -> "part_${part.partId}" },
+                                ) { _, part ->
+                                    EnemyPartRow(
+                                        part = part,
+                                        isSelected = part.partId == selectedPartId,
+                                        partsById = partsById,
+                                        poolsById = poolsById,
+                                        onClick = { onSelectPart(part.partId) },
+                                    )
+                                }
+                                if (footnotes.isNotEmpty()) {
+                                    item(key = "part_footnotes") {
+                                        EnemyPartTableFootnotesCard(footnotes = footnotes)
+                                    }
+                                }
+                                if (enemy.parts.isNotEmpty()) {
+                                    item(key = "recommendations") {
+                                        PartRecommendationSection(
+                                            selectedPart = selectedPart,
+                                            goal = goal,
+                                            recommendationState = bundle.recommendationState,
+                                            onSelectGoal = onSelectGoal,
+                                            onOpenRecommendedAttack = onOpenRecommendedAttack,
+                                            onRetry = onRetryAnalysis,
+                                        )
+                                    }
+                                    item(key = "matchup") {
+                                        EnemyMatchupAnalyzerSection(
+                                            availableAttacks = bundle.availableAttacks,
+                                            selectedAttackRef = selectedAttackRef,
+                                            matchupState = bundle.matchupState,
+                                            onSelectAttack = onSelectAttack,
+                                            onRetry = onRetryAnalysis,
+                                        )
+                                    }
+                                }
+                                item(key = "summary") {
+                                    SummaryAndRelationsSection(
+                                        detail = detail,
+                                        related = related,
+                                        onOpenRelated = onOpenRelated,
+                                        onLoadPortraitBytes = onLoadPortraitBytes,
+                                    )
+                                }
+                                item(key = "sources") {
+                                    SourcesSection(bundle)
+                                }
+                                item(key = "bottom_spacer") {
+                                    Spacer(Modifier.height(12.dp))
+                                }
+                            }
+                        }
+                    } else {
+                        LazyColumn(
+                            state = anatomyListState,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            item(key = "no_anatomy_notice") {
+                                AnatomyMissingNoticeBanner()
+                            }
+                            item(key = "parts_header") {
+                                Text(
+                                    text = "部位列表（点击选择部位查看推荐与对位）",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            itemsIndexed(
+                                items = enemy.parts,
+                                key = { _, part -> "part_${part.partId}" },
+                            ) { _, part ->
+                                EnemyPartRow(
+                                    part = part,
+                                    isSelected = part.partId == selectedPartId,
+                                    partsById = partsById,
+                                    poolsById = poolsById,
+                                    onClick = { onSelectPart(part.partId) },
+                                )
+                            }
+                            if (footnotes.isNotEmpty()) {
+                                item(key = "part_footnotes") {
+                                    EnemyPartTableFootnotesCard(footnotes = footnotes)
+                                }
+                            }
+                            if (enemy.parts.isNotEmpty()) {
+                                item(key = "recommendations") {
+                                    PartRecommendationSection(
+                                        selectedPart = selectedPart,
+                                        goal = goal,
+                                        recommendationState = bundle.recommendationState,
+                                        onSelectGoal = onSelectGoal,
+                                        onOpenRecommendedAttack = onOpenRecommendedAttack,
+                                        onRetry = onRetryAnalysis,
+                                    )
+                                }
+                                item(key = "matchup") {
+                                    EnemyMatchupAnalyzerSection(
+                                        availableAttacks = bundle.availableAttacks,
+                                        selectedAttackRef = selectedAttackRef,
+                                        matchupState = bundle.matchupState,
+                                        onSelectAttack = onSelectAttack,
+                                        onRetry = onRetryAnalysis,
+                                    )
+                                }
+                            }
+                            item(key = "summary") {
+                                SummaryAndRelationsSection(
+                                    detail = detail,
+                                    related = related,
+                                    onOpenRelated = onOpenRelated,
+                                    onLoadPortraitBytes = onLoadPortraitBytes,
+                                )
+                            }
+                            item(key = "sources") {
+                                SourcesSection(bundle)
+                            }
+                            item(key = "bottom_spacer") {
+                                Spacer(Modifier.height(12.dp))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        when (selectedTab) {
+            EnemyDetailTab.ENCYCLOPEDIA -> {
                 LazyColumn(
-                    state = listState,
-                    modifier = Modifier
-                        .weight(0.54f)
-                        .fillMaxHeight(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    item(key = "parts_header") {
-                        Text(
-                            text = "部位列表（点击图片或列表切换部位）",
-                            color = MaterialTheme.colorScheme.primary,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
+                    item(key = "profile_header") {
+                        EnemyProfileHeaderCard(
+                            detail = detail,
+                            enemy = enemy,
+                            enemyDefaults = bundle.enemyDefaults,
+                            isWideScreen = false,
+                            onLoadPortraitBytes = onLoadPortraitBytes,
                         )
                     }
-                    itemsIndexed(
-                        items = enemy.parts,
-                        key = { _, part -> "part_${part.partId}" },
-                    ) { _, part ->
-                        EnemyPartRow(
-                            part = part,
-                            isSelected = part.partId == selectedPartId,
-                            partsById = partsById,
-                            onClick = { onSelectPart(part.partId) },
+                    item(key = "enemy_tabs") {
+                        EnemyDetailTabBar(
+                            selectedTab = selectedTab,
+                            onSelectTab = onSelectTab,
                         )
+                    }
+                    item(key = "quote_overview") {
+                        EnemyQuoteAndOverviewCard(detail = detail)
+                    }
+                    item(key = "spawning") {
+                        EnemySpawningCard(spawning = enemy.spawning)
+                    }
+                    item(key = "behavior") {
+                        EnemyBehaviorCard(behavior = enemy.behavior)
+                    }
+                    item(key = "quick_parts") {
+                        EnemyQuickPartsBridgeCard(
+                            parts = enemy.parts,
+                            poolsById = poolsById,
+                            onOpenAnatomyTab = { onSelectTab(EnemyDetailTab.ANATOMY_MATCHUP) },
+                        )
+                    }
+                    item(key = "elemental") {
+                        EnemyElementalGridCard(
+                            enemy = enemy,
+                            enemyDefaults = bundle.enemyDefaults,
+                        )
+                    }
+                    item(key = "status_effects") {
+                        EnemyStatusEffectsCard(
+                            entryId = detail.entryId,
+                            enemy = enemy,
+                            enemyDefaults = bundle.enemyDefaults,
+                        )
+                    }
+                    item(key = "weaponry") {
+                        EnemyWeaponrySection(
+                            attacks = enemy.attacks,
+                            onLoadEnemyWeaponImageBytes = onLoadEnemyWeaponImageBytes,
+                        )
+                    }
+                    item(key = "tactical") {
+                        EnemyTacticalInfoCard(
+                            tacticalTips = enemy.tacticalTips,
+                            resolvedRelatedEntryNames = bundle.resolvedRelatedEntryNames,
+                            onOpenRelated = onOpenRelated,
+                        )
+                    }
+                    item(key = "variants") {
+                        EnemyVariantsGalleryCard(
+                            related = related,
+                            isWideScreen = false,
+                            onLoadPortraitBytes = onLoadPortraitBytes,
+                            onOpenRelated = onOpenRelated,
+                        )
+                    }
+                    item(key = "change_history") {
+                        EnemyChangeHistoryCard(
+                            entryId = detail.entryId,
+                            changeHistory = detail.changeHistory,
+                        )
+                    }
+                    if (nonVariantRelated.isNotEmpty()) {
+                        item(key = "other_relations") {
+                            EnemyOtherRelationsCard(
+                                relations = nonVariantRelated,
+                                onOpenRelated = onOpenRelated,
+                                onLoadPortraitBytes = onLoadPortraitBytes,
+                            )
+                        }
+                    }
+                    item(key = "sources") {
+                        SourcesSection(bundle)
+                    }
+                    item(key = "bottom_spacer") {
+                        Spacer(Modifier.height(12.dp))
+                    }
+                }
+            }
+
+            EnemyDetailTab.ANATOMY_MATCHUP -> {
+                LazyColumn(
+                    state = anatomyListState,
+                    modifier = modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    item(key = "profile_header") {
+                        EnemyProfileHeaderCard(
+                            detail = detail,
+                            enemy = enemy,
+                            enemyDefaults = bundle.enemyDefaults,
+                            isWideScreen = false,
+                            onLoadPortraitBytes = onLoadPortraitBytes,
+                        )
+                    }
+                    item(key = "enemy_tabs") {
+                        EnemyDetailTabBar(
+                            selectedTab = selectedTab,
+                            onSelectTab = onSelectTab,
+                        )
+                    }
+                    if (hasInteractiveAnatomy) {
+                        // 图鉴图片容器作为 stickyHeader，并在部位列表结束后放置哨兵 stickyHeader，实现仅在浏览部位列表区间吸顶
+                        stickyHeader(key = "anatomy_viewer") {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(MaterialTheme.colorScheme.background)
+                                    .padding(bottom = 4.dp)
+                                    .onSizeChanged { stickyHeaderHeightPx = it.height },
+                            ) {
+                                EnemyAnatomyViewer(
+                                    anatomy = bundle.anatomy,
+                                    anatomyError = bundle.anatomyError,
+                                    selectedViewId = selectedViewId,
+                                    selectedPartId = selectedPartId,
+                                    previewState = previewState,
+                                    onSelectView = onSelectView,
+                                    onTapPartFromImage = handleTapFromImage,
+                                    onLoadImageBytes = onLoadAnatomyImageBytes,
+                                    onRetryAnatomy = onRetryAnalysis,
+                                    maxImageHeight = 220.dp,
+                                )
+                            }
+                        }
+                        item(key = "parts_header") {
+                            Text(
+                                text = "部位列表（点击图片或列表切换部位）",
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                        itemsIndexed(
+                            items = enemy.parts,
+                            key = { _, part -> "part_${part.partId}" },
+                        ) { _, part ->
+                            EnemyPartRow(
+                                part = part,
+                                isSelected = part.partId == selectedPartId,
+                                partsById = partsById,
+                                poolsById = poolsById,
+                                onClick = { onSelectPart(part.partId) },
+                            )
+                        }
+                        // 哨兵吸顶头：进入下方推荐/对位区时把上方的 anatomy_viewer 顶出屏幕
+                        stickyHeader(key = "anatomy_sticky_end") {
+                            Spacer(Modifier.height(1.dp))
+                        }
+                    } else {
+                        item(key = "no_anatomy_notice") {
+                            AnatomyMissingNoticeBanner()
+                        }
+                        item(key = "parts_header") {
+                            Text(
+                                text = "部位列表（点击选择部位查看推荐与对位）",
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                        itemsIndexed(
+                            items = enemy.parts,
+                            key = { _, part -> "part_${part.partId}" },
+                        ) { _, part ->
+                            EnemyPartRow(
+                                part = part,
+                                isSelected = part.partId == selectedPartId,
+                                partsById = partsById,
+                                poolsById = poolsById,
+                                onClick = { onSelectPart(part.partId) },
+                            )
+                        }
+                    }
+                    if (footnotes.isNotEmpty()) {
+                        item(key = "part_footnotes") {
+                            EnemyPartTableFootnotesCard(footnotes = footnotes)
+                        }
                     }
                     if (enemy.parts.isNotEmpty()) {
                         item(key = "recommendations") {
@@ -313,7 +734,12 @@ private fun InteractiveEnemyDetailPane(
                         }
                     }
                     item(key = "summary") {
-                        SummaryAndRelationsSection(detail, related, onOpenRelated)
+                        SummaryAndRelationsSection(
+                            detail = detail,
+                            related = related,
+                            onOpenRelated = onOpenRelated,
+                            onLoadPortraitBytes = onLoadPortraitBytes,
+                        )
                     }
                     item(key = "sources") {
                         SourcesSection(bundle)
@@ -324,90 +750,98 @@ private fun InteractiveEnemyDetailPane(
                 }
             }
         }
-    } else {
-        LazyColumn(
-            state = listState,
-            modifier = modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            item(key = "identity") {
-                IdentitySection(detail)
-            }
-            // 图鉴图片容器作为 stickyHeader，并在部位列表结束后放置哨兵 stickyHeader，实现仅在浏览部位列表区间吸顶
-            stickyHeader(key = "anatomy_viewer") {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.background)
-                        .padding(bottom = 4.dp)
-                        .onSizeChanged { stickyHeaderHeightPx = it.height },
-                ) {
-                    EnemyAnatomyViewer(
-                        anatomy = bundle.anatomy,
-                        anatomyError = bundle.anatomyError,
-                        selectedViewId = selectedViewId,
-                        selectedPartId = selectedPartId,
-                        previewState = previewState,
-                        onSelectView = onSelectView,
-                        onTapPartFromImage = handleTapFromImage,
-                        onLoadImageBytes = onLoadAnatomyImageBytes,
-                        onRetryAnatomy = onRetryAnalysis,
-                        maxImageHeight = 220.dp,
-                    )
-                }
-            }
-            item(key = "parts_header") {
+    }
+}
+
+@Composable
+private fun EnemyDetailTabBar(
+    selectedTab: EnemyDetailTab,
+    onSelectTab: (EnemyDetailTab) -> Unit,
+) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(WikiCardBg)
+            .border(1.dp, WikiBorderColor, RoundedCornerShape(10.dp))
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        EnemyDetailTab.entries.forEach { tab ->
+            val selected = tab == selectedTab
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(if (selected) primary else Color.Transparent)
+                    .clickable { onSelectTab(tab) }
+                    .padding(vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
                 Text(
-                    text = "部位列表（点击图片或列表切换部位）",
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    text = tab.labelZh,
+                    color = if (selected) MaterialTheme.colorScheme.onPrimary else Color.LightGray,
+                    fontSize = 13.sp,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    textAlign = TextAlign.Center,
                 )
             }
-            itemsIndexed(
-                items = enemy.parts,
-                key = { _, part -> "part_${part.partId}" },
-            ) { _, part ->
-                EnemyPartRow(
-                    part = part,
-                    isSelected = part.partId == selectedPartId,
-                    partsById = partsById,
-                    onClick = { onSelectPart(part.partId) },
+        }
+    }
+}
+
+@Composable
+private fun AnatomyMissingNoticeBanner() {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(WikiPanelBg)
+            .border(1.dp, primary.copy(alpha = 0.45f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Info,
+            contentDescription = null,
+            tint = primary,
+            modifier = Modifier.size(18.dp),
+        )
+        Text(
+            text = "暂未收录交互解剖图，可直接点选下方部位查看推荐与对位推算",
+            color = Color.White,
+            fontSize = 12.sp,
+        )
+    }
+}
+
+@Composable
+private fun EnemyOtherRelationsCard(
+    relations: List<WikiRelatedItem>,
+    onOpenRelated: (String) -> Unit,
+    onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray>,
+) {
+    if (relations.isEmpty()) return
+    WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "其他关联条目",
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            relations.forEach { rel ->
+                RelatedItemCard(
+                    rel = rel,
+                    onOpenRelated = onOpenRelated,
+                    onLoadPortraitBytes = onLoadPortraitBytes,
                 )
-            }
-            // 哨兵吸顶头：进入下方推荐/对位区时把上方的 anatomy_viewer 顶出屏幕
-            stickyHeader(key = "anatomy_sticky_end") {
-                Spacer(Modifier.height(1.dp))
-            }
-            if (enemy.parts.isNotEmpty()) {
-                item(key = "recommendations") {
-                    PartRecommendationSection(
-                        selectedPart = selectedPart,
-                        goal = goal,
-                        recommendationState = bundle.recommendationState,
-                        onSelectGoal = onSelectGoal,
-                        onOpenRecommendedAttack = onOpenRecommendedAttack,
-                        onRetry = onRetryAnalysis,
-                    )
-                }
-                item(key = "matchup") {
-                    EnemyMatchupAnalyzerSection(
-                        availableAttacks = bundle.availableAttacks,
-                        selectedAttackRef = selectedAttackRef,
-                        matchupState = bundle.matchupState,
-                        onSelectAttack = onSelectAttack,
-                        onRetry = onRetryAnalysis,
-                    )
-                }
-            }
-            item(key = "summary") {
-                SummaryAndRelationsSection(detail, related, onOpenRelated)
-            }
-            item(key = "sources") {
-                SourcesSection(bundle)
-            }
-            item(key = "bottom_spacer") {
-                Spacer(Modifier.height(12.dp))
             }
         }
     }
@@ -605,6 +1039,7 @@ private fun SummaryAndRelationsSection(
     detail: WikiEntryDetail,
     related: List<WikiRelatedItem>,
     onOpenRelated: (String) -> Unit,
+    onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
 ) {
     if (detail.summary.isNullOrBlank() && related.isEmpty()) return
     WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
@@ -624,43 +1059,86 @@ private fun SummaryAndRelationsSection(
             if (related.isNotEmpty()) {
                 HorizontalDivider(color = WikiBorderColor)
                 related.forEach { rel ->
-                    WikiSurfaceCard(
-                        onClick = { onOpenRelated(rel.target.entryId) },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
+                    RelatedItemCard(
+                        rel = rel,
+                        onOpenRelated = onOpenRelated,
+                        onLoadPortraitBytes = onLoadPortraitBytes,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RelatedItemCard(
+    rel: WikiRelatedItem,
+    onOpenRelated: (String) -> Unit,
+    onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray>,
+) {
+    val portraitKey = rel.target.portraitAssetKey?.takeIf { it.isNotBlank() }
+    WikiSurfaceCard(
+        onClick = { onOpenRelated(rel.target.entryId) },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (portraitKey != null) {
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(WikiPanelBg)
+                        .border(1.dp, WikiBorderColor, RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    WikiWebpImage(
+                        cacheKey = "portrait:$portraitKey",
+                        assetKey = portraitKey,
+                        loadBytes = onLoadPortraitBytes,
+                        contentDescription = rel.target.nameZh,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .size(42.dp)
+                            .padding(3.dp),
+                        fallback = {
                             WikiIconBadge(
                                 iconKey = rel.target.iconKey,
                                 kind = rel.target.kind,
-                                size = 36.dp,
+                                size = 42.dp,
                             )
-                            Spacer(Modifier.width(10.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = rel.labelZh,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                                Text(
-                                    text = rel.target.nameZh,
-                                    color = Color.White,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium,
-                                )
-                                if (rel.target.directions.isNotEmpty()) {
-                                    Spacer(Modifier.height(4.dp))
-                                    DirectionArrowRow(
-                                        directions = rel.target.directions,
-                                        arrowSize = 14.dp,
-                                    )
-                                }
-                            }
-                        }
-                    }
+                        },
+                    )
+                }
+            } else {
+                WikiIconBadge(
+                    iconKey = rel.target.iconKey,
+                    kind = rel.target.kind,
+                    size = 36.dp,
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = rel.labelZh,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    text = rel.target.nameZh,
+                    color = Color.White,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                if (rel.target.directions.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    DirectionArrowRow(
+                        directions = rel.target.directions,
+                        arrowSize = 14.dp,
+                    )
                 }
             }
         }
@@ -668,19 +1146,23 @@ private fun SummaryAndRelationsSection(
 }
 
 /**
- * 资料来源与版本溯源区：汇总条目级与各字段级 `sourceId`（含武器配置、伤害组件、血池、破甲效果及解剖图鉴），展示核验版本、授权许可与外部参考链接。
+ * 资料来源与版本溯源区：汇总条目级与各字段级 `sourceId`（含武器配置、伤害组件、血池、破甲效果、
+ * 敌人百科各扩展区块、默认基线包及解剖图鉴），展示核验版本、授权许可与外部参考链接。
  */
 @Composable
 private fun SourcesSection(bundle: WikiDetailBundle) {
     val detail = bundle.entry.detail
     val allSources = buildMap {
         putAll(bundle.entry.sources)
+        bundle.enemyDefaults?.sources?.let(::putAll)
         bundle.anatomy?.sources?.let(::putAll)
         (bundle.recommendationState as? WikiLoadState.Content)?.value?.sources?.let(::putAll)
         (bundle.matchupState as? WikiLoadState.Content)?.value?.sources?.let(::putAll)
     }
 
     val referencedIds = linkedSetOf(detail.sourceId).apply {
+        detail.quote?.sourceId?.let(::add)
+        detail.changeHistory.forEach { it.sourceId?.let(::add) }
         detail.stratagem?.let { s ->
             s.callInSeconds.sourceId?.let(::add)
             s.cooldownSeconds.sourceId?.let(::add)
@@ -689,6 +1171,33 @@ private fun SourcesSection(bundle: WikiDetailBundle) {
         }
         detail.weapon?.configurations?.collectConfigurationSourceIds(::add)
         detail.enemy?.let { e ->
+            e.minDifficulty?.sourceId?.let(::add)
+            e.staggerThreshold?.sourceId?.let(::add)
+            e.pushThreshold?.sourceId?.let(::add)
+            e.spawning?.sourceId?.let(::add)
+            e.behavior?.sourceId?.let(::add)
+            e.elementalProfile?.let { ep ->
+                ep.sourceId?.let(::add)
+                ep.overrides.forEach { ov -> ov.sourceId?.let(::add) }
+            }
+            e.statusEffectProfile?.let { sp ->
+                sp.sourceId?.let(::add)
+                sp.overrides.forEach { ov -> ov.sourceId?.let(::add) }
+            }
+            e.attacks.forEach { atk ->
+                atk.sourceId?.let(::add)
+                atk.components.forEach { comp ->
+                    comp.sourceId?.let(::add)
+                    comp.standardDamage.sourceId?.let(::add)
+                    comp.durableDamage.sourceId?.let(::add)
+                    comp.staggerForce.sourceId?.let(::add)
+                    comp.pushForce.sourceId?.let(::add)
+                    comp.demolitionForce.sourceId?.let(::add)
+                }
+            }
+            e.tacticalTips.forEach { tip ->
+                tip.sourceId?.let(::add)
+            }
             e.pools.forEach { pool ->
                 pool.sourceId?.let(::add)
                 pool.maxHealth.sourceId?.let(::add)
@@ -702,6 +1211,7 @@ private fun SourcesSection(bundle: WikiDetailBundle) {
                 p.onBreak.forEach { eff -> eff.sourceId?.let(::add) }
             }
         }
+        bundle.enemyDefaults?.sources?.keys?.forEach(::add)
         bundle.anatomy?.views?.forEach { view ->
             add(view.sourceId)
         }

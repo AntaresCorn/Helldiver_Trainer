@@ -81,8 +81,30 @@
       "sourceType": "wiki_gg",
       "location": "Helldivers Wiki 中文站",
       "url": "https://helldivers.wiki.gg/zh/wiki/%E9%A3%9F%E8%85%90%E8%99%AB",
-      "verifiedDate": "2026-11-25",
+      "verifiedDate": "2026-12-27",
       "defaultPatch": "01.001.200",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Helldivers Wiki 中文贡献者 (helldivers.wiki.gg/zh)"
+    },
+    {
+      "sourceId": "wikigg_scavenger_spore_burst",
+      "title": "Helldivers Wiki 中文 - 孢裂食腐虫",
+      "sourceType": "wiki_gg",
+      "location": "Helldivers Wiki 中文站",
+      "url": "https://helldivers.wiki.gg/zh/wiki/%E5%AD%A2%E8%A3%82%E9%A3%9F%E8%85%90%E8%99%AB",
+      "verifiedDate": "2026-12-27",
+      "defaultPatch": "01.003.000",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Helldivers Wiki 中文贡献者 (helldivers.wiki.gg/zh)"
+    },
+    {
+      "sourceId": "wikigg_scavenger_noxious",
+      "title": "Helldivers Wiki 中文 - 毒瘴食腐虫",
+      "sourceType": "wiki_gg",
+      "location": "Helldivers Wiki 中文站",
+      "url": "https://helldivers.wiki.gg/zh/wiki/%E6%AF%92%E7%98%B4%E9%A3%9F%E8%85%90%E8%99%AB",
+      "verifiedDate": "2026-12-27",
+      "defaultPatch": "01.007.202",
       "license": "CC BY-SA 4.0",
       "attribution": "Helldivers Wiki 中文贡献者 (helldivers.wiki.gg/zh)"
     },

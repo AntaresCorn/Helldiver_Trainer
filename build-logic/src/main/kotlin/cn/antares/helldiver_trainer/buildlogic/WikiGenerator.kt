@@ -41,6 +41,8 @@ object WikiGenerator {
         File(outputResourcesDir, "details").mkdirs()
         File(outputResourcesDir, "anatomy").mkdirs()
         File(outputResourcesDir, "anatomy_assets").mkdirs()
+        File(outputResourcesDir, "media_assets/portraits").mkdirs()
+        File(outputResourcesDir, "media_assets/enemy_weapons").mkdirs()
         File(outputResourcesDir, "matchups").mkdirs()
 
         val anatomyPaths = linkedMapOf<String, String>()
@@ -51,10 +53,19 @@ object WikiGenerator {
         for (assetKey in validated.anatomyAssetFilesByKey.keys.sorted()) {
             anatomyAssetPaths[assetKey] = "files/wiki/anatomy_assets/$assetKey.webp"
         }
+        val portraitAssetPaths = linkedMapOf<String, String>()
+        for (assetKey in validated.portraitAssetFilesByKey.keys.sorted()) {
+            portraitAssetPaths[assetKey] = "files/wiki/media_assets/portraits/$assetKey.webp"
+        }
+        val enemyWeaponAssetPaths = linkedMapOf<String, String>()
+        for (assetKey in validated.enemyWeaponAssetFilesByKey.keys.sorted()) {
+            enemyWeaponAssetPaths[assetKey] =
+                "files/wiki/media_assets/enemy_weapons/$assetKey.webp"
+        }
 
-        // 1. 生成离线包清单 manifest.json (schemaVersion = 2)
+        // 1. 生成离线包清单 manifest.json (schemaVersion = 3)
         val manifest = WikiManifestOutput(
-            schemaVersion = 2,
+            schemaVersion = 3,
             packVersion = packVersion,
             generatedFromAppVersion = appVersion,
             entryCount = validated.entries.size,
@@ -69,6 +80,13 @@ object WikiGenerator {
             anatomyAssetPaths = anatomyAssetPaths,
             evidencePath = "files/wiki/matchups/evidence.json",
             recommendationsPath = "files/wiki/matchups/recommendations.json",
+            enemyDefaultsPath = if (validated.enemyDefaults != null) {
+                "files/wiki/enemy_defaults.json"
+            } else {
+                null
+            },
+            portraitAssetPaths = portraitAssetPaths,
+            enemyWeaponAssetPaths = enemyWeaponAssetPaths,
         )
         File(outputResourcesDir, "manifest.json")
             .writeText(prettyJson.encodeToString(manifest), Charsets.UTF_8)
@@ -117,6 +135,10 @@ object WikiGenerator {
 
             for ((_, _, _, _, _, _, e) in kindEntries) {
                 usedSourceIds.add(e.sourceId)
+                e.quote?.sourceId?.let(usedSourceIds::add)
+                for (log in e.changeHistory) {
+                    log.sourceId?.let(usedSourceIds::add)
+                }
                 e.stratagem?.let { s ->
                     s.callInSeconds.sourceId?.let(usedSourceIds::add)
                     s.cooldownSeconds.sourceId?.let(usedSourceIds::add)
@@ -128,39 +150,17 @@ object WikiGenerator {
                 e.weapon?.let { w ->
                     collectConfigSources(w.configurations, usedSourceIds)
                 }
-                val expandedPools = if (kind == "enemy") {
-                    validated.expandedEnemyPoolsById[e.entryId].orEmpty()
-                } else {
-                    emptyList()
-                }
-                for (pool in expandedPools) {
-                    pool.sourceId?.let(usedSourceIds::add)
-                    pool.maxHealth.sourceId?.let(usedSourceIds::add)
-                }
-                val expandedParts = if (kind == "enemy") {
-                    validated.expandedEnemyPartsById[e.entryId].orEmpty()
-                } else {
-                    emptyList()
-                }
-                for (part in expandedParts) {
-                    part.sourceId?.let(usedSourceIds::add)
-                    part.armor.sourceId?.let(usedSourceIds::add)
-                    part.durability.sourceId?.let(usedSourceIds::add)
-                    part.toMainRatio.sourceId?.let(usedSourceIds::add)
-                    part.explosionResistance.sourceId?.let(usedSourceIds::add)
-                    for (eff in part.onBreak) {
-                        eff.sourceId?.let(usedSourceIds::add)
-                    }
-                }
                 val enemyOut = if (kind == "enemy" && e.enemy != null) {
-                    EnemyDetailOutput(
+                    val detail = validated.expandedEnemyDetailsById[e.entryId] ?: EnemyDetailOutput(
                         faction = e.enemy.faction,
                         sizeClass = e.enemy.sizeClass,
                         familyKey = e.enemy.familyKey,
                         mainPoolId = validated.expandedEnemyMainPoolIdById[e.entryId],
-                        pools = expandedPools,
-                        parts = expandedParts,
+                        pools = validated.expandedEnemyPoolsById[e.entryId].orEmpty(),
+                        parts = validated.expandedEnemyPartsById[e.entryId].orEmpty(),
                     )
+                    collectEnemyDetailSources(detail, usedSourceIds)
+                    detail
                 } else {
                     null
                 }
@@ -172,6 +172,10 @@ object WikiGenerator {
                     aliases = e.aliases,
                     summary = e.summary,
                     iconKey = e.iconKey,
+                    portraitAssetKey = e.portraitAssetKey,
+                    quote = e.quote,
+                    overviewZh = e.overviewZh,
+                    changeHistory = e.changeHistory,
                     sourceId = e.sourceId,
                     verifiedPatch = e.verifiedPatch,
                     stratagem = e.stratagem,
@@ -223,9 +227,40 @@ object WikiGenerator {
             )
         }
 
+        validated.enemyDefaults?.let { defaults ->
+            val defaultsSources =
+                mapOf(defaults.sourceId to validated.sourcesById.getValue(defaults.sourceId))
+            File(outputResourcesDir, "enemy_defaults.json").writeText(
+                compactJson.encodeToString(
+                    EnemyDefaultsOutput(
+                        elementalDefaults = defaults.elementalDefaults,
+                        statusBaselines = defaults.statusBaselines,
+                        statusFormulaNoteZh = defaults.statusFormulaNoteZh,
+                        partTableFootnotesZh = defaults.partTableFootnotesZh,
+                        sources = defaultsSources,
+                    ),
+                ),
+                Charsets.UTF_8,
+            )
+        }
+
         for ((assetKey, srcFile) in validated.anatomyAssetFilesByKey) {
             srcFile.copyTo(
                 File(outputResourcesDir, "anatomy_assets/$assetKey.webp"),
+                overwrite = true,
+            )
+        }
+
+        for ((assetKey, srcFile) in validated.portraitAssetFilesByKey) {
+            srcFile.copyTo(
+                File(outputResourcesDir, "media_assets/portraits/$assetKey.webp"),
+                overwrite = true,
+            )
+        }
+
+        for ((assetKey, srcFile) in validated.enemyWeaponAssetFilesByKey) {
+            srcFile.copyTo(
+                File(outputResourcesDir, "media_assets/enemy_weapons/$assetKey.webp"),
                 overwrite = true,
             )
         }
@@ -312,6 +347,7 @@ object WikiGenerator {
             nameEn = entry.nameEn,
             summary = entry.summary,
             iconKey = entry.iconKey,
+            portraitAssetKey = entry.portraitAssetKey,
             stratagemCategory = entry.stratagem?.category,
             weaponSlot = entry.weapon?.slot,
             weaponClass = entry.weapon?.weaponClass,
@@ -392,6 +428,57 @@ object WikiGenerator {
             appendLine("        else -> null")
             appendLine("    }")
             appendLine("}")
+        }
+    }
+
+    private fun collectEnemyDetailSources(
+        detail: EnemyDetailOutput,
+        usedSourceIds: MutableSet<String>,
+    ) {
+        for (pool in detail.pools) {
+            pool.sourceId?.let(usedSourceIds::add)
+            pool.maxHealth.sourceId?.let(usedSourceIds::add)
+        }
+        for (part in detail.parts) {
+            part.sourceId?.let(usedSourceIds::add)
+            part.armor.sourceId?.let(usedSourceIds::add)
+            part.durability.sourceId?.let(usedSourceIds::add)
+            part.toMainRatio.sourceId?.let(usedSourceIds::add)
+            part.explosionResistance.sourceId?.let(usedSourceIds::add)
+            for (eff in part.onBreak) {
+                eff.sourceId?.let(usedSourceIds::add)
+            }
+        }
+        detail.minDifficulty?.sourceId?.let(usedSourceIds::add)
+        detail.staggerThreshold?.sourceId?.let(usedSourceIds::add)
+        detail.pushThreshold?.sourceId?.let(usedSourceIds::add)
+        detail.spawning?.sourceId?.let(usedSourceIds::add)
+        detail.behavior?.sourceId?.let(usedSourceIds::add)
+        detail.elementalProfile?.let { ep ->
+            ep.sourceId?.let(usedSourceIds::add)
+            for (ov in ep.overrides) {
+                ov.sourceId?.let(usedSourceIds::add)
+            }
+        }
+        detail.statusEffectProfile?.let { sp ->
+            sp.sourceId?.let(usedSourceIds::add)
+            for (ov in sp.overrides) {
+                ov.sourceId?.let(usedSourceIds::add)
+            }
+        }
+        for (atk in detail.attacks) {
+            atk.sourceId?.let(usedSourceIds::add)
+            for (comp in atk.components) {
+                comp.sourceId?.let(usedSourceIds::add)
+                comp.standardDamage.sourceId?.let(usedSourceIds::add)
+                comp.durableDamage.sourceId?.let(usedSourceIds::add)
+                comp.staggerForce.sourceId?.let(usedSourceIds::add)
+                comp.pushForce.sourceId?.let(usedSourceIds::add)
+                comp.demolitionForce.sourceId?.let(usedSourceIds::add)
+            }
+        }
+        for (tip in detail.tacticalTips) {
+            tip.sourceId?.let(usedSourceIds::add)
         }
     }
 

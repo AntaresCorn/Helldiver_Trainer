@@ -1,11 +1,15 @@
 package cn.antares.helldiver_trainer.data.wiki.assistant
 
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyAttack
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
+import cn.antares.helldiver_trainer.data.wiki.model.ResolvedElementalMultiplier
+import cn.antares.helldiver_trainer.data.wiki.model.ResolvedStatusEffectRow
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttackDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryDetail
@@ -17,9 +21,12 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiRelationType
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
 import cn.antares.helldiver_trainer.data.wiki.model.formatDisplay
+import cn.antares.helldiver_trainer.data.wiki.model.formatHelldiversDifficulty
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.math.abs
+import kotlin.math.round
 
 /**
  * 资料库问答协调引擎：
@@ -776,12 +783,44 @@ class WikiAssistantEngine(
                 WikiKind.ENEMY -> {
                     val e = entry.enemy ?: continue
                     val mainPool = e.pools.firstOrNull { it.isMain || it.poolId == e.mainPoolId }
+                    val enemyDefaults = if (
+                        e.elementalProfile != null || e.statusEffectProfile != null
+                    ) {
+                        (repository.getEnemyDefaults() as? WikiResult.Success)?.data
+                    } else {
+                        null
+                    }
+                    val resolvedElementals = enemyDefaults
+                        ?.resolveElementalMultipliers(e.elementalProfile)
+                        .orEmpty()
+                    val nonDefaultElementals = resolvedElementals.filter {
+                        it.isCustom || it.multiplier != 1.0
+                    }
+
                     val facts = mutableListOf<Pair<String, String>>(
                         "阵营 / 体型" to "${e.faction.labelZh} · ${e.sizeClass.labelZh}",
                         "部位数量" to "${e.parts.size} 个",
                     )
                     if (mainPool != null) {
                         facts += "主体血池" to mainPool.maxHealth.formatDisplay()
+                    }
+                    e.minDifficulty
+                        ?.takeIf { it.status == WikiFactStatus.KNOWN && it.value != null }
+                        ?.let { diff ->
+                            facts += "最低难度" to formatHelldiversDifficulty(diff.value!!)
+                        }
+                    e.behavior?.canCallReinforcements?.let { canCall ->
+                        facts += "增援能力" to if (canCall) "可呼叫增援" else "不可呼叫增援"
+                    }
+                    val primaryAttack = e.attacks.firstOrNull { it.isPrimary }
+                        ?: e.attacks.firstOrNull()
+                    if (primaryAttack != null) {
+                        facts += "主要攻击" to formatPrimaryAttackCardSummary(primaryAttack)
+                    }
+                    if (nonDefaultElementals.isNotEmpty()) {
+                        facts += "元素倍率" to nonDefaultElementals.joinToString("、") {
+                            "${it.labelZh} ${formatMultiplierPercent(it.multiplier)}"
+                        }
                     }
                     e.parts.take(4).forEach { part ->
                         facts += "部位·${part.nameZh}" to "护甲 ${formatArmorPenetration(part.armor)}"
@@ -803,7 +842,7 @@ class WikiAssistantEngine(
                                 append("，主体血池 ").append(formatFactForEvidence(mainPool.maxHealth))
                                 mainPool.bleedHealth?.let { append("（流血阈值 $it）") }
                             }
-                            entry.summary?.takeIf { it.isNotBlank() }
+                            (entry.overviewZh ?: entry.summary)?.takeIf { it.isNotBlank() }
                                 ?.let { append("；简介：").append(it) }
                         }
                         evidences += WikiEvidenceItem(
@@ -815,6 +854,18 @@ class WikiAssistantEngine(
                             verifiedPatch = entry.verifiedPatch,
                         )
                     }
+
+                    injectOnDemandEnemyEvidences(
+                        question = question,
+                        entry = entry,
+                        enemy = e,
+                        resolvedElementals = resolvedElementals,
+                        resolvedStatuses = enemyDefaults
+                            ?.resolveStatusEffects(e.statusEffectProfile)
+                            .orEmpty(),
+                        evidences = evidences,
+                    )
+
                     val targetPartId = parser.resolvePartId(question, e)
                         ?: activeContext?.partId?.takeIf { id -> e.parts.any { it.partId == id } }
                     val prioritizedParts = if (targetPartId != null) {
@@ -1154,6 +1205,20 @@ class WikiAssistantEngine(
                 fieldLabel = if (wItem.isCurated) "实证推荐武器" else "其它可用武器",
                 displayValue = "${wItem.configLabel} | ${wItem.verdictLabel} | ${wItem.reasonZh}",
                 verifiedPatch = rec.targetPatch,
+            )
+        }
+        if (
+            enemy.tacticalTips.isNotEmpty() &&
+            evidences.size < MAX_EVIDENCE_COUNT &&
+            TACTICAL_KEYWORDS.any { question.contains(it) }
+        ) {
+            evidences += WikiEvidenceItem(
+                refId = "E${evidences.size + 1}",
+                entryId = enemyEntry.entryId,
+                entryNameZh = enemyEntry.nameZh,
+                fieldLabel = "战术建议",
+                displayValue = formatTacticalTipsSummary(enemy),
+                verifiedPatch = enemyEntry.verifiedPatch,
             )
         }
 
@@ -1561,6 +1626,348 @@ class WikiAssistantEngine(
             else -> fact.formatDisplay()
         }
 
+    private fun injectOnDemandEnemyEvidences(
+        question: String,
+        entry: WikiEntryDetail,
+        enemy: EnemyDetail,
+        resolvedElementals: List<ResolvedElementalMultiplier>,
+        resolvedStatuses: List<ResolvedStatusEffectRow>,
+        evidences: MutableList<WikiEvidenceItem>,
+    ) {
+        if (question.isBlank()) return
+
+        if (SPAWNING_KEYWORDS.any { question.contains(it) } && evidences.size < MAX_EVIDENCE_COUNT) {
+            val parts = mutableListOf<String>()
+            enemy.minDifficulty?.let { diff ->
+                val diffDisplay = if (diff.status == WikiFactStatus.KNOWN && diff.value != null) {
+                    formatHelldiversDifficulty(diff.value)
+                } else {
+                    formatFactForEvidence(diff)
+                }
+                parts += "最低难度 $diffDisplay"
+            }
+            enemy.spawning?.let { sp ->
+                if (sp.difficultyRules.isNotEmpty()) {
+                    parts += sp.difficultyRules.take(3).joinToString("；") { rule ->
+                        rule.minDifficulty?.let { "难度$it+: ${rule.textZh}" } ?: rule.textZh
+                    }
+                }
+                if (sp.spawnTags.isNotEmpty()) {
+                    parts += "生成标签: ${sp.spawnTags.take(4).joinToString("、")}"
+                }
+                if (sp.difficultyRules.isEmpty() && sp.summaryParagraphs.isNotEmpty()) {
+                    parts += sp.summaryParagraphs.first().take(160)
+                }
+            }
+            if (parts.isNotEmpty()) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "难度与生成",
+                    displayValue = parts.joinToString("；"),
+                    verifiedPatch = enemy.spawning?.verifiedPatch
+                        ?: enemy.minDifficulty?.verifiedPatch
+                        ?: entry.verifiedPatch,
+                    sourceId = enemy.spawning?.sourceId ?: enemy.minDifficulty?.sourceId,
+                )
+            }
+        }
+
+        if (BEHAVIOR_KEYWORDS.any { question.contains(it) } &&
+            enemy.behavior != null &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            val b = enemy.behavior
+            val parts = mutableListOf<String>()
+            b.canCallReinforcements?.let { canCall ->
+                parts += if (canCall) "可呼叫增援" else "不可呼叫增援"
+            }
+            if (b.traits.isNotEmpty()) {
+                parts += "特征: ${b.traits.take(4).joinToString("、")}"
+            }
+            if (b.paragraphs.isNotEmpty()) {
+                parts += b.paragraphs.take(2).joinToString("；").take(200)
+            }
+            if (parts.isNotEmpty()) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "行为特征",
+                    displayValue = parts.joinToString("；"),
+                    verifiedPatch = b.verifiedPatch ?: entry.verifiedPatch,
+                    sourceId = b.sourceId,
+                )
+            }
+        }
+
+        if (ELEMENT_OR_STATUS_KEYWORDS.any { question.contains(it) } &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            val nonDefaultElementals = resolvedElementals.filter {
+                it.isCustom || it.multiplier != 1.0
+            }
+            val matchedElementals = nonDefaultElementals
+                .filter { matchesElementKeyword(question, it) }
+                .ifEmpty {
+                    if (GENERAL_ELEMENT_KEYWORDS.any { question.contains(it) }) {
+                        nonDefaultElementals
+                    } else {
+                        emptyList()
+                    }
+                }
+                .take(3)
+            if (matchedElementals.isNotEmpty()) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "元素倍率",
+                    displayValue = matchedElementals.joinToString("；") {
+                        "${it.labelZh} ${formatMultiplierPercent(it.multiplier)}"
+                    },
+                    verifiedPatch = enemy.elementalProfile?.verifiedPatch ?: entry.verifiedPatch,
+                    sourceId = enemy.elementalProfile?.sourceId,
+                )
+            }
+
+            if (evidences.size < MAX_EVIDENCE_COUNT && resolvedStatuses.isNotEmpty()) {
+                val matchedStatuses = resolvedStatuses
+                    .filter { matchesStatusKeyword(question, it) }
+                    .sortedByDescending { it.isCustom || it.isExtra || it.immune }
+                    .ifEmpty {
+                        if (GENERAL_STATUS_KEYWORDS.any { question.contains(it) }) {
+                            resolvedStatuses.filter { it.isCustom || it.isExtra || it.immune }
+                        } else {
+                            emptyList()
+                        }
+                    }
+                    .take(3)
+                if (matchedStatuses.isNotEmpty()) {
+                    evidences += WikiEvidenceItem(
+                        refId = "E${evidences.size + 1}",
+                        entryId = entry.entryId,
+                        entryNameZh = entry.nameZh,
+                        fieldLabel = "异常状态",
+                        displayValue = matchedStatuses.joinToString("；") { row ->
+                            formatStatusRowForEvidence(row)
+                        },
+                        verifiedPatch = enemy.statusEffectProfile?.verifiedPatch
+                            ?: entry.verifiedPatch,
+                        sourceId = enemy.statusEffectProfile?.sourceId,
+                    )
+                }
+            }
+        }
+
+        if (ATTACK_KEYWORDS.any { question.contains(it) } && evidences.size < MAX_EVIDENCE_COUNT) {
+            val attackParts = mutableListOf<String>()
+            enemy.staggerThreshold?.takeIf { it.status == WikiFactStatus.KNOWN }?.let {
+                attackParts += "踉跄阈值 ${it.formatDisplay()}"
+            }
+            enemy.pushThreshold?.takeIf { it.status == WikiFactStatus.KNOWN }?.let {
+                attackParts += "击退阈值 ${it.formatDisplay()}"
+            }
+            val prioritizedAttacks = enemy.attacks
+                .sortedWith(
+                    compareByDescending<EnemyAttack> {
+                        question.contains(it.nameZh) || it.components.any { c ->
+                            question.contains(c.damageType.labelZh)
+                        }
+                    }.thenByDescending { it.isPrimary },
+                )
+                .take(2)
+            for (atk in prioritizedAttacks) {
+                attackParts += formatEnemyAttackForEvidence(atk)
+            }
+            if (attackParts.isNotEmpty()) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "攻击与失衡阈值",
+                    displayValue = attackParts.joinToString("；"),
+                    verifiedPatch = prioritizedAttacks.firstOrNull()?.verifiedPatch
+                        ?: entry.verifiedPatch,
+                    sourceId = prioritizedAttacks.firstOrNull()?.sourceId,
+                )
+            }
+        }
+
+        if (TACTICAL_KEYWORDS.any { question.contains(it) } &&
+            enemy.tacticalTips.isNotEmpty() &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            evidences += WikiEvidenceItem(
+                refId = "E${evidences.size + 1}",
+                entryId = entry.entryId,
+                entryNameZh = entry.nameZh,
+                fieldLabel = "战术建议",
+                displayValue = formatTacticalTipsSummary(enemy),
+                verifiedPatch = entry.verifiedPatch,
+            )
+        }
+
+        if (HISTORY_KEYWORDS.any { question.contains(it) } &&
+            entry.changeHistory.isNotEmpty() &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            val historyText = entry.changeHistory.take(3).joinToString("；") { item ->
+                buildString {
+                    append(item.patchVersion)
+                    item.date?.takeIf { it.isNotBlank() }?.let { append("($it)") }
+                    append("[").append(item.changeType.labelZh).append("]: ")
+                    append(item.descriptionZh)
+                }
+            }
+            evidences += WikiEvidenceItem(
+                refId = "E${evidences.size + 1}",
+                entryId = entry.entryId,
+                entryNameZh = entry.nameZh,
+                fieldLabel = "更新历史",
+                displayValue = historyText,
+                verifiedPatch = entry.verifiedPatch,
+            )
+        }
+    }
+
+    private fun formatPrimaryAttackCardSummary(attack: EnemyAttack): String {
+        val comp = attack.components.firstOrNull() ?: return attack.nameZh
+        return buildString {
+            append(attack.nameZh).append("（").append(comp.damageType.labelZh)
+            if (comp.standardDamage.status == WikiFactStatus.KNOWN && comp.standardDamage.value != null) {
+                append(" · 伤害 ").append(comp.standardDamage.formatDisplay())
+            } else if (!comp.damageSummaryZh.isNullOrBlank()) {
+                append(" · ").append(comp.damageSummaryZh)
+            }
+            append("）")
+        }
+    }
+
+    private fun formatEnemyAttackForEvidence(attack: EnemyAttack): String = buildString {
+        append(attack.nameZh)
+        if (attack.components.isNotEmpty()) {
+            val compStr = attack.components.take(2).joinToString(" / ") { comp ->
+                buildString {
+                    append(comp.damageType.labelZh)
+                    if (comp.standardDamage.status == WikiFactStatus.KNOWN) {
+                        append(" 伤害").append(comp.standardDamage.formatDisplay())
+                    }
+                    if (comp.durableDamage.status == WikiFactStatus.KNOWN) {
+                        append(" 耐久伤").append(comp.durableDamage.formatDisplay())
+                    }
+                    if (comp.armorPenetrationAngles.isNotEmpty()) {
+                        append(" AP").append(comp.armorPenetrationAngles.joinToString("/"))
+                    }
+                    if (comp.staggerForce.status == WikiFactStatus.KNOWN) {
+                        append(" 踉跄力").append(comp.staggerForce.formatDisplay())
+                    }
+                    if (comp.pushForce.status == WikiFactStatus.KNOWN) {
+                        append(" 击退力").append(comp.pushForce.formatDisplay())
+                    }
+                    if (comp.demolitionForce.status == WikiFactStatus.KNOWN) {
+                        append(" 拆毁力").append(comp.demolitionForce.formatDisplay())
+                    }
+                    if (!comp.damageSummaryZh.isNullOrBlank() &&
+                        comp.standardDamage.status != WikiFactStatus.KNOWN
+                    ) {
+                        append(" ").append(comp.damageSummaryZh)
+                    }
+                }
+            }
+            append(": ").append(compStr)
+        }
+    }
+
+    private fun formatTacticalTipsSummary(enemy: EnemyDetail): String =
+        enemy.tacticalTips.take(3).joinToString("；") { tip ->
+            if (tip.subTips.isNotEmpty()) {
+                "${tip.textZh}（${tip.subTips.take(2).joinToString("；")}）"
+            } else {
+                tip.textZh
+            }
+        }
+
+    private fun formatStatusRowForEvidence(row: ResolvedStatusEffectRow): String = buildString {
+        append(row.labelZh)
+        if (row.immune) {
+            append(": 免疫")
+        } else {
+            append(": 阈值 ")
+            append(formatCleanDouble(row.minThreshold))
+            append("~")
+            append(formatCleanDouble(row.maxThreshold))
+            if (row.damageMultiplier != 1.0) {
+                append(", 伤害倍率 ").append(formatMultiplierPercent(row.damageMultiplier))
+            }
+            if (row.durationMultiplier != 1.0) {
+                append(", 持续倍率 ").append(formatMultiplierPercent(row.durationMultiplier))
+            }
+        }
+    }
+
+    private fun matchesElementKeyword(
+        question: String,
+        row: ResolvedElementalMultiplier,
+    ): Boolean {
+        if (question.contains(row.labelZh, ignoreCase = true) ||
+            question.contains(row.elementId, ignoreCase = true)
+        ) {
+            return true
+        }
+        return when (row.elementId.lowercase()) {
+            "fire" -> question.contains("火") || question.contains("燃烧")
+            "arc" -> question.contains("电击") || question.contains("电")
+            "acid" -> question.contains("酸")
+            "bleed" -> question.contains("流血")
+            "gas" -> question.contains("毒气")
+            "illuminate_plasma" -> question.contains("等离子")
+            "gloom" -> question.contains("毒瘴") || question.contains("阴霾")
+            else -> false
+        }
+    }
+
+    private fun matchesStatusKeyword(
+        question: String,
+        row: ResolvedStatusEffectRow,
+    ): Boolean {
+        if (question.contains(row.labelZh, ignoreCase = true) ||
+            question.contains(row.statusId, ignoreCase = true)
+        ) {
+            return true
+        }
+        val id = row.statusId.lowercase()
+        return when {
+            id.contains("blind") -> question.contains("致盲")
+            id.contains("deaf") -> question.contains("失聪")
+            id == "fire" || id.contains("fire") ->
+                question.contains("火") || question.contains("燃烧")
+
+            id.contains("stun") -> question.contains("眩晕")
+            id.contains("radiation") -> question.contains("辐射")
+            id.contains("gas") -> question.contains("毒气")
+            id.contains("acid") -> question.contains("酸")
+            id.contains("thermite") -> question.contains("铝热")
+            id.contains("lava") -> question.contains("熔岩")
+            else -> false
+        }
+    }
+
+    private fun formatMultiplierPercent(multiplier: Double): String {
+        val pct = multiplier * 100.0
+        val rounded = round(pct)
+        return if (abs(pct - rounded) < 1e-6) {
+            "${rounded.toInt()}%"
+        } else {
+            val oneDecimal = round(pct * 10.0) / 10.0
+            "$oneDecimal%"
+        }
+    }
+
+    private fun formatCleanDouble(value: Double): String =
+        if (value % 1.0 == 0.0) value.toInt().toString() else value.toString()
+
     private fun describeApLevel(ap: Int): String = when {
         ap <= 1 -> "AP$ap（无甲穿透）"
         ap == 2 -> "AP2（轻甲穿透）"
@@ -1574,5 +1981,27 @@ class WikiAssistantEngine(
         private const val MAX_EVIDENCE_CHARS = 1400
         private const val MAX_DISAMBIGUATION_OPTIONS = 6
         private const val MAX_CATALOG_CARDS = 8
+
+        private val SPAWNING_KEYWORDS = listOf(
+            "难度", "刷新", "生成", "哪出", "哪有", "巡逻", "虫穴", "入侵", "星球",
+        )
+        private val BEHAVIOR_KEYWORDS = listOf(
+            "增援", "呼叫", "钻地", "行为", "习性", "机制", "特征",
+        )
+        private val ELEMENT_OR_STATUS_KEYWORDS = listOf(
+            "火", "燃烧", "电击", "酸", "毒气", "毒瘴", "等离子", "元素", "抗性", "弱火",
+            "倍率", "眩晕", "异常", "状态", "辐射", "致盲", "阴霾",
+        )
+        private val GENERAL_ELEMENT_KEYWORDS = listOf("元素", "抗性", "倍率")
+        private val GENERAL_STATUS_KEYWORDS = listOf("异常", "状态", "抗性")
+        private val ATTACK_KEYWORDS = listOf(
+            "攻击", "伤害", "抓挠", "撕咬", "爆炸", "武器", "穿甲", "拆毁", "踉跄", "击退",
+        )
+        private val TACTICAL_KEYWORDS = listOf(
+            "怎么打", "战术", "应对", "克制", "策略", "技巧", "建议",
+        )
+        private val HISTORY_KEYWORDS = listOf(
+            "历史", "更新", "补丁", "改动", "削弱", "加强", "修复",
+        )
     }
 }

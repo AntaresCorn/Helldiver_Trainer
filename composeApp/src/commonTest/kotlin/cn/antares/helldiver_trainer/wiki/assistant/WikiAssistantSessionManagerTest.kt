@@ -30,6 +30,7 @@ import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantEngine
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiReplyVerificationStatus
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
@@ -212,6 +213,15 @@ class WikiAssistantSessionManagerTest {
             WikiResult.Missing(enemyId)
 
         override suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun getEnemyDefaults(): WikiResult<EnemyDefaultsPack> =
+            WikiResult.Missing("enemy_defaults")
+
+        override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
             WikiResult.Missing(assetKey)
 
         override suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation> =

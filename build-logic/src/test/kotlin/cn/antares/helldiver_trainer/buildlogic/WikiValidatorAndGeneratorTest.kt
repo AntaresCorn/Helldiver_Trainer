@@ -230,7 +230,7 @@ class WikiValidatorAndGeneratorTest {
 
         val manifest =
             json.decodeFromString<WikiManifestOutput>(File(outRes, "manifest.json").readText())
-        assertEquals(2, manifest.schemaVersion)
+        assertEquals(3, manifest.schemaVersion)
         assertEquals(8, manifest.entryCount)
 
         val index = json.decodeFromString<WikiIndexOutput>(File(outRes, "index.json").readText())

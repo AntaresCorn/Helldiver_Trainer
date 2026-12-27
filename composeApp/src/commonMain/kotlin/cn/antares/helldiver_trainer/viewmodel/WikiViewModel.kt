@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
@@ -61,12 +62,21 @@ data class WikiQueryState(
 }
 
 /**
+ * 敌人详情页双 Tab 切换枚举。
+ */
+enum class EnemyDetailTab(val labelZh: String) {
+    ENCYCLOPEDIA("百科档案"),
+    ANATOMY_MATCHUP("解剖与对位"),
+}
+
+/**
  * 详情浏览栈中的单个节点，记录条目 ID、列表滚动偏移及二期敌人图鉴/对位分析交互状态。
  */
 data class DetailStackEntry(
     val entryId: String,
     val scrollIndex: Int = 0,
     val scrollOffset: Int = 0,
+    val enemyTab: EnemyDetailTab = EnemyDetailTab.ENCYCLOPEDIA,
     val viewId: String? = null,
     val selectedPartId: String? = null,
     val previewState: EnemyPartState = EnemyPartState.INTACT,
@@ -81,6 +91,8 @@ data class DetailStackEntry(
 data class WikiDetailBundle(
     val entry: WikiEntryBundle,
     val related: List<WikiRelatedItem>,
+    val enemyDefaults: EnemyDefaultsPack? = null,
+    val resolvedRelatedEntryNames: Map<String, String> = emptyMap(),
     val anatomy: EnemyAnatomyBundle? = null,
     val anatomyMissing: Boolean = false,
     val anatomyError: String? = null,
@@ -142,6 +154,7 @@ class WikiViewModel(
     private var analysisRequestSeq = 0L
     private var appliedInitialTarget: Pair<String, String?>? = null
     private var pendingInitialTarget: Pair<String, String?>? = null
+    private var entryNamesById: Map<String, String> = emptyMap()
 
     init {
         retryInit()
@@ -164,11 +177,17 @@ class WikiViewModel(
     }
 
     private fun applyInitialTargetNow(entryId: String, partId: String?) {
+        val tab = if (!partId.isNullOrBlank()) {
+            EnemyDetailTab.ANATOMY_MATCHUP
+        } else {
+            EnemyDetailTab.ENCYCLOPEDIA
+        }
         _uiState.update {
             it.copy(
                 detailStack = listOf(
                     DetailStackEntry(
                         entryId = entryId,
+                        enemyTab = tab,
                         selectedPartId = partId,
                     ),
                 ),
@@ -186,10 +205,16 @@ class WikiViewModel(
         initJob = viewModelScope.launch {
             when (val res = repository.ensureInitialized()) {
                 is WikiResult.Success -> {
-                    val counts = when (val all = repository.search(WikiSearchRequest())) {
-                        is WikiResult.Success -> all.data.groupingBy { it.item.kind }.eachCount()
-                        else -> emptyMap()
+                    val (counts, namesById) = when (val all =
+                        repository.search(WikiSearchRequest())) {
+                        is WikiResult.Success -> {
+                            all.data.groupingBy { it.item.kind }.eachCount() to
+                                    all.data.associate { it.item.entryId to it.item.nameZh }
+                        }
+
+                        else -> emptyMap<WikiKind, Int>() to emptyMap()
                     }
+                    entryNamesById = namesById
                     _uiState.update {
                         it.copy(
                             indexState = WikiLoadState.Content(Unit),
@@ -443,13 +468,25 @@ class WikiViewModel(
         partId: String? = null,
     ) {
         val current = _uiState.value
+        val hasTargetPart = !partId.isNullOrBlank()
         if (current.currentDetailId == entryId &&
-            (partId == null || current.currentDetailEntry?.selectedPartId == partId)
+            (!hasTargetPart || current.currentDetailEntry?.selectedPartId == partId)
         ) {
+            if (hasTargetPart && current.currentDetailEntry?.enemyTab != EnemyDetailTab.ANATOMY_MATCHUP) {
+                selectEnemyTab(EnemyDetailTab.ANATOMY_MATCHUP)
+            }
             return
         }
 
-        val entry = DetailStackEntry(entryId = entryId, selectedPartId = partId)
+        val entry = DetailStackEntry(
+            entryId = entryId,
+            enemyTab = if (hasTargetPart) {
+                EnemyDetailTab.ANATOMY_MATCHUP
+            } else {
+                EnemyDetailTab.ENCYCLOPEDIA
+            },
+            selectedPartId = partId,
+        )
         val nextStack = if (isWideScreen) {
             listOf(entry)
         } else {
@@ -596,10 +633,31 @@ class WikiViewModel(
     }
 
     /**
+     * 切换当前敌人详情页的 Tab（百科档案 / 解剖与对位）。
+     */
+    fun selectEnemyTab(tab: EnemyDetailTab) {
+        updateTopDetailEntry { it.copy(enemyTab = tab) }
+    }
+
+    /**
      * 异步读取指定解剖底图 key 对应的 WebP 字节数组。
      */
     suspend fun loadAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> {
         return repository.readAnatomyImageBytes(assetKey)
+    }
+
+    /**
+     * 异步读取指定敌人立绘 key 对应的 WebP 字节数组。
+     */
+    suspend fun loadPortraitImageBytes(assetKey: String): WikiResult<ByteArray> {
+        return repository.readPortraitImageBytes(assetKey)
+    }
+
+    /**
+     * 异步读取指定敌人武器配图 key 对应的 WebP 字节数组。
+     */
+    suspend fun loadEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> {
+        return repository.readEnemyWeaponImageBytes(assetKey)
     }
 
     /**
@@ -722,10 +780,24 @@ class WikiViewModel(
                     val detail = entryRes.data.detail
                     val enemy = detail.enemy
                     if (detail.kind == WikiKind.ENEMY && enemy != null) {
+                        val enemyDefaults = when (val defaultsRes = repository.getEnemyDefaults()) {
+                            is WikiResult.Success -> defaultsRes.data
+                            else -> null
+                        }
+                        if (seq != detailRequestSeq || _uiState.value.currentDetailId != entryId) return@launch
                         val anatomyRes = repository.getAnatomy(entryId)
                         if (seq != detailRequestSeq || _uiState.value.currentDetailId != entryId) return@launch
                         val attacksRes = repository.listAvailableAttacks()
                         if (seq != detailRequestSeq || _uiState.value.currentDetailId != entryId) return@launch
+
+                        val resolvedRelatedEntryNames = buildMap {
+                            enemy.tacticalTips
+                                .flatMap { it.relatedEntryIds }
+                                .distinct()
+                                .forEach { relatedId ->
+                                    entryNamesById[relatedId]?.let { put(relatedId, it) }
+                                }
+                        }
 
                         var anatomyBundle: EnemyAnatomyBundle? = null
                         var anatomyMissing = false
@@ -778,6 +850,8 @@ class WikiViewModel(
                                     WikiDetailBundle(
                                         entry = entryRes.data,
                                         related = relatedList,
+                                        enemyDefaults = enemyDefaults,
+                                        resolvedRelatedEntryNames = resolvedRelatedEntryNames,
                                         anatomy = anatomyBundle,
                                         anatomyMissing = anatomyMissing,
                                         anatomyError = anatomyError,

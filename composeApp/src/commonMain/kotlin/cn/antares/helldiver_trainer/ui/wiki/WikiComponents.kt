@@ -35,17 +35,24 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -54,13 +61,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cn.antares.helldiver_trainer.MR
+import cn.antares.helldiver_trainer.bridge.decodeImageBitmap
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection
 import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexItem
 import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
+import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.ic_arrow
 import cn.antares.helldiver_trainer.util.widget.SuperButton
 import cn.antares.helldiver_trainer.wiki.generated.WikiIconRegistry
 import dev.icerock.moko.resources.compose.painterResource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** 资料库卡片默认背景色。 */
 val WikiCardBg = Color(0xFF2B2B2B)
@@ -70,6 +81,82 @@ val WikiPanelBg = Color(0xFF323232)
 
 /** 资料库通用浅色半透明边框颜色。 */
 val WikiBorderColor = Color.White.copy(alpha = 0.14f)
+
+/**
+ * 轻量进程内 WebP 解码缓存（仅供 Compose UI 主线程读写），容量上限 64 张，
+ * 确保列表滚动、切换 Tab 与切换变体时零闪烁渲染。
+ */
+object WikiBitmapCache {
+    private const val MAX_ENTRIES = 64
+    private val cache = LinkedHashMap<String, ImageBitmap>()
+
+    fun get(cacheKey: String): ImageBitmap? {
+        val existing = cache.remove(cacheKey) ?: return null
+        cache[cacheKey] = existing
+        return existing
+    }
+
+    fun put(cacheKey: String, bitmap: ImageBitmap) {
+        cache.remove(cacheKey)
+        if (cache.size >= MAX_ENTRIES) {
+            val eldestKey = cache.keys.firstOrNull()
+            if (eldestKey != null) {
+                cache.remove(eldestKey)
+            }
+        }
+        cache[cacheKey] = bitmap
+    }
+}
+
+/**
+ * 通用 WebP 图像异步加载与缓存渲染组件：缓存命中时直接同步绘制，未命中时异步解码，
+ * 加载中、缺失或解码失败时平滑展示 [fallback]。
+ */
+@Composable
+fun WikiWebpImage(
+    cacheKey: String,
+    assetKey: String,
+    loadBytes: suspend (String) -> WikiResult<ByteArray>,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Fit,
+    fallback: @Composable () -> Unit = {},
+) {
+    val cached = WikiBitmapCache.get(cacheKey)
+    var loaded by remember(cacheKey, assetKey) { mutableStateOf(cached) }
+    val bitmap = cached ?: loaded
+
+    LaunchedEffect(cacheKey, assetKey) {
+        if (WikiBitmapCache.get(cacheKey) != null) return@LaunchedEffect
+        when (val res = loadBytes(assetKey)) {
+            is WikiResult.Success -> {
+                val decoded = withContext(Dispatchers.Default) { decodeImageBitmap(res.data) }
+                if (decoded != null) {
+                    WikiBitmapCache.put(cacheKey, decoded)
+                    loaded = decoded
+                }
+            }
+
+            else -> Unit
+        }
+    }
+
+    if (bitmap != null) {
+        Image(
+            bitmap = bitmap,
+            contentDescription = contentDescription,
+            contentScale = contentScale,
+            modifier = modifier,
+        )
+    } else {
+        Box(
+            modifier = modifier,
+            contentAlignment = Alignment.Center,
+        ) {
+            fallback()
+        }
+    }
+}
 
 /**
  * 资料库统一样式的表面卡片容器，支持选中高亮态与可选点击事件。
@@ -379,6 +466,7 @@ fun WikiIndexItemCard(
     item: WikiIndexItem,
     selected: Boolean,
     onClick: () -> Unit,
+    onLoadPortraitBytes: (suspend (String) -> WikiResult<ByteArray>)? = null,
 ) {
     val subTag = when (item.kind) {
         WikiKind.STRATAGEM -> item.stratagemCategory?.labelZh
@@ -399,7 +487,33 @@ fun WikiIndexItemCard(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            WikiIconBadge(iconKey = item.iconKey, kind = item.kind, size = 46.dp)
+            val portraitKey = item.portraitAssetKey
+            if (portraitKey != null && onLoadPortraitBytes != null) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(WikiPanelBg)
+                        .border(1.dp, WikiBorderColor, RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    WikiWebpImage(
+                        cacheKey = "portrait:$portraitKey",
+                        assetKey = portraitKey,
+                        loadBytes = onLoadPortraitBytes,
+                        contentDescription = item.nameZh,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .padding(3.dp),
+                        fallback = {
+                            WikiIconBadge(iconKey = item.iconKey, kind = item.kind, size = 48.dp)
+                        },
+                    )
+                }
+            } else {
+                WikiIconBadge(iconKey = item.iconKey, kind = item.kind, size = 46.dp)
+            }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(

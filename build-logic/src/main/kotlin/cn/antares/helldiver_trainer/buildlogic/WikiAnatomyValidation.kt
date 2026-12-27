@@ -10,6 +10,9 @@ internal object WikiAnatomyValidation {
     const val MAX_WEBP_BYTES = 350 * 1024
     const val MAX_IMAGE_WIDTH = 1200
     const val MAX_IMAGE_HEIGHT = 900
+    const val MAX_MEDIA_WEBP_BYTES = 150 * 1024
+    const val MAX_MEDIA_IMAGE_WIDTH = 640
+    const val MAX_MEDIA_IMAGE_HEIGHT = 640
     const val MAX_HITMAP_DIM = 600
 
     data class ValidatedWebpAsset(
@@ -22,46 +25,62 @@ internal object WikiAnatomyValidation {
     fun loadAndValidateWebpAssets(
         assetsDir: File,
         fail: (file: String, entryId: String, field: String, reason: String) -> Nothing,
+    ): Map<String, ValidatedWebpAsset> = loadAndValidateWebpAssets(
+        assetsDir = assetsDir,
+        relDirPrefix = "assets/anatomy",
+        maxBytes = MAX_WEBP_BYTES,
+        maxWidth = MAX_IMAGE_WIDTH,
+        maxHeight = MAX_IMAGE_HEIGHT,
+        fail = fail,
+    )
+
+    fun loadAndValidateWebpAssets(
+        assetsDir: File,
+        relDirPrefix: String,
+        maxBytes: Int,
+        maxWidth: Int,
+        maxHeight: Int,
+        fail: (file: String, entryId: String, field: String, reason: String) -> Nothing,
     ): Map<String, ValidatedWebpAsset> {
         if (!assetsDir.exists()) return emptyMap()
         if (!assetsDir.isDirectory) {
-            fail("assets/anatomy", "-", "dir", "assets/anatomy 必须是目录")
+            fail(relDirPrefix, "-", "dir", "$relDirPrefix 必须是目录")
         }
         val children = assetsDir.listFiles()?.sortedBy { it.name }.orEmpty()
         val result = linkedMapOf<String, ValidatedWebpAsset>()
         for (file in children) {
-            val rel = "assets/anatomy/${file.name}"
+            val rel = "$relDirPrefix/${file.name}"
             if (!file.isFile) {
-                fail(rel, "-", "file", "anatomy_assets 下不允许存在子目录: ${file.name}")
+                fail(rel, "-", "file", "$relDirPrefix 下不允许存在子目录: ${file.name}")
             }
             val ext = file.extension.lowercase()
             if (ext == "svg") {
-                fail(rel, "-", "format", "严禁使用 SVG 作为解剖底图: ${file.name}")
+                fail(rel, "-", "format", "严禁使用 SVG 作为图片资产: ${file.name}")
             }
             if (ext != "webp") {
-                fail(rel, "-", "format", "anatomy_assets 仅允许 .webp 文件，实际为: ${file.name}")
+                fail(rel, "-", "format", "$relDirPrefix 仅允许 .webp 文件，实际为: ${file.name}")
             }
             val assetKey = file.nameWithoutExtension
             if (assetKey.isBlank()) {
                 fail(rel, "-", "assetKey", "WebP 文件名不能为空")
             }
             val bytes = file.readBytes()
-            if (bytes.size > MAX_WEBP_BYTES) {
+            if (bytes.size > maxBytes) {
                 fail(
                     rel,
                     assetKey,
                     "sizeBytes",
-                    "WebP 图片体积 (${bytes.size} B) 超过硬上限 $MAX_WEBP_BYTES B (350 KB)",
+                    "WebP 图片体积 (${bytes.size} B) 超过硬上限 $maxBytes B (${maxBytes / 1024} KB)",
                 )
             }
             val (width, height) = parseWebpDimensions(bytes)
                 ?: fail(rel, assetKey, "webpHeader", "非法或不受支持的 WebP 文件头")
-            if (width !in 1..MAX_IMAGE_WIDTH || height !in 1..MAX_IMAGE_HEIGHT) {
+            if (width !in 1..maxWidth || height !in 1..maxHeight) {
                 fail(
                     rel,
                     assetKey,
                     "dimensions",
-                    "WebP 分辨率 ${width}x$height 超出上限 (${MAX_IMAGE_WIDTH}x$MAX_IMAGE_HEIGHT)",
+                    "WebP 分辨率 ${width}x$height 超出上限 (${maxWidth}x${maxHeight})",
                 )
             }
             if (result.put(assetKey, ValidatedWebpAsset(assetKey, file, width, height)) != null) {

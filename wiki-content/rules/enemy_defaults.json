@@ -1,0 +1,203 @@
+{
+  "elementalDefaults": [
+    {
+      "elementId": "fire",
+      "labelZh": "火焰",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "arc",
+      "labelZh": "电击",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "acid",
+      "labelZh": "酸液",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "bleed",
+      "labelZh": "流血",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "gas",
+      "labelZh": "毒气",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "illuminate_plasma",
+      "labelZh": "光能等离子",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "vehicle",
+      "labelZh": "载具伤害",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "tornado",
+      "labelZh": "龙卷风",
+      "defaultMultiplier": 1.0
+    },
+    {
+      "elementId": "gloom",
+      "labelZh": "毒瘴",
+      "defaultMultiplier": 1.0
+    }
+  ],
+  "statusBaselines": [
+    {
+      "baselineId": "standard_small",
+      "labelZh": "小型通用基线",
+      "entries": [
+        {
+          "statusId": "blind",
+          "labelZh": "致盲",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "deaf",
+          "labelZh": "失聪",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "fire",
+          "labelZh": "燃烧",
+          "minThreshold": 0.5,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "fire_panic",
+          "labelZh": "火焰恐慌",
+          "minThreshold": 1.0,
+          "maxThreshold": 2.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "flamethrower_slow",
+          "labelZh": "火焰喷射减速",
+          "minThreshold": 0.5,
+          "maxThreshold": 0.5,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "lava",
+          "labelZh": "熔岩",
+          "minThreshold": 0.5,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "mud",
+          "labelZh": "泥地",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "sand",
+          "labelZh": "沙地",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "snow",
+          "labelZh": "雪地",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "thermite",
+          "labelZh": "铝热剂",
+          "minThreshold": 0.5,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "stun_1_4",
+          "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+          "minThreshold": 0.5,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "radiation_heavy",
+          "labelZh": "重度辐射",
+          "minThreshold": 60.0,
+          "maxThreshold": 90.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "radiation_light",
+          "labelZh": "轻度辐射",
+          "minThreshold": 15.0,
+          "maxThreshold": 30.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "concealed",
+          "labelZh": "隐蔽",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "gas_1_2",
+          "labelZh": "毒气（类型1） / 毒气（类型2）",
+          "minThreshold": 0.5,
+          "maxThreshold": 0.5,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "gas_confusion_1_2",
+          "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+          "minThreshold": 0.5,
+          "maxThreshold": 0.5,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        },
+        {
+          "statusId": "acid_rain",
+          "labelZh": "酸雨",
+          "minThreshold": 0.5,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        }
+      ]
+    }
+  ],
+  "statusFormulaNoteZh": "同行的状态共用阈值与倍率、各自累积强度；低于最低阈值不触发，达到后触发概率约 累积强度 ÷ 最高阈值（最高 100%）。",
+  "partTableFootnotesZh": [
+    "部位具有独立生命值时拥有独立血池，否则共用“主体”血池。",
+    "护甲值（AV）与耐久值共同决定武器穿甲阶梯及常规/耐久伤害权重。",
+    "伤害传导率表示该部位承受的伤害按比例传导至主体血池的系数。",
+    "伤害传导上限为“是”时，单次攻击超出该部位剩余血量的溢出伤害不再传导至主体。",
+    "体质值代表该部位或主体破坏后的副血量池及每秒流血速率（“无”表示无流血机制）。",
+    "爆抗为 100% 时，爆炸伤害不直接作用于该部位，而是转由主体承受一次。"
+  ],
+  "sourceId": "wikigg_scavenger"
+}

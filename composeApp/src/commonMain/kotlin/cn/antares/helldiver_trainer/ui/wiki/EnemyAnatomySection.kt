@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.CircularProgressIndicator
@@ -63,11 +65,16 @@ import cn.antares.helldiver_trainer.data.wiki.anatomy.AnatomyGeometry
 import cn.antares.helldiver_trainer.data.wiki.anatomy.Vec2
 import cn.antares.helldiver_trainer.data.wiki.model.AnatomyView
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyHealthPoolDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
+import cn.antares.helldiver_trainer.data.wiki.model.PartBreakEffectType
+import cn.antares.helldiver_trainer.data.wiki.model.WikiFact
+import cn.antares.helldiver_trainer.data.wiki.model.WikiFactStatus
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.data.wiki.model.formatDisplay
 import cn.antares.helldiver_trainer.util.widget.SuperButton
+import kotlin.math.roundToInt
 
 /**
  * 敌人解剖图鉴展示器：根据所选角度与当前部位直出对应渲染图，
@@ -377,7 +384,8 @@ fun EnemyAnatomyViewer(
 }
 
 /**
- * 单个敌人部位无障碍行卡片：可独立嵌入 `LazyColumn`，支持键盘聚焦与点击切换对应部位图片。
+ * 单个敌人部位无障碍行卡片：可独立嵌入 `LazyColumn`，支持键盘聚焦与点击切换对应部位图片，
+ * 并展示部位血池生命值、致死/非致死标记、耐久、传伤比、传导上限、体质值与爆抗参数。
  */
 @Composable
 fun EnemyPartRow(
@@ -386,11 +394,15 @@ fun EnemyPartRow(
     partsById: Map<String, EnemyPartDetail>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    poolsById: Map<String, EnemyHealthPoolDetail> = emptyMap(),
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(8.dp)
     val bg = if (isSelected) primary.copy(alpha = 0.16f) else WikiPanelBg
     val borderColor = if (isSelected) primary else WikiBorderColor
+    val pool = part.healthPoolRef?.let { poolsById[it] }
+    val isFatal = part.onBreak.any { it.effectType == PartBreakEffectType.FATAL }
+    val isMainPart = part.partId == "main"
 
     Column(
         modifier = modifier
@@ -405,42 +417,101 @@ fun EnemyPartRow(
             }
             .clickable(onClick = onClick)
             .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = part.nameZh,
-                color = Color.White,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = "护甲 ${part.armor.formatDisplay()}",
-                color = primary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-            )
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = part.nameZh,
+                    color = Color.White,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                val badgeColor = if (isFatal) Color(0xFFFF8A80) else Color.LightGray
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(badgeColor.copy(alpha = 0.16f))
+                        .border(1.dp, badgeColor.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
+                        .padding(horizontal = 5.dp, vertical = 1.dp),
+                ) {
+                    Text(
+                        text = if (isFatal) "致死" else "非致死",
+                        color = badgeColor,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (pool != null) {
+                    val hpDisplay = if (
+                        pool.maxHealth.status == WikiFactStatus.KNOWN &&
+                        pool.maxHealth.value != null &&
+                        pool.maxHealth.unit.isNullOrBlank()
+                    ) {
+                        "${pool.maxHealth.value} HP"
+                    } else {
+                        pool.maxHealth.formatDisplay()
+                    }
+                    Text(
+                        text = hpDisplay,
+                        color = Color.White,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+                Text(
+                    text = "护甲 AV ${part.armor.formatDisplay()}",
+                    color = primary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
-                text = "耐久度: ${part.durability.formatDisplay()}",
+                text = "耐久: ${formatPercentFact(part.durability)}",
                 color = Color.LightGray,
                 fontSize = 11.sp,
             )
             Text(
-                text = "传伤比: ${part.toMainRatio.formatDisplay()}",
+                text = "传伤比: ${if (isMainPart) "-" else formatPercentFact(part.toMainRatio)}",
                 color = Color.LightGray,
                 fontSize = 11.sp,
             )
             Text(
-                text = "爆炸抗性: ${part.explosionResistance.formatDisplay()}",
+                text = "传导上限: ${
+                    when {
+                        isMainPart -> "-"
+                        part.damageCapToMain -> "有上限"
+                        else -> "无上限"
+                    }
+                }",
+                color = Color.LightGray,
+                fontSize = 11.sp,
+            )
+            Text(
+                text = "体质值: ${formatBleedHealth(pool)}",
+                color = Color.LightGray,
+                fontSize = 11.sp,
+            )
+            Text(
+                text = "爆抗: ${formatPercentFact(part.explosionResistance)}",
                 color = Color.LightGray,
                 fontSize = 11.sp,
             )
@@ -470,5 +541,87 @@ fun EnemyPartRow(
                 fontSize = 11.sp,
             )
         }
+    }
+}
+
+/**
+ * 部位参数表脚注卡片（默认折叠），展示来自 `enemy_defaults.json` 的机制解释说明。
+ */
+@Composable
+fun EnemyPartTableFootnotesCard(
+    footnotes: List<String>,
+    modifier: Modifier = Modifier,
+) {
+    if (footnotes.isEmpty()) return
+    var expanded by remember(footnotes) { mutableStateOf(false) }
+    val primary = MaterialTheme.colorScheme.primary
+
+    WikiSurfaceCard(modifier = modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable { expanded = !expanded }
+                    .padding(vertical = 2.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "部位表说明与术语注解（${footnotes.size} 条）",
+                    color = primary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = if (expanded) "收起" else "展开",
+                        color = Color.LightGray,
+                        fontSize = 11.sp,
+                    )
+                    Icon(
+                        imageVector = if (expanded) {
+                            Icons.Rounded.ExpandLess
+                        } else {
+                            Icons.Rounded.ExpandMore
+                        },
+                        contentDescription = if (expanded) "收起" else "展开",
+                        tint = Color.LightGray,
+                    )
+                }
+            }
+            if (expanded) {
+                HorizontalDivider(color = WikiBorderColor)
+                footnotes.forEachIndexed { index, note ->
+                    Text(
+                        text = "${index + 1}. $note",
+                        color = Color.LightGray,
+                        fontSize = 11.sp,
+                        lineHeight = 16.sp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun formatPercentFact(fact: WikiFact<Double>): String {
+    return if (fact.status == WikiFactStatus.KNOWN && fact.value != null) {
+        "${(fact.value * 100.0).roundToInt()}%"
+    } else {
+        fact.formatDisplay()
+    }
+}
+
+private fun formatBleedHealth(pool: EnemyHealthPoolDetail?): String {
+    val bleed = pool?.bleedHealth ?: return "无"
+    val rate = pool.bleedRatePerSecond
+    return if (rate != null) {
+        "$bleed (${formatCleanDouble(rate)}/秒)"
+    } else {
+        bleed.toString()
     }
 }

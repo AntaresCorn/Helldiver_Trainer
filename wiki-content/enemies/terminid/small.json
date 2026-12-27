@@ -13,6 +13,32 @@
       ],
       "summary": "终结族最基础的小型成群单位，无护甲但数量庞大，会呼叫虫潮增援。",
       "iconKey": "ic_terminid",
+      "portraitAssetKey": "scavenger_portrait",
+      "quote": {
+        "textZh": "愚蠢的食腐虫是终结族中最低等的。遇到自由使者时，在摧毁自由的本能的驱使下，它会发出刺耳的尖叫以吸引周围的虫子。",
+        "attributionZh": "《绝地潜兵2》PlayStation 商店页面"
+      },
+      "overviewZh": "食腐虫是最弱小、也最常见的终结族，会用利爪近身攻击绝地潜兵。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.001.104",
+          "date": "2024-10-15",
+          "changeType": "change",
+          "descriptionZh": "受到足够的伤害后，身体会爆裂。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": "2024-09-17",
+          "changeType": "change",
+          "descriptionZh": "生命值从 80 降至 60。"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": "2024-04-29",
+          "changeType": "fix",
+          "descriptionZh": "修复了食腐虫在呼叫增援时被击杀后仍会发出求援声的问题。"
+        }
+      ],
       "sourceId": "wikigg_scavenger",
       "verifiedPatch": "01.001.200",
       "enemy": {
@@ -107,7 +133,7 @@
           },
           {
             "partId": "limbs",
-            "nameZh": "足部（6）",
+            "nameZh": "腿 (6)",
             "healthPoolRef": "limbs_pool",
             "armor": {
               "status": "known",
@@ -128,9 +154,552 @@
             },
             "notes": "单腿 30 HP（30% 传导主体），非致命部位。"
           }
+        ],
+        "infoboxDescriptionZh": "行动缓慢、生命值较低的终结族，能在附近引发虫族入侵。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 1
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "食腐虫在所有难度下都会出现。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "全难度",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与任务目标守卫",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "食腐虫会翻越障碍物，靠近绝地潜兵后用利爪攻击。每次出爪后，它们都会后退一小段距离，再次靠近潜兵。",
+            "如果潜兵在攻击范围之外，食腐虫偶尔会钻入地下，再从潜兵身边破土而出，发动突袭。",
+            "食腐虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "翻越障碍",
+            "近战后撤循环",
+            "超距钻地突袭",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": []
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "scavenger_tearing_pincers",
+            "descriptionZh": "大型终结族撕咬过的猎物常会留下残骸。食腐虫用钳爪按住残骸，迅速将血肉从护甲和骨骼上剥离。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                }
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "食腐虫的生命值很低，任何武器都能将其击杀。",
+            "subTips": [
+              "近战攻击命中头部即可一击杀死落单的食腐虫，还能节省弹药。",
+              "AX/LAS-5 漫游车和爆炸武器都能有效清理成群的食腐虫及其他小型终结族。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_rover"
+            ]
+          },
+          {
+            "textZh": "遭遇终结族巡逻队或虫群时，优先击杀其中的食腐虫可降低触发虫族入侵的风险。"
+          }
         ]
       },
       "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.scavenger_spore_burst",
+      "kind": "enemy",
+      "nameZh": "孢裂食腐虫",
+      "nameEn": "Spore Burst Scavenger",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "孢子食腐虫"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "自爆小虫"
+        }
+      ],
+      "summary": "孢裂变种中的食腐虫变体，死亡时会爆炸并释放酸液孢子云，加速周围终结族。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "scavenger_spore_burst_portrait",
+      "overviewZh": "孢裂食腐虫是食腐虫在孢裂变种中的变体，属于小型终结族。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.000",
+          "date": "2025-05-13",
+          "changeType": "fix",
+          "descriptionZh": "孢裂食腐虫现在可以正常攻击了。"
+        },
+        {
+          "patchVersion": "1.002.105",
+          "date": "2025-02-18",
+          "changeType": "added",
+          "descriptionZh": "加入游戏（未记录的新增）。"
+        }
+      ],
+      "sourceId": "wikigg_scavenger_spore_burst",
+      "verifiedPatch": "01.003.000",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "scavenger",
+        "extends": "hd2.enemy.scavenger",
+        "subFactionZh": "孢裂变种",
+        "infoboxDescriptionZh": "食腐虫的变体，死亡时会爆炸，释放一团具有杀伤力的孢子云。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 1
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "孢裂食腐虫只在有孢裂变种出没的星球上出现，取代普通食腐虫。"
+          ],
+          "spawnTags": [
+            "孢裂变种星球",
+            "取代普通食腐虫"
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "孢裂食腐虫的行为与普通食腐虫相同，但死亡时会爆炸，对附近的绝地潜兵造成伤害。"
+          ],
+          "traits": [
+            "行为同普通食腐虫",
+            "死亡孢子爆裂",
+            "加速附近终结族"
+          ],
+          "canCallReinforcements": true
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "gloom_haze",
+              "isExtra": true,
+              "labelZh": "阴霾",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "mycotic_explosion",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "mycotic_explosion",
+            "descriptionZh": "孢裂食腐虫体内积聚了大量含有激素的孢子。它死亡时会爆裂，向四周喷洒孢子，缓慢腐蚀生物组织和护甲，并使附近的终结族加速。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "孢子爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 1.0,
+                "outerRadiusMeters": 2.0,
+                "shockwaveRadiusMeters": 2.5
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ],
+                "notes": "爆炸同时施加酸液飞溅状态，并使附近终结族移速提升。"
+              }
+            ]
+          }
+        ],
+        "replaceAttacks": false,
+        "tacticalTips": [
+          {
+            "textZh": "孢裂变种死亡时释放的孢子云会遮挡视线、伤害附近绝地潜兵，并大幅提高附近孢裂变种的移动速度。"
+          },
+          {
+            "textZh": "使用毒气或火焰武器阻缓虫群并点燃目标：处于燃烧状态下死亡的孢裂变种不会释放孢子。",
+            "subTips": [
+              "AX/TX-13 腐息、FLAM-40 火焰喷射器、B/FLAM-80 焚燃者及持续照射型激光武器（如 LAS-5 长柄镰）可有效避免周围虫群加速。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_breath",
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.stratagem.sw_cremator"
+            ]
+          },
+          {
+            "textZh": "使用限制虫群机动的战略配备，可有效拦截加速冲来的孢裂变种。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_gas_mine",
+              "hd2.stratagem.ds_ems_mortar_sentry",
+              "hd2.stratagem.orbital_ems_strike",
+              "hd2.stratagem.ds_tesla_tower"
+            ]
+          },
+          {
+            "textZh": "避免使用近战武器硬拼：容易被接连爆开的孢子击得踉跄甚至阵亡；孢子爆炸伤害本身较低，相关减伤盔甲被动收益有限。"
+          },
+          {
+            "textZh": "生命值低，任何武器均可击杀；AX/LAS-5 漫游车与爆炸武器适合清群，遭遇巡逻队时应尽早点杀防增援。",
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_rover"
+            ]
+          }
+        ],
+        "replaceTacticalTips": true
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.scavenger"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.scavenger_noxious",
+      "kind": "enemy",
+      "nameZh": "毒瘴食腐虫",
+      "nameEn": "Noxious Scavenger",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "毒食腐虫"
+        }
+      ],
+      "summary": "毒瘴变种中的食腐虫变体，机动性更高，能用毒牙注入毒素使目标减速并持续扣血。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "scavenger_noxious_portrait",
+      "quote": {
+        "textZh": "乍看之下，它们与普通食腐虫无异。但当它们疾驰而来发起攻击时，其凶恶性便显露无遗。毒瘴食腐虫明显比它们的近亲更为敏捷，这使得它们很难始终保持在你的视野中。每一次撕咬都会注入致命剂量的毒素，而且它们几乎立刻就能再次发动攻击。",
+        "attributionZh": "《绝地潜兵2》Steam 博客"
+      },
+      "overviewZh": "毒瘴食腐虫是食腐虫在毒瘴变种中的变体，属于小型终结族。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.202",
+          "date": "2026-10-29",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_scavenger_noxious",
+      "verifiedPatch": "01.007.202",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "scavenger",
+        "extends": "hd2.enemy.scavenger",
+        "partOverrides": [
+          {
+            "partId": "limbs",
+            "nameZh": "肢足（6）"
+          }
+        ],
+        "subFactionZh": "毒瘴变种",
+        "infoboxDescriptionZh": "食腐虫的变体，能用毒牙注入毒素，减缓目标的移动速度。",
+        "minDifficulty": {
+          "status": "unknown"
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "在遭毒瘴变种入侵的星球上，毒瘴食腐虫会取代食腐虫和猛扑虫。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴、任务目标和次要特殊地点。"
+          ],
+          "spawnTags": [
+            "毒瘴变种星球",
+            "取代食腐虫与猛扑虫",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴/目标/次要特殊地点守卫"
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "毒瘴食腐虫会翻越障碍物接近绝地潜兵，用利爪攻击。每次挥爪后，它们都会稍稍后退，再次逼近。它们还会在近身时撕咬潜兵，使其中毒。",
+            "如果潜兵在攻击范围之外，毒瘴食腐虫偶尔会钻入地下，再从潜兵身边破土而出，发动突袭。",
+            "毒瘴食腐虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "高机动近身撕咬",
+            "附加中毒减速",
+            "翻越障碍",
+            "超距钻地突袭",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "tearing_pincers",
+            "nameZh": "撕裂螯肢",
+            "imageAssetKey": "scavenger_tearing_pincers",
+            "descriptionZh": "食腐虫能用螯肢杀死被大型终结族咬伤的猎物，再将血肉从护甲和骨骼上剥离。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_pincers",
+                "labelZh": "近战撕裂",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "venom_bite",
+            "nameZh": "毒液撕咬",
+            "imageAssetKey": null,
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "venom_bite_hit",
+                "labelZh": "近战撕咬与中毒",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "inflictedStatusEffects": [
+                  "中毒：每秒 2 点酸液伤害并模糊视野，直至毒素清除；叠层伤害倍率 1.4x/1.8x/2.8x/4.2x"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "venom_bite_heavy",
+            "nameZh": "毒液撕咬（重度）",
+            "imageAssetKey": null,
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "venom_bite_heavy_hit",
+                "labelZh": "重度毒液撕咬",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "inflictedStatusEffects": [
+                  "重度中毒：每秒 2 点酸液伤害，持续 6 秒，并施加 1 层中毒易伤"
+                ]
+              }
+            ]
+          }
+        ],
+        "replaceAttacks": true,
+        "tacticalTips": [
+          {
+            "textZh": "毒瘴食腐虫移动迅速，咬中后会令潜兵中毒、减速且无法冲刺，易遭其他毒瘴变种追上叠毒；务必保持距离。"
+          },
+          {
+            "textZh": "使用高机动背包拉开距离，或使用护盾类背包抵挡撕咬防止中毒。",
+            "subTips": [
+              "喷射背包、传送背包和悬浮背包能帮助拉开距离。",
+              "防护罩生成包和防弹护盾背包能挡住毒瘴变种攻击，防止中毒。",
+              "强化资源“肌肉强化”可减轻减速效果，便于摆脱追击。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_jump_pack",
+              "hd2.stratagem.bp_warp_pack",
+              "hd2.stratagem.bp_hover_pack",
+              "hd2.stratagem.bp_shield_generator_pack",
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ]
+          },
+          {
+            "textZh": "生命值低，任何武器均可击杀；近战一击即可解决落单目标，AX/LAS-5 漫游车和爆炸武器可高效清群。",
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_rover"
+            ]
+          }
+        ],
+        "replaceTacticalTips": true
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.scavenger"
+        }
+      ]
     }
   ]
 }

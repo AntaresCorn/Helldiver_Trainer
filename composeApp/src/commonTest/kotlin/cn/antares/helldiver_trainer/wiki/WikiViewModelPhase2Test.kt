@@ -4,13 +4,16 @@ import cn.antares.helldiver_trainer.data.wiki.model.AnatomyHitMap
 import cn.antares.helldiver_trainer.data.wiki.model.AnatomyView
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
+import cn.antares.helldiver_trainer.data.wiki.model.ElementalDefault
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.EnemySizeClass
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyTacticalTip
 import cn.antares.helldiver_trainer.data.wiki.model.MatchVerdict
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluation
@@ -36,6 +39,8 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchHit
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSource
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
+import cn.antares.helldiver_trainer.viewmodel.EnemyDetailTab
+import cn.antares.helldiver_trainer.viewmodel.WikiDetailBundle
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import cn.antares.helldiver_trainer.viewmodel.WikiViewModel
 import kotlinx.coroutines.Dispatchers
@@ -72,6 +77,7 @@ class WikiViewModelPhase2Test {
         var missingAnatomy = false
         var failAnatomy = false
         var failRecommendation = false
+        var provideEnemyDefaults = false
 
         val eatRef = AttackRef("hd2.stratagem.eat", "base", "rocket")
         val rifleRef = AttackRef("hd2.weapon.liberator", "base", "bullet")
@@ -93,7 +99,19 @@ class WikiViewModelPhase2Test {
                 normalizedNameZh = "强袭虫",
                 normalizedNameZhCompact = "强袭虫",
             )
-            return WikiResult.Success(listOf(WikiSearchHit(charger, WikiMatchReason.CATALOG)))
+            val eat = WikiIndexItem(
+                entryId = "hd2.stratagem.eat",
+                kind = WikiKind.STRATAGEM,
+                nameZh = "消耗性反坦克炮",
+                normalizedNameZh = "消耗性反坦克炮",
+                normalizedNameZhCompact = "消耗性反坦克炮",
+            )
+            return WikiResult.Success(
+                listOf(
+                    WikiSearchHit(charger, WikiMatchReason.CATALOG),
+                    WikiSearchHit(eat, WikiMatchReason.CATALOG),
+                ),
+            )
         }
 
         override suspend fun getEntry(entryId: String): WikiResult<WikiEntryBundle> {
@@ -109,6 +127,15 @@ class WikiViewModelPhase2Test {
                                 faction = EnemyFaction.TERMINID,
                                 sizeClass = EnemySizeClass.HEAVY,
                                 familyKey = "charger",
+                                tacticalTips = listOf(
+                                    EnemyTacticalTip(
+                                        textZh = "使用反坦克武器破甲",
+                                        relatedEntryIds = listOf(
+                                            "hd2.stratagem.eat",
+                                            "hd2.unknown.entry",
+                                        ),
+                                    ),
+                                ),
                                 parts = listOf(
                                     EnemyPartDetail(
                                         partId = "leg_armor",
@@ -212,6 +239,30 @@ class WikiViewModelPhase2Test {
 
         override suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> =
             WikiResult.Success(byteArrayOf(1, 2, 3))
+
+        override suspend fun getEnemyDefaults(): WikiResult<EnemyDefaultsPack> =
+            if (provideEnemyDefaults) {
+                WikiResult.Success(
+                    EnemyDefaultsPack(
+                        elementalDefaults = listOf(
+                            ElementalDefault(
+                                elementId = "fire",
+                                labelZh = "火焰",
+                                defaultMultiplier = 1.0,
+                            ),
+                        ),
+                        partTableFootnotesZh = listOf("测试脚注"),
+                    ),
+                )
+            } else {
+                WikiResult.Missing("enemy_defaults")
+            }
+
+        override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
 
         override suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation> =
             WikiResult.Success(
@@ -396,5 +447,87 @@ class WikiViewModelPhase2Test {
             assertEquals(EnemyPartState.INTACT, vm.uiState.value.currentDetailEntry?.previewState)
             vm.selectAnatomyView("side")
             assertEquals("side", vm.uiState.value.currentDetailEntry?.viewId)
+        }
+
+    @Test
+    fun `enemy detail defaults to ENCYCLOPEDIA tab and deep linking with partId switches to ANATOMY_MATCHUP`() =
+        runTest(testDispatcher) {
+            val repo = Phase2FakeRepository().apply { provideEnemyDefaults = true }
+            val vm = WikiViewModel(repo).apply { searchDebounceMs = 0L }
+            advanceUntilIdle()
+
+            // 普通打开敌人默认落在 ENCYCLOPEDIA Tab
+            vm.openResultItem("hd2.enemy.charger", isWideScreen = false)
+            advanceUntilIdle()
+            assertEquals(
+                EnemyDetailTab.ENCYCLOPEDIA,
+                vm.uiState.value.currentDetailEntry?.enemyTab,
+            )
+
+            // 验证 enemyDefaults 与 resolvedRelatedEntryNames 正确加载
+            val bundle =
+                assertIs<WikiLoadState.Content<WikiDetailBundle>>(vm.uiState.value.currentDetailState).value
+            assertNotNull(bundle.enemyDefaults)
+            assertEquals(listOf("测试脚注"), bundle.enemyDefaults.partTableFootnotesZh)
+            assertEquals(
+                mapOf("hd2.stratagem.eat" to "消耗性反坦克炮"),
+                bundle.resolvedRelatedEntryNames,
+            )
+
+            // 携带 partId 打开结果自动切至 ANATOMY_MATCHUP
+            vm.openResultItem("hd2.enemy.charger", isWideScreen = true, partId = "abdomen")
+            advanceUntilIdle()
+            assertEquals(
+                EnemyDetailTab.ANATOMY_MATCHUP,
+                vm.uiState.value.currentDetailEntry?.enemyTab,
+            )
+            assertEquals("abdomen", vm.uiState.value.currentDetailEntry?.selectedPartId)
+
+            // 通过 openInitialTarget 深链携带 partId 打开同样落位到 ANATOMY_MATCHUP
+            val deepLinkVm = WikiViewModel(repo).apply { searchDebounceMs = 0L }
+            deepLinkVm.openInitialTarget("hd2.enemy.charger", "leg_flesh")
+            advanceUntilIdle()
+            assertEquals(
+                EnemyDetailTab.ANATOMY_MATCHUP,
+                deepLinkVm.uiState.value.currentDetailEntry?.enemyTab,
+            )
+            assertEquals("leg_flesh", deepLinkVm.uiState.value.currentDetailEntry?.selectedPartId)
+        }
+
+    @Test
+    fun `switching enemy tab and returning from related entry restores previous tab state`() =
+        runTest(testDispatcher) {
+            val repo = Phase2FakeRepository()
+            val vm = WikiViewModel(repo).apply { searchDebounceMs = 0L }
+            advanceUntilIdle()
+
+            vm.openResultItem("hd2.enemy.charger", isWideScreen = false)
+            advanceUntilIdle()
+            assertEquals(
+                EnemyDetailTab.ENCYCLOPEDIA,
+                vm.uiState.value.currentDetailEntry?.enemyTab,
+            )
+
+            vm.selectEnemyTab(EnemyDetailTab.ANATOMY_MATCHUP)
+            assertEquals(
+                EnemyDetailTab.ANATOMY_MATCHUP,
+                vm.uiState.value.currentDetailEntry?.enemyTab,
+            )
+
+            // 跳往关联条目后返回，应恢复原 Tab 现场
+            vm.openRelatedItem("hd2.stratagem.eat")
+            advanceUntilIdle()
+            assertEquals(
+                listOf("hd2.enemy.charger", "hd2.stratagem.eat"),
+                vm.uiState.value.detailStack.map { it.entryId },
+            )
+
+            assertTrue(vm.onBack())
+            advanceUntilIdle()
+            assertEquals("hd2.enemy.charger", vm.uiState.value.currentDetailEntry?.entryId)
+            assertEquals(
+                EnemyDetailTab.ANATOMY_MATCHUP,
+                vm.uiState.value.currentDetailEntry?.enemyTab,
+            )
         }
 }

@@ -37,6 +37,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
 import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
+import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchHit
 import cn.antares.helldiver_trainer.util.widget.SuperButton
 import cn.antares.helldiver_trainer.viewmodel.WikiQueryState
@@ -63,6 +64,7 @@ fun WikiListPane(
     onSaveScroll: (Int, Int) -> Unit,
     onOpenItem: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onLoadPortraitBytes: (suspend (String) -> WikiResult<ByteArray>)? = null,
     aiOverviewKey: Any? = null,
     aiOverviewContent: (@Composable () -> Unit)? = null,
 ) {
@@ -323,6 +325,7 @@ fun WikiListPane(
                             listState = listState,
                             onSaveScroll = onSaveScroll,
                             onOpenItem = onOpenItem,
+                            onLoadPortraitBytes = onLoadPortraitBytes,
                         )
                     }
                 }
@@ -391,6 +394,7 @@ fun WikiListPane(
                             listState = listState,
                             onSaveScroll = onSaveScroll,
                             onOpenItem = onOpenItem,
+                            onLoadPortraitBytes = onLoadPortraitBytes,
                         )
                     }
                 }
@@ -405,6 +409,7 @@ private fun LazyListScope.wikiResultItems(
     listState: LazyListState,
     onSaveScroll: (Int, Int) -> Unit,
     onOpenItem: (String) -> Unit,
+    onLoadPortraitBytes: (suspend (String) -> WikiResult<ByteArray>)? = null,
 ) {
     items(
         items = results,
@@ -420,6 +425,7 @@ private fun LazyListScope.wikiResultItems(
                 )
                 onOpenItem(hit.item.entryId)
             },
+            onLoadPortraitBytes = onLoadPortraitBytes,
         )
     }
 }

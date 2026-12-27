@@ -279,3 +279,77 @@ enum class ConflictStatus(val labelZh: String) {
     NONE("一致"),
     NEEDS_REVIEW("待复核"),
 }
+
+/**
+ * 敌人攻击分量的伤害类型枚举。
+ */
+@Serializable
+enum class EnemyDamageType(val labelZh: String) {
+    @SerialName("melee")
+    MELEE("近战"),
+
+    @SerialName("ballistic")
+    BALLISTIC("实弹"),
+
+    @SerialName("energy")
+    ENERGY("能量"),
+
+    @SerialName("explosive")
+    EXPLOSIVE("爆炸"),
+
+    @SerialName("acid")
+    ACID("酸液"),
+
+    @SerialName("fire")
+    FIRE("火焰"),
+
+    @SerialName("arc")
+    ARC("电击"),
+
+    @SerialName("gas")
+    GAS("毒气"),
+
+    @SerialName("status")
+    STATUS("状态效果"),
+
+    @SerialName("special")
+    SPECIAL("特殊"),
+}
+
+/**
+ * 条目版本变更记录的类型枚举。
+ */
+@Serializable
+enum class WikiChangeType(val labelZh: String) {
+    @SerialName("change")
+    CHANGE("改动"),
+
+    @SerialName("fix")
+    FIX("修复"),
+
+    @SerialName("buff")
+    BUFF("加强"),
+
+    @SerialName("nerf")
+    NERF("削弱"),
+
+    @SerialName("added")
+    ADDED("新增"),
+}
+
+/**
+ * 将游戏难度等级（1..10）格式化为中文难度名称；超出范围时返回原始数字字符串。
+ */
+fun formatHelldiversDifficulty(level: Int): String = when (level) {
+    1 -> "1 - 易如反掌"
+    2 -> "2 - 简单"
+    3 -> "3 - 中等"
+    4 -> "4 - 充满挑战"
+    5 -> "5 - 困难"
+    6 -> "6 - 极难"
+    7 -> "7 - 自杀任务"
+    8 -> "8 - 不可能"
+    9 -> "9 - 绝地潜兵"
+    10 -> "10 - 超级绝地潜兵"
+    else -> "$level"
+}

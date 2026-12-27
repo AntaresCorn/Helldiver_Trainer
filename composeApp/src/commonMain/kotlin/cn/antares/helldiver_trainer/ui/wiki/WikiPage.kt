@@ -36,6 +36,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.ui.LocalNavController
 import cn.antares.helldiver_trainer.util.widget.SuperDialog
 import cn.antares.helldiver_trainer.util.widget.SuperScaffoldTopBar
+import cn.antares.helldiver_trainer.viewmodel.EnemyDetailTab
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import cn.antares.helldiver_trainer.viewmodel.WikiUiState
 import cn.antares.helldiver_trainer.viewmodel.WikiViewModel
@@ -200,11 +201,13 @@ private fun NarrowWikiContent(
             onRetryDetail = vm::retryCurrentDetail,
             onOpenRelated = vm::openRelatedItem,
             isWideScreen = false,
+            selectedEnemyTab = topEntry?.enemyTab ?: EnemyDetailTab.ENCYCLOPEDIA,
             selectedViewId = topEntry?.viewId,
             selectedPartId = topEntry?.selectedPartId,
             previewState = topEntry?.previewState ?: EnemyPartState.INTACT,
             goal = topEntry?.goal ?: RecommendationGoal.KILL,
             selectedAttackRef = topEntry?.selectedAttackRef,
+            onSelectEnemyTab = vm::selectEnemyTab,
             onSelectView = vm::selectAnatomyView,
             onSelectPart = vm::selectAnatomyPart,
             onSelectGoal = vm::selectRecommendationGoal,
@@ -212,6 +215,8 @@ private fun NarrowWikiContent(
             onOpenRecommendedAttack = vm::openRecommendedAttack,
             onRetryAnalysis = vm::retryEnemyAnalysis,
             onLoadAnatomyImageBytes = vm::loadAnatomyImageBytes,
+            onLoadPortraitBytes = vm::loadPortraitImageBytes,
+            onLoadEnemyWeaponImageBytes = vm::loadEnemyWeaponImageBytes,
         )
     } else {
         val overviewMsg = sessionState.latestAssistantMessage
@@ -249,6 +254,7 @@ private fun NarrowWikiContent(
                     onClearFilters = vm::clearFilters,
                     onSaveScroll = vm::saveListScroll,
                     onOpenItem = { vm.openResultItem(it, isWideScreen = false) },
+                    onLoadPortraitBytes = vm::loadPortraitImageBytes,
                     aiOverviewKey = if (showAiOverview) sessionState.overviewTriggerSeq else null,
                     aiOverviewContent = if (showAiOverview) {
                         {
@@ -333,6 +339,7 @@ private fun WideWikiContent(
                     onClearFilters = vm::clearFilters,
                     onSaveScroll = vm::saveListScroll,
                     onOpenItem = { vm.openResultItem(it, isWideScreen = true) },
+                    onLoadPortraitBytes = vm::loadPortraitImageBytes,
                     aiOverviewKey = if (showAiOverview) sessionState.overviewTriggerSeq else null,
                     aiOverviewContent = if (showAiOverview) {
                         {
@@ -369,11 +376,13 @@ private fun WideWikiContent(
             onRetryDetail = vm::retryCurrentDetail,
             onOpenRelated = vm::openRelatedItem,
             isWideScreen = true,
+            selectedEnemyTab = topEntry?.enemyTab ?: EnemyDetailTab.ENCYCLOPEDIA,
             selectedViewId = topEntry?.viewId,
             selectedPartId = topEntry?.selectedPartId,
             previewState = topEntry?.previewState ?: EnemyPartState.INTACT,
             goal = topEntry?.goal ?: RecommendationGoal.KILL,
             selectedAttackRef = topEntry?.selectedAttackRef,
+            onSelectEnemyTab = vm::selectEnemyTab,
             onSelectView = vm::selectAnatomyView,
             onSelectPart = vm::selectAnatomyPart,
             onSelectGoal = vm::selectRecommendationGoal,
@@ -381,6 +390,8 @@ private fun WideWikiContent(
             onOpenRecommendedAttack = vm::openRecommendedAttack,
             onRetryAnalysis = vm::retryEnemyAnalysis,
             onLoadAnatomyImageBytes = vm::loadAnatomyImageBytes,
+            onLoadPortraitBytes = vm::loadPortraitImageBytes,
+            onLoadEnemyWeaponImageBytes = vm::loadEnemyWeaponImageBytes,
             modifier = Modifier
                 .weight(0.58f)
                 .fillMaxHeight(),

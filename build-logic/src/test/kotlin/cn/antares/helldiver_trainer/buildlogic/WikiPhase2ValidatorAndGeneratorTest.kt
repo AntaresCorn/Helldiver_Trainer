@@ -402,18 +402,18 @@ class WikiPhase2ValidatorAndGeneratorTest {
     }
 
     @Test
-    fun `phase 2 full content generates schema v2 pack with anatomy rules and matchups`() {
+    fun `phase 2 full content generates schema v3 pack with anatomy rules and matchups`() {
         val (contentDir, mokoImages) = createPhase2Workspace()
         val root = contentDir.parentFile
         val validated = WikiValidator.loadAndValidate(contentDir, mokoImages)
         val outKt = File(root, "out-kt")
         val outRes = File(root, "out-res")
-        WikiGenerator.generate(validated, "1.8.0", "2.0.0", outKt, outRes)
+        WikiGenerator.generate(validated, "1.8.0", "3.0.0", outKt, outRes)
 
         val manifest =
             json.decodeFromString<WikiManifestOutput>(File(outRes, "manifest.json").readText())
-        assertEquals(2, manifest.schemaVersion)
-        assertEquals("2.0.0", manifest.packVersion)
+        assertEquals(3, manifest.schemaVersion)
+        assertEquals("3.0.0", manifest.packVersion)
         assertEquals("files/wiki/rules.json", manifest.rulesPath)
         assertEquals(
             "files/wiki/anatomy/hd2.enemy.charger.json",

@@ -62,6 +62,19 @@ object WikiValidator {
     private val validFactions = setOf("terminid", "automaton", "illuminate")
     private val validEnemySizeClasses = setOf("small", "medium", "heavy", "massive")
     private val validRelationTypes = setOf("calls_in", "variant_of")
+    private val validChangeTypes = setOf("change", "fix", "buff", "nerf", "added")
+    private val validEnemyDamageTypes = setOf(
+        "melee",
+        "ballistic",
+        "energy",
+        "explosive",
+        "acid",
+        "fire",
+        "arc",
+        "gas",
+        "status",
+        "special",
+    )
 
     private val json = Json {
         ignoreUnknownKeys = false
@@ -142,6 +155,27 @@ object WikiValidator {
         } else {
             emptySet()
         }
+
+        val portraitAssets = WikiAnatomyValidation.loadAndValidateWebpAssets(
+            assetsDir = File(contentDir, "assets/portraits"),
+            relDirPrefix = "assets/portraits",
+            maxBytes = WikiAnatomyValidation.MAX_MEDIA_WEBP_BYTES,
+            maxWidth = WikiAnatomyValidation.MAX_MEDIA_IMAGE_WIDTH,
+            maxHeight = WikiAnatomyValidation.MAX_MEDIA_IMAGE_HEIGHT,
+            fail = ::fail,
+        )
+        val enemyWeaponAssets = WikiAnatomyValidation.loadAndValidateWebpAssets(
+            assetsDir = File(contentDir, "assets/enemy_weapons"),
+            relDirPrefix = "assets/enemy_weapons",
+            maxBytes = WikiAnatomyValidation.MAX_MEDIA_WEBP_BYTES,
+            maxWidth = WikiAnatomyValidation.MAX_MEDIA_IMAGE_WIDTH,
+            maxHeight = WikiAnatomyValidation.MAX_MEDIA_IMAGE_HEIGHT,
+            fail = ::fail,
+        )
+        val enemyDefaults = loadAndValidateEnemyDefaults(
+            rulesFile = File(contentDir, "rules/enemy_defaults.json"),
+            sourcesById = sourcesById,
+        )
 
         val loadedEntries = mutableListOf<LoadedEntry>()
 
@@ -323,6 +357,48 @@ object WikiValidator {
             if (!e.iconKey.isNullOrBlank() && e.iconKey !in availableIconKeys) {
                 fail(rel, e.entryId, "iconKey", "moko-resources 中不存在图标: ${e.iconKey}")
             }
+            e.portraitAssetKey?.let { key ->
+                if (key.isBlank() || key !in portraitAssets) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "portraitAssetKey",
+                        "assets/portraits 中不存在立绘 WebP: $key",
+                    )
+                }
+            }
+            e.quote?.let { quote ->
+                if (quote.textZh.isBlank()) {
+                    fail(rel, e.entryId, "quote.textZh", "quote.textZh 不能为空")
+                }
+                if (quote.sourceId != null && quote.sourceId !in sourcesById) {
+                    fail(rel, e.entryId, "quote.sourceId", "未登记的 sourceId: ${quote.sourceId}")
+                }
+            }
+            for (log in e.changeHistory) {
+                if (log.patchVersion.isBlank()) {
+                    fail(rel, e.entryId, "changeHistory.patchVersion", "patchVersion 不能为空")
+                }
+                if (log.changeType !in validChangeTypes) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "changeHistory.changeType",
+                        "非法 changeType: ${log.changeType}",
+                    )
+                }
+                if (log.descriptionZh.isBlank()) {
+                    fail(rel, e.entryId, "changeHistory.descriptionZh", "descriptionZh 不能为空")
+                }
+                if (log.sourceId != null && log.sourceId !in sourcesById) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "changeHistory.sourceId",
+                        "未登记的 sourceId: ${log.sourceId}",
+                    )
+                }
+            }
             if (entryById.put(e.entryId, loaded) != null) {
                 fail(rel, e.entryId, "entryId", "entryId 重复: ${e.entryId}")
             }
@@ -336,7 +412,12 @@ object WikiValidator {
                 )
 
                 "weapon" -> validateWeapon(loaded, sourcesById)
-                "enemy" -> validateEnemyStructure(loaded, sourcesById)
+                "enemy" -> validateEnemyStructure(
+                    loaded = loaded,
+                    sourcesById = sourcesById,
+                    enemyDefaults = enemyDefaults,
+                    enemyWeaponAssets = enemyWeaponAssets,
+                )
             }
         }
 
@@ -386,7 +467,8 @@ object WikiValidator {
             }
 
             if (e.kind == "enemy") {
-                val extId = e.enemy?.extends
+                val en = e.enemy
+                val extId = en?.extends
                 if (extId != null) {
                     if (extId == e.entryId) {
                         fail(rel, e.entryId, "enemy.extends", "禁止自身继承: $extId")
@@ -395,6 +477,18 @@ object WikiValidator {
                         ?: fail(rel, e.entryId, "enemy.extends", "继承目标不存在: $extId")
                     if (base.entry.kind != "enemy") {
                         fail(rel, e.entryId, "enemy.extends", "继承目标不是 enemy: $extId")
+                    }
+                }
+                for (tip in en?.tacticalTips.orEmpty()) {
+                    for (relatedId in tip.relatedEntryIds) {
+                        if (relatedId !in entryById) {
+                            fail(
+                                rel,
+                                e.entryId,
+                                "enemy.tacticalTips.relatedEntryIds",
+                                "关联条目不存在: $relatedId",
+                            )
+                        }
                     }
                 }
             }
@@ -413,6 +507,13 @@ object WikiValidator {
         val expandedPartsById = expandEnemyParts(loadedEntries, entryById)
         validateExpandedEnemyIntegrity(
             loadedEntries = loadedEntries,
+            expandedMainPoolIdById = expandedMainPoolIdById,
+            expandedPoolsById = expandedPoolsById,
+            expandedPartsById = expandedPartsById,
+        )
+        val expandedEnemyDetailsById = expandEnemyDetails(
+            loadedEntries = loadedEntries,
+            entryById = entryById,
             expandedMainPoolIdById = expandedMainPoolIdById,
             expandedPoolsById = expandedPoolsById,
             expandedPartsById = expandedPartsById,
@@ -480,6 +581,10 @@ object WikiValidator {
             anatomyAssetFilesByKey = validatedAssets.mapValues { it.value.file },
             evidences = evidences,
             recommendations = recommendations,
+            enemyDefaults = enemyDefaults,
+            portraitAssetFilesByKey = portraitAssets.mapValues { it.value.file },
+            enemyWeaponAssetFilesByKey = enemyWeaponAssets.mapValues { it.value.file },
+            expandedEnemyDetailsById = expandedEnemyDetailsById,
         )
     }
 
@@ -799,6 +904,8 @@ object WikiValidator {
     private fun validateEnemyStructure(
         loaded: LoadedEntry,
         sourcesById: Map<String, WikiSourceRecord>,
+        enemyDefaults: EnemyDefaultsFile?,
+        enemyWeaponAssets: Map<String, WikiAnatomyValidation.ValidatedWebpAsset>,
     ) {
         val rel = loaded.relativePath
         val e = loaded.entry
@@ -1065,6 +1172,450 @@ object WikiValidator {
                     "enemy.partOverrides.onBreak",
                     effects,
                     sourcesById,
+                )
+            }
+        }
+
+        en.minDifficulty?.let { md ->
+            validateFactInt(
+                rel,
+                e.entryId,
+                "enemy.minDifficulty",
+                md,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            if (md.status == FactStatus.KNOWN && (md.value ?: 0) !in 1..10) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "enemy.minDifficulty",
+                    "minDifficulty 必须在 1..10 范围内: ${md.value}",
+                )
+            }
+        }
+        en.staggerThreshold?.let { st ->
+            validateFactInt(
+                rel,
+                e.entryId,
+                "enemy.staggerThreshold",
+                st,
+                sourcesById,
+                allowUnlimited = false,
+            )
+        }
+        en.pushThreshold?.let { pt ->
+            validateFactInt(
+                rel,
+                e.entryId,
+                "enemy.pushThreshold",
+                pt,
+                sourcesById,
+                allowUnlimited = false,
+            )
+        }
+
+        en.spawning?.let { sp ->
+            if (sp.sourceId != null && sp.sourceId !in sourcesById) {
+                fail(rel, e.entryId, "enemy.spawning.sourceId", "未登记的 sourceId: ${sp.sourceId}")
+            }
+            if (sp.summaryParagraphs.any { it.isBlank() }) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "enemy.spawning.summaryParagraphs",
+                    "summaryParagraphs 不能包含空白串",
+                )
+            }
+            if (sp.spawnTags.any { it.isBlank() }) {
+                fail(rel, e.entryId, "enemy.spawning.spawnTags", "spawnTags 不能包含空白串")
+            }
+            for (rule in sp.difficultyRules) {
+                rule.minDifficulty?.let { d ->
+                    if (d !in 1..10) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.spawning.difficultyRules.minDifficulty",
+                            "minDifficulty 必须在 1..10 范围内: $d",
+                        )
+                    }
+                }
+                if (rule.textZh.isBlank()) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.spawning.difficultyRules.textZh",
+                        "difficultyRules.textZh 不能为空",
+                    )
+                }
+            }
+        }
+
+        en.behavior?.let { bh ->
+            if (bh.sourceId != null && bh.sourceId !in sourcesById) {
+                fail(rel, e.entryId, "enemy.behavior.sourceId", "未登记的 sourceId: ${bh.sourceId}")
+            }
+            if (bh.paragraphs.any { it.isBlank() }) {
+                fail(rel, e.entryId, "enemy.behavior.paragraphs", "paragraphs 不能包含空白串")
+            }
+            if (bh.traits.any { it.isBlank() }) {
+                fail(rel, e.entryId, "enemy.behavior.traits", "traits 不能包含空白串")
+            }
+        }
+
+        en.elementalProfile?.let { ep ->
+            val defaults = enemyDefaults ?: fail(
+                rel,
+                e.entryId,
+                "enemy.elementalProfile",
+                "声明 elementalProfile 时必须存在 rules/enemy_defaults.json",
+            )
+            if (ep.sourceId != null && ep.sourceId !in sourcesById) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "enemy.elementalProfile.sourceId",
+                    "未登记的 sourceId: ${ep.sourceId}",
+                )
+            }
+            val validElementIds = defaults.elementalDefaults.mapTo(hashSetOf()) { it.elementId }
+            val seenElementIds = mutableSetOf<String>()
+            for (ov in ep.overrides) {
+                if (ov.elementId.isBlank() || !seenElementIds.add(ov.elementId)) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.elementalProfile.overrides.elementId",
+                        "elementId 为空或重复: ${ov.elementId}",
+                    )
+                }
+                if (ov.elementId !in validElementIds) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.elementalProfile.overrides.elementId",
+                        "elementId 在 enemy_defaults.json 中不存在: ${ov.elementId}",
+                    )
+                }
+                if (!ov.multiplier.isFinite() || ov.multiplier < 0.0) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.elementalProfile.overrides.multiplier",
+                        "multiplier 必须为非负有限数: ${ov.multiplier}",
+                    )
+                }
+                if (ov.sourceId != null && ov.sourceId !in sourcesById) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.elementalProfile.overrides.sourceId",
+                        "未登记的 sourceId: ${ov.sourceId}",
+                    )
+                }
+            }
+        }
+
+        en.statusEffectProfile?.let { sp ->
+            val defaults = enemyDefaults ?: fail(
+                rel,
+                e.entryId,
+                "enemy.statusEffectProfile",
+                "声明 statusEffectProfile 时必须存在 rules/enemy_defaults.json",
+            )
+            if (sp.sourceId != null && sp.sourceId !in sourcesById) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "enemy.statusEffectProfile.sourceId",
+                    "未登记的 sourceId: ${sp.sourceId}",
+                )
+            }
+            val baseline = defaults.statusBaselines.firstOrNull { it.baselineId == sp.baselineId }
+                ?: fail(
+                    rel,
+                    e.entryId,
+                    "enemy.statusEffectProfile.baselineId",
+                    "baselineId 在 enemy_defaults.json 中不存在: ${sp.baselineId}",
+                )
+            val baselineByStatusId = baseline.entries.associateBy { it.statusId }
+            val seenStatusIds = mutableSetOf<String>()
+            for (ov in sp.overrides) {
+                if (ov.statusId.isBlank() || !seenStatusIds.add(ov.statusId)) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.statusEffectProfile.overrides.statusId",
+                        "statusId 为空或重复: ${ov.statusId}",
+                    )
+                }
+                if (ov.sourceId != null && ov.sourceId !in sourcesById) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.statusEffectProfile.overrides.sourceId",
+                        "未登记的 sourceId: ${ov.sourceId}",
+                    )
+                }
+                ov.minThreshold?.let { v ->
+                    if (!v.isFinite() || v < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.statusEffectProfile.overrides.minThreshold",
+                            "minThreshold 必须为非负有限数: $v",
+                        )
+                    }
+                }
+                ov.maxThreshold?.let { v ->
+                    if (!v.isFinite() || v < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.statusEffectProfile.overrides.maxThreshold",
+                            "maxThreshold 必须为非负有限数: $v",
+                        )
+                    }
+                }
+                ov.damageMultiplier?.let { v ->
+                    if (!v.isFinite() || v < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.statusEffectProfile.overrides.damageMultiplier",
+                            "damageMultiplier 必须为非负有限数: $v",
+                        )
+                    }
+                }
+                ov.durationMultiplier?.let { v ->
+                    if (!v.isFinite() || v < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.statusEffectProfile.overrides.durationMultiplier",
+                            "durationMultiplier 必须为非负有限数: $v",
+                        )
+                    }
+                }
+                val (effectiveMin, effectiveMax) = if (ov.isExtra) {
+                    if (ov.statusId in baselineByStatusId) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.statusEffectProfile.overrides.statusId",
+                            "isExtra=true 时 statusId (${ov.statusId}) 不得与基线 ${sp.baselineId} 已有项重复",
+                        )
+                    }
+                    if (ov.labelZh.isNullOrBlank()) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.statusEffectProfile.overrides.labelZh",
+                            "isExtra=true 时必须提供非空 labelZh: ${ov.statusId}",
+                        )
+                    }
+                    val minT = ov.minThreshold ?: fail(
+                        rel,
+                        e.entryId,
+                        "enemy.statusEffectProfile.overrides.minThreshold",
+                        "isExtra=true 时必须提供 minThreshold: ${ov.statusId}",
+                    )
+                    val maxT = ov.maxThreshold ?: fail(
+                        rel,
+                        e.entryId,
+                        "enemy.statusEffectProfile.overrides.maxThreshold",
+                        "isExtra=true 时必须提供 maxThreshold: ${ov.statusId}",
+                    )
+                    minT to maxT
+                } else {
+                    val baseEntry = baselineByStatusId[ov.statusId] ?: fail(
+                        rel,
+                        e.entryId,
+                        "enemy.statusEffectProfile.overrides.statusId",
+                        "statusId (${ov.statusId}) 在基线 ${sp.baselineId} 中不存在",
+                    )
+                    (ov.minThreshold ?: baseEntry.minThreshold) to
+                            (ov.maxThreshold ?: baseEntry.maxThreshold)
+                }
+                if (effectiveMin > effectiveMax) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.statusEffectProfile.overrides",
+                        "覆写后 minThreshold ($effectiveMin) 不能大于 maxThreshold ($effectiveMax)",
+                    )
+                }
+            }
+        }
+
+        val attackIds = mutableSetOf<String>()
+        for (atk in en.attacks) {
+            if (atk.attackId.isBlank() || !attackIds.add(atk.attackId)) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "enemy.attacks.attackId",
+                    "attackId 为空或重复: ${atk.attackId}",
+                )
+            }
+            if (atk.nameZh.isBlank()) {
+                fail(rel, e.entryId, "enemy.attacks.nameZh", "nameZh 不能为空")
+            }
+            atk.imageAssetKey?.let { key ->
+                if (key.isBlank() || key !in enemyWeaponAssets) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.attacks.imageAssetKey",
+                        "assets/enemy_weapons 中不存在武器 WebP: $key",
+                    )
+                }
+            }
+            if (atk.sourceId != null && atk.sourceId !in sourcesById) {
+                fail(rel, e.entryId, "enemy.attacks.sourceId", "未登记的 sourceId: ${atk.sourceId}")
+            }
+            val compIds = mutableSetOf<String>()
+            for (comp in atk.components) {
+                if (comp.componentId.isBlank() || !compIds.add(comp.componentId)) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.attacks.components.componentId",
+                        "componentId 为空或重复: ${comp.componentId}",
+                    )
+                }
+                if (comp.damageType !in validEnemyDamageTypes) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.attacks.components.damageType",
+                        "非法 damageType: ${comp.damageType}",
+                    )
+                }
+                if (comp.sourceId != null && comp.sourceId !in sourcesById) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.attacks.components.sourceId",
+                        "未登记的 sourceId: ${comp.sourceId}",
+                    )
+                }
+                validateFactInt(
+                    rel,
+                    e.entryId,
+                    "enemy.attacks.components.standardDamage",
+                    comp.standardDamage,
+                    sourcesById,
+                    allowUnlimited = false,
+                )
+                validateFactInt(
+                    rel,
+                    e.entryId,
+                    "enemy.attacks.components.durableDamage",
+                    comp.durableDamage,
+                    sourcesById,
+                    allowUnlimited = false,
+                )
+                validateFactInt(
+                    rel,
+                    e.entryId,
+                    "enemy.attacks.components.staggerForce",
+                    comp.staggerForce,
+                    sourcesById,
+                    allowUnlimited = false,
+                )
+                validateFactInt(
+                    rel,
+                    e.entryId,
+                    "enemy.attacks.components.pushForce",
+                    comp.pushForce,
+                    sourcesById,
+                    allowUnlimited = false,
+                )
+                validateFactInt(
+                    rel,
+                    e.entryId,
+                    "enemy.attacks.components.demolitionForce",
+                    comp.demolitionForce,
+                    sourcesById,
+                    allowUnlimited = false,
+                )
+                if (comp.armorPenetrationAngles.isNotEmpty()) {
+                    if (comp.armorPenetrationAngles.size !in 3..4) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.attacks.components.armorPenetrationAngles",
+                            "armorPenetrationAngles 为空或长度必须为 3..4，实际为 ${comp.armorPenetrationAngles.size}",
+                        )
+                    }
+                    if (comp.armorPenetrationAngles.any { it !in 0..10 }) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.attacks.components.armorPenetrationAngles",
+                            "armorPenetrationAngles 每项必须在 0..10 范围内: ${comp.armorPenetrationAngles}",
+                        )
+                    }
+                }
+                comp.innerRadiusMeters?.let { r ->
+                    if (!r.isFinite() || r < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.attacks.components.innerRadiusMeters",
+                            "内半径必须为非负有限数: $r",
+                        )
+                    }
+                }
+                comp.outerRadiusMeters?.let { r ->
+                    if (!r.isFinite() || r < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.attacks.components.outerRadiusMeters",
+                            "外半径必须为非负有限数: $r",
+                        )
+                    }
+                }
+                comp.shockwaveRadiusMeters?.let { r ->
+                    if (!r.isFinite() || r < 0.0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "enemy.attacks.components.shockwaveRadiusMeters",
+                            "冲击波半径必须为非负有限数: $r",
+                        )
+                    }
+                }
+                if (comp.innerRadiusMeters != null &&
+                    comp.outerRadiusMeters != null &&
+                    comp.innerRadiusMeters > comp.outerRadiusMeters
+                ) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "enemy.attacks.components.innerRadiusMeters",
+                        "内半径 (${comp.innerRadiusMeters}) 不能大于外半径 (${comp.outerRadiusMeters})",
+                    )
+                }
+            }
+        }
+
+        for (tip in en.tacticalTips) {
+            if (tip.textZh.isBlank()) {
+                fail(rel, e.entryId, "enemy.tacticalTips.textZh", "tacticalTips.textZh 不能为空")
+            }
+            if (tip.subTips.any { it.isBlank() }) {
+                fail(rel, e.entryId, "enemy.tacticalTips.subTips", "subTips 不能包含空白串")
+            }
+            if (tip.sourceId != null && tip.sourceId !in sourcesById) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "enemy.tacticalTips.sourceId",
+                    "未登记的 sourceId: ${tip.sourceId}",
                 )
             }
         }
@@ -1394,6 +1945,240 @@ object WikiValidator {
             state[partId] = 2
         }
         for (p in parts) dfs(p.partId)
+    }
+
+    private fun expandEnemyDetails(
+        loadedEntries: List<LoadedEntry>,
+        entryById: Map<String, LoadedEntry>,
+        expandedMainPoolIdById: Map<String, String?>,
+        expandedPoolsById: Map<String, List<EnemyHealthPoolInput>>,
+        expandedPartsById: Map<String, List<EnemyPartInput>>,
+    ): Map<String, EnemyDetailOutput> {
+        val cache = linkedMapOf<String, EnemyDetailOutput>()
+
+        fun resolve(entryId: String): EnemyDetailOutput {
+            cache[entryId]?.let { return it }
+            val loaded = entryById.getValue(entryId)
+            val en = loaded.entry.enemy!!
+            val parent = en.extends?.let { resolve(it) }
+
+            val mergedElemental = when {
+                en.elementalProfile == null -> parent?.elementalProfile
+                parent?.elementalProfile == null -> en.elementalProfile
+                else -> {
+                    val parentEp = parent.elementalProfile
+                    val childEp = en.elementalProfile
+                    val byElementId = linkedMapOf<String, ElementalMultiplierOverrideRecord>()
+                    for (ov in parentEp.overrides) byElementId[ov.elementId] = ov
+                    for (ov in childEp.overrides) byElementId[ov.elementId] = ov
+                    EnemyElementalProfileRecord(
+                        useDefaultBaseline = childEp.useDefaultBaseline,
+                        overrides = byElementId.values.toList(),
+                        sourceId = childEp.sourceId ?: parentEp.sourceId,
+                        verifiedPatch = childEp.verifiedPatch ?: parentEp.verifiedPatch,
+                    )
+                }
+            }
+
+            val mergedStatusEffect = when {
+                en.statusEffectProfile == null -> parent?.statusEffectProfile
+                parent?.statusEffectProfile == null -> en.statusEffectProfile
+                en.statusEffectProfile.baselineId != parent.statusEffectProfile.baselineId ->
+                    en.statusEffectProfile
+
+                else -> {
+                    val parentSp = parent.statusEffectProfile
+                    val childSp = en.statusEffectProfile
+                    val byStatusId = linkedMapOf<String, StatusEffectOverrideRecord>()
+                    for (ov in parentSp.overrides) byStatusId[ov.statusId] = ov
+                    for (ov in childSp.overrides) {
+                        val prev = byStatusId[ov.statusId]
+                        byStatusId[ov.statusId] = if (prev == null) {
+                            ov
+                        } else {
+                            StatusEffectOverrideRecord(
+                                statusId = ov.statusId,
+                                minThreshold = ov.minThreshold ?: prev.minThreshold,
+                                maxThreshold = ov.maxThreshold ?: prev.maxThreshold,
+                                damageMultiplier = ov.damageMultiplier ?: prev.damageMultiplier,
+                                durationMultiplier = ov.durationMultiplier
+                                    ?: prev.durationMultiplier,
+                                immune = ov.immune,
+                                isExtra = ov.isExtra || prev.isExtra,
+                                labelZh = ov.labelZh ?: prev.labelZh,
+                                sourceId = ov.sourceId ?: prev.sourceId,
+                                verifiedPatch = ov.verifiedPatch ?: prev.verifiedPatch,
+                            )
+                        }
+                    }
+                    EnemyStatusEffectProfileRecord(
+                        baselineId = childSp.baselineId,
+                        overrides = byStatusId.values.toList(),
+                        sourceId = childSp.sourceId ?: parentSp.sourceId,
+                        verifiedPatch = childSp.verifiedPatch ?: parentSp.verifiedPatch,
+                    )
+                }
+            }
+
+            val mergedAttacks = if (en.replaceAttacks) {
+                en.attacks
+            } else {
+                val byAttackId = linkedMapOf<String, EnemyAttackRecord>()
+                for (atk in parent?.attacks.orEmpty()) byAttackId[atk.attackId] = atk
+                for (atk in en.attacks) byAttackId[atk.attackId] = atk
+                byAttackId.values.toList()
+            }
+
+            val mergedTips = if (en.replaceTacticalTips || en.tacticalTips.isNotEmpty()) {
+                en.tacticalTips
+            } else {
+                parent?.tacticalTips.orEmpty()
+            }
+
+            val detail = EnemyDetailOutput(
+                faction = en.faction,
+                sizeClass = en.sizeClass,
+                familyKey = en.familyKey,
+                mainPoolId = expandedMainPoolIdById[entryId],
+                pools = expandedPoolsById[entryId].orEmpty(),
+                parts = expandedPartsById[entryId].orEmpty(),
+                subFactionZh = en.subFactionZh ?: parent?.subFactionZh,
+                infoboxDescriptionZh = en.infoboxDescriptionZh ?: parent?.infoboxDescriptionZh,
+                minDifficulty = en.minDifficulty ?: parent?.minDifficulty,
+                staggerThreshold = en.staggerThreshold ?: parent?.staggerThreshold,
+                pushThreshold = en.pushThreshold ?: parent?.pushThreshold,
+                spawning = en.spawning ?: parent?.spawning,
+                behavior = en.behavior ?: parent?.behavior,
+                elementalProfile = mergedElemental,
+                statusEffectProfile = mergedStatusEffect,
+                attacks = mergedAttacks,
+                tacticalTips = mergedTips,
+            )
+            cache[entryId] = detail
+            return detail
+        }
+
+        for (loaded in loadedEntries) {
+            if (loaded.entry.kind == "enemy") {
+                resolve(loaded.entry.entryId)
+            }
+        }
+        return cache
+    }
+
+    private fun loadAndValidateEnemyDefaults(
+        rulesFile: File,
+        sourcesById: Map<String, WikiSourceRecord>,
+    ): EnemyDefaultsFile? {
+        if (!rulesFile.exists()) return null
+        val rel = "rules/enemy_defaults.json"
+        val parsed = runCatching {
+            json.decodeFromString<EnemyDefaultsFile>(rulesFile.readText(Charsets.UTF_8))
+        }.getOrElse { e ->
+            fail(rel, "-", "json", "解析 enemy_defaults.json 失败: ${e.message}")
+        }
+        if (parsed.sourceId.isBlank() || parsed.sourceId !in sourcesById) {
+            fail(rel, "-", "sourceId", "未登记的 sourceId: ${parsed.sourceId}")
+        }
+        val elementIds = mutableSetOf<String>()
+        for (el in parsed.elementalDefaults) {
+            if (el.elementId.isBlank() || !elementIds.add(el.elementId)) {
+                fail(
+                    rel,
+                    el.elementId,
+                    "elementalDefaults.elementId",
+                    "elementId 为空或重复: ${el.elementId}",
+                )
+            }
+            if (el.labelZh.isBlank()) {
+                fail(rel, el.elementId, "elementalDefaults.labelZh", "labelZh 不能为空")
+            }
+            if (!el.defaultMultiplier.isFinite() || el.defaultMultiplier < 0.0) {
+                fail(
+                    rel,
+                    el.elementId,
+                    "elementalDefaults.defaultMultiplier",
+                    "defaultMultiplier 必须为非负有限数: ${el.defaultMultiplier}",
+                )
+            }
+        }
+        val baselineIds = mutableSetOf<String>()
+        for (baseline in parsed.statusBaselines) {
+            if (baseline.baselineId.isBlank() || !baselineIds.add(baseline.baselineId)) {
+                fail(
+                    rel,
+                    baseline.baselineId,
+                    "statusBaselines.baselineId",
+                    "baselineId 为空或重复: ${baseline.baselineId}",
+                )
+            }
+            if (baseline.labelZh.isBlank()) {
+                fail(rel, baseline.baselineId, "statusBaselines.labelZh", "labelZh 不能为空")
+            }
+            val statusIds = mutableSetOf<String>()
+            for (st in baseline.entries) {
+                if (st.statusId.isBlank() || !statusIds.add(st.statusId)) {
+                    fail(
+                        rel,
+                        baseline.baselineId,
+                        "statusBaselines.entries.statusId",
+                        "statusId 为空或重复: ${st.statusId}",
+                    )
+                }
+                if (st.labelZh.isBlank()) {
+                    fail(
+                        rel,
+                        st.statusId,
+                        "statusBaselines.entries.labelZh",
+                        "labelZh 不能为空",
+                    )
+                }
+                if (!st.minThreshold.isFinite() || st.minThreshold < 0.0) {
+                    fail(
+                        rel,
+                        st.statusId,
+                        "statusBaselines.entries.minThreshold",
+                        "minThreshold 必须为非负有限数: ${st.minThreshold}",
+                    )
+                }
+                if (!st.maxThreshold.isFinite() || st.maxThreshold < 0.0) {
+                    fail(
+                        rel,
+                        st.statusId,
+                        "statusBaselines.entries.maxThreshold",
+                        "maxThreshold 必须为非负有限数: ${st.maxThreshold}",
+                    )
+                }
+                if (st.minThreshold > st.maxThreshold) {
+                    fail(
+                        rel,
+                        st.statusId,
+                        "statusBaselines.entries",
+                        "minThreshold (${st.minThreshold}) 不能大于 maxThreshold (${st.maxThreshold})",
+                    )
+                }
+                if (!st.damageMultiplier.isFinite() || st.damageMultiplier < 0.0) {
+                    fail(
+                        rel,
+                        st.statusId,
+                        "statusBaselines.entries.damageMultiplier",
+                        "damageMultiplier 必须为非负有限数: ${st.damageMultiplier}",
+                    )
+                }
+                if (!st.durationMultiplier.isFinite() || st.durationMultiplier < 0.0) {
+                    fail(
+                        rel,
+                        st.statusId,
+                        "statusBaselines.entries.durationMultiplier",
+                        "durationMultiplier 必须为非负有限数: ${st.durationMultiplier}",
+                    )
+                }
+            }
+        }
+        if (parsed.partTableFootnotesZh.any { it.isBlank() }) {
+            fail(rel, "-", "partTableFootnotesZh", "partTableFootnotesZh 不能包含空白串")
+        }
+        return parsed
     }
 
     private fun loadAndValidateAnatomies(

@@ -303,7 +303,7 @@ object WikiMatchupEngine {
             null
         }
 
-        val totalMainDamagePerShot = if (
+        val rawTotalMainDamagePerShot = if (
             totalPartDamagePerShot != null &&
             nonStatusResults.all { it.estimatedMainDamage != null }
         ) {
@@ -317,11 +317,44 @@ object WikiMatchupEngine {
             .distinct()
             .toMutableList()
 
+        val pool = enemyDetail.enemy?.pools?.firstOrNull { it.poolId == part.healthPoolRef }
+        val assumptions = mutableListOf(RULE_ASSUMPTION)
+
+        var totalMainDamagePerShot = rawTotalMainDamagePerShot
+        if (
+            totalMainDamagePerShot != null &&
+            part.damageCapToMain &&
+            pool?.maxHealth?.status == WikiFactStatus.KNOWN &&
+            pool.maxHealth.value != null &&
+            part.toMainRatio.status == WikiFactStatus.KNOWN &&
+            part.toMainRatio.value != null
+        ) {
+            val maxMainDamage = pool.maxHealth.value.toDouble() * part.toMainRatio.value
+            if (totalMainDamagePerShot > maxMainDamage) {
+                totalMainDamagePerShot = maxMainDamage
+                assumptions += "受单部位最大伤害传导上限约束（单发对主体最多传导 ${
+                    formatCleanNumber(
+                        maxMainDamage,
+                    )
+                }）"
+            }
+        }
+
+        if (
+            part.onBreak.any { it.effectType == PartBreakEffectType.BLEED_OUT } &&
+            pool?.bleedHealth != null &&
+            pool.bleedHealth > 0 &&
+            pool.bleedRatePerSecond != null &&
+            pool.bleedRatePerSecond > 0.0
+        ) {
+            val bleedSeconds = ceil(pool.bleedHealth.toDouble() / pool.bleedRatePerSecond).toInt()
+            assumptions += "触发流血：副血池 ${pool.bleedHealth} HP，流血速率 ${formatCleanNumber(pool.bleedRatePerSecond)}/秒（约 $bleedSeconds 秒后致死）"
+        }
+
         var estimatedShotsToBreak: Int? = null
         var estimatedShotsToKill: Int? = null
 
         if (totalPartDamagePerShot != null && totalPartDamagePerShot > 0.0) {
-            val pool = enemyDetail.enemy?.pools?.firstOrNull { it.poolId == part.healthPoolRef }
             if (
                 pool?.maxHealth?.status == WikiFactStatus.KNOWN &&
                 pool.maxHealth.value != null &&
@@ -344,10 +377,13 @@ object WikiMatchupEngine {
             estimatedShotsToBreak = estimatedShotsToBreak,
             estimatedShotsToKill = estimatedShotsToKill,
             missingReasons = missingReasons,
-            assumptions = listOf(RULE_ASSUMPTION),
+            assumptions = assumptions,
             rulePatchVersion = ruleSet.patchVersion,
         )
     }
+
+    private fun formatCleanNumber(value: Double): String =
+        if (value % 1.0 == 0.0) value.toInt().toString() else value.toString()
 
     private fun evaluateComponent(
         comp: WeaponDamageComponentDetail,

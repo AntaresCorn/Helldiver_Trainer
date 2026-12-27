@@ -43,6 +43,9 @@ data class WikiManifest(
     val anatomyAssetPaths: Map<String, String> = emptyMap(),
     val evidencePath: String = "files/wiki/matchups/evidence.json",
     val recommendationsPath: String = "files/wiki/matchups/recommendations.json",
+    val enemyDefaultsPath: String? = null,
+    val portraitAssetPaths: Map<String, String> = emptyMap(),
+    val enemyWeaponAssetPaths: Map<String, String> = emptyMap(),
 )
 
 /**
@@ -69,6 +72,7 @@ data class WikiIndexItem(
     val nameEn: String? = null,
     val summary: String? = null,
     val iconKey: String? = null,
+    val portraitAssetKey: String? = null,
     val stratagemCategory: StratagemCategory? = null,
     val weaponSlot: WeaponSlot? = null,
     val weaponClass: WeaponClass? = null,
@@ -229,7 +233,317 @@ data class EnemyPartDetail(
 )
 
 /**
- * 敌人类条目的专有详情数据，包含阵营、体型、族系键及分部位数据。
+ * 条目引言或背景摘录。
+ */
+@Serializable
+data class WikiQuote(
+    val textZh: String,
+    val attributionZh: String? = null,
+    val sourceId: String? = null,
+)
+
+/**
+ * 条目历史版本变更记录。
+ */
+@Serializable
+data class WikiChangeLogItem(
+    val patchVersion: String,
+    val date: String? = null,
+    val changeType: WikiChangeType,
+    val descriptionZh: String,
+    val sourceId: String? = null,
+)
+
+/**
+ * 默认元素伤害倍率定义。
+ */
+@Serializable
+data class ElementalDefault(
+    val elementId: String,
+    val labelZh: String,
+    val defaultMultiplier: Double = 1.0,
+)
+
+/**
+ * 状态效果基线单行默认值。
+ */
+@Serializable
+data class StatusEffectDefault(
+    val statusId: String,
+    val labelZh: String,
+    val minThreshold: Double,
+    val maxThreshold: Double,
+    val damageMultiplier: Double = 1.0,
+    val durationMultiplier: Double = 1.0,
+)
+
+/**
+ * 一组状态效果默认阈值基线。
+ */
+@Serializable
+data class StatusEffectBaseline(
+    val baselineId: String,
+    val labelZh: String,
+    val entries: List<StatusEffectDefault> = emptyList(),
+)
+
+/**
+ * 解析后的敌人元素倍率行，供详情页与问答引擎使用。
+ */
+data class ResolvedElementalMultiplier(
+    val elementId: String,
+    val labelZh: String,
+    val multiplier: Double,
+    val isCustom: Boolean,
+)
+
+/**
+ * 解析后的敌人异常状态抗性行，供详情页与问答引擎使用。
+ */
+data class ResolvedStatusEffectRow(
+    val statusId: String,
+    val labelZh: String,
+    val minThreshold: Double,
+    val maxThreshold: Double,
+    val damageMultiplier: Double,
+    val durationMultiplier: Double,
+    val immune: Boolean,
+    val isCustom: Boolean,
+    val isExtra: Boolean,
+)
+
+/**
+ * 离线敌人默认元素倍率与状态基线配置包（`enemy_defaults.json`）。
+ */
+@Serializable
+data class EnemyDefaultsPack(
+    val elementalDefaults: List<ElementalDefault> = emptyList(),
+    val statusBaselines: List<StatusEffectBaseline> = emptyList(),
+    val statusFormulaNoteZh: String = "",
+    val partTableFootnotesZh: List<String> = emptyList(),
+    val sources: Map<String, WikiSource> = emptyMap(),
+) {
+    /**
+     * 基于敌人声明的 [EnemyElementalProfile] 解析元素倍率表；未声明时返回空列表，不臆造默认值。
+     */
+    fun resolveElementalMultipliers(
+        profile: EnemyElementalProfile?,
+    ): List<ResolvedElementalMultiplier> {
+        if (profile == null) return emptyList()
+        val defaultsById = elementalDefaults.associateBy { it.elementId }
+        val overridesById = profile.overrides.associateBy { it.elementId }
+        if (!profile.useDefaultBaseline) {
+            return profile.overrides.map { ov ->
+                ResolvedElementalMultiplier(
+                    elementId = ov.elementId,
+                    labelZh = defaultsById[ov.elementId]?.labelZh ?: ov.elementId,
+                    multiplier = ov.multiplier,
+                    isCustom = true,
+                )
+            }
+        }
+        val baseRows = elementalDefaults.map { def ->
+            val ov = overridesById[def.elementId]
+            val finalMultiplier = ov?.multiplier ?: def.defaultMultiplier
+            ResolvedElementalMultiplier(
+                elementId = def.elementId,
+                labelZh = def.labelZh,
+                multiplier = finalMultiplier,
+                isCustom = ov != null || finalMultiplier != def.defaultMultiplier,
+            )
+        }
+        val extraOverrides = profile.overrides
+            .filter { it.elementId !in defaultsById }
+            .map { ov ->
+                ResolvedElementalMultiplier(
+                    elementId = ov.elementId,
+                    labelZh = ov.elementId,
+                    multiplier = ov.multiplier,
+                    isCustom = true,
+                )
+            }
+        return baseRows + extraOverrides
+    }
+
+    /**
+     * 基于敌人声明的 [EnemyStatusEffectProfile] 解析异常状态抗性表；未声明时返回空列表，不臆造默认值。
+     */
+    fun resolveStatusEffects(
+        profile: EnemyStatusEffectProfile?,
+    ): List<ResolvedStatusEffectRow> {
+        if (profile == null) return emptyList()
+        val baseline = statusBaselines.firstOrNull { it.baselineId == profile.baselineId }
+        val nonExtraOverrides = profile.overrides
+            .filter { !it.isExtra }
+            .associateBy { it.statusId }
+        val baseRows = baseline?.entries.orEmpty().map { entry ->
+            val ov = nonExtraOverrides[entry.statusId]
+            ResolvedStatusEffectRow(
+                statusId = entry.statusId,
+                labelZh = ov?.labelZh?.takeIf { it.isNotBlank() } ?: entry.labelZh,
+                minThreshold = ov?.minThreshold ?: entry.minThreshold,
+                maxThreshold = ov?.maxThreshold ?: entry.maxThreshold,
+                damageMultiplier = ov?.damageMultiplier ?: entry.damageMultiplier,
+                durationMultiplier = ov?.durationMultiplier ?: entry.durationMultiplier,
+                immune = ov?.immune ?: false,
+                isCustom = ov != null,
+                isExtra = false,
+            )
+        }
+        val extraRows = profile.overrides
+            .filter { it.isExtra }
+            .map { extra ->
+                ResolvedStatusEffectRow(
+                    statusId = extra.statusId,
+                    labelZh = extra.labelZh?.takeIf { it.isNotBlank() } ?: extra.statusId,
+                    minThreshold = extra.minThreshold ?: 0.0,
+                    maxThreshold = extra.maxThreshold ?: 0.0,
+                    damageMultiplier = extra.damageMultiplier ?: 1.0,
+                    durationMultiplier = extra.durationMultiplier ?: 1.0,
+                    immune = extra.immune,
+                    isCustom = true,
+                    isExtra = true,
+                )
+            }
+        return baseRows + extraRows
+    }
+}
+
+/**
+ * 敌人按难度划分的生成规则。
+ */
+@Serializable
+data class EnemySpawningRule(
+    val minDifficulty: Int? = null,
+    val textZh: String,
+)
+
+/**
+ * 敌人生成与出现条件说明。
+ */
+@Serializable
+data class EnemySpawning(
+    val summaryParagraphs: List<String> = emptyList(),
+    val spawnTags: List<String> = emptyList(),
+    val difficultyRules: List<EnemySpawningRule> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 敌人行为习性与增援机制说明。
+ */
+@Serializable
+data class EnemyBehavior(
+    val paragraphs: List<String> = emptyList(),
+    val traits: List<String> = emptyList(),
+    val canCallReinforcements: Boolean? = null,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 单个元素伤倍率覆写项。
+ */
+@Serializable
+data class ElementalMultiplierOverride(
+    val elementId: String,
+    val multiplier: Double,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 敌人元素伤害倍率配置。
+ */
+@Serializable
+data class EnemyElementalProfile(
+    val useDefaultBaseline: Boolean = true,
+    val overrides: List<ElementalMultiplierOverride> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 单项异常状态阈值/倍率覆写或额外条目。
+ */
+@Serializable
+data class StatusEffectOverride(
+    val statusId: String,
+    val minThreshold: Double? = null,
+    val maxThreshold: Double? = null,
+    val damageMultiplier: Double? = null,
+    val durationMultiplier: Double? = null,
+    val immune: Boolean = false,
+    val isExtra: Boolean = false,
+    val labelZh: String? = null,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 敌人异常状态抗性配置。
+ */
+@Serializable
+data class EnemyStatusEffectProfile(
+    val baselineId: String,
+    val overrides: List<StatusEffectOverride> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 敌人单段攻击伤害分量定义。
+ */
+@Serializable
+data class EnemyAttackComponent(
+    val componentId: String,
+    val labelZh: String? = null,
+    val damageType: EnemyDamageType,
+    val standardDamage: WikiFact<Int> = WikiFact.unknown(),
+    val durableDamage: WikiFact<Int> = WikiFact.unknown(),
+    val armorPenetrationAngles: List<Int> = emptyList(),
+    val staggerForce: WikiFact<Int> = WikiFact.unknown(),
+    val pushForce: WikiFact<Int> = WikiFact.unknown(),
+    val demolitionForce: WikiFact<Int> = WikiFact.unknown(),
+    val innerRadiusMeters: Double? = null,
+    val outerRadiusMeters: Double? = null,
+    val shockwaveRadiusMeters: Double? = null,
+    val damageSummaryZh: String? = null,
+    val inflictedStatusEffects: List<String> = emptyList(),
+    val notes: String? = null,
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 敌人攻击方式或武器条目。
+ */
+@Serializable
+data class EnemyAttack(
+    val attackId: String,
+    val nameZh: String,
+    val imageAssetKey: String? = null,
+    val descriptionZh: String? = null,
+    val isPrimary: Boolean = false,
+    val components: List<EnemyAttackComponent> = emptyList(),
+    val sourceId: String? = null,
+    val verifiedPatch: String? = null,
+)
+
+/**
+ * 敌人战术应对要点。
+ */
+@Serializable
+data class EnemyTacticalTip(
+    val textZh: String,
+    val subTips: List<String> = emptyList(),
+    val relatedEntryIds: List<String> = emptyList(),
+    val sourceId: String? = null,
+)
+
+/**
+ * 敌人类条目的专有详情数据，包含阵营、体型、族系键、分部位数据及生成/行为/抗性/攻击/战术等完整信息。
  */
 @Serializable
 data class EnemyDetail(
@@ -239,6 +553,17 @@ data class EnemyDetail(
     val mainPoolId: String? = null,
     val pools: List<EnemyHealthPoolDetail> = emptyList(),
     val parts: List<EnemyPartDetail> = emptyList(),
+    val subFactionZh: String? = null,
+    val infoboxDescriptionZh: String? = null,
+    val minDifficulty: WikiFact<Int>? = null,
+    val staggerThreshold: WikiFact<Int>? = null,
+    val pushThreshold: WikiFact<Int>? = null,
+    val spawning: EnemySpawning? = null,
+    val behavior: EnemyBehavior? = null,
+    val elementalProfile: EnemyElementalProfile? = null,
+    val statusEffectProfile: EnemyStatusEffectProfile? = null,
+    val attacks: List<EnemyAttack> = emptyList(),
+    val tacticalTips: List<EnemyTacticalTip> = emptyList(),
 )
 
 /**
@@ -253,6 +578,10 @@ data class WikiEntryDetail(
     val aliases: List<WikiAlias> = emptyList(),
     val summary: String? = null,
     val iconKey: String? = null,
+    val portraitAssetKey: String? = null,
+    val quote: WikiQuote? = null,
+    val overviewZh: String? = null,
+    val changeHistory: List<WikiChangeLogItem> = emptyList(),
     val sourceId: String,
     val verifiedPatch: String? = null,
     val stratagem: StratagemDetail? = null,

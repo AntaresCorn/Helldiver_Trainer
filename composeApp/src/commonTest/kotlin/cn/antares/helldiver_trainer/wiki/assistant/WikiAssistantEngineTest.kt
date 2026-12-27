@@ -9,13 +9,25 @@ import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
 import cn.antares.helldiver_trainer.data.wiki.model.ConflictStatus
 import cn.antares.helldiver_trainer.data.wiki.model.CuratedRecommendationItem
 import cn.antares.helldiver_trainer.data.wiki.model.DamageComponentKind
+import cn.antares.helldiver_trainer.data.wiki.model.ElementalDefault
+import cn.antares.helldiver_trainer.data.wiki.model.ElementalMultiplierOverride
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyAttack
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyAttackComponent
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyBehavior
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDamageType
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyDetail
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyElementalProfile
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.EnemySizeClass
+import cn.antares.helldiver_trainer.data.wiki.model.EnemySpawning
+import cn.antares.helldiver_trainer.data.wiki.model.EnemySpawningRule
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyStatusEffectProfile
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyTacticalTip
 import cn.antares.helldiver_trainer.data.wiki.model.MatchVerdict
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluation
@@ -24,6 +36,9 @@ import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendation
 import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendationResult
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.data.wiki.model.RuleMatchupResult
+import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectBaseline
+import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectDefault
+import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectOverride
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttackDetail
@@ -33,6 +48,8 @@ import cn.antares.helldiver_trainer.data.wiki.model.WeaponDamageComponentDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponProfileDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
+import cn.antares.helldiver_trainer.data.wiki.model.WikiChangeLogItem
+import cn.antares.helldiver_trainer.data.wiki.model.WikiChangeType
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryBundle
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryDetail
@@ -294,10 +311,69 @@ class WikiAssistantEngineTest {
                 nameZh = "强袭虫",
                 sourceId = "src",
                 verifiedPatch = "01.001.200",
+                changeHistory = listOf(
+                    WikiChangeLogItem(
+                        patchVersion = "01.001.200",
+                        date = "2024-12-01",
+                        changeType = WikiChangeType.NERF,
+                        descriptionZh = "头部生命值微调。",
+                    ),
+                ),
                 enemy = EnemyDetail(
                     faction = EnemyFaction.TERMINID,
                     sizeClass = EnemySizeClass.HEAVY,
                     familyKey = "charger",
+                    minDifficulty = WikiFact(WikiFactStatus.KNOWN, 3),
+                    staggerThreshold = WikiFact(WikiFactStatus.KNOWN, 30),
+                    pushThreshold = WikiFact(WikiFactStatus.KNOWN, 50),
+                    spawning = EnemySpawning(
+                        spawnTags = listOf("heavy_patrol", "bug_breach"),
+                        difficultyRules = listOf(
+                            EnemySpawningRule(minDifficulty = 3, textZh = "作为消灭目标刷新"),
+                            EnemySpawningRule(minDifficulty = 4, textZh = "加入巡逻队与虫穴增援"),
+                        ),
+                    ),
+                    behavior = EnemyBehavior(
+                        paragraphs = listOf("会低头蓄力发起高速冲锋。"),
+                        traits = listOf("重甲冲锋"),
+                        canCallReinforcements = false,
+                    ),
+                    elementalProfile = EnemyElementalProfile(
+                        useDefaultBaseline = true,
+                        overrides = listOf(ElementalMultiplierOverride("fire", 1.5)),
+                    ),
+                    statusEffectProfile = EnemyStatusEffectProfile(
+                        baselineId = "standard_heavy",
+                        overrides = listOf(
+                            StatusEffectOverride(
+                                statusId = "stun",
+                                minThreshold = 2.0,
+                                maxThreshold = 4.0,
+                            ),
+                        ),
+                    ),
+                    attacks = listOf(
+                        EnemyAttack(
+                            attackId = "charge_ram",
+                            nameZh = "强袭冲撞",
+                            isPrimary = true,
+                            components = listOf(
+                                EnemyAttackComponent(
+                                    componentId = "ram",
+                                    damageType = EnemyDamageType.MELEE,
+                                    standardDamage = WikiFact(WikiFactStatus.KNOWN, 350),
+                                    armorPenetrationAngles = listOf(4, 4, 4, 0),
+                                    staggerForce = WikiFact(WikiFactStatus.KNOWN, 40),
+                                ),
+                            ),
+                        ),
+                    ),
+                    tacticalTips = listOf(
+                        EnemyTacticalTip(
+                            textZh = "反坦克火箭命中头部可一发击杀。",
+                            subTips = listOf("侧向滑步躲避冲锋后攻击暴露臀部。"),
+                        ),
+                    ),
                     parts = listOf(
                         EnemyPartDetail(
                             partId = "left_front_leg_plate",
@@ -326,6 +402,40 @@ class WikiAssistantEngineTest {
             WikiResult.Missing(enemyId)
 
         override suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun getEnemyDefaults(): WikiResult<EnemyDefaultsPack> =
+            WikiResult.Success(
+                EnemyDefaultsPack(
+                    elementalDefaults = listOf(
+                        ElementalDefault("fire", "火焰", 1.0),
+                        ElementalDefault("arc", "电击", 1.0),
+                        ElementalDefault("acid", "酸液", 1.0),
+                    ),
+                    statusBaselines = listOf(
+                        StatusEffectBaseline(
+                            baselineId = "standard_heavy",
+                            labelZh = "重型基线",
+                            entries = (1..15).map { idx ->
+                                StatusEffectDefault(
+                                    statusId = "status_$idx",
+                                    labelZh = "无关状态$idx",
+                                    minThreshold = 0.5,
+                                    maxThreshold = 1.0,
+                                )
+                            } + listOf(
+                                StatusEffectDefault("stun", "眩晕", 1.0, 2.0),
+                                StatusEffectDefault("blind", "致盲", 0.0, 1.0),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+
+        override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> =
+            WikiResult.Missing(assetKey)
+
+        override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
             WikiResult.Missing(assetKey)
 
         override suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation> =
@@ -557,5 +667,73 @@ class WikiAssistantEngineTest {
             assertIs<WikiAssistantCard.MatchupRecommendationCard>(matchupTurn.cards.single())
         assertEquals("机炮", matchupCard.items.single().weaponNameZh)
         assertTrue(matchupTurn.evidenceBlockText.contains("等甲折减"))
+    }
+
+    @Test
+    fun injectsEnemyV3EvidenceOnDemandAndRespectsEvidenceBudget() = runTest {
+        val engine = WikiAssistantEngine(EngineFakeRepository())
+
+        // 1) 元素倍率 + 特定异常状态（不倾倒 17 行基线全表）
+        val fireTurn = engine.prepareTurn(
+            question = "强袭虫的火焰倍率和眩晕阈值是多少",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.enemy.charger",
+        )
+        assertTrue(fireTurn.evidences.size <= 5)
+        assertTrue(fireTurn.evidenceBlockText.length <= 1400)
+        assertTrue(fireTurn.evidenceBlockText.contains("火焰 150%"))
+        assertTrue(fireTurn.evidenceBlockText.contains("眩晕: 阈值 2~4"))
+        assertTrue(!fireTurn.evidenceBlockText.contains("无关状态1"))
+        val attrCard =
+            assertIs<WikiAssistantCard.EntryAttributeCard>(fireTurn.cards.single())
+        assertTrue(attrCard.facts.any { it.first == "最低难度" && it.second == "3 - 中等" })
+        assertTrue(attrCard.facts.any { it.first == "增援能力" && it.second == "不可呼叫增援" })
+        assertTrue(attrCard.facts.any { it.first == "主要攻击" && it.second.contains("强袭冲撞") })
+        assertTrue(attrCard.facts.any { it.first == "元素倍率" && it.second == "火焰 150%" })
+
+        // 2) 最低难度与生成规律
+        val spawnTurn = engine.prepareTurn(
+            question = "强袭虫最低什么难度刷新",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.enemy.charger",
+        )
+        assertTrue(spawnTurn.evidences.size <= 5)
+        assertTrue(spawnTurn.evidenceBlockText.contains("3 - 中等"))
+        assertTrue(spawnTurn.evidenceBlockText.contains("加入巡逻队与虫穴增援"))
+
+        // 3) 呼叫增援与行为特征
+        val behaviorTurn = engine.prepareTurn(
+            question = "强袭虫会呼叫增援吗",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.enemy.charger",
+        )
+        assertTrue(behaviorTurn.evidences.size <= 5)
+        assertTrue(behaviorTurn.evidenceBlockText.contains("不可呼叫增援"))
+        assertTrue(behaviorTurn.evidenceBlockText.contains("重甲冲锋"))
+
+        // 4) 敌人攻击伤害与失衡阈值
+        val attackTurn = engine.prepareTurn(
+            question = "强袭虫的冲撞攻击伤害是多少",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.enemy.charger",
+        )
+        assertTrue(attackTurn.evidences.size <= 5)
+        assertTrue(attackTurn.evidenceBlockText.contains("强袭冲撞"))
+        assertTrue(attackTurn.evidenceBlockText.contains("350"))
+
+        // 5) 战术建议与更新历史
+        val tipsTurn = engine.prepareTurn(
+            question = "强袭虫有什么战术建议和更新历史",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.enemy.charger",
+        )
+        assertTrue(tipsTurn.evidences.size <= 5)
+        assertTrue(tipsTurn.evidenceBlockText.contains("反坦克火箭命中头部可一发击杀"))
+        assertTrue(tipsTurn.evidenceBlockText.contains("01.001.200"))
     }
 }

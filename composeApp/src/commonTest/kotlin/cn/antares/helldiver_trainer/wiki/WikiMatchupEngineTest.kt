@@ -692,4 +692,85 @@ class WikiMatchupEngineTest {
         assertEquals("hd2.weapon.rail", result.otherViableWeapons[0].attackOption.ref.entryId)
         assertEquals("hd2.weapon.ac", result.otherViableWeapons[1].attackOption.ref.entryId)
     }
+
+    @Test
+    fun `damageCapToMain caps totalMainDamagePerShot and bleed_out appends bleed duration assumption`() {
+        val cappedEnemy = WikiEntryDetail(
+            entryId = "hd2.enemy.charger_bleed",
+            kind = WikiKind.ENEMY,
+            nameZh = "流血强袭虫",
+            sourceId = "src_wiki",
+            verifiedPatch = "01.001.200",
+            enemy = EnemyDetail(
+                faction = EnemyFaction.TERMINID,
+                sizeClass = EnemySizeClass.HEAVY,
+                familyKey = "charger",
+                mainPoolId = "main",
+                pools = listOf(
+                    EnemyHealthPoolDetail(
+                        poolId = "abdomen_pool",
+                        labelZh = "腹部血池",
+                        maxHealth = known(500),
+                        bleedHealth = 300,
+                        bleedRatePerSecond = 25.0,
+                    ),
+                ),
+                parts = listOf(
+                    EnemyPartDetail(
+                        partId = "abdomen",
+                        nameZh = "尾部腹部",
+                        armor = known(2),
+                        healthPoolRef = "abdomen_pool",
+                        durability = known(0.0),
+                        toMainRatio = known(0.8),
+                        damageCapToMain = true,
+                        onBreak = listOf(
+                            PartBreakEffectDetail(
+                                effectType = PartBreakEffectType.BLEED_OUT,
+                                descriptionZh = "进入流血倒计时",
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        )
+
+        // 单发伤害 1000 * toMainRatio 0.8 = 800 > maxMainDamage (500 * 0.8 = 400)
+        val overkillAttack = WeaponAttackDetail(
+            attackId = "overkill",
+            nameZh = "高伤单发",
+            components = listOf(
+                WeaponDamageComponentDetail(
+                    componentId = "d",
+                    labelZh = "直击",
+                    componentKind = DamageComponentKind.DIRECT,
+                    normalDamage = known(1000),
+                    durableDamage = known(1000),
+                    armorPenetration = known(4),
+                ),
+            ),
+        )
+
+        val eval = WikiMatchupEngine.evaluateMatchup(
+            enemyDetail = cappedEnemy,
+            partId = "abdomen",
+            partState = EnemyPartState.INTACT,
+            ownerEntry = weaponEntry("hd2.weapon.rail", "磁轨炮", overkillAttack),
+            configId = "base",
+            attackId = "overkill",
+            attack = overkillAttack,
+            ruleSet = defaultRules,
+            evidences = emptyList(),
+            targetPatch = "01.001.200",
+        )
+
+        assertEquals(1000.0, eval.ruleResult.totalPartDamagePerShot)
+        assertEquals(400.0, eval.ruleResult.totalMainDamagePerShot)
+        assertTrue(eval.ruleResult.assumptions.any { it.contains("传导上限") && it.contains("400") })
+        assertTrue(
+            eval.ruleResult.assumptions.any {
+                it.contains("300 HP") && it.contains("25/秒") && it.contains("12 秒")
+            },
+        )
+    }
 }

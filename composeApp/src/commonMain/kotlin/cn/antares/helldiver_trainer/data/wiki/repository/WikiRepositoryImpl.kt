@@ -6,6 +6,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
 import cn.antares.helldiver_trainer.data.wiki.model.DamageRulesPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+import cn.antares.helldiver_trainer.data.wiki.model.EnemyDefaultsPack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartRef
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.MatchEvidencePack
@@ -53,7 +54,7 @@ class WikiRepositoryImpl(
 ) : WikiRepository {
 
     companion object {
-        const val SUPPORTED_SCHEMA_VERSION = 2
+        const val SUPPORTED_SCHEMA_VERSION = 3
         private const val MANIFEST_PATH = "files/wiki/manifest.json"
     }
 
@@ -85,6 +86,16 @@ class WikiRepositoryImpl(
 
     private val anatomyImageCache = HashMap<String, ByteArray>()
     private val anatomyImageJobs = HashMap<String, Deferred<WikiResult<ByteArray>>>()
+
+    private val portraitImageCache = HashMap<String, ByteArray>()
+    private val portraitImageJobs = HashMap<String, Deferred<WikiResult<ByteArray>>>()
+
+    private val enemyWeaponImageCache = HashMap<String, ByteArray>()
+    private val enemyWeaponImageJobs = HashMap<String, Deferred<WikiResult<ByteArray>>>()
+
+    @Volatile
+    private var enemyDefaultsCache: EnemyDefaultsPack? = null
+    private var enemyDefaultsJob: Deferred<WikiResult<EnemyDefaultsPack>>? = null
 
     @Volatile
     private var rulesCache: DamageRulesPack? = null
@@ -185,19 +196,88 @@ class WikiRepositoryImpl(
         }
     }
 
-    override suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> {
+    override suspend fun readAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> =
+        readImageAssetBytes(
+            assetKey = assetKey,
+            selectPathMap = { it.anatomyAssetPaths },
+            cache = anatomyImageCache,
+            jobs = anatomyImageJobs,
+            label = "解剖底图",
+        )
+
+    override suspend fun getEnemyDefaults(): WikiResult<EnemyDefaultsPack> {
+        enemyDefaultsCache?.let { return WikiResult.Success(it) }
         val pack = when (val packRes = getOrLoadPack()) {
             is WikiResult.Success -> packRes.data
             is WikiResult.Missing -> return packRes
             is WikiResult.ReadError -> return packRes
             is WikiResult.UnsupportedVersion -> return packRes
         }
-        val path = pack.manifest.anatomyAssetPaths[assetKey] ?: return WikiResult.Missing(assetKey)
+        val path = pack.manifest.enemyDefaultsPath ?: return WikiResult.Missing("enemy_defaults")
+        val deferred = mutex.withLock {
+            enemyDefaultsCache?.let { return WikiResult.Success(it) }
+            enemyDefaultsJob ?: repoScope.async {
+                loadJsonResource<EnemyDefaultsPack>(path, "敌人默认元素与状态配置")
+            }.also { enemyDefaultsJob = it }
+        }
+        val result = try {
+            deferred.await()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            WikiResult.ReadError(
+                "读取敌人默认元素与状态配置失败: ${e.message ?: e::class.simpleName}",
+                e,
+            )
+        }
+        mutex.withLock {
+            if (result is WikiResult.Success) {
+                enemyDefaultsCache = result.data
+            }
+            if (enemyDefaultsJob === deferred) {
+                enemyDefaultsJob = null
+            }
+        }
+        return result
+    }
+
+    override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> =
+        readImageAssetBytes(
+            assetKey = assetKey,
+            selectPathMap = { it.portraitAssetPaths },
+            cache = portraitImageCache,
+            jobs = portraitImageJobs,
+            label = "敌人立绘",
+        )
+
+    override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
+        readImageAssetBytes(
+            assetKey = assetKey,
+            selectPathMap = { it.enemyWeaponAssetPaths },
+            cache = enemyWeaponImageCache,
+            jobs = enemyWeaponImageJobs,
+            label = "敌人攻击配图",
+        )
+
+    private suspend fun readImageAssetBytes(
+        assetKey: String,
+        selectPathMap: (WikiManifest) -> Map<String, String>,
+        cache: HashMap<String, ByteArray>,
+        jobs: HashMap<String, Deferred<WikiResult<ByteArray>>>,
+        label: String,
+    ): WikiResult<ByteArray> {
+        val pack = when (val packRes = getOrLoadPack()) {
+            is WikiResult.Success -> packRes.data
+            is WikiResult.Missing -> return packRes
+            is WikiResult.ReadError -> return packRes
+            is WikiResult.UnsupportedVersion -> return packRes
+        }
+        val path = selectPathMap(pack.manifest)[assetKey] ?: return WikiResult.Missing(assetKey)
         return getOrLoadMapEntry(
             key = assetKey,
-            cache = anatomyImageCache,
-            jobs = anatomyImageJobs,
-            errorPrefix = "读取解剖底图失败",
+            cache = cache,
+            jobs = jobs,
+            errorPrefix = "读取${label}失败",
         ) {
             val bytes = try {
                 dataSource.readBytes(path)
@@ -205,12 +285,12 @@ class WikiRepositoryImpl(
                 throw e
             } catch (e: Throwable) {
                 return@getOrLoadMapEntry WikiResult.ReadError(
-                    "读取解剖底图失败 ($path): ${e.message ?: e::class.simpleName}",
+                    "读取${label}失败 ($path): ${e.message ?: e::class.simpleName}",
                     e,
                 )
             }
             if (bytes.isEmpty()) {
-                WikiResult.ReadError("解剖底图为空 ($path)")
+                WikiResult.ReadError("${label}为空 ($path)")
             } else {
                 WikiResult.Success(bytes)
             }
