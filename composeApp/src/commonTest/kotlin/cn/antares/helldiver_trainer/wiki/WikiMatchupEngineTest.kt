@@ -773,4 +773,116 @@ class WikiMatchupEngineTest {
             },
         )
     }
+
+    @Test
+    fun `multi-pellet shotgun multiplies damage and records pellet assumption`() {
+        val enemy = sampleEnemy()
+        // leg_flesh: AV 2, durability 0.2, toMainRatio 0.5, pool = 500
+        // per-pellet: (0.8 * 30 + 0.2 * 10) * 1.0 = 26.0
+        // 11 pellets -> 26.0 * 11 = 286.0 part damage, 143.0 main damage, ceil(500 / 286) = 2 shots
+        val buckshot = WeaponAttackDetail(
+            attackId = "buckshot",
+            nameZh = "鹿弹",
+            components = listOf(
+                WeaponDamageComponentDetail(
+                    componentId = "pellets",
+                    labelZh = "弹丸直击",
+                    componentKind = DamageComponentKind.DIRECT,
+                    normalDamage = known(30),
+                    durableDamage = known(10),
+                    armorPenetration = known(3),
+                    pelletCount = 11,
+                    isShrapnel = false,
+                ),
+            ),
+        )
+
+        val eval = WikiMatchupEngine.evaluateMatchup(
+            enemyDetail = enemy,
+            partId = "leg_flesh",
+            partState = EnemyPartState.BROKEN,
+            ownerEntry = weaponEntry("hd2.weapon.punisher", "制裁者", buckshot),
+            configId = "base",
+            attackId = "buckshot",
+            attack = buckshot,
+            ruleSet = defaultRules,
+            evidences = emptyList(),
+            targetPatch = "01.001.200",
+        )
+
+        assertEquals(MatchVerdict.PENETRATES, eval.ruleResult.overallVerdict)
+        assertEquals(286.0, eval.ruleResult.totalPartDamagePerShot)
+        assertEquals(143.0, eval.ruleResult.totalMainDamagePerShot)
+        assertEquals(2, eval.ruleResult.estimatedShotsToBreak)
+        val compRes = eval.ruleResult.componentResults.single()
+        assertEquals(11, compRes.pelletCount)
+        assertEquals(false, compRes.isShrapnel)
+        assertEquals(286.0, compRes.estimatedPartDamage)
+        assertTrue(
+            eval.ruleResult.assumptions.any {
+                it.contains("弹丸直击 按全部 11 枚弹丸命中估算")
+            },
+        )
+    }
+
+    @Test
+    fun `shrapnel component computes single-shrapnel display but is excluded from overall verdict and totals`() {
+        val enemy = sampleEnemy()
+        // head: AV 4, durability 0.5, toMainRatio 1.0
+        // direct AP 2 < AV 4 -> RICOCHET (0.0)
+        // shrapnel AP 5 > AV 4 -> PENETRATES (single shrapnel = (0.5 * 110 + 0.5 * 35) * 1.0 = 72.5),
+        // but excluded from nonStatusResults so overallVerdict stays RICOCHET and totalPartDamagePerShot == 0.0
+        val eruptor = WeaponAttackDetail(
+            attackId = "eruptor_round",
+            nameZh = "爆裂弹",
+            components = listOf(
+                WeaponDamageComponentDetail(
+                    componentId = "direct",
+                    labelZh = "弹头直击",
+                    componentKind = DamageComponentKind.DIRECT,
+                    normalDamage = known(100),
+                    durableDamage = known(50),
+                    armorPenetration = known(2),
+                ),
+                WeaponDamageComponentDetail(
+                    componentId = "shrapnel",
+                    labelZh = "破片",
+                    componentKind = DamageComponentKind.DIRECT,
+                    normalDamage = known(110),
+                    durableDamage = known(35),
+                    armorPenetration = known(5),
+                    pelletCount = 12,
+                    isShrapnel = true,
+                ),
+            ),
+        )
+
+        val eval = WikiMatchupEngine.evaluateMatchup(
+            enemyDetail = enemy,
+            partId = "head",
+            partState = EnemyPartState.INTACT,
+            ownerEntry = weaponEntry("hd2.weapon.eruptor", "爆裂者", eruptor),
+            configId = "base",
+            attackId = "eruptor_round",
+            attack = eruptor,
+            ruleSet = defaultRules,
+            evidences = emptyList(),
+            targetPatch = "01.001.200",
+        )
+
+        assertEquals(MatchVerdict.RICOCHET, eval.ruleResult.overallVerdict)
+        assertEquals(0.0, eval.ruleResult.totalPartDamagePerShot)
+        assertEquals(0.0, eval.ruleResult.totalMainDamagePerShot)
+
+        val shrapnelRes = eval.ruleResult.componentResults.first { it.componentId == "shrapnel" }
+        assertTrue(shrapnelRes.isShrapnel)
+        assertEquals(12, shrapnelRes.pelletCount)
+        assertEquals(MatchVerdict.PENETRATES, shrapnelRes.verdict)
+        assertEquals(72.5, shrapnelRes.estimatedPartDamage)
+        assertTrue(
+            eval.ruleResult.assumptions.any {
+                it.contains("含 12 枚破片（单枚伤害未计入保底直击）")
+            },
+        )
+    }
 }

@@ -456,12 +456,12 @@ class WikiPhase3EnemyValidatorAndGeneratorTest {
         val validated = WikiValidator.loadAndValidate(contentDir, mokoImages)
         val outKt = File(root, "out-kt")
         val outRes = File(root, "out-res")
-        WikiGenerator.generate(validated, "1.8.0", "3.0.0", outKt, outRes)
+        WikiGenerator.generate(validated, "1.8.0", "4.0.0", outKt, outRes)
 
         val manifest =
             json.decodeFromString<WikiManifestOutput>(File(outRes, "manifest.json").readText())
-        assertEquals(3, manifest.schemaVersion)
-        assertEquals("3.0.0", manifest.packVersion)
+        assertEquals(4, manifest.schemaVersion)
+        assertEquals("4.0.0", manifest.packVersion)
         assertEquals("files/wiki/enemy_defaults.json", manifest.enemyDefaultsPath)
         assertEquals(
             "files/wiki/media_assets/portraits/charger_portrait.webp",

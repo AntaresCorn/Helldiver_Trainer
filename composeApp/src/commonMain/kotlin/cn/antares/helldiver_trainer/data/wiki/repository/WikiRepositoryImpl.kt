@@ -15,6 +15,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluation
 import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendationResult
 import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendationsPack
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentsPack
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDetailShard
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryBundle
@@ -54,7 +55,7 @@ class WikiRepositoryImpl(
 ) : WikiRepository {
 
     companion object {
-        const val SUPPORTED_SCHEMA_VERSION = 3
+        const val SUPPORTED_SCHEMA_VERSION = 4
         private const val MANIFEST_PATH = "files/wiki/manifest.json"
     }
 
@@ -92,6 +93,16 @@ class WikiRepositoryImpl(
 
     private val enemyWeaponImageCache = HashMap<String, ByteArray>()
     private val enemyWeaponImageJobs = HashMap<String, Deferred<WikiResult<ByteArray>>>()
+
+    private val weaponImageCache = HashMap<String, ByteArray>()
+    private val weaponImageJobs = HashMap<String, Deferred<WikiResult<ByteArray>>>()
+
+    private val weaponAttachmentImageCache = HashMap<String, ByteArray>()
+    private val weaponAttachmentImageJobs = HashMap<String, Deferred<WikiResult<ByteArray>>>()
+
+    @Volatile
+    private var weaponAttachmentsCache: WeaponAttachmentsPack? = null
+    private var weaponAttachmentsJob: Deferred<WikiResult<WeaponAttachmentsPack>>? = null
 
     @Volatile
     private var enemyDefaultsCache: EnemyDefaultsPack? = null
@@ -241,14 +252,27 @@ class WikiRepositoryImpl(
         return result
     }
 
-    override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> =
-        readImageAssetBytes(
-            assetKey = assetKey,
-            selectPathMap = { it.portraitAssetPaths },
-            cache = portraitImageCache,
-            jobs = portraitImageJobs,
-            label = "敌人立绘",
-        )
+    override suspend fun readPortraitImageBytes(assetKey: String): WikiResult<ByteArray> {
+        val pack = when (val packRes = getOrLoadPack()) {
+            is WikiResult.Success -> packRes.data
+            is WikiResult.Missing -> return packRes
+            is WikiResult.ReadError -> return packRes
+            is WikiResult.UnsupportedVersion -> return packRes
+        }
+        if (assetKey in pack.manifest.portraitAssetPaths) {
+            return readImageAssetBytes(
+                assetKey = assetKey,
+                selectPathMap = { it.portraitAssetPaths },
+                cache = portraitImageCache,
+                jobs = portraitImageJobs,
+                label = "敌人立绘",
+            )
+        }
+        if (assetKey in pack.manifest.weaponAssetPaths) {
+            return readWeaponImageBytes(assetKey)
+        }
+        return WikiResult.Missing(assetKey)
+    }
 
     override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
         readImageAssetBytes(
@@ -257,6 +281,61 @@ class WikiRepositoryImpl(
             cache = enemyWeaponImageCache,
             jobs = enemyWeaponImageJobs,
             label = "敌人攻击配图",
+        )
+
+    override suspend fun getWeaponAttachments(): WikiResult<WeaponAttachmentsPack> {
+        weaponAttachmentsCache?.let { return WikiResult.Success(it) }
+        val pack = when (val packRes = getOrLoadPack()) {
+            is WikiResult.Success -> packRes.data
+            is WikiResult.Missing -> return packRes
+            is WikiResult.ReadError -> return packRes
+            is WikiResult.UnsupportedVersion -> return packRes
+        }
+        val path = pack.manifest.weaponAttachmentsPath
+            ?: return WikiResult.Missing("weapon_attachments")
+        val deferred = mutex.withLock {
+            weaponAttachmentsCache?.let { return WikiResult.Success(it) }
+            weaponAttachmentsJob ?: repoScope.async {
+                loadJsonResource<WeaponAttachmentsPack>(path, "武器配件库")
+            }.also { weaponAttachmentsJob = it }
+        }
+        val result = try {
+            deferred.await()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            WikiResult.ReadError(
+                "读取武器配件库失败: ${e.message ?: e::class.simpleName}",
+                e,
+            )
+        }
+        mutex.withLock {
+            if (result is WikiResult.Success) {
+                weaponAttachmentsCache = result.data
+            }
+            if (weaponAttachmentsJob === deferred) {
+                weaponAttachmentsJob = null
+            }
+        }
+        return result
+    }
+
+    override suspend fun readWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
+        readImageAssetBytes(
+            assetKey = assetKey,
+            selectPathMap = { it.weaponAssetPaths },
+            cache = weaponImageCache,
+            jobs = weaponImageJobs,
+            label = "武器图片",
+        )
+
+    override suspend fun readWeaponAttachmentImageBytes(assetKey: String): WikiResult<ByteArray> =
+        readImageAssetBytes(
+            assetKey = assetKey,
+            selectPathMap = { it.weaponAttachmentAssetPaths },
+            cache = weaponAttachmentImageCache,
+            jobs = weaponAttachmentImageJobs,
+            label = "武器配件图片",
         )
 
     private suspend fun readImageAssetBytes(

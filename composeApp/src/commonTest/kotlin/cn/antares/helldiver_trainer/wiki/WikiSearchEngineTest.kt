@@ -4,7 +4,9 @@ import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
 import cn.antares.helldiver_trainer.data.wiki.model.EnemySizeClass
 import cn.antares.helldiver_trainer.data.wiki.model.NormalizedTextPair
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponApFilter
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection.DOWN
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection.LEFT
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection.RIGHT
@@ -12,7 +14,6 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection.UP
 import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexItem
 import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexPack
 import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
-import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
 import cn.antares.helldiver_trainer.data.wiki.model.WikiMatchReason
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
 import cn.antares.helldiver_trainer.data.wiki.search.WikiSearchEngine
@@ -68,6 +69,8 @@ class WikiSearchEngineTest {
                 weaponSlot = WeaponSlot.SECONDARY,
                 weaponClass = WeaponClass.MELEE,
                 modelCodes = listOf("CQC-30"),
+                weaponMaxAp = 1,
+                weaponTraits = listOf("近战", "眩晕"),
                 normalizedNameZh = norm("CQC-30 眩晕棍").text,
                 normalizedNameZhCompact = norm("CQC-30 眩晕棍").compact,
                 normalizedAliases = listOf(norm("眩晕棍")),
@@ -81,6 +84,8 @@ class WikiSearchEngineTest {
                 weaponSlot = WeaponSlot.THROWABLE,
                 weaponClass = WeaponClass.STANDARD,
                 modelCodes = listOf("G-12"),
+                weaponMaxAp = 4,
+                weaponTraits = listOf("爆炸"),
                 normalizedNameZh = norm("G-12 高爆手雷").text,
                 normalizedNameZhCompact = norm("G-12 高爆手雷").compact,
                 normalizedAliases = listOf(norm("高爆手雷")),
@@ -94,6 +99,9 @@ class WikiSearchEngineTest {
                 weaponSlot = WeaponSlot.PRIMARY,
                 weaponClass = WeaponClass.ASSAULT_RIFLE,
                 modelCodes = listOf("AR-23P"),
+                weaponMaxAp = 3,
+                weaponTraits = listOf("中穿"),
+                hasAttachments = true,
                 normalizedNameZh = norm("AR-23P 穿甲解放者").text,
                 normalizedNameZhCompact = norm("AR-23P 穿甲解放者").compact,
                 normalizedModelCodes = listOf(norm("AR-23P")),
@@ -106,9 +114,27 @@ class WikiSearchEngineTest {
                 weaponSlot = WeaponSlot.PRIMARY,
                 weaponClass = WeaponClass.ASSAULT_RIFLE,
                 modelCodes = listOf("AR-23"),
+                weaponMaxAp = 2,
+                weaponTraits = listOf("制式"),
+                hasAttachments = true,
                 normalizedNameZh = norm("AR-23 解放者").text,
                 normalizedNameZhCompact = norm("AR-23 解放者").compact,
                 normalizedModelCodes = listOf(norm("AR-23")),
+            ),
+            WikiIndexItem(
+                entryId = "hd2.weapon.accelerator",
+                kind = WikiKind.WEAPON,
+                nameZh = "PLAS-39 加速步枪",
+                nameEn = "PLAS-39 Accelerator Rifle",
+                weaponSlot = WeaponSlot.PRIMARY,
+                weaponClass = WeaponClass.SNIPER_RIFLE,
+                modelCodes = listOf("PLAS-39"),
+                weaponMaxAp = 5,
+                weaponTraits = listOf("蓄力", "等离子"),
+                hasAttachments = false,
+                normalizedNameZh = norm("PLAS-39 加速步枪").text,
+                normalizedNameZhCompact = norm("PLAS-39 加速步枪").compact,
+                normalizedModelCodes = listOf(norm("PLAS-39")),
             ),
             WikiIndexItem(
                 entryId = "hd2.stratagem.sw_sta_x3_wasp_launcher",
@@ -250,5 +276,56 @@ class WikiSearchEngineTest {
     fun `summary-only text does not match search`() {
         val hits = WikiSearchEngine.search(sampleIndex, WikiSearchRequest(text = "腹部"))
         assertTrue(hits.isEmpty())
+    }
+
+    @Test
+    fun `weaponApFilter, weaponTrait including 可改装, and SNIPER_RIFLE filter work`() {
+        assertTrue(WeaponClass.SNIPER_RIFLE in WeaponSlot.PRIMARY.allowedClasses())
+
+        val sniperHits = WikiSearchEngine.search(
+            sampleIndex,
+            WikiSearchRequest(
+                kind = WikiKind.WEAPON,
+                weaponSlot = WeaponSlot.PRIMARY,
+                weaponClass = WeaponClass.SNIPER_RIFLE,
+            ),
+        )
+        assertEquals(listOf("hd2.weapon.accelerator"), sniperHits.map { it.item.entryId })
+
+        val unarmoredHits = WikiSearchEngine.search(
+            sampleIndex,
+            WikiSearchRequest(weaponApFilter = WeaponApFilter.UNARMORED_ONLY),
+        )
+        assertEquals(listOf("hd2.weapon.stun_baton"), unarmoredHits.map { it.item.entryId })
+
+        val mediumPlusHits = WikiSearchEngine.search(
+            sampleIndex,
+            WikiSearchRequest(weaponApFilter = WeaponApFilter.MEDIUM_PLUS),
+        )
+        assertEquals(
+            setOf("hd2.weapon.g12", "hd2.weapon.liberator_penetrator", "hd2.weapon.accelerator"),
+            mediumPlusHits.map { it.item.entryId }.toSet(),
+        )
+
+        val antiTankHits = WikiSearchEngine.search(
+            sampleIndex,
+            WikiSearchRequest(weaponApFilter = WeaponApFilter.ANTI_TANK_PLUS),
+        )
+        assertEquals(listOf("hd2.weapon.accelerator"), antiTankHits.map { it.item.entryId })
+
+        val customizableHits = WikiSearchEngine.search(
+            sampleIndex,
+            WikiSearchRequest(weaponTrait = "可改装"),
+        )
+        assertEquals(
+            setOf("hd2.weapon.liberator", "hd2.weapon.liberator_penetrator"),
+            customizableHits.map { it.item.entryId }.toSet(),
+        )
+
+        val plasmaHits = WikiSearchEngine.search(
+            sampleIndex,
+            WikiSearchRequest(weaponTrait = "等离子"),
+        )
+        assertEquals(listOf("hd2.weapon.accelerator"), plasmaHits.map { it.item.entryId })
     }
 }

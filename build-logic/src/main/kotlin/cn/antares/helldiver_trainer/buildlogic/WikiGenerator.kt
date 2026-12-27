@@ -43,6 +43,8 @@ object WikiGenerator {
         File(outputResourcesDir, "anatomy_assets").mkdirs()
         File(outputResourcesDir, "media_assets/portraits").mkdirs()
         File(outputResourcesDir, "media_assets/enemy_weapons").mkdirs()
+        File(outputResourcesDir, "media_assets/weapons").mkdirs()
+        File(outputResourcesDir, "media_assets/weapon_attachments").mkdirs()
         File(outputResourcesDir, "matchups").mkdirs()
 
         val anatomyPaths = linkedMapOf<String, String>()
@@ -62,10 +64,19 @@ object WikiGenerator {
             enemyWeaponAssetPaths[assetKey] =
                 "files/wiki/media_assets/enemy_weapons/$assetKey.webp"
         }
+        val weaponAssetPaths = linkedMapOf<String, String>()
+        for (assetKey in validated.weaponAssetFilesByKey.keys.sorted()) {
+            weaponAssetPaths[assetKey] = "files/wiki/media_assets/weapons/$assetKey.webp"
+        }
+        val weaponAttachmentAssetPaths = linkedMapOf<String, String>()
+        for (assetKey in validated.weaponAttachmentAssetFilesByKey.keys.sorted()) {
+            weaponAttachmentAssetPaths[assetKey] =
+                "files/wiki/media_assets/weapon_attachments/$assetKey.webp"
+        }
 
-        // 1. 生成离线包清单 manifest.json (schemaVersion = 3)
+        // 1. 生成离线包清单 manifest.json (schemaVersion = 4)
         val manifest = WikiManifestOutput(
-            schemaVersion = 3,
+            schemaVersion = 4,
             packVersion = packVersion,
             generatedFromAppVersion = appVersion,
             entryCount = validated.entries.size,
@@ -87,6 +98,13 @@ object WikiGenerator {
             },
             portraitAssetPaths = portraitAssetPaths,
             enemyWeaponAssetPaths = enemyWeaponAssetPaths,
+            weaponAttachmentsPath = if (validated.weaponAttachments != null) {
+                "files/wiki/weapon_attachments.json"
+            } else {
+                null
+            },
+            weaponAssetPaths = weaponAssetPaths,
+            weaponAttachmentAssetPaths = weaponAttachmentAssetPaths,
         )
         File(outputResourcesDir, "manifest.json")
             .writeText(prettyJson.encodeToString(manifest), Charsets.UTF_8)
@@ -148,6 +166,10 @@ object WikiGenerator {
                     }
                 }
                 e.weapon?.let { w ->
+                    w.procurement?.sourceId?.let(usedSourceIds::add)
+                    for (tip in w.tacticalTips) {
+                        tip.sourceId?.let(usedSourceIds::add)
+                    }
                     collectConfigSources(w.configurations, usedSourceIds)
                 }
                 val enemyOut = if (kind == "enemy" && e.enemy != null) {
@@ -265,6 +287,37 @@ object WikiGenerator {
             )
         }
 
+        validated.weaponAttachments?.let { attFile ->
+            val attSourceIds = attFile.attachments
+                .mapNotNull { it.sourceId }
+                .distinct()
+            val attSources = attSourceIds.associateWith { validated.sourcesById.getValue(it) }
+            File(outputResourcesDir, "weapon_attachments.json").writeText(
+                compactJson.encodeToString(
+                    WeaponAttachmentsFileOutput(
+                        slots = attFile.slots,
+                        attachments = attFile.attachments,
+                        sources = attSources,
+                    ),
+                ),
+                Charsets.UTF_8,
+            )
+        }
+
+        for ((assetKey, srcFile) in validated.weaponAssetFilesByKey) {
+            srcFile.copyTo(
+                File(outputResourcesDir, "media_assets/weapons/$assetKey.webp"),
+                overwrite = true,
+            )
+        }
+
+        for ((assetKey, srcFile) in validated.weaponAttachmentAssetFilesByKey) {
+            srcFile.copyTo(
+                File(outputResourcesDir, "media_assets/weapon_attachments/$assetKey.webp"),
+                overwrite = true,
+            )
+        }
+
         val evByEnemyPart = linkedMapOf<String, MutableList<String>>()
         val evByAttackRef = linkedMapOf<String, MutableList<String>>()
         val evSourceIds = linkedSetOf<String>()
@@ -339,6 +392,33 @@ object WikiGenerator {
             ?: emptyList()
         val normAliases = entry.aliases.map { WikiTextNormalizerBuild.normalize(it.text) }
         val normModels = modelCodes.map { WikiTextNormalizerBuild.normalize(it) }
+        val weaponMaxAp = if (entry.kind == "weapon" && entry.weapon != null) {
+            entry.weapon.configurations
+                .asSequence()
+                .flatMap { it.attacks.asSequence() }
+                .flatMap { atk ->
+                    val compAps = atk.components.mapNotNull { comp ->
+                        comp.armorPenetration.takeIf { it.status == FactStatus.KNOWN }?.value
+                    }
+                    if (compAps.isNotEmpty()) {
+                        compAps.asSequence()
+                    } else {
+                        listOfNotNull(
+                            atk.armorPenetration.takeIf { it.status == FactStatus.KNOWN }?.value,
+                        ).asSequence()
+                    }
+                }
+                .maxOrNull()
+        } else {
+            null
+        }
+        val weaponTraits = if (entry.kind == "weapon") {
+            entry.weapon?.weaponTraits.orEmpty()
+        } else {
+            emptyList()
+        }
+        val hasAttachments =
+            entry.kind == "weapon" && entry.weapon?.attachments?.isNotEmpty() == true
 
         return WikiIndexItemOutput(
             entryId = entry.entryId,
@@ -362,6 +442,9 @@ object WikiGenerator {
             normalizedNameEnCompact = normEn?.compact,
             normalizedAliases = normAliases,
             normalizedModelCodes = normModels,
+            weaponMaxAp = weaponMaxAp,
+            weaponTraits = weaponTraits,
+            hasAttachments = hasAttachments,
         )
     }
 
@@ -488,7 +571,17 @@ object WikiGenerator {
     ) {
         for (cfg in configurations) {
             cfg.magazineCapacity.sourceId?.let(usedSourceIds::add)
+            cfg.startingReserve.sourceId?.let(usedSourceIds::add)
+            cfg.maxReserve.sourceId?.let(usedSourceIds::add)
+            cfg.supplyBoxRefill.sourceId?.let(usedSourceIds::add)
+            cfg.ammoBoxRefill.sourceId?.let(usedSourceIds::add)
             cfg.fireRateRpm.sourceId?.let(usedSourceIds::add)
+            cfg.reloadTimeSeconds.sourceId?.let(usedSourceIds::add)
+            cfg.tacticalReloadTimeSeconds.sourceId?.let(usedSourceIds::add)
+            cfg.ergonomics.sourceId?.let(usedSourceIds::add)
+            cfg.sway.sourceId?.let(usedSourceIds::add)
+            cfg.recoilPanel.sourceId?.let(usedSourceIds::add)
+            cfg.fuseSeconds.sourceId?.let(usedSourceIds::add)
             for (atk in cfg.attacks) {
                 atk.damage.sourceId?.let(usedSourceIds::add)
                 atk.armorPenetration.sourceId?.let(usedSourceIds::add)
@@ -497,6 +590,9 @@ object WikiGenerator {
                     comp.normalDamage.sourceId?.let(usedSourceIds::add)
                     comp.durableDamage.sourceId?.let(usedSourceIds::add)
                     comp.armorPenetration.sourceId?.let(usedSourceIds::add)
+                    comp.demolitionForce.sourceId?.let(usedSourceIds::add)
+                    comp.staggerForce.sourceId?.let(usedSourceIds::add)
+                    comp.pushForce.sourceId?.let(usedSourceIds::add)
                 }
             }
         }

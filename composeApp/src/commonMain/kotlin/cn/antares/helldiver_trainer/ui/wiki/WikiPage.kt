@@ -38,6 +38,7 @@ import cn.antares.helldiver_trainer.ui.LocalNavController
 import cn.antares.helldiver_trainer.util.widget.SuperDialog
 import cn.antares.helldiver_trainer.util.widget.SuperScaffoldTopBar
 import cn.antares.helldiver_trainer.viewmodel.EnemyDetailTab
+import cn.antares.helldiver_trainer.viewmodel.WeaponDetailTab
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import cn.antares.helldiver_trainer.viewmodel.WikiUiState
 import cn.antares.helldiver_trainer.viewmodel.WikiViewModel
@@ -218,6 +219,23 @@ private fun NarrowWikiContent(
             onLoadAnatomyImageBytes = vm::loadAnatomyImageBytes,
             onLoadPortraitBytes = vm::loadPortraitImageBytes,
             onLoadEnemyWeaponImageBytes = vm::loadEnemyWeaponImageBytes,
+            selectedWeaponTab = topEntry?.weaponTab ?: WeaponDetailTab.ENCYCLOPEDIA,
+            selectedWeaponConfigId = topEntry?.selectedWeaponConfigId,
+            selectedWeaponAttackId = topEntry?.selectedWeaponAttackId,
+            selectedAttachmentSlot = topEntry?.selectedAttachmentSlot,
+            weaponTargetEnemyId = topEntry?.weaponTargetEnemyId,
+            weaponTargetPartId = topEntry?.weaponTargetPartId,
+            weaponTargetPartState = topEntry?.weaponTargetPartState ?: EnemyPartState.INTACT,
+            onSelectWeaponTab = vm::selectWeaponTab,
+            onSelectWeaponConfig = vm::selectWeaponConfig,
+            onSelectWeaponAttack = vm::selectWeaponAttack,
+            onSelectWeaponAttachmentSlot = vm::selectWeaponAttachmentSlot,
+            onSelectWeaponTargetEnemy = { vm.selectWeaponTargetEnemy(it) },
+            onSelectWeaponTargetPart = vm::selectWeaponTargetPart,
+            onSelectWeaponTargetPartState = vm::selectWeaponTargetPartState,
+            onRetryWeaponMatchup = vm::retryWeaponMatchup,
+            onOpenEnemyFromWeapon = vm::openEnemyPartFromWeapon,
+            onLoadWeaponAttachmentImageBytes = vm::loadWeaponAttachmentImageBytes,
         )
     } else {
         val overviewMsg = sessionState.latestAssistantMessage
@@ -255,6 +273,8 @@ private fun NarrowWikiContent(
                     onClearFilters = vm::clearFilters,
                     onSaveScroll = vm::saveListScroll,
                     onOpenItem = { vm.openResultItem(it, isWideScreen = false) },
+                    onSelectWeaponApFilter = vm::selectWeaponApFilter,
+                    onSelectWeaponTrait = vm::selectWeaponTrait,
                     onLoadPortraitBytes = vm::loadPortraitImageBytes,
                     aiOverviewKey = if (showAiOverview) sessionState.overviewTriggerSeq else null,
                     aiOverviewContent = if (showAiOverview) {
@@ -340,6 +360,8 @@ private fun WideWikiContent(
                     onClearFilters = vm::clearFilters,
                     onSaveScroll = vm::saveListScroll,
                     onOpenItem = { vm.openResultItem(it, isWideScreen = true) },
+                    onSelectWeaponApFilter = vm::selectWeaponApFilter,
+                    onSelectWeaponTrait = vm::selectWeaponTrait,
                     onLoadPortraitBytes = vm::loadPortraitImageBytes,
                     aiOverviewKey = if (showAiOverview) sessionState.overviewTriggerSeq else null,
                     aiOverviewContent = if (showAiOverview) {
@@ -393,6 +415,23 @@ private fun WideWikiContent(
             onLoadAnatomyImageBytes = vm::loadAnatomyImageBytes,
             onLoadPortraitBytes = vm::loadPortraitImageBytes,
             onLoadEnemyWeaponImageBytes = vm::loadEnemyWeaponImageBytes,
+            selectedWeaponTab = topEntry?.weaponTab ?: WeaponDetailTab.ENCYCLOPEDIA,
+            selectedWeaponConfigId = topEntry?.selectedWeaponConfigId,
+            selectedWeaponAttackId = topEntry?.selectedWeaponAttackId,
+            selectedAttachmentSlot = topEntry?.selectedAttachmentSlot,
+            weaponTargetEnemyId = topEntry?.weaponTargetEnemyId,
+            weaponTargetPartId = topEntry?.weaponTargetPartId,
+            weaponTargetPartState = topEntry?.weaponTargetPartState ?: EnemyPartState.INTACT,
+            onSelectWeaponTab = vm::selectWeaponTab,
+            onSelectWeaponConfig = vm::selectWeaponConfig,
+            onSelectWeaponAttack = vm::selectWeaponAttack,
+            onSelectWeaponAttachmentSlot = vm::selectWeaponAttachmentSlot,
+            onSelectWeaponTargetEnemy = { vm.selectWeaponTargetEnemy(it) },
+            onSelectWeaponTargetPart = vm::selectWeaponTargetPart,
+            onSelectWeaponTargetPartState = vm::selectWeaponTargetPartState,
+            onRetryWeaponMatchup = vm::retryWeaponMatchup,
+            onOpenEnemyFromWeapon = vm::openEnemyPartFromWeapon,
+            onLoadWeaponAttachmentImageBytes = vm::loadWeaponAttachmentImageBytes,
             modifier = Modifier
                 .weight(0.58f)
                 .fillMaxHeight(),

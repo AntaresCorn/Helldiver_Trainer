@@ -1,0 +1,5372 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.weapon.arc_12_blitzer",
+      "kind": "weapon",
+      "nameZh": "ARC-12 雷霆",
+      "nameEn": "ARC-12 Blitzer",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "雷霆"
+        },
+        {
+          "locale": "en",
+          "text": "Blitzer"
+        }
+      ],
+      "summary": "ARC-12 雷霆是一把能量武器霰弹枪，它射出的是电弧而非其他霰弹枪的实弹。",
+      "portraitAssetKey": "wp_arc_12_blitzer",
+      "quote": {
+        "textZh": "这把霰弹枪能在大范围内释放高压电流，在效果范围内的所有敌我单位之间形成电弧。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_arc_12_blitzer"
+      },
+      "overviewZh": "ARC-12 雷霆是一把能量武器霰弹枪，它射出的是电弧而非其他霰弹枪的实弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "对敌人造成的眩晕值略微提高",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；眩晕状态强度由0.7提高到1。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.002.101",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "未记录的修复；所有无需装填的无限弹药武器不再在界面上闪红，让人误以为需要装填。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "现在具有微弱的眩晕效果，每命中一次都会在目标身上累积。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "现在可以按住开火键持续射击。；修复了当视线被障碍物阻挡时电弧武器不射出任何电弧的问题。现在电弧会射出，但会命中障碍物。；修复了电弧武器在快速射击水平排列的敌人时出现误射的问题。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "每分钟射击次数由30提高到45。；现在归入能量武器类别。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.000.104",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "使用电弧霰弹枪发射电弧时，游戏不再卡死。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        {
+          "patchVersion": "1.000.103",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "射击现在会计入“开火次数”与“命中次数”统计。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        }
+      ],
+      "sourceId": "wikigg_wp_arc_12_blitzer",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "ARC-12",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "电弧放电",
+                "damage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "arc",
+                    "labelZh": "电弧直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 50
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "arc",
+                    "element": "arc",
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "stun_small",
+                        "labelZh": "轻度眩晕",
+                        "value": 0.899999976
+                      }
+                    ],
+                    "specialDeliveryMetrics": {
+                      "rangeMeters": 25.0,
+                      "aimAngleDegrees": 10.0,
+                      "spreadRangeMeters": 10.0,
+                      "chainAngleDegrees": 10.0,
+                      "chainLengthMeters": 1.0,
+                      "splits": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "roundType": null,
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "unlimited"
+            },
+            "maxReserve": {
+              "status": "unlimited"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 45
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 20.0,
+              "climbY": 80.0,
+              "spreadX": 1350.0,
+              "spreadY": 350.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "电弧"
+        ],
+        "procurement": {
+          "sourceZh": "《遥遥领先尊享战争债券》第 3 页",
+          "warbondNameZh": "遥遥领先尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "80 奖章",
+          "currencyType": "medals",
+          "costAmount": 80,
+          "notesZh": "雷霆可在遥遥领先尊享战争债券的第3页花费80 奖章解锁。",
+          "sourceId": "wikigg_wp_arc_12_blitzer"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "雷霆是一把很特殊的武器，因为它与ARC-3 电弧发射器一样拥有真正意义上的无限弹药。若与依靠热量机制运作的武器，如高伤害，瞬间命中目标且毫无距离衰减的LAS-13三叉戟搭配使用，使用者几乎不必担心弹药补给。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.las_13_trident",
+              "hd2.stratagem.sw_arc_thrower"
+            ],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "与其第一次银河战争的前身类似，雷霆的射程很短，且每次电弧只能在相当受限的连锁角度内连锁一次。不过，只要所有电弧都命中头部，雷霆的威力足以在一次放电中爆掉虫族指挥官或追踪虫的头部。但因为索敌的问题，所有的电弧全部命中头部的概率很低。",
+            "subTips": [
+              "AP3 的穿甲值让雷霆可以清理大多数步兵级护甲，同时以足够高的频率稳定地对虫窝护卫这类敌人造成踉跄，使其被持续眩晕。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.brood_commander",
+              "hd2.enemy.stalker",
+              "hd2.enemy.hive_guard"
+            ],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "与其前身（以及ARC-3 电弧发射器）不同，雷霆在开火前无需蓄力，但每次射击后都必须完成一次上膛动作，因此射速非常慢。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_arc_thrower"
+            ],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "雷霆具有很高的踉跄值，适合持续眩晕掠食追踪虫或正在冲锋的阿尔法指挥官这类攻击性强的敌人。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.stalker_predator",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "面对重型蹂躏者这类敌人时需格外小心：雷霆射程短、上膛耗时明显，容错空间很小；一次失误（例如不慎击中它的盾牌）就可能会导致潜兵被瞬间反杀，除非运气极好。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.devastator_heavy",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "与电弧发射器一样，雷霆的电弧有时会提前导入目标与使用者之间的障碍物上，例如尸体、地板、掩体、障碍物、甚至是炮塔和队友身上，这导致它的输出极不稳定。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_arc_thrower"
+            ],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "由于无法瞄准弱点且射程极短，不建议用雷霆对付机器人。它对光能者杂兵的表现稍好一些，但在对付现版本（自由入寂）的终结族时也略显力不从心——尤其是掠食变种和孢裂变种。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          },
+          {
+            "textZh": "从单次电弧的伤害数值可以看出，一发总伤害 250 的齐射被拆分为 5 道各 50 伤害的电弧。因此，每个目标实际承受的总伤害取决于这发齐射命中了多少个目标，这也会影响击杀所需的时间。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_arc_12_blitzer"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ce_96_lasgun",
+      "kind": "weapon",
+      "nameZh": "CE-96 激光枪",
+      "nameEn": "CE-96 Lasgun",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "激光枪"
+        },
+        {
+          "locale": "en",
+          "text": "Lasgun"
+        }
+      ],
+      "summary": "CE-96 激光枪是《绝地潜兵2》中的一种能量型主要武器，可在沙漠军团士兵传奇战争债券中获取。",
+      "portraitAssetKey": "wp_ce_96_lasgun",
+      "quote": {
+        "textZh": "这种激光枪可以向敌人发射快速且集中的能量束。警告：向个人护盾射击可能会导致爆炸。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ce_96_lasgun"
+      },
+      "overviewZh": "CE-96 激光枪是《绝地潜兵2》中的一种能量型主要武器，可在沙漠军团士兵传奇战争债券中获取。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.001",
+          "date": "2026-12-15",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ce_96_lasgun"
+        },
+        {
+          "patchVersion": "1.008.000",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ce_96_lasgun"
+        }
+      ],
+      "sourceId": "wikigg_wp_ce_96_lasgun",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CE-96",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "持续激光束",
+                "damage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "beam",
+                    "labelZh": "激光束持续伤害",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "beam",
+                    "element": "laser",
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "inflictedStatusEffects": [],
+                    "specialDeliveryMetrics": {
+                      "rangeMeters": 1000.0,
+                      "falloffStartMeters": null,
+                      "falloffReverseStartMeters": 0.0
+                    }
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 0,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 0,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 2
+            },
+            "recoilProfile": {
+              "driftX": 2.0,
+              "driftY": 2.0,
+              "climbX": 1.0,
+              "climbY": 2.0,
+              "spreadX": 15.0,
+              "spreadY": 15.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 330.0,
+              "chargeTimeSeconds": 0.01,
+              "heatPerShot": 6.0,
+              "heatPerSecond": 0.0,
+              "coolRateNormal": 82.5,
+              "coolRateCold": 123.75,
+              "coolRateHot": 61.875,
+              "overheatCoolRate": 33.0,
+              "needsReloadOnOverheat": false
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "重甲穿透",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "《沙漠军团士兵传奇战争债券》第 2 页",
+          "warbondNameZh": "沙漠军团士兵传奇战争债券",
+          "warbondPage": 2,
+          "costTextZh": "50 奖章",
+          "currencyType": "medals",
+          "costAmount": 50,
+          "notesZh": "CE-96 激光枪可在沙漠军团士兵传奇战争债券的第二页以50 奖章的价格解锁。",
+          "sourceId": "wikigg_wp_ce_96_lasgun"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "激光枪的单发伤害在全游戏主要武器中最低；作为弥补，它拥有高射速和AP4穿甲能力。",
+            "subTips": [
+              "更高的穿甲能力使激光枪能够穿透敌人带甲的部位造成伤害，同时还能造成过穿伤害。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ce_96_lasgun"
+          },
+          {
+            "textZh": "与LAS-13 三叉戟一样，激光枪每次开火射出的是一束独立光束，而非像LAS-16 镰刀那样发射能量射弹，或像LAS-5 长柄镰那样发射持续激光束。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.las_13_trident",
+              "hd2.weapon.las_16_sickle",
+              "hd2.weapon.las_5_scythe"
+            ],
+            "sourceId": "wikigg_wp_ce_96_lasgun"
+          },
+          {
+            "textZh": "激光枪的弹匣机制与大多数基于散热器的主要武器（例如LAS-5 长柄镰）相似，区别在于它过热后只需冷却，无需更换散热器。",
+            "subTips": [
+              "因此，激光枪无需手动装填，除非过热，否则它几乎总是可以随时开火。",
+              "若未过热，它只需 4 秒多即可完成冷却，而非完整的 10 秒。为保持最佳持续火力，应避免让其过热。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_5_scythe"
+            ],
+            "sourceId": "wikigg_wp_ce_96_lasgun"
+          },
+          {
+            "textZh": "由于激光枪属于热量机制武器，它会受到极暑与极寒修正的影响：在炎热的星球上散热更慢，在寒冷的星球上散热更快。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ce_96_lasgun"
+          },
+          {
+            "textZh": "用激光枪射击一名装备了个人护盾盔甲被动的友军，会引发一场巨大的爆炸，立即杀死该盔甲的穿戴者。",
+            "subTips": [
+              "如果该友军的个人护盾充能已经耗尽，其将照常受到伤害，且不会发生爆炸。",
+              "若激光枪命中携带有个人护盾的友军外围额外携带的防护罩（例如FX-12 防护罩生成中继器和SH-32 防护罩生成包），不会引爆个人护盾。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_shield_generator_relay",
+              "hd2.stratagem.bp_shield_generator_pack"
+            ],
+            "sourceId": "wikigg_wp_ce_96_lasgun"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.las_12_sai",
+      "kind": "weapon",
+      "nameZh": "LAS-12 钗",
+      "nameEn": "LAS-12 Sai",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Sai"
+        }
+      ],
+      "summary": "LAS-12 钗是一种能量武器冲锋枪，伤害与散射都偏高。",
+      "portraitAssetKey": "wp_las_12_sai",
+      "quote": {
+        "textZh": "高射速激光冲锋枪，适合区域饱和压制，而非精确打击。射速极高，非常适合近距离清场，前提是你不介意无差别攻击。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_las_12_sai"
+      },
+      "overviewZh": "LAS-12 钗是一种能量武器冲锋枪，伤害与散射都偏高。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_las_12_sai"
+        }
+      ],
+      "sourceId": "wikigg_wp_las_12_sai",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "LAS-12",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 800,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 80
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 80
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 100.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.0,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 11
+            },
+            "recoilProfile": {
+              "driftX": 8.0,
+              "driftY": 8.0,
+              "climbX": 2.0,
+              "climbY": 25.0,
+              "spreadX": 140.0,
+              "spreadY": 140.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 100.0,
+              "chargeTimeSeconds": 0.0,
+              "heatPerShot": 2.0,
+              "heatPerSecond": 0.0,
+              "coolRateNormal": 5.4000001,
+              "coolRateCold": 8.10000015,
+              "coolRateHot": 4.050000075,
+              "overheatCoolRate": 400.0,
+              "needsReloadOnOverheat": true
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "超级商店",
+          "warbondNameZh": "铁甲民主尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "400 超级点数",
+          "currencyType": "super_credits",
+          "costAmount": 400,
+          "notesZh": "LAS-12 钗是超级商店中铁甲民主页面的商品，售价 400 notext 超级点数超级货币。",
+          "sourceId": "wikigg_wp_las_12_sai"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与LAS-16 镰刀相比，钗的穿甲值更高、标准伤害更高、射速也略快。代价则是明显的散射、略低的耐久伤害、更短的持续射击上限，以及大幅降低的射弹初速。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.las_16_sickle"
+            ],
+            "sourceId": "wikigg_wp_las_12_sai"
+          },
+          {
+            "textZh": "由于散射极大、射弹初速极低，钗最适合在近距离使用——与SMG/FLAM-34 司炉者等其他冲锋枪类似。",
+            "subTips": [
+              "装备三重透镜时，钗的散射可媲美霰弹枪，例如SG-8 制裁者（140 毫弧度，对比 150/120）。",
+              "使用聚焦透镜可以将钗的散射降低 53.57%，代价是射速下降 25%（由 800 降至 600）。即便散射有所降低，它在近距离之外因为初速慢依然难以命中小型弱点。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.smg_flam_34_stoker",
+              "hd2.weapon.sg_8_punisher"
+            ],
+            "sourceId": "wikigg_wp_las_12_sai"
+          },
+          {
+            "textZh": "由于钗属于热量机制武器，它有可能永远不会耗尽弹药。其过热前的可射击时长受极暑与极寒修正影响。",
+            "subTips": [
+              "与LAS-13 三叉戟一样，钗在每次射击后都会立即开始冷却。",
+              "使用聚焦透镜可以降低武器射速，因此钗的热量累积速度也会变慢。",
+              "与其他热量机制武器不同，它的完整装填并不比战术装填更快，因为冷却元件烧尽后不会自动弹出。如果绝地潜兵决定直接完整装填而不是等它冷却，那么想省时间的话，早点装填还是让它过热，差别都不大。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_13_trident"
+            ],
+            "sourceId": "wikigg_wp_las_12_sai"
+          },
+          {
+            "textZh": "由于可以单手操作，钗可以与护盾搭配使用，例如SH-20 防弹护盾背包或SH-51 定向护盾，也可以在搬运需要单手的任务物品时使用。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack",
+              "hd2.stratagem.bp_directional_shield"
+            ],
+            "sourceId": "wikigg_wp_las_12_sai"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_triple_lens",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_focus_lens",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_standard_heatsink",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_high_capacity_heatsink",
+            "variantId": "var_2",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_high_dissipation_heatsink",
+            "variantId": "var_2",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.las_13_trident",
+      "kind": "weapon",
+      "nameZh": "LAS-13 三叉戟",
+      "nameEn": "LAS-13 Trident",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "三叉戟"
+        },
+        {
+          "locale": "en",
+          "text": "Trident"
+        }
+      ],
+      "summary": "LAS-13 三叉戟是《绝地潜兵2》中的一种能量武器霰弹枪。",
+      "portraitAssetKey": "wp_las_13_trident",
+      "quote": {
+        "textZh": "这款霰弹枪式经典武器自第一次星系战争以来历经改良，射出的激光束从三道增加到了六道。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_las_13_trident"
+      },
+      "overviewZh": "LAS-13 三叉戟是《绝地潜兵2》中的一种能量武器霰弹枪。它每次射击会射出六道激光束，在散热器过热之前可以一直射击。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "垂直上跳后坐力由12降低到2。",
+          "sourceId": "wikigg_wp_las_13_trident"
+        },
+        {
+          "patchVersion": "1.006.003",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了 LAS-13 三叉戟不对环境物体显示命中特效的问题；名称由“LAS-16 Trident”改为现名，以免与LAS-16 镰刀混淆",
+          "sourceId": "wikigg_wp_las_13_trident"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_las_13_trident"
+        },
+        {
+          "patchVersion": "1.005.002",
+          "date": "2026-01-27",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_las_13_trident"
+        }
+      ],
+      "sourceId": "wikigg_wp_las_13_trident",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "LAS-13",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "持续激光束",
+                "damage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "beam",
+                    "labelZh": "激光束持续伤害",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 60
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 6
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "beam",
+                    "element": "laser",
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "inflictedStatusEffects": [],
+                    "specialDeliveryMetrics": {
+                      "rangeMeters": 200.0,
+                      "falloffStartMeters": null,
+                      "falloffReverseStartMeters": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 2,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.9,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 3.67,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 2
+            },
+            "recoilProfile": {
+              "driftX": 2.0,
+              "driftY": 2.0,
+              "climbX": 1.0,
+              "climbY": 2.0,
+              "spreadX": 200.0,
+              "spreadY": 50.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              75,
+              150
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 100.0,
+              "chargeTimeSeconds": 0.0,
+              "heatPerShot": 10.0,
+              "heatPerSecond": 0.0,
+              "coolRateNormal": 15.0,
+              "coolRateCold": 22.5,
+              "coolRateHot": 11.25,
+              "overheatCoolRate": 400.0,
+              "needsReloadOnOverheat": true
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "《破围先锋尊享战争债券》第 1 页",
+          "warbondNameZh": "破围先锋尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "三叉戟可在破围先锋尊享战争债券的第1页花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_las_13_trident"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "三叉戟是SG-225 破裂者的平替，能在近距离对成群的敌人造成极高伤害。",
+            "subTips": [
+              "三叉戟每次射击会沿极宽的水平散射角射出 6 道激光束。",
+              "由于具有夸张的鸭嘴式散射，三叉戟在远距离很难命中较小的弱点，例如蹂躏者的头部。但是在近距离（10米）可以较为有效的命中成群蹂躏者的头部。",
+              "与破裂者一样，建议绝地潜兵用点射而非全自动方式使用三叉戟，以节省它本就很少的备用散热器。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225_breaker",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_las_13_trident"
+          },
+          {
+            "textZh": "三叉戟对成群的轻甲敌人非常有效，例如无票者、装甲兵、生化人以及若干种终结族。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper",
+              "hd2.enemy.voteless"
+            ],
+            "sourceId": "wikigg_wp_las_13_trident"
+          },
+          {
+            "textZh": "作为类霰弹武器，三叉戟的主要弱点是散射，这让它在远距离不如其他主要武器有效。",
+            "subTips": [
+              "此外，三叉戟的散射幅度极大且难以预测，在中远距离很可能会出现瞄A打B的情况。",
+              "不过，由于三叉戟发射的是光束，它不受伤害衰减与阻力的影响——在 200 米以内（超过该距离激光便会消散）都能造成全额伤害。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_13_trident"
+          },
+          {
+            "textZh": "与其他激光武器一样，三叉戟的踉跄强度极低，也就是说敌人被击中后不会被减速或踉跄，在近战时这可能是个问题。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_13_trident"
+          },
+          {
+            "textZh": "由于三叉戟属于激光武器，在合理的弹药管理下几乎永远不会耗尽弹药，同时也受极暑与极寒修正影响。",
+            "subTips": [
+              "由于三叉戟的射速比其他激光武器慢得多，它在下一发射出前就已开始冷却，因此在标准与极暑天气下，其有效连续射击时间（全自动）约为 2.75 秒，在极寒天气下约为 3.5 秒。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_13_trident"
+          },
+          {
+            "textZh": "三叉戟的独特之处在于：它射出的是成组的激光束，而不是像LAS-16 镰刀那样的能量射弹，也不是像LAS-5 长柄镰那样的光束。",
+            "subTips": [
+              "不过，与其他发射光束的激光武器不同，三叉戟不会点燃敌人。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_16_sickle",
+              "hd2.weapon.las_5_scythe"
+            ],
+            "sourceId": "wikigg_wp_las_13_trident"
+          }
+        ],
+        "knownIssues": [
+          "与LAS-5 长柄镰等其他光束武器一样，三叉戟有时会显示错误的命中标记：在没有发生跳弹的情况下显示跳弹标记。"
+        ],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.las_16_sickle",
+      "kind": "weapon",
+      "nameZh": "LAS-16 镰刀",
+      "nameEn": "LAS-16 Sickle",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "镰刀"
+        },
+        {
+          "locale": "en",
+          "text": "Sickle"
+        }
+      ],
+      "summary": "LAS-16 镰刀是一种能量武器，运作方式类似突击步枪，以一连串激光脉冲射击目标。",
+      "portraitAssetKey": "wp_las_16_sickle",
+      "quote": {
+        "textZh": "可瞬间喷射高能激光束的激光步枪。无需重新装弹，但如果步枪过热，必须安装新的散热器。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_las_16_sickle"
+      },
+      "overviewZh": "LAS-16 镰刀是一种能量武器，运作方式类似突击步枪，以一连串激光脉冲射击目标。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "从扣下扳机至武器开火，所需的时间由0.5秒缩短至0.33秒。；停止射击后武器开始散热，所需的时间由1.33秒缩短至0.66秒。；每发子弹产生的热量由1.15减少至0.95。；连续开火时长由7秒提升至8秒。",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由55提高到60；耐久伤害由5提高到6",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "取消激光武器的装填不再会为其提供无限弹药",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了一个漏洞：玩家在装填动画期间切换武器，可以绕过长柄镰与镰刀的热量累积。",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "弹匣数量由6个减少到3个；修复了镰刀无法穿透植被射击的问题。",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        },
+        {
+          "patchVersion": "1.000.102",
+          "date": "2024-03-14",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        }
+      ],
+      "sourceId": "wikigg_wp_las_16_sickle",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "LAS-16",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 750,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 60
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 6
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 1300.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 2,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 1,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.25,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.83,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 2
+            },
+            "recoilProfile": {
+              "driftX": 2.0,
+              "driftY": 2.0,
+              "climbX": 1.0,
+              "climbY": 2.0,
+              "spreadX": 20.0,
+              "spreadY": 20.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              50,
+              100
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 100.0,
+              "chargeTimeSeconds": 0.333,
+              "heatPerShot": 0.95,
+              "heatPerSecond": 0.0,
+              "coolRateNormal": 8.0,
+              "coolRateCold": 12.0,
+              "coolRateHot": 6.0,
+              "overheatCoolRate": 400.0,
+              "needsReloadOnOverheat": true
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "《遥遥领先尊享战争债券》第 1 页",
+          "warbondNameZh": "遥遥领先尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "镰刀可在遥遥领先尊享战争债券的第1页花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_las_16_sickle"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "镰刀以类似突击步枪的方式发射激光，依靠可更换的内部冷却元件运作。",
+            "subTips": [
+              "镰刀最多可连续射击 7 秒，之后其冷却元件便会烧尽；开始射击前需要约 0.5 秒的启动时间。",
+              "从接近最大热量开始，该武器需要 12.5 秒才能完全冷却。这一过程会受极寒与极暑影响：前者使冷却速度加快 50%，后者使其减慢 25%。",
+              "与其他热量机制武器一样，冷却元件烧尽后必须更换才能再次射击。镰刀最多可携带三个备用冷却元件，因此因过热而付出的代价尚在可接受范围内。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_16_sickle"
+          },
+          {
+            "textZh": "由于实际运作方式等同于一把热量机制的突击步枪，镰刀是一把可靠的武器：只要保持射击节制，它的弹药就可能是无限的。",
+            "subTips": [
+              "该武器的射速与冷却元件上限决定了它最多能连续射出 87 发便会烧尽。如果在交火间隙让它自然冷却，甚至可以完全不必装填。",
+              "由于有效弹匣容量几乎是解放者系列的两倍，镰刀的持续作战能力相当可观。即使是最坏情况——玩家不得不把冷却元件烧尽——它用一个“弹匣”所能造成的伤害仍高于大多数突击步枪。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_las_16_sickle"
+          },
+          {
+            "textZh": "要有效使用镰刀，就必须管理好热量累积。为了不让冷却元件烧尽，关键在于不要长时间持续开火。",
+            "subTips": [
+              "不过，有时为了最大化输出而用完一个冷却元件、随后装填，反而更划算。由于它携带三个备用冷却元件，用掉一个并无大碍。",
+              "与其他热量机制武器一样，完全过热后的装填比未烧尽时更快，因为冷却元件会在过热的瞬间自动弹出，无需手动操作。如果绝地潜兵想节省装填时间，与其在即将烧尽时手动装填，不如干脆让它彻底烧尽。",
+              "合理选择次要武器与支援武器有助于充分发挥镰刀的潜力。由于即使在使用其他武器时它仍会继续冷却，在镰刀的冷却元件即将烧尽时换上一把可靠的副手武器，就能为它争取冷却时间。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_16_sickle"
+          },
+          {
+            "textZh": "与它的同类长柄镰相比，镰刀的伤害输出大约翻倍，但因散布与后坐力而精度较差。它也无法点燃目标。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.las_5_scythe"
+            ],
+            "sourceId": "wikigg_wp_las_16_sickle"
+          },
+          {
+            "textZh": "镰刀在武器轮盘中唯一的射击选项是瞄准镜的变焦倍率。绝地潜兵可以在 25米、50米与100米三档之间选择。",
+            "subTips": [
+              "一个有效的策略是：需要精确射击时（例如瞄准机器人的头部）用第一人称配合 100 米档位，而在精度要求不高时切回第三人称。这样就能在两个不同倍率之间快速切换，无需打开武器轮盘。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_16_sickle"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.las_17_double_edge_sickle",
+      "kind": "weapon",
+      "nameZh": "LAS-17 双刃镰刀",
+      "nameEn": "LAS-17 Double-Edge Sickle",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "双刃镰刀"
+        },
+        {
+          "locale": "en",
+          "text": "Double-Edge Sickle"
+        }
+      ],
+      "summary": "LAS-17 双刃镰刀是一种能量武器，运作方式类似突击步枪，以一连串激光脉冲射击目标，但持续开火后会反过来伤害使用者，开始开火时需要等待数毫秒来开机，永不过热停机。",
+      "portraitAssetKey": "wp_las_17_double_edge_sickle",
+      "quote": {
+        "textZh": "移除所有过热保护机制的LAS-16“镰刀”型号，显著延长连射时间。过热时会造成更大伤害，但会轻微灼伤使用者。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+      },
+      "overviewZh": "LAS-17 双刃镰刀是一种能量武器，运作方式类似突击步枪，以一连串激光脉冲射击目标，但持续开火后会反过来伤害使用者，开始开火时需要等待数毫秒来开机，永不过热停机。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "改动；从扣下扳机至武器开火，所需的时间由0.5秒缩短至0.33秒。；停止射击后武器开始散热，所需的时间由1.33秒缩短至0.66秒。",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "双刃镰刀开火时不再发出高频嗡鸣声。",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；0-25% 热量：；伤害由55提高到60；耐久伤害由5提高到6",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "取消激光武器的装填不再会为其提供无限弹药",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        },
+        {
+          "patchVersion": "1.002.103",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "旧；0-25% 热量：AP3 穿甲 55 伤害 - 对玩家造成 0 伤害/秒；26-90% 热量：AP3 穿甲 55 伤害 - 对玩家造成 10 伤害/秒；91% 以上热量：AP3 穿甲 55 伤害 - 对玩家造成 50 伤害/秒 + 火焰状态效果；新；0-25% 热量：AP2 穿甲 55 伤害 - 对玩家造成 0 伤害/秒；26-50% 热量：AP3 穿甲 55 伤害 - 对玩家造成 10 伤害/秒；51-90% 热量：AP3 穿甲 70 伤害 - 对玩家造成 20 伤害/秒；91% 以上热量：AP4 穿甲 70 伤害 - 对玩家造成 50 伤害/秒 + 火焰状态效果；弹匣；初始弹匣由1个增加到2个；备用弹匣由2个增加到3个；未记录的更改；0-50% 热量时耐久伤害为 5；51% 以上时耐久伤害为 7",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        },
+        {
+          "patchVersion": "1.002.101",
+          "date": "2025-02-06",
+          "changeType": "added",
+          "descriptionZh": "加入游戏",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        }
+      ],
+      "sourceId": "wikigg_wp_las_17_double_edge_sickle",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "LAS-17",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 700,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "heat_0_25",
+                "nameZh": "过热 0–25%（轻甲穿透）",
+                "damage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 60
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 6
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 1300.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              },
+              {
+                "attackId": "heat_26_50",
+                "nameZh": "过热 26–50%（中甲穿透）",
+                "damage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 55
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 1300.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              },
+              {
+                "attackId": "heat_51_90",
+                "nameZh": "过热 51–90%（高伤中穿）",
+                "damage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 70
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 7
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 1300.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              },
+              {
+                "attackId": "heat_91_100",
+                "nameZh": "过热 91–100%（重甲穿透）",
+                "damage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 70
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 7
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 1300.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 2,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.83,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 2
+            },
+            "recoilProfile": {
+              "driftX": 2.0,
+              "driftY": 2.0,
+              "climbX": 1.0,
+              "climbY": 2.0,
+              "spreadX": 20.0,
+              "spreadY": 20.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              50,
+              100
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 200.0,
+              "chargeTimeSeconds": 0.333,
+              "heatPerShot": 1.15,
+              "heatPerSecond": 0.0,
+              "coolRateNormal": 8.0,
+              "coolRateCold": 12.0,
+              "coolRateHot": 6.0,
+              "overheatCoolRate": 400.0,
+              "needsReloadOnOverheat": true
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "轻甲穿透",
+          "重甲穿透",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "《自由公仆尊享战争债券》第 1 页",
+          "warbondNameZh": "自由公仆尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "双刃镰刀可在自由公仆尊享战争债券的第1页花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+        },
+        "functionalityParagraphs": [
+          "LAS-17 双刃镰刀是一把LAS-16 镰刀，只是把所有过热保护机制都取消了，多余的热量会直接倾泻到使用者身上。这使它能在达到最大热量前持续射击，而且达到最大热量后也无需更换散热器，等于无限弹药。",
+          "随着武器升温，它射出的激光脉冲威力会提高，但开火时对使用者造成的伤害也随之增加：",
+          "0-25% 热量：激光脉冲具有 AP2 穿甲值，造成 60 点伤害。不对使用者造成伤害。",
+          "26-50% 热量：激光脉冲具有 AP3 穿甲值，造成 55 点伤害。每秒对使用者造成 10 点热量伤害。",
+          "视觉上，开火时武器两侧会开始迸出火花，并伴随火焰喷发。这在第一人称下会造成画面干扰，但除此之外视野清晰度不受影响。",
+          "51-90% 热量：激光脉冲具有 AP3 穿甲值，造成 70 点伤害。每秒对使用者造成 20 点热量伤害。",
+          "视觉上，武器开始冒烟，并迸出更多火花与火焰。第一人称下的视野清晰度受到中等程度影响，但仍勉强可用。",
+          "91% 以上热量：激光脉冲具有 AP4 穿甲值，造成 70 点伤害。会点燃使用者，并每秒造成 50 点热量伤害（此外还会受到被点燃的持续伤害）。在没有相应抗性的情况下，这一阶段极其致命，极有可能直接杀死使用者。",
+          "视觉上，武器会完全燃烧起来，浓烟滚滚，并向四面八方迸出极大量火花。此时第一人称几乎无法使用；火花之多甚至会让人在第三人称下也难以判断子弹是否命中。",
+          "双刃镰刀不受极暑影响，但在有极寒的星球上冷却速度加快 50%。"
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "这把武器有造成大量伤害的潜力，但是代价很高：武器的自伤最终可能杀死使用者，并且只能减轻，无法做到完全消除。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "若绝地潜兵想把这把武器用到极致，以下几类装备可以减轻灼烧伤害带来的负担：",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "穿戴易燃易爆盔甲套装可将灼烧伤害降低到正常值的四分之一。而应变自如与沙漠突击者则可以分别降低 50% 与 40% 的灼烧伤害。",
+            "subTips": [
+              "与轻甲版本相比，这些盔甲的重型版本能让使用者在受到伤害前持续开火更久，因为会导致潜兵的生命值上限提升。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "采用匍匐姿态可以避免使用者在武器超过 91% 热量时被点燃，这能大幅降低绝地潜兵在该热量下所受到的伤害。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "生命力强化增益可将所有伤害降低10%，包括双刃镰刀伤害。",
+            "subTips": [
+              "若与应变自如或沙漠突击者搭配，双刃镰刀的热量超过 51% 之前无法对使用者造成伤害。",
+              "若与易燃易爆搭配，双刃镰刀的热量超过 91% 之前无法对使用者造成伤害。",
+              "超过安全热量后，可通过持续控制在 1 秒以内点射来进一步减轻伤害并且不会降低积累热量，但这样做会影响每秒伤害。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "绝地潜兵可以使用治疗剂来持续延长坚持射击的时间，只要还有备用的治疗剂就能保住射手的性命。急救包被动和试验性注射剂增益，以及B-1 补给背包都可以进一步增强这一点。",
+            "subTips": [
+              "如果有队友配合，P-11 治疗剂手枪也能为双刃镰刀的使用者持续提供治疗，受益于上述加成的同时，还拥有高达30枚小治疗剂。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_supply_pack",
+              "hd2.weapon.p_11_stim_pistol"
+            ],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "双刃镰刀实际上无法超过 100% 热量，因此无论在这一水平下使用多久，冷却时间都相同。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "只有 91% 以上热量时射出的第三发子弹才会伤害使用者。这可以让使用者可以无限次射出 AP4 穿甲的激光脉冲，但会严重降低每秒伤害。但是对于身负重伤、又陷入绝境的绝地潜兵来说如此操作很有价值。",
+            "subTips": [
+              "随着双刃镰刀热量累积，火花、烟雾与火焰会向开火的绝地潜兵迎面扑来，且随热量升高而加剧。在高热量下，这会遮挡第一人称开火时的视野，甚至让第三人称瞄准也变得更困难。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "虽然它的持续射击能力是所有 LAS 系列武器中最强的（唯一可无限开火），但它的冷却时间也是同系列里最长的。装填一个新的冷却元件能迅速重置热量，但也会一并失去随高热量而来的伤害加成。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "尽管如此，在长时间交火中达到危险热量阈值后直接重新装填往往是明智之举：用掉一个冷却元件，通常比继续在高温下射击、消耗宝贵的治疗剂更划算。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] 标有 X 的组合，在所列热量水平下不会受到任何伤害，完全安全；未标记的组合，绝地潜兵在所列热量水平下仍会受到伤害（有时极少）。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] 盔甲等级不影响承受的伤害量。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] 请记住：低于 26% 时无论如何都不会受到伤害。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] {| class=\"wikitable\"",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !盔甲被动",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !是否搭配生命力强化？",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !26-50% 热量",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !51-90% 热量",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !91% 热量",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] ! rowspan=\"2\" |易燃易爆",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !生命力强化",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] ! rowspan=\"2\" |应变自如／沙漠突击者",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          },
+          {
+            "textZh": "[抗性表] !生命力强化",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_17_double_edge_sickle"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.las_16_sickle"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.las_22_shear",
+      "kind": "weapon",
+      "nameZh": "LAS-22 切变",
+      "nameEn": "LAS-22 Shear",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "切变"
+        },
+        {
+          "locale": "en",
+          "text": "Shear"
+        }
+      ],
+      "summary": "LAS-22 切变是《绝地潜兵2》中的一把能量型主要武器。",
+      "portraitAssetKey": "wp_las_22_shear",
+      "quote": {
+        "textZh": "一款高转矩激光步枪，可发射持续的热能光束。若允许其完全过热，该武器在需要更换散热器前会释放出一股巨大的爆炸性能量脉冲。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_las_22_shear"
+      },
+      "overviewZh": "LAS-22 切变是《绝地潜兵2》中的一把能量型主要武器。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.000",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "正式加入游戏。",
+          "sourceId": "wikigg_wp_las_22_shear"
+        },
+        {
+          "patchVersion": "1.007.203",
+          "date": "2026-12-01",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_las_22_shear"
+        }
+      ],
+      "sourceId": "wikigg_wp_las_22_shear",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "LAS-22",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "beam_standard",
+                "nameZh": "标准散热器光束",
+                "damage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "beam",
+                    "labelZh": "激光束持续伤害",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 350
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 70
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "beam",
+                    "element": "laser",
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 1.0
+                      }
+                    ],
+                    "specialDeliveryMetrics": {
+                      "rangeMeters": 1000.0,
+                      "falloffStartMeters": null,
+                      "falloffReverseStartMeters": null
+                    }
+                  }
+                ]
+              },
+              {
+                "attackId": "beam_rapid",
+                "nameZh": "快速散热器光束",
+                "damage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "beam",
+                    "labelZh": "激光束持续伤害",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 350
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 200
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "beam",
+                    "element": "laser",
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      4
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 1.5
+                      }
+                    ],
+                    "specialDeliveryMetrics": {
+                      "rangeMeters": 200.0,
+                      "falloffStartMeters": null,
+                      "falloffReverseStartMeters": null
+                    }
+                  }
+                ]
+              },
+              {
+                "attackId": "overheat_pulse_standard",
+                "nameZh": "过热能量脉冲（标准散热器）",
+                "damage": {
+                  "status": "known",
+                  "value": 1000
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 5
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 700
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 700
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      5,
+                      5,
+                      5,
+                      1
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 2000.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.0,
+                    "outerRadiusMeters": 4.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "shockwaveRadiusMeters": 4.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              },
+              {
+                "attackId": "overheat_pulse_rapid",
+                "nameZh": "过热能量脉冲（快速散热器）",
+                "damage": {
+                  "status": "known",
+                  "value": 1500
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 5
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 1200
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 1200
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      5,
+                      5,
+                      5,
+                      1
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 2000.0,
+                      "massGrams": 12.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 6.0
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.0,
+                    "outerRadiusMeters": 4.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "shockwaveRadiusMeters": 4.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "unknown"
+            },
+            "recoilProfile": {
+              "driftX": 0.0,
+              "driftY": 0.0,
+              "climbX": 0.0,
+              "climbY": 0.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 100.0,
+              "chargeTimeSeconds": 0.333,
+              "heatPerShot": 0.0,
+              "heatPerSecond": 30.0,
+              "coolRateNormal": 15.0,
+              "coolRateCold": 22.5,
+              "coolRateHot": 11.25,
+              "overheatCoolRate": 2.0,
+              "needsReloadOnOverheat": true
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "光束",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地司机基础战争债券》第 1 页",
+          "warbondNameZh": "绝地司机基础战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "LAS-22 切变可在绝地司机的第 1 页以35 奖章的费用解锁。",
+          "sourceId": "wikigg_wp_las_22_shear"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "LAS-22 切变作为LAS-5 长柄镰的变体，其拥有类似的特性。",
+            "subTips": [
+              "不使用快速散热器时，切变的激光段伤害与长柄镰相同，但切变过热后会产生一次具有AP5级的爆炸。",
+              "其爆炸时的高伤害与 100% 的耐久伤害倍率使其对有弱点的大型敌人（如巨型者的眼部、强袭虫的腿部和肉瘤体）相当有效。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_5_scythe",
+              "hd2.enemy.fleshmob",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_las_22_shear"
+          },
+          {
+            "textZh": "装备快速散热器后，切变的激光段伤害与LAS-98 激光大炮一致，使其穿甲值、耐久伤害得到提升，且热量积聚速度变为原来的两倍。",
+            "subTips": [
+              "装备快速散热器时，切变的连续激光段射击只能维持最多 2 秒。为弥补这一点，绝地潜兵可以携带最多达 9 个冷却片。",
+              "装备快速散热器的切变的过热爆炸段伤害也比未装备时的伤害要高。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_laser_cannon"
+            ],
+            "sourceId": "wikigg_wp_las_22_shear"
+          },
+          {
+            "textZh": "与其他会积聚热量的武器不同的是，切变的冷却片无论过热与否，都不会自动弹出。这意味着其无论何时重新装填的时长均保持一致。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_22_shear"
+          },
+          {
+            "textZh": "被激光束击中的敌人会被点燃，造成持续的火焰伤害。绝地潜兵可以持续扫射多个单位造成大范围的敌人被点燃，这使得命中弱点不再那么关键。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_22_shear"
+          },
+          {
+            "textZh": "切变属于热量机制武器，这意味着若控制得当，其永远不会耗尽弹药，且会同时受到极暑与极寒修正的影响：在炎热的星球上散热更慢，在寒冷的星球上散热更快。",
+            "subTips": [
+              "热量机制武器在收起时仍会继续散热。若与同类武器（例如LAS-98 激光大炮）搭配使用，绝地潜兵可以在两者之间切换保持持续火力，完全无需装填。",
+              "只要管理得当，热量机制武器可能永远不会耗尽弹药。这在“绝食流”配装中很有战术价值：队友可以携带极度耗弹的武器（例如FAF-14 飞矛或PLAS-1 焦土），并拿走任务区域内的所有弹药补给，这样也不会影响切变的弹药经济。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_laser_cannon",
+              "hd2.weapon.plas_1_scorcher"
+            ],
+            "sourceId": "wikigg_wp_las_22_shear"
+          },
+          {
+            "textZh": "切变对光能者杂兵十分有效。与其他主要武器相比，可以快速点燃无票者和悲怜体，并靠燃烧伤害将其烧死。",
+            "subTips": [
+              "它还适合在远距离点燃肉瘤体——它受到的所有火焰伤害会乘以1.8倍，且容易燃烧。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.wretch",
+              "hd2.enemy.voteless",
+              "hd2.enemy.fleshmob"
+            ],
+            "sourceId": "wikigg_wp_las_22_shear"
+          },
+          {
+            "textZh": "得益于其激光特性，切变也十分擅长消灭飞行中的尖啸虫。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.shrieker"
+            ],
+            "sourceId": "wikigg_wp_las_22_shear"
+          }
+        ],
+        "knownIssues": [
+          "LAS-22 切变的过热爆炸段伤害会随着距离衰减。",
+          "使用快速散热器时，LAS-22 切变的激光无法射出SH-32 防护罩生成包生成的护盾，且其伤害会被护盾吸收。"
+        ],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_standard_heatsink",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_high_capacity_heatsink",
+            "variantId": "var_3",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_rapid_heatsink",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.las_5_scythe",
+      "kind": "weapon",
+      "nameZh": "LAS-5 长柄镰",
+      "nameEn": "LAS-5 Scythe",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "长柄镰"
+        },
+        {
+          "locale": "en",
+          "text": "Scythe"
+        }
+      ],
+      "summary": "LAS-5 长柄镰是一种能量武器激光步枪，拥有无限弹药。",
+      "portraitAssetKey": "wp_las_5_scythe",
+      "quote": {
+        "textZh": "发射连续激光束的激光步枪。无需重新装弹，但如果步枪过热，必须安装新的散热器。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_las_5_scythe"
+      },
+      "overviewZh": "LAS-5 长柄镰是一种能量武器激光步枪，拥有无限弹药。其弹药容量仅受武器内部热量累积的限制。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "取消激光武器的装填不再会为其提供无限弹药。；未记录的更改；灼烧伤害现在会随敌人体型变化，对体型更大的敌人造成的持续伤害更高。；燃烧伤害由50提高到100。",
+          "sourceId": "wikigg_wp_las_5_scythe"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "LAS-5 长柄镰的瞄准镜现在完全可用，能够正确放大和缩小。",
+          "sourceId": "wikigg_wp_las_5_scythe"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "散热速度现在更快。；瞄准镜改为低倍率瞄准镜。；移除了后坐力。；现在能更快地点燃敌人。；调整了热量视觉效果。；修复了一个漏洞：玩家在装填动画期间切换武器，可以绕过长柄镰与镰刀的热量累积。",
+          "sourceId": "wikigg_wp_las_5_scythe"
+        },
+        {
+          "patchVersion": "1.000.302",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了使用光束武器时可能出现的罕见崩溃。",
+          "sourceId": "wikigg_wp_las_5_scythe"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "标准 DPS 由300提高到350。；散热器最大数量由6个减少到4个。",
+          "sourceId": "wikigg_wp_las_5_scythe"
+        }
+      ],
+      "sourceId": "wikigg_wp_las_5_scythe",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "LAS-5",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "持续激光束",
+                "damage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "beam",
+                    "labelZh": "激光束持续伤害",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 350
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 70
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "beam",
+                    "element": "laser",
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 1.0
+                      }
+                    ],
+                    "specialDeliveryMetrics": {
+                      "rangeMeters": 1000.0,
+                      "falloffStartMeters": null,
+                      "falloffReverseStartMeters": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "roundType": "heat",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "heatsinks"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "heatsinks"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "heatsinks"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "heatsinks"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 0
+            },
+            "recoilProfile": {
+              "driftX": 0.0,
+              "driftY": 0.0,
+              "climbX": 0.0,
+              "climbY": 0.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": {
+              "overheatTemp": 100.0,
+              "chargeTimeSeconds": 0.25,
+              "heatPerShot": 0.0,
+              "heatPerSecond": 12.5,
+              "coolRateNormal": 8.5,
+              "coolRateCold": 12.75,
+              "coolRateHot": 6.375,
+              "overheatCoolRate": 400.0,
+              "needsReloadOnOverheat": true
+            },
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "光束",
+          "轻甲穿透",
+          "热能"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 5 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 5,
+          "costTextZh": "30 奖章",
+          "currencyType": "medals",
+          "costAmount": 30,
+          "notesZh": "长柄镰可在绝地潜兵总动员！战争债券的第5页花费30 奖章解锁。",
+          "sourceId": "wikigg_wp_las_5_scythe"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "被激光束击中的敌人会被点燃，造成持续的火焰伤害。绝地潜兵可以持续扫射多个单位造成大范围的敌人被点燃，这使得命中弱点不再那么关键。",
+            "subTips": [
+              "武器在开火前有 0.2 秒预热，部分敌人需要承受不止一次伤害判定才会起火。",
+              "所有的激光束类武器以及光能者的所有激光束单位发射的光束都可以迅速让目标被点燃。",
+              "由于激光束的巨额射程，对任意距离的敌群进行快速扫射都可以造成大范围的燃烧效果。",
+              "注意，如果与主机的网络连接不佳，很可能会让敌人无法正常燃烧。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_las_5_scythe"
+          },
+          {
+            "textZh": "长柄镰对光能者杂兵十分有效。与其他主要武器相比，可以快速点燃无票者和悲怜体，并靠燃烧伤害将其烧死。",
+            "subTips": [
+              "它还适合在远距离点燃肉瘤体——它受到的所有火焰伤害会乘以1.8倍，且容易燃烧。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.wretch",
+              "hd2.enemy.voteless",
+              "hd2.enemy.fleshmob"
+            ],
+            "sourceId": "wikigg_wp_las_5_scythe"
+          },
+          {
+            "textZh": "对终结族杂兵也十分有效，可以瞬间点燃猛扑虫、食腐虫、尖啸虫、武斗虫等杂兵与其变种。",
+            "subTips": [
+              "同时孢裂变种的敌人死于燃烧伤害时，将不会炸开增益其他终结族单位的孢子。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.warrior",
+              "hd2.enemy.scavenger",
+              "hd2.enemy.pouncer",
+              "hd2.enemy.shrieker"
+            ],
+            "sourceId": "wikigg_wp_las_5_scythe"
+          },
+          {
+            "textZh": "由于长柄镰属于热量机制武器，会同时受到极暑与极寒修正的影响：在炎热的星球上散热更慢，在寒冷的星球上散热更快。",
+            "subTips": [
+              "在极暑星球上散热过慢的问题，可以通过装备高功率散热器来缓解。反过来，在极寒星球上使用高容量散热器，则能在不延长散热等待时间的前提下提高有效容量。",
+              "热量机制武器在收起时仍会继续散热。若与同类武器（例如LAS-98 激光大炮）搭配使用，绝地潜兵可以在两者之间切换保持持续火力，完全无需装填。",
+              "长柄镰的冷却片在过热时会自动弹出，此时的“空仓装填”时间反而比未完全烧毁时就装填的“战术装填”更快。",
+              "只要管理得当，热量机制武器可能永远不会耗尽弹药。这在绝食流配装中很有战术价值：队友可以携带极度耗弹的武器（例如FAF-14 飞矛或PLAS-1 焦土），并拿走任务区域内的所有弹药补给，这样也不会影响长柄镰的弹药经济。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_laser_cannon",
+              "hd2.weapon.plas_1_scorcher"
+            ],
+            "sourceId": "wikigg_wp_las_5_scythe"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_standard_heatsink",
+            "variantId": "var_3",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_high_capacity_heatsink",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_high_dissipation_heatsink",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.plas_101_purifier",
+      "kind": "weapon",
+      "nameZh": "PLAS-101 净化者",
+      "nameEn": "PLAS-101 Purifier",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "净化者"
+        },
+        {
+          "locale": "en",
+          "text": "Purifier"
+        }
+      ],
+      "summary": "PLAS-101 净化者是一种能量武器，可以发射充能程度可变的等离子弹。",
+      "portraitAssetKey": "wp_plas_101_purifier",
+      "quote": {
+        "textZh": "等离子步枪，可发射过热气体，按住扳机即可为其充能。每发射击完全充能后，触及着弹点后引爆。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_plas_101_purifier"
+      },
+      "overviewZh": "PLAS-101 净化者是一种能量武器，可以发射充能程度可变的等离子弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；更新了军械库描述",
+          "sourceId": "wikigg_wp_plas_101_purifier"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "射弹现在可以充能，并带有可随充能程度变化的伤害倍率。；最低充能 0.1 秒可获得 50% 伤害倍率。；最高充能 1 秒可获得 100% 伤害倍率。；最高充能射弹伤害由100提高到200。；最高充能射弹耐久伤害由50提高到100。；最高充能爆炸伤害由150提高到300。；爆炸不会随充能变化，但完全充能的一发具有不同的爆炸效果：；最低充能（0.1–0.99 秒）：内半径 1米，外半径 2米，爆炸伤害 75；最高充能（1 秒）：内半径 2.9米，外半径 3米，爆炸伤害 300；未记录的更改；质量由100g减少到25g；阻力系数由100%提高到150%",
+          "sourceId": "wikigg_wp_plas_101_purifier"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "射弹穿甲值由 AP2 提高到 AP3。；降低了爆炸伤害衰减。",
+          "sourceId": "wikigg_wp_plas_101_purifier"
+        },
+        {
+          "patchVersion": "1.000.303",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_plas_101_purifier"
+        }
+      ],
+      "sourceId": "wikigg_wp_plas_101_purifier",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "PLAS-101",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 15,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 1000,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "uncharged",
+                "nameZh": "未蓄力（点射）",
+                "damage": {
+                  "status": "known",
+                  "value": 175
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 50
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 20.0,
+                      "velocityMps": 550.0,
+                      "massGrams": 25.0,
+                      "gravity": 1.0,
+                      "drag": 1.5,
+                      "penetrationSlow": 0.349999994,
+                      "armingDistanceMeters": 0.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 75
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 75
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 1.0,
+                    "outerRadiusMeters": 2.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 7
+                    },
+                    "shockwaveRadiusMeters": 2.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              },
+              {
+                "attackId": "charged",
+                "nameZh": "满蓄力",
+                "damage": {
+                  "status": "known",
+                  "value": 500
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 200
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 20.0,
+                      "velocityMps": 350.0,
+                      "massGrams": 25.0,
+                      "gravity": 1.0,
+                      "drag": 1.5,
+                      "penetrationSlow": 0.349999994,
+                      "armingDistanceMeters": 0.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.9000001,
+                    "outerRadiusMeters": 3.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "shockwaveRadiusMeters": 4.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 16
+            },
+            "recoilProfile": {
+              "driftX": 20.0,
+              "driftY": 20.0,
+              "climbX": 2.0,
+              "climbY": 20.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": {
+              "stagesSeconds": [
+                0.01,
+                1.0
+              ],
+              "velocityMultiplierMin": 1.0,
+              "velocityMultiplierMax": 1.0,
+              "damageMultiplierMin": 0.5,
+              "damageMultiplierMax": 1.0,
+              "hasOverchargeSelfDestruct": false
+            }
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "蓄力",
+          "爆炸"
+        ],
+        "procurement": {
+          "sourceZh": "《极地爱国者尊享战争债券》第 3 页",
+          "warbondNameZh": "极地爱国者尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "80 奖章",
+          "currencyType": "medals",
+          "costAmount": 80,
+          "notesZh": "净化者可在极地爱国者尊享战争债券的第3页花费80 奖章解锁。",
+          "sourceId": "wikigg_wp_plas_101_purifier"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "净化者发射的等离子射弹会造成直击伤害，并附带一次小型爆炸。若按住扳机，射弹的威力会大幅提升。",
+            "subTips": [
+              "将净化者完全充能一秒，可提高射弹的初速与直击伤害，同时提升爆炸的伤害、半径、击退强度与踉跄强度。",
+              "部分充能不会提升射击威力，只有在达到完全充能时威力才会提高。",
+              "充能过程中，绝地潜兵的行动速度会大幅下降。松开扳机、近战攻击或切换到其他武器会立即射出这一发。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_101_purifier"
+          },
+          {
+            "textZh": "由于充能与未充能射弹的性质不同，净化者能适应多种作战情境。",
+            "subTips": [
+              "未充能的射击可以快速连发，在混战中立刻提供爆发输出，代价是伤害与爆炸半径都很低。这使它适合在近距离对付小型敌人——那种场合下完全充能并不现实。",
+              "尤其是在非机器人环境下阿尔法指挥官更新后更具有进攻性，可以一秒内快速攻击三次，猛扑虫和光能者窃票者变种的悲怜体可以直接飞扑到潜兵面前，终结族孢裂变种大多数单位能跑得比M-102 炮手快速侦察载具还快的情况下。",
+              "速射非常浪费弹药，但比潜兵死掉后浪费所有弹药和增援好。",
+              "充能射击能造成极高伤害并使敌人踉跄，代价是射速与移动速度下降。这使它适合对付中型敌人，也能打断敌人的攻击，并对某些敌人形成持续踉跄。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.v_fast_recon_vehicle",
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.wretch",
+              "hd2.enemy.pouncer"
+            ],
+            "sourceId": "wikigg_wp_plas_101_purifier"
+          },
+          {
+            "textZh": "净化者最适合在约 20~40 米的中距离交战，尤其是在对付机器人的时候，原因有两点：",
+            "subTips": [
+              "与大多数其他等离子武器一样，净化者的直击伤害受到高达 150% 的阻力系数拖累，这意味着它在远距离会有明显的伤害衰减，而且初速大约只有大多数弹道武器的一半。",
+              "该武器的瞄准镜最高只有 1.5 倍，再加上射弹初速偏低，远距离精确命中会明显更困难。",
+              "在极近距离发射充能弹会很危险，因为爆炸会对使用者自身造成大量伤害。",
+              "若目标已进入近战距离，最好改用未充能射击，或换上一把可靠的次要武器。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_101_purifier"
+          },
+          {
+            "textZh": "容量为 15 发、备用弹匣 7 个，因此净化者在耗尽弹药前可以射出 105 发。",
+            "subTips": [
+              "装备带有蓄势出击被动的盔甲可以缓解这一点，多出的弹药更易于靠未充能的射击对大型目标持续输出伤害。",
+              "与其他等离子武器一样，净化者无法从战术装填中获益。因此应当打空每一发再装填，以免浪费它有限的弹药。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_101_purifier"
+          },
+          {
+            "textZh": "与其他等离子武器一样，净化者的爆炸拆毁强度极低，无法破坏围栏或敌人的生成点。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_101_purifier"
+          }
+        ],
+        "knownIssues": [
+          "[1.001.104] 净化者的最短充能时间被错误地设为 0.01 秒，而非说明中的 0.1 秒。这导致其射速远高于预期。",
+          "爆炸看起来会随弹着点到射手的距离而变大。这是视觉 bug，并不代表实际的爆炸范围。"
+        ],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.plas_1_scorcher",
+      "kind": "weapon",
+      "nameZh": "PLAS-1 焦土",
+      "nameEn": "PLAS-1 Scorcher",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "焦土"
+        },
+        {
+          "locale": "en",
+          "text": "Scorcher"
+        }
+      ],
+      "summary": "PLAS-1 焦土是一种能量武器，发射会爆炸的能量射弹。",
+      "portraitAssetKey": "wp_plas_1_scorcher",
+      "quote": {
+        "textZh": "等离子步枪，可发射一束过热气体，触及着弹点后引爆。请勿站在爆炸点附近。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_plas_1_scorcher"
+      },
+      "overviewZh": "PLAS-1 焦土是一种能量武器，发射会爆炸的能量射弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "等离子射弹现在穿过植被时不会损失速度",
+          "sourceId": "wikigg_wp_plas_1_scorcher"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；调整了装填动画、音效与 HUD 元素，使其与装填时间正确对应。锁定机构在视觉与听觉上都已完成后，弹药电池不再会莫名其妙地从弹膛中被移除。",
+          "sourceId": "wikigg_wp_plas_1_scorcher"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "新增武器功能：自动开火模式。；射速由250提高到350。；弹匣容量由15提高到20。；备用弹匣由6个减少到5个。；未记录的更改；质量由100g减少到25g；阻力由100%提高到150%。",
+          "sourceId": "wikigg_wp_plas_1_scorcher"
+        }
+      ],
+      "sourceId": "wikigg_wp_plas_1_scorcher",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "PLAS-1",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 20,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 350,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动",
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 200
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 50
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 20.0,
+                      "velocityMps": 550.0,
+                      "massGrams": 25.0,
+                      "gravity": 0.5,
+                      "drag": 1.5,
+                      "penetrationSlow": 0.349999994,
+                      "armingDistanceMeters": 0.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 1.0,
+                    "outerRadiusMeters": 2.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 7
+                    },
+                    "shockwaveRadiusMeters": 2.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 16
+            },
+            "recoilProfile": {
+              "driftX": 20.0,
+              "driftY": 20.0,
+              "climbX": 2.0,
+              "climbY": 20.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 10 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 10,
+          "costTextZh": "75 奖章",
+          "currencyType": "medals",
+          "costAmount": 75,
+          "notesZh": "焦土可在绝地潜兵总动员！战争债券的第10页花费75 奖章解锁。",
+          "sourceId": "wikigg_wp_plas_1_scorcher"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "爆炸的等离子弹可以伤害密集聚集的敌人，也会伤到站得离爆炸点过近的绝地潜兵。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_1_scorcher"
+          },
+          {
+            "textZh": "不带绝地喷射舱空间优化增益时， 落地只能携带3个弹匣。蓄势出击盔甲被动能以+1个弹匣略微缓解焦土的弹药经济。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_1_scorcher"
+          },
+          {
+            "textZh": "焦土的武器特性使它几乎能对付游戏中的每一种敌人。等离子射弹的爆炸伤害可以穿透虫窝护卫、侦察纵步者、蹂躏者这类敌人身上的中甲。同时对强袭虫护甲值低的尾部、穿刺虫的面部、机器人巨型者的背部散热口，喷气旅巨型炙炎者的喷气背包以及坦克的背部散热口同样非常有效。",
+            "subTips": [
+              "注意：虽然爆炸具有 AP3 穿甲能力，但等离子射弹直击只有 AP2 穿甲。面对有护甲的敌人时，仍需仔细瞄准才能充分利用每一发子弹。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.hulk_scorcher_jet_brigade",
+              "hd2.enemy.scout_strider",
+              "hd2.enemy.hulk_scorcher",
+              "hd2.enemy.hive_guard",
+              "hd2.enemy.devastator",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_plas_1_scorcher"
+          },
+          {
+            "textZh": "由于爆炸具有 AP3 穿甲能力，焦土可以通过射击推进器来击落炮舰。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_1_scorcher"
+          },
+          {
+            "textZh": "追猎虫与猛扑虫经常会让这把武器难以使用，因为它们能迅速贴近射手进入近战距离，使焦土开火变得不安全。不过，先用近战攻击将其击退拉开距离，是避免自伤的好办法。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.pouncer",
+              "hd2.enemy.hunter"
+            ],
+            "sourceId": "wikigg_wp_plas_1_scorcher"
+          },
+          {
+            "textZh": "它的踉跄值在所有带炸弹特性的武器中最低；而那些脆弱到会被爆炸内圈造成明显踉跄的敌人，本来就会被直接击杀。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_1_scorcher"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.plas_39_accelerator_rifle",
+      "kind": "weapon",
+      "nameZh": "PLAS-39 加速步枪",
+      "nameEn": "PLAS-39 Accelerator Rifle",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "加速步枪"
+        },
+        {
+          "locale": "en",
+          "text": "Accelerator Rifle"
+        }
+      ],
+      "summary": "PLAS-39 加速步枪是一种能量武器，属于连发式等离子狙击步枪，也是绝地潜兵2 x 杀戮地带 传奇战争债券或绝地潜兵 x 杀戮地带联动内容的一部分。",
+      "portraitAssetKey": "wp_plas_39_accelerator_rifle",
+      "quote": {
+        "textZh": "高精度连发等离子步枪，需充能才能开火。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+      },
+      "overviewZh": "PLAS-39 加速步枪是一种能量武器，属于连发式等离子狙击步枪，也是绝地潜兵2 x 杀戮地带 传奇战争债券或绝地潜兵 x 杀戮地带联动内容的一部分。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "重新装弹时间由3.3秒缩短至2.7秒。；子弹击退强度由20点减少至15点。",
+          "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "额外备用弹匣由8个增加到12个；人体工学性能由40提高到60",
+          "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "阻力由150%降低到10%；在装备菜单中改归为能量武器",
+          "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+        },
+        {
+          "patchVersion": "1.002.003",
+          "date": "2024-12-19",
+          "changeType": "added",
+          "descriptionZh": "加入游戏，并作为节日礼物赠送给玩家。",
+          "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+        }
+      ],
+      "sourceId": "wikigg_wp_plas_39_accelerator_rifle",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "PLAS-39",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 9,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 550,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 250
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 125
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 20.0,
+                      "velocityMps": 1000.0,
+                      "massGrams": 25.0,
+                      "gravity": 0.5,
+                      "drag": 0.100000001,
+                      "penetrationSlow": 0.349999994,
+                      "armingDistanceMeters": 0.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 1.0,
+                    "outerRadiusMeters": 2.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 7
+                    },
+                    "shockwaveRadiusMeters": 2.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 12,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 12,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.7,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.7,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 60
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 3
+            },
+            "recoilProfile": {
+              "driftX": 3.0,
+              "driftY": 3.0,
+              "climbX": 3.0,
+              "climbY": 3.0,
+              "spreadX": 0.5,
+              "spreadY": 0.5
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              50,
+              100,
+              200
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": {
+              "stagesSeconds": [
+                0.45,
+                0.5,
+                0.9
+              ],
+              "velocityMultiplierMin": 0.699999988,
+              "velocityMultiplierMax": 1.0,
+              "damageMultiplierMin": 1.0,
+              "damageMultiplierMax": 1.0,
+              "hasOverchargeSelfDestruct": false
+            }
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "爆炸"
+        ],
+        "procurement": {
+          "sourceZh": "《正义复仇者传奇战争债券》第 2 页",
+          "warbondNameZh": "正义复仇者传奇战争债券",
+          "warbondPage": 2,
+          "costTextZh": "50 奖章",
+          "currencyType": "medals",
+          "costAmount": 50,
+          "notesZh": "PLAS-39 加速步枪可在正义复仇者传奇战争债券的第2页花费50 奖章解锁。在此之前，它曾于2024年12月19日作为绝地潜兵 x 杀戮地带联动的免费登录奖励发放。",
+          "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "PLAS-39 加速步枪的特点是全距离威力惊人，初速与其他等离子武器相比也很可观，但弹匣容量与携弹量都很低。",
+            "subTips": [
+              "一次连发的三发子弹合计伤害极高，只要全部命中，就足以击倒任何中型目标。",
+              "但要注意：如果三发全部打在蹂躏者有护甲的胸部上，一次连发不足以击杀一只未受伤的蹂躏者。要一次连发击杀，至少有一发必须命中无护甲的头部或腹部，因此对付这类目标时建议瞄准腹部。",
+              "除了对中型敌人威力可观之外，PLAS-39 在通过打击弱点快速解决巨型者、强袭虫等更重型敌人时也表现出色；对付碉堡炮台这类固定目标同样如此，但前提是对付上述单位需要你能绕到后面，但机器人的喷气旅巨型者可以靠打击面积极大的喷气背包轻易解决。",
+              "PLAS-39 的枪口初速极高，超过任何弹道武器，且阻力系数几乎为零。",
+              "这意味着 PLAS-39 的射弹伤害在远距离几乎没有衰减。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.devastator",
+              "hd2.enemy.hulk_scorcher_jet_brigade",
+              "hd2.enemy.hulk_scorcher",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+          },
+          {
+            "textZh": "PLAS-39 的致命弱点是弹匣容量低、且没有半自动射击模式：这代表它的一个弹匣只能打出三次连发。频繁装填，爆炸与蓄力机制在面对近距离目标时极为卡手。",
+            "subTips": [
+              "蓄势出击盔甲被动与 PLAS-39 堪称天作之合：它不仅提供额外弹药，还大幅缩短 PLAS-39 的装填时间，意味着能有更多时间用来射击目标。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+          },
+          {
+            "textZh": "虽然大多数等离子武器都擅长清杂，但 PLAS-39 是个例外，他因范围效果小、快速三连发导致的伤害严重溢出、弹匣容量极低而表现不佳。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_plas_39_accelerator_rifle"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_10x_sniper_scope",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.r_40_k_hot_shot_marksman_rifle",
+      "kind": "weapon",
+      "nameZh": "R/40-K 高能精确射手步枪",
+      "nameEn": "R/40-K Hot-Shot Marksman Rifle",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "高能精确射手步枪"
+        },
+        {
+          "locale": "en",
+          "text": "Hot-Shot Marksman Rifle"
+        }
+      ],
+      "summary": "R/40-K 高能精确射手步枪是一把能量武器精确射手步枪，能发射高伤害的能量弹，可以贯穿敌人。",
+      "portraitAssetKey": "wp_r_40_k_hot_shot_marksman_rifle",
+      "quote": {
+        "textZh": "在用于制造这些远程步枪的合金中，有部分金属来自第一次星系战争中被敌军攻陷的死寂星球常陈四。 由ST建筑公司生产。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+      },
+      "overviewZh": "R/40-K 高能精确射手步枪是一把能量武器精确射手步枪，能发射高伤害的能量弹，可以贯穿敌人。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+        },
+        {
+          "patchVersion": "1.006.301",
+          "date": "2026-07-30",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+        }
+      ],
+      "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "R/40-K",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 12,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 210,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 275
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 275
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 14
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 500.0,
+                      "massGrams": 10.0,
+                      "gravity": 0.0,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.0,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 3.0
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.9,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.9,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 30
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 19
+            },
+            "recoilProfile": {
+              "driftX": 12.5,
+              "driftY": 17.5,
+              "climbX": 12.5,
+              "climbY": 32.5,
+              "spreadX": 0.5,
+              "spreadY": 0.5
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《卡斯特兰信条传奇战争债券》第 1 页",
+          "warbondNameZh": "卡斯特兰信条传奇战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "R/40-K 高能精确射手步枪可在卡斯特兰信条传奇战争债券的第1页花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "高能精确射手步枪可以贯穿无票者这类低护甲敌人，一发子弹就有可能连续穿透多名敌人或者单个敌人的其他部位。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.voteless"
+            ],
+            "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+          },
+          {
+            "textZh": "虽然被归类为能量武器，该武器的实际表现更接近精确射手步枪：以较低的射速换取更高的单发伤害。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+          },
+          {
+            "textZh": "在全部精确射手步枪中，该武器的伤害排名第二（仅次于鹰眼），后坐力也很低，但单枚电池只能打 12 发。",
+            "subTips": [
+              "与大多数激光武器不同，该武器的弹匣容量有限且不会自动充能。它的表现更接近等离子类能量武器：需要装填能源电池，而且无法从战术性装填中获益。",
+              "装备带有蓄势出击被动的盔甲可以缓解该武器的弹药经济，主要体现在可以提高最大弹匣数量与装填速度。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.r_6_deadeye"
+            ],
+            "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+          },
+          {
+            "textZh": "与其他精确射手步枪相比，该武器的人体工学性能仅为30，因此在近距离面对敌人、或敌人分散得很开时难以转火瞄准其他敌人。",
+            "subTips": [
+              "装备带有健壮体格或坚韧不拔被动的盔甲可以缓解这一点，前者可以给所有武器增加30人机工效，后者为20。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_40_k_hot_shot_marksman_rifle"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_10x_sniper_scope",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sg_8p_punisher_plasma",
+      "kind": "weapon",
+      "nameZh": "SG-8P 等离子“制裁者”",
+      "nameEn": "SG-8P Punisher Plasma",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "等离子“制裁者"
+        },
+        {
+          "locale": "en",
+          "text": "Punisher Plasma"
+        }
+      ],
+      "summary": "SG-8P 等离子“制裁者”是一种能量武器，是标准“制裁者”的变体，可发射AP3穿甲的爆炸等离子弹。",
+      "portraitAssetKey": "wp_sg_8p_punisher_plasma",
+      "quote": {
+        "textZh": "改良后的“制裁者”霰弹枪，可发射会引爆的等离子弹。射击时务必小心，爆炸的等离子体可能会伤及队友。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+      },
+      "overviewZh": "SG-8P 等离子“制裁者”是一种能量武器，是标准“制裁者”的变体，可发射AP3穿甲的爆炸等离子弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "弹丸伤害由 100 降低到 0。；爆炸伤害由 150 增加到 225。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "回退了 1.001.104 的更改。；后坐力提高。；射速由 100 降低到 80。；发射的弹丸现在初始速度更低，但能更长时间保持速度。；发射的弹丸现在弹道弧度更明显。；弹匣容量由 8 增加到 10。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "后坐力降低。；射速由 80 增加到 100。；发射的弹丸现在初始速度更高，但速度衰减更快。；发射的弹丸现在弹道弧度较不明显。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        {
+          "patchVersion": "1.000.403",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了等离子“制裁者”无法从SH-32 防护罩生成包和FX-12 防护罩生成中继器内部射出子弹的问题。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        {
+          "patchVersion": "1.000.302",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "装备SH-32 防护罩生成包时用等离子“制裁者”开火不再会伤害绝地潜兵。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "可携带最大弹匣数由 12 减少到 8。；重新补给获得的弹匣数由 6 增加到 8。；提高了弹丸速度，但仍会保持相近的射程。；降低了爆炸的伤害衰减。；现在归入能量武器类别。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        {
+          "patchVersion": "1.000.102",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_8p_punisher_plasma",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "energy_based",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-8P",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 10,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 225
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 0
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 20.0,
+                      "velocityMps": 90.0,
+                      "massGrams": 100.0,
+                      "gravity": 3.0,
+                      "drag": 4.0,
+                      "penetrationSlow": 0.349999994,
+                      "armingDistanceMeters": 1.0,
+                      "proximityRadiusMeters": 0.5,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 225
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 225
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.29999995,
+                    "outerRadiusMeters": 3.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "shockwaveRadiusMeters": 4.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 78
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 180.0,
+              "spreadX": 8.0,
+              "spreadY": 8.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸"
+        ],
+        "procurement": {
+          "sourceZh": "《遥遥领先尊享战争债券》第 2 页",
+          "warbondNameZh": "遥遥领先尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "60 奖章",
+          "currencyType": "medals",
+          "costAmount": 60,
+          "notesZh": "“等离子‘制裁者’”可在遥遥领先尊享战争债券的第二页通过花费60 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "务必小心在贴脸距离开火，因为等离子爆炸极有可能杀死附近的绝地潜兵。",
+            "subTips": [
+              "使用强化这类能降低爆炸伤害的盔甲被动可以缓解这一问题。",
+              "建议绝地潜兵携带一把好用的副武器，例如LAS-58 猛爪或P-113 裁决，以应对过于逼近的敌人。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_58_talon",
+              "hd2.weapon.p_113_verdict"
+            ],
+            "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+          },
+          {
+            "textZh": "等离子“制裁者”类似于一把由PLAS-1 焦土改装而成的高抛离子榴弹发射器。与大多数爆炸武器不同，它的弹丸不造成任何直击伤害，采用近炸引信，在贴近到敌人或建筑时主动引爆。",
+            "subTips": [
+              "正因如此，等离子“制裁者”非常擅长清理装甲兵和武斗虫这类血量较低的成堆敌人。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.plas_1_scorcher",
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.enemy.trooper",
+              "hd2.enemy.warrior"
+            ],
+            "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+          },
+          {
+            "textZh": "由于等离子“制裁者”的踉跄值极高，它能在远距离有效遏制成群的蹂躏者、狂暴者或侦察纵步者。用 1-2 发让这样一群敌人陷入踉跄，即便未能击杀，也可能救下队友一命。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.scout_strider",
+              "hd2.enemy.berserker",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+          },
+          {
+            "textZh": "与其他爆炸武器一样，等离子“制裁者”对付喷气旅和生化人十分有效。对于前者能够轻易摧毁他们标志性的喷气背包；对于后者则可对其造成高额踉跄并快速击杀。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8p_punisher_plasma"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.sg_8_punisher"
+        }
+      ]
+    }
+  ]
+}

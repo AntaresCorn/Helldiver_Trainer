@@ -1,8 +1,8 @@
 # Helldiver Trainer 离线数据库（Wiki）维护与更新手册
 
 本手册用于新增、修正或随游戏补丁更新战备、武器、敌人、解剖图与来源数据。只需修改 `wiki-content/` 下的
-JSON 与 WebP 资产，构建期由 `build-logic` 自动校验并同步生成离线数据包（当前 `schemaVersion = 3`，`207`
-条目、`18.62 MiB`）与训练器清单。架构详情见 [wiki-design.md](./wiki-design.md)。
+JSON 与 WebP 资产，构建期由 `build-logic` 自动校验并同步生成离线数据包（当前 `schemaVersion = 4`，`314`
+条目、`20.71 MiB`）与训练器清单。架构详情见 [wiki-design.md](./wiki-design.md)。
 
 ---
 
@@ -12,21 +12,24 @@ JSON 与 WebP 资产，构建期由 `build-logic` 自动校验并同步生成离
 
 ```text
 wiki-content/
-├── sources.json                   # 来源登记表（当前 97 条；wiki_gg 须填 url、license 与 attribution）
+├── sources.json                   # 来源登记表（当前 205 条；wiki_gg 须填 url、license 与 attribution）
 ├── rules/
-│   ├── damage_rules.json          # 按补丁号维护穿甲阶梯系数
-│   └── enemy_defaults.json        # 9 元素默认倍率、statusBaselines（standard_small / explicit_only）与 6 条部位附注
+│   ├── damage_rules.json          # 按补丁号维护穿甲阶梯系数（01.008.001 / 01.001.200 / 01.000.400）
+│   ├── enemy_defaults.json        # 9 元素默认倍率、statusBaselines（standard_small / explicit_only）与 6 条部位附注
+│   └── weapon_attachments.json    # 武器自定义配件库（4 槽位、34 配件及分武器变体修正值）
 ├── anatomy/                       # 敌人多视角映射与 RLE 热区（<enemyId>.json，当前 86 份）
 ├── assets/
 │   ├── anatomy/                   # 解剖底图/无损蒙版/独立整图 WebP（<= 1200×900，<= 350 KB，严禁 SVG）
 │   ├── portraits/                 # 敌人透明立绘 WebP（<= 640×640，<= 150 KB，推荐 320px q72，严禁 SVG）
-│   └── enemy_weapons/             # 敌人武器插图 WebP（<= 640×640，<= 150 KB，推荐 320px q72，严禁 SVG）
+│   ├── enemy_weapons/             # 敌人武器插图 WebP（<= 640×640，<= 150 KB，推荐 320px q72，严禁 SVG）
+│   ├── weapons/                   # 玩家武器高清透明渲染图 WebP（<= 640×640，<= 150 KB，推荐主/副 640×360、投掷 360×360 q75）
+│   └── weapon_attachments/        # 武器配件透明图标 WebP（<= 256×256，<= 60 KB，推荐 128×128 q72）
 ├── matchups/
 │   ├── evidence.json              # 实测事实表 MatchEvidence
 │   └── recommendations.json       # 按 (partState, goal) 分组推荐表
 ├── stratagems/<category>.json     # 7 类战备（eagle/orbital/support_weapon/backpack/vehicle/defensive/mission）
-├── weapons/<slot>/<class>.json    # 武器（primary / secondary / throwable；支援武器留在 stratagems/support_weapon.json）
-└── enemies/<faction>/<size>.json  # 敌人（terminid / automaton / illuminate × small / medium / heavy / massive）
+├── weapons/<slot>/<class>.json    # 13 文件、111 把武器（primary / secondary / throwable；支援武器暂留 stratagems/support_weapon.json）
+└── enemies/<faction>/<size>.json  # 12 文件、89 个敌人（terminid / automaton / illuminate × small / medium / heavy / massive）
 ```
 
 - **矢量图标（`iconKey`）**：放 `composeApp/src/commonMain/moko-resources/images/<iconKey>.svg`
@@ -44,22 +47,23 @@ wiki-content/
 
 ## 2. 枚举与数值写法速查
 
-| 字段                                      | 合法值                                                                                                                                                                                      | 关键约束                                                                                                                                      |
-|-------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `sources[].sourceType`                    | `project_migration`、`wiki_gg`、`patch_notes`、`official`                                                                                                                                   | `wiki_gg` 必填 `url`、`license`（如 `CC BY-SA 4.0`）与 `attribution`                                                                          |
-| `kind`                                    | `stratagem`、`weapon`、`enemy`                                                                                                                                                              | 与载荷对象互斥对应                                                                                                                            |
-| `stratagem.category`                      | `eagle`、`orbital`、`support_weapon`、`backpack`、`vehicle`、`defensive`、`mission`                                                                                                         | 须与文件名一致；`directions` 仅含 `UP`/`RIGHT`/`DOWN`/`LEFT`                                                                                  |
-| `weapon.slot` / `weaponClass`             | `primary`: `assault_rifle`/`marksman_rifle`/`submachine_gun`/`shotgun`/`explosive`/`energy_based`/`special`<br>`secondary`: `pistol`/`melee`/`special`<br>`throwable`: `standard`/`special` | 须与目录名、文件名一致                                                                                                                        |
-| `enemy.faction` / `sizeClass`             | `terminid`/`automaton`/`illuminate` × `small`/`medium`/`heavy`/`massive`                                                                                                                    | 须与目录名、文件名一致                                                                                                                        |
-| `relations[].type`                        | `calls_in`（`stratagem -> weapon`）、`variant_of`（同类指向）                                                                                                                               | 禁自指与成环；单向录入即可，构建期自动展开反向边                                                                                              |
-| `components[].componentKind`              | `direct`、`explosive`、`fire`、`status`                                                                                                                                                     | 武器/支援武器多分量拆解                                                                                                                       |
-| `enemy.attacks[].components[].damageType` | `melee`、`ballistic`、`energy`、`explosive`、`acid`、`fire`、`arc`、`gas`、`status`、`special`                                                                                              | `armorPenetrationAngles` 须为空 `[]` 或长度 `3..4`（项值 `0..10`）；支持 `damageSummaryZh`、`shockwaveRadiusMeters`、`inflictedStatusEffects` |
-| `onBreak[].effectType`                    | `expose_part`、`disable_ability`、`bleed_out`、`fatal`                                                                                                                                      | `expose_part` 必填 `targetPartId`；保护链与 `onBreak` 禁止成环                                                                                |
-| `partState` / `goal` / `verdict`          | `intact`/`broken`；`strip_armor`/`kill`/`disable_ability`/`attack_exposed`；`penetrates`/`reduced`/`ricochet`/`strips_armor`/`kills`/`blocked`/`unknown`                                    | 对位实测与分组推荐枚举                                                                                                                        |
-| `changeHistory[].changeType`              | `change`、`fix`、`buff`、`nerf`、`added`                                                                                                                                                    | `patchVersion` 与 `descriptionZh` 不可为空                                                                                                    |
-| `minDifficulty`                           | `1..10` 整数                                                                                                                                                                                | `enemy.minDifficulty` 为 `WikiFact<Int>`；`spawning.difficultyRules[].minDifficulty` 为可空整数                                               |
-| `statusEffectProfile.overrides[]`         | `isExtra`、`immune`、`labelZh`、`minThreshold`、`maxThreshold`、`damageMultiplier`、`durationMultiplier`                                                                                    | `isExtra=true` 须填非空 `labelZh`、`minThreshold`、`maxThreshold` 且不与基线重复；`min <= max`                                                |
-| 四态 `WikiFact.status`                    | `known`、`unknown`、`not_applicable`、`unlimited`                                                                                                                                           | 仅 `known` 带非负 `value`；`unlimited` 仅限 `stratagem.uses` 与 `weapon.magazineCapacity`                                                     |
+| 字段                                      | 合法值                                                                                                                                                                                                                                                                                                                                              | 关键约束                                                                                                                                                                                             |
+|-------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `sources[].sourceType`                    | `project_migration`、`wiki_gg`、`patch_notes`、`official`                                                                                                                                                                                                                                                                                           | `wiki_gg` 必填 `url`、`license`（如 `CC BY-SA 4.0`）与 `attribution`                                                                                                                                 |
+| `kind`                                    | `stratagem`、`weapon`、`enemy`                                                                                                                                                                                                                                                                                                                      | 与载荷对象互斥对应                                                                                                                                                                                   |
+| `stratagem.category`                      | `eagle`、`orbital`、`support_weapon`、`backpack`、`vehicle`、`defensive`、`mission`                                                                                                                                                                                                                                                                 | 须与文件名一致；`directions` 仅含 `UP`/`RIGHT`/`DOWN`/`LEFT`                                                                                                                                         |
+| `weapon.slot` / `weaponClass`             | `primary`: `assault_rifle`/`marksman_rifle`/`submachine_gun`/`shotgun`/`explosive`/`energy_based`/`sniper_rifle`/`special`<br>`secondary`: `pistol`/`melee`/`special`<br>`throwable`: `standard`/`special`                                                                                                                                          | 须与目录名、文件名一致                                                                                                                                                                               |
+| `weapon` 扩展枚举                         | `roundType`: `mags`/`rounds`/`heat`/`throwable`/`melee`<br>`deliveryType`: `projectile`/`explosion`/`beam`/`arc`/`spray`/`melee`/`status`/`shrapnel`<br>`noiseLevel`: `none`/`supressor_small`/`weapon_small`/`weapon_medium`/`weapon_large`/`explosion_small`/`explosion_large`<br>配件 `slot`: `optics`/`muzzle`/`underbarrel`/`magazine`/`other` | `pelletCount >= 1`；`armorPenetrationAngles` 空或 `3..4` 档（`0..10`）；爆炸半径 `inner <= outer <= shockwave`；`attachments[]` 须引用 `weapon_attachments.json` 中已定义 `attachmentId`/`variantId` |
+| `enemy.faction` / `sizeClass`             | `terminid`/`automaton`/`illuminate` × `small`/`medium`/`heavy`/`massive`                                                                                                                                                                                                                                                                            | 须与目录名、文件名一致                                                                                                                                                                               |
+| `relations[].type`                        | `calls_in`（`stratagem -> weapon`）、`variant_of`（同类指向）                                                                                                                                                                                                                                                                                       | 禁自指与成环；单向录入即可，构建期自动展开反向边                                                                                                                                                     |
+| `components[].componentKind`              | `direct`、`explosive`、`fire`、`status`                                                                                                                                                                                                                                                                                                             | 武器/支援武器多分量拆解                                                                                                                                                                              |
+| `enemy.attacks[].components[].damageType` | `melee`、`ballistic`、`energy`、`explosive`、`acid`、`fire`、`arc`、`gas`、`status`、`special`                                                                                                                                                                                                                                                      | `armorPenetrationAngles` 须为空 `[]` 或长度 `3..4`（项值 `0..10`）；支持 `damageSummaryZh`、`shockwaveRadiusMeters`、`inflictedStatusEffects`                                                        |
+| `onBreak[].effectType`                    | `expose_part`、`disable_ability`、`bleed_out`、`fatal`                                                                                                                                                                                                                                                                                              | `expose_part` 必填 `targetPartId`；保护链与 `onBreak` 禁止成环                                                                                                                                       |
+| `partState` / `goal` / `verdict`          | `intact`/`broken`；`strip_armor`/`kill`/`disable_ability`/`attack_exposed`；`penetrates`/`reduced`/`ricochet`/`strips_armor`/`kills`/`blocked`/`unknown`                                                                                                                                                                                            | 对位实测与分组推荐枚举                                                                                                                                                                               |
+| `changeHistory[].changeType`              | `change`、`fix`、`buff`、`nerf`、`added`                                                                                                                                                                                                                                                                                                            | `patchVersion` 与 `descriptionZh` 不可为空                                                                                                                                                           |
+| `minDifficulty`                           | `1..10` 整数                                                                                                                                                                                                                                                                                                                                        | `enemy.minDifficulty` 为 `WikiFact<Int>`；`spawning.difficultyRules[].minDifficulty` 为可空整数                                                                                                      |
+| `statusEffectProfile.overrides[]`         | `isExtra`、`immune`、`labelZh`、`minThreshold`、`maxThreshold`、`damageMultiplier`、`durationMultiplier`                                                                                                                                                                                                                                            | `isExtra=true` 须填非空 `labelZh`、`minThreshold`、`maxThreshold` 且不与基线重复；`min <= max`                                                                                                       |
+| 四态 `WikiFact.status`                    | `known`、`unknown`、`not_applicable`、`unlimited`                                                                                                                                                                                                                                                                                                   | 仅 `known` 带非负 `value`；`unlimited` 仅限 `stratagem.uses` 与 `weapon.magazineCapacity`                                                                                                            |
 
 - **数值写法与局部溯源**：`{"status":"known","value":180.0,"unit":"seconds"}`（`seconds`→`秒`、
   `rounds`→`发`、`rpm`→`发/分`），可按需附加 `sourceId`、`verifiedPatch`、`condition`；未核验写
@@ -103,11 +107,26 @@ wiki-content/
 }
 ```
 
-### 3.2 新增武器与改型
+### 3.2 新增武器、改型与配件改装
 
-在 `sources.json` 登记来源后，打开 `weapons/<slot>/<weaponClass>.json` 追加条目（`iconKey` 可省）；改型武器在
-`relations` 添加 `{"type":"variant_of","targetId":"<基础型entryId>"}`。多分量伤害在
-`configurations[].attacks[].components[]` 中声明（参考 `weapons/primary/assault_rifle.json`）。
+1. 在 `sources.json` 登记来源，将高清透明渲染图（`wp_<slug>.webp`，主/副 `<= 640×360 q75`，投掷
+   `<= 360×360 q75`）放入 `wiki-content/assets/weapons/`。
+2. 打开 `weapons/<slot>/<weaponClass>.json` 追加条目，顶层复用 `portraitAssetKey`、`quote`、
+   `overviewZh`、`changeHistory`；改型武器在 `relations` 添加
+   `{"type":"variant_of","targetId":"<基础型entryId>"}`。
+3. 多弹种/蓄力/过热阶梯在 `configurations[].attacks[]` 拆分，下挂副武器拆分为 `base` + `underbarrel`
+   多配置；霰弹枪按单弹丸伤填 `normalDamage`/`durableDamage` 并设 `pelletCount`，破片分量加
+   `"isShrapnel": true`（防止虚高保底直击估算）。
+4. 若支持配件改装，先在 `rules/weapon_attachments.json` 登记配件与变体（图标放
+   `assets/weapon_attachments/<key>.webp`，`<= 128×128 q72`），再在武器的 `weapon.attachments[]` 中按
+   `attachmentId + variantId` 挂载。
+
+```powershell
+# 主/副武器渲染图（投掷物将 640:360 改为 360:360）
+ffmpeg -i input.png -vf "scale='min(640,iw)':'min(360,ih)':force_original_aspect_ratio=decrease:flags=lanczos" -c:v libwebp -quality 75 -compression_level 6 wp_example.webp
+# 武器配件图标
+ffmpeg -i input.png -vf "scale='min(128,iw)':'min(128,ih)':force_original_aspect_ratio=decrease:flags=lanczos" -c:v libwebp -quality 72 -compression_level 6 att_example.webp
+```
 
 ### 3.3 新增或更新敌人（基础型、变种与多表敌人）
 
@@ -283,20 +302,21 @@ wiki-content/
 
 ## 5. 常见构建报错速查
 
-| 报错关键词                                                                                                    | 原因与修复                                                                                                   |
-|---------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| `Encountered an unknown key '...'`                                                                            | 字段拼写错误或使用了未定义字段，对照第 2/3 节核对                                                            |
-| `与所在文件/目录不一致` / `不属于槽位`                                                                        | 战备 `category`、武器 `slot`/`weaponClass`、敌人 `faction`/`sizeClass` 与目录/文件名不匹配                   |
-| `未登记的 sourceId` / `wiki_gg 来源必须填写协议 license`                                                      | 先在 `sources.json` 补全登记及 `url`、`license`                                                              |
-| `moko-resources 中不存在图标`                                                                                 | 核对 `moko-resources/images/<iconKey>.svg` 文件名（不含 `.svg`）                                             |
-| `training.order 必须从 1 连续编号至 N`                                                                        | 检查所有带 `training` 的战备序号是否连续无跳号/重复                                                          |
-| `status=known 时 value 不能为空` / `非 known 状态时 value 必须为 null`                                        | 按四态约束修复 `WikiFact`                                                                                    |
-| `bleedRatePerSecond 必须大于 0`                                                                               | 维基 `[-0/s]` 体质血池请省略 `bleedRatePerSecond`（不要写 `0.0`）                                            |
-| `覆写目标部位在基础型中不存在`                                                                                | 检查 `partOverrides` 的 `partId`，新增部位须加 `"isNewPart": true`                                           |
-| `严禁使用 SVG 作为图片资产` / `超出上限`                                                                      | 转为合规 `.webp`（解剖 `<= 1200×900` & `350 KB`；立绘/武器 `<= 640×640` & `150 KB`）                         |
-| `部位图片/蒙版图片 WebP 不存在` / `partOverlayAssets 引用的部位必须在 partAssets 中声明底图` / `宽高比不一致` | 核对 `assets/anatomy/` 文件名、`partAssets` 与 `partOverlayAssets` 对应关系及同视角 `width/height` 比例      |
-| `RLE 像素总数不一致` / `RLE 部位索引越界` / `hitMap 尺寸`                                                     | 核对 `partPalette` 索引（`0..N`）、尺寸 `1..600` 及游程之和 `== width * height`                              |
-| `assets/portraits 中不存在立绘 WebP` / `assets/enemy_weapons 中不存在武器 WebP`                               | 核对资产文件名（不含 `.webp`）与目录位置                                                                     |
-| `armorPenetrationAngles ... 3..4` / `minDifficulty ... 1..10`                                                 | 穿甲数组留空 `[]` 或填 3–4 个 `0..10` 整数；难度填 `1..10` 或 `unknown`                                      |
-| `patchVersion 未在 damage_rules.json 中定义` / `tacticalTips.relatedEntryIds 目标不存在`                      | 先在 `damage_rules.json` 补齐补丁号或核对目标 `entryId`                                                      |
-| `enemy_defaults.json` 相关（`elementId`/`baselineId`/`statusId` 不存在、`isExtra=true` 缺字段、`min > max`）  | 核对 `rules/enemy_defaults.json`；基线外状态须设 `isExtra=true` 并填 `labelZh`/`minThreshold`/`maxThreshold` |
+| 报错关键词                                                                                                                    | 原因与修复                                                                                                                     |
+|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `Encountered an unknown key '...'`                                                                                            | 字段拼写错误或使用了未定义字段，对照第 2/3 节核对                                                                              |
+| `与所在文件/目录不一致` / `不属于槽位`                                                                                        | 战备 `category`、武器 `slot`/`weaponClass`、敌人 `faction`/`sizeClass` 与目录/文件名不匹配                                     |
+| `未登记的 sourceId` / `wiki_gg 来源必须填写协议 license`                                                                      | 先在 `sources.json` 补全登记及 `url`、`license`                                                                                |
+| `moko-resources 中不存在图标`                                                                                                 | 核对 `moko-resources/images/<iconKey>.svg` 文件名（不含 `.svg`）                                                               |
+| `training.order 必须从 1 连续编号至 N`                                                                                        | 检查所有带 `training` 的战备序号是否连续无跳号/重复                                                                            |
+| `status=known 时 value 不能为空` / `非 known 状态时 value 必须为 null`                                                        | 按四态约束修复 `WikiFact`                                                                                                      |
+| `bleedRatePerSecond 必须大于 0`                                                                                               | 维基 `[-0/s]` 体质血池请省略 `bleedRatePerSecond`（不要写 `0.0`）                                                              |
+| `覆写目标部位在基础型中不存在`                                                                                                | 检查 `partOverrides` 的 `partId`，新增部位须加 `"isNewPart": true`                                                             |
+| `严禁使用 SVG 作为图片资产` / `超出上限`                                                                                      | 转为合规 `.webp`（解剖 `<= 1200×900` & `350 KB`；立绘/武器 `<= 640×640` & `150 KB`）                                           |
+| `部位图片/蒙版图片 WebP 不存在` / `partOverlayAssets 引用的部位必须在 partAssets 中声明底图` / `宽高比不一致`                 | 核对 `assets/anatomy/` 文件名、`partAssets` 与 `partOverlayAssets` 对应关系及同视角 `width/height` 比例                        |
+| `RLE 像素总数不一致` / `RLE 部位索引越界` / `hitMap 尺寸`                                                                     | 核对 `partPalette` 索引（`0..N`）、尺寸 `1..600` 及游程之和 `== width * height`                                                |
+| `assets/portraits 中不存在立绘 WebP` / `assets/weapons 中不存在武器 WebP` / `assets/weapon_attachments 中不存在配件图标 WebP` | 核对资产文件名（不含 `.webp`）、尺寸与体积上限及目录位置                                                                       |
+| `weapon_attachments.json` 配件/变体不存在 / `pelletCount` / 爆炸半径顺序错误                                                  | 核对 `attachmentId`/`variantId` 是否在 `rules/weapon_attachments.json` 注册、`pelletCount >= 1`、`inner <= outer <= shockwave` |
+| `armorPenetrationAngles ... 3..4` / `minDifficulty ... 1..10`                                                                 | 穿甲数组留空 `[]` 或填 3–4 个 `0..10` 整数；难度填 `1..10` 或 `unknown`                                                        |
+| `patchVersion 未在 damage_rules.json 中定义` / `tacticalTips.relatedEntryIds 目标不存在`                                      | 先在 `damage_rules.json` 补齐补丁号或核对目标 `entryId`                                                                        |
+| `enemy_defaults.json` 相关（`elementId`/`baselineId`/`statusId` 不存在、`isExtra=true` 缺字段、`min > max`）                  | 核对 `rules/enemy_defaults.json`；基线外状态须设 `isExtra=true` 并填 `labelZh`/`minThreshold`/`maxThreshold`                   |

@@ -40,8 +40,8 @@ class WikiRepositoryPhase2Test {
     private fun phase2Files(): MutableMap<String, ByteArray> = mutableMapOf(
         "files/wiki/manifest.json" to """
             {
-              "schemaVersion": 3,
-              "packVersion": "3.0.0",
+              "schemaVersion": 4,
+              "packVersion": "4.0.0",
               "generatedFromAppVersion": "1.8.0",
               "entryCount": 3,
               "indexPath": "files/wiki/index.json",

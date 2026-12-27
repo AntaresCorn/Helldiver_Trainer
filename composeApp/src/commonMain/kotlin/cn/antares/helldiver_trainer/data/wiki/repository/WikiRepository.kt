@@ -9,6 +9,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluateRequest
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluation
 import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendationResult
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentsPack
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryBundle
 import cn.antares.helldiver_trainer.data.wiki.model.WikiRelatedItem
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
@@ -45,6 +46,18 @@ interface WikiRepository {
 
     /** 按敌人攻击武器配图 assetKey 读取 WebP 字节数组。 */
     suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray>
+
+    /** 懒加载独立武器配件库（`weapon_attachments.json`）。 */
+    suspend fun getWeaponAttachments(): WikiResult<WeaponAttachmentsPack> =
+        WikiResult.Missing("weapon_attachments")
+
+    /** 按武器渲染图 assetKey 读取 WebP 字节数组。 */
+    suspend fun readWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
+        WikiResult.Missing(assetKey)
+
+    /** 按武器配件图标 assetKey 读取 WebP 字节数组。 */
+    suspend fun readWeaponAttachmentImageBytes(assetKey: String): WikiResult<ByteArray> =
+        WikiResult.Missing(assetKey)
 
     /** 对指定敌人部位与攻击方式执行规则推算与实测冲突仲裁。 */
     suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation>

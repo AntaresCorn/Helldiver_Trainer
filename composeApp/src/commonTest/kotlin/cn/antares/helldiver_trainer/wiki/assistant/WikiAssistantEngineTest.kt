@@ -4,6 +4,7 @@ import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantCard
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantEngine
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiQuestionContext
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiQuestionIntent
+import cn.antares.helldiver_trainer.data.wiki.model.AttachmentSlotMeta
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
 import cn.antares.helldiver_trainer.data.wiki.model.ConflictStatus
@@ -41,11 +42,15 @@ import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectDefault
 import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectOverride
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentDefinition
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentMount
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentsPack
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttackDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponDamageComponentDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponProcurement
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponProfileDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
 import cn.antares.helldiver_trainer.data.wiki.model.WikiChangeLogItem
@@ -255,23 +260,75 @@ class WikiAssistantEngineTest {
                 nameZh = "AR-23 解放者",
                 nameEn = "AR-23 Liberator",
                 summary = "超级地球标准制式突击步枪，综合性能均衡，适合清理无甲或轻甲单位与破甲后弱点。",
+                changeHistory = listOf(
+                    WikiChangeLogItem(
+                        patchVersion = "01.002.100",
+                        date = "2025-02-01",
+                        changeType = WikiChangeType.BUFF,
+                        descriptionZh = "基础伤害由 70 提升至 90。",
+                    ),
+                ),
                 sourceId = "src",
                 verifiedPatch = "01.001.200",
                 weapon = WeaponDetail(
                     slot = WeaponSlot.PRIMARY,
                     weaponClass = WeaponClass.ASSAULT_RIFLE,
+                    weaponTraits = listOf("制式", "可改装"),
+                    procurement = WeaponProcurement(
+                        sourceZh = "免费战争债券《绝地潜兵动员》第 1 页",
+                        warbondNameZh = "绝地潜兵动员",
+                        warbondPage = 1,
+                        costTextZh = "免费（初始装备）",
+                        currencyType = "free",
+                        costAmount = 0,
+                    ),
+                    attachments = listOf(
+                        WeaponAttachmentMount(
+                            slot = "optics",
+                            attachmentId = "att_reflex_sight",
+                            unlockLevel = 1,
+                            isDefault = true,
+                        ),
+                        WeaponAttachmentMount(
+                            slot = "magazine",
+                            attachmentId = "att_drum_mag",
+                            unlockLevel = 10,
+                        ),
+                    ),
                     configurations = listOf(
                         WeaponConfigDetail(
                             configId = "base",
                             labelZh = "基础配置（45发弹匣）",
                             magazineCapacity = WikiFact(WikiFactStatus.KNOWN, 45, "rounds"),
                             fireRateRpm = WikiFact(WikiFactStatus.KNOWN, 640, "rpm"),
+                            startingReserve = WikiFact(WikiFactStatus.KNOWN, 8),
+                            maxReserve = WikiFact(WikiFactStatus.KNOWN, 8),
+                            reloadTimeSeconds = WikiFact(WikiFactStatus.KNOWN, 2.4, "seconds"),
+                            tacticalReloadTimeSeconds = WikiFact(
+                                WikiFactStatus.KNOWN,
+                                1.8,
+                                "seconds",
+                            ),
+                            ergonomics = WikiFact(WikiFactStatus.KNOWN, 60),
+                            sway = WikiFact(WikiFactStatus.KNOWN, 1.0),
+                            noiseLevel = "weapon_medium",
+                            scopeOptionsMeters = listOf(25, 50, 100),
                             attacks = listOf(
                                 WeaponAttackDetail(
                                     attackId = "std",
                                     nameZh = "标准弹药",
                                     damage = WikiFact(WikiFactStatus.KNOWN, 90),
                                     armorPenetration = WikiFact(WikiFactStatus.KNOWN, 2),
+                                    components = listOf(
+                                        WeaponDamageComponentDetail(
+                                            componentId = "proj",
+                                            labelZh = "弹头直击",
+                                            componentKind = DamageComponentKind.DIRECT,
+                                            normalDamage = WikiFact(WikiFactStatus.KNOWN, 90),
+                                            durableDamage = WikiFact(WikiFactStatus.KNOWN, 20),
+                                            armorPenetration = WikiFact(WikiFactStatus.KNOWN, 2),
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -496,6 +553,28 @@ class WikiAssistantEngineTest {
 
         override suspend fun listAvailableAttacks(): WikiResult<List<AttackOption>> =
             WikiResult.Success(emptyList())
+
+        override suspend fun getWeaponAttachments(): WikiResult<WeaponAttachmentsPack> =
+            WikiResult.Success(
+                WeaponAttachmentsPack(
+                    slots = listOf(
+                        AttachmentSlotMeta("optics", "瞄准镜", 1),
+                        AttachmentSlotMeta("magazine", "弹匣", 4),
+                    ),
+                    attachments = listOf(
+                        WeaponAttachmentDefinition(
+                            attachmentId = "att_reflex_sight",
+                            slot = "optics",
+                            nameZh = "反射瞄准镜",
+                        ),
+                        WeaponAttachmentDefinition(
+                            attachmentId = "att_drum_mag",
+                            slot = "magazine",
+                            nameZh = "加长弹鼓",
+                        ),
+                    ),
+                ),
+            )
     }
 
     @Test
@@ -631,6 +710,15 @@ class WikiAssistantEngineTest {
         assertEquals("无法直接计算（含待核验/不适用项）", rpmRow.diffDisplay)
         val dmgRow = cmpCard.rows.first { it.labelZh == "单发伤害" }
         assertEquals("左侧多 +25", dmgRow.diffDisplay)
+        val durableRow = cmpCard.rows.first { it.labelZh == "耐用伤害" }
+        assertEquals("无法直接计算（含待核验/不适用项）", durableRow.diffDisplay)
+        val ergoRow = cmpCard.rows.first { it.labelZh == "人机" }
+        assertEquals("60", ergoRow.leftValue)
+        assertEquals("待核验", ergoRow.rightValue)
+        assertEquals("无法直接计算（含待核验/不适用项）", ergoRow.diffDisplay)
+        val maxApRow = cmpCard.rows.first { it.labelZh == "最高穿甲" }
+        assertEquals("AP2", maxApRow.leftValue)
+        assertEquals("AP3", maxApRow.rightValue)
     }
 
     @Test
@@ -735,5 +823,53 @@ class WikiAssistantEngineTest {
         assertTrue(tipsTurn.evidences.size <= 5)
         assertTrue(tipsTurn.evidenceBlockText.contains("反坦克火箭命中头部可一发击杀"))
         assertTrue(tipsTurn.evidenceBlockText.contains("01.001.200"))
+    }
+
+    @Test
+    fun injectsWeaponV4EvidenceOnDemandAndRespectsBudget() = runTest {
+        val engine = WikiAssistantEngine(EngineFakeRepository())
+
+        val procTurn = engine.prepareTurn(
+            question = "AR-23 解放者怎么获取，需要哪个债券和价格",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.weapon.liberator",
+        )
+        assertTrue(procTurn.evidences.size <= 5)
+        assertTrue(procTurn.evidenceBlockText.length <= 1400)
+        assertTrue(procTurn.evidenceBlockText.contains("绝地潜兵动员"))
+        assertTrue(procTurn.evidenceBlockText.contains("免费"))
+
+        val configTurn = engine.prepareTurn(
+            question = "AR-23 解放者的换弹时间、人机和备弹是多少",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.weapon.liberator",
+        )
+        assertTrue(configTurn.evidences.size <= 5)
+        assertTrue(configTurn.evidenceBlockText.length <= 1400)
+        assertTrue(configTurn.evidenceBlockText.contains("空仓换弹 2.4 秒"))
+        assertTrue(configTurn.evidenceBlockText.contains("人机 60"))
+        assertTrue(configTurn.evidenceBlockText.contains("起始备弹 8"))
+
+        val attachTurn = engine.prepareTurn(
+            question = "AR-23 解放者可以装哪些瞄具配件",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.weapon.liberator",
+        )
+        assertTrue(attachTurn.evidences.size <= 5)
+        assertTrue(attachTurn.evidenceBlockText.contains("反射瞄准镜"))
+        assertTrue(attachTurn.evidenceBlockText.contains("加长弹鼓"))
+
+        val historyTurn = engine.prepareTurn(
+            question = "AR-23 解放者最近更新补丁有什么加强",
+            activeContext = null,
+            lastResolvedEntryIds = emptyList(),
+            forcedEntryId = "hd2.weapon.liberator",
+        )
+        assertTrue(historyTurn.evidences.size <= 5)
+        assertTrue(historyTurn.evidenceBlockText.contains("01.002.100"))
+        assertTrue(historyTurn.evidenceBlockText.contains("基础伤害由 70 提升至 90"))
     }
 }

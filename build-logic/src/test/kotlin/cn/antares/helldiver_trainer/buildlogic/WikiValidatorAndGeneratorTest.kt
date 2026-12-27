@@ -226,11 +226,12 @@ class WikiValidatorAndGeneratorTest {
         val validated = WikiValidator.loadAndValidate(contentDir, mokoImages)
         val outKt = File(root, "out-kt")
         val outRes = File(root, "out-res")
-        WikiGenerator.generate(validated, "1.8.0", "1.0.0", outKt, outRes)
+        WikiGenerator.generate(validated, "1.8.0", "4.0.0", outKt, outRes)
 
         val manifest =
             json.decodeFromString<WikiManifestOutput>(File(outRes, "manifest.json").readText())
-        assertEquals(3, manifest.schemaVersion)
+        assertEquals(4, manifest.schemaVersion)
+        assertEquals("4.0.0", manifest.packVersion)
         assertEquals(8, manifest.entryCount)
 
         val index = json.decodeFromString<WikiIndexOutput>(File(outRes, "index.json").readText())

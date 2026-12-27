@@ -1,6 +1,4565 @@
 {
   "entries": [
     {
+      "entryId": "hd2.weapon.ar_11_arbitrator",
+      "kind": "weapon",
+      "nameZh": "AR-11 仲裁者",
+      "nameEn": "AR-11 Arbitrator",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "仲裁者"
+        },
+        {
+          "locale": "en",
+          "text": "Arbitrator"
+        }
+      ],
+      "summary": "AR-11 仲裁者是一把装有下挂霰弹枪的突击步枪。",
+      "portraitAssetKey": "wp_ar_11_arbitrator",
+      "quote": {
+        "textZh": "采用无壳弹药和顶置弹匣的突击步枪。开火时，电控击发装置会快速倾泻弹药。配备下挂霰弹枪，战术灵活性更强。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_11_arbitrator"
+      },
+      "overviewZh": "AR-11 仲裁者是一把装有下挂霰弹枪的突击步枪。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_11_arbitrator"
+        },
+        {
+          "patchVersion": "1.007.002",
+          "date": "2026-09-15",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ar_11_arbitrator"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_11_arbitrator",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-11",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 1200,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 70
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 12
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 920.0,
+                      "massGrams": 11.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.75,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.35,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": 1.5,
+            "roundsReloadEachSeconds": 0.33,
+            "roundsReloadFullSeconds": 2.5,
+            "ergonomics": {
+              "status": "known",
+              "value": 30
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 13
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 15.0,
+              "climbX": 8.0,
+              "climbY": 20.0,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          },
+          {
+            "configId": "underbarrel",
+            "labelZh": "下挂霰弹枪",
+            "modelCode": "AR-11 (下挂)",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "underbarrel_attack",
+                "nameZh": "下挂霰弹",
+                "damage": {
+                  "status": "known",
+                  "value": 450
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 50
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 12
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 9,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 385.0,
+                      "massGrams": 6.0,
+                      "gravity": 1.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 20,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 20,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 20,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 10,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 95
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 13
+            },
+            "recoilProfile": {
+              "driftX": 20.0,
+              "driftY": 50.0,
+              "climbX": 3.0,
+              "climbY": 50.0,
+              "spreadX": 150.0,
+              "spreadY": 130.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《铁甲民主尊享战争债券》第 1 页",
+          "warbondNameZh": "铁甲民主尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "“仲裁者”可在铁甲民主尊享战争债券的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_11_arbitrator"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "仲裁者的下挂霰弹枪拥有95点人机功效，而其本体仅拥有30点。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          },
+          {
+            "textZh": "尽管“仲裁者”的伤害（70）低于大多数突击步枪，但它凭借高射速与独特的下挂霰弹枪弥补了这一不足。",
+            "subTips": [
+              "“仲裁者”的 RPM 在所有突击步枪中最高，使其拥有相当可观的 DPS，但也更难操控。",
+              "在射出最初几发子弹后，“仲裁者”会出现明显的水平散布，使持续全自动射击相当难以控制。",
+              "可以通过使用三连发功能来缓解，该功能会让武器在每次扣下扳机时只射出 3 发子弹。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          },
+          {
+            "textZh": "“仲裁者”最佳用法是使用三连发模式开火，因为凭借其显著的高射速，这样既能减少后坐力，又能节省弹药，同时不牺牲火力。",
+            "subTips": [
+              "一次完整的三连发，只要命中身体任意部位，通常就足以杀死大多数轻型敌人（例如装甲兵、追猎虫和无票者）。",
+              "以三连发射击也能打得更准，尤其是在瞄准蹂躏者头部这类小型敌人弱点时。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper",
+              "hd2.enemy.voteless",
+              "hd2.enemy.hunter",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          },
+          {
+            "textZh": "下挂霰弹枪的高伤害与AP3的穿甲弹，让“仲裁者”能有效对付那些在近距离尤为致命的敌人（例如阿尔法指挥官、狂暴者和监视者）。",
+            "subTips": [
+              "不过，霰弹枪的踉跄值偏低，意味着大多数敌人中弹后不会被减速或踉跄，这在近距离战斗中可能造成麻烦。",
+              "面对高血量敌人时，建议绝地潜兵先用 4mm 子弹在远距离削弱它们，再进入近距离使用霰弹枪。",
+              "霰弹的散布也让瞄准要求更加宽容，对付杂兵敌人（例如腐蚀吐沫虫、食腐虫和猛扑虫）时容错率更高。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.berserker",
+              "hd2.enemy.overseer",
+              "hd2.enemy.caustic_spitter",
+              "hd2.enemy.scavenger",
+              "hd2.enemy.pouncer"
+            ],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          },
+          {
+            "textZh": "“仲裁者”的人体工学效果偏低（30，AR-23 解放者为 65），意味着瞄准时转向速度较慢。",
+            "subTips": [
+              "可穿戴带有健壮体格被动的盔甲来缓解，该被动为所有武器的人体工学效果 +30。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          },
+          {
+            "textZh": "作为逐发装填武器，下挂霰弹枪每次只能装填一发霰弹。这让装填时不可能浪费弹药。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          },
+          {
+            "textZh": "“仲裁者”的优点在于能在步枪与霰弹枪之间快速切换，以适应不同战况。建议绝地潜兵为“快速向左转动武器轮盘”设置按键，无需打开武器轮盘即可轻松切换该武器的两种模式。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_11_arbitrator"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ar_23a_liberator_carbine",
+      "kind": "weapon",
+      "nameZh": "AR-23A “解放者”卡宾枪",
+      "nameEn": "AR-23A Liberator Carbine",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "解放者”卡宾枪"
+        },
+        {
+          "locale": "en",
+          "text": "Liberator Carbine"
+        }
+      ],
+      "summary": "AR-23A “解放者”卡宾枪是一把突击步枪，是解放者的卡宾枪变体，射速远高于原版，代价是后坐力显著增加。",
+      "portraitAssetKey": "wp_ar_23a_liberator_carbine",
+      "quote": {
+        "textZh": "便携版“解放者”，设计目的是提升近距离交战的生存能力。射速提高，但散射更广。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+      },
+      "overviewZh": "AR-23A “解放者”卡宾枪是一把突击步枪，是解放者的卡宾枪变体，射速远高于原版，代价是后坐力显著增加。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "可携带最大短弹匣数由12增加到16。；初始短弹匣数由7增加到9。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由80增加到90。；耐久伤害由15增加到22。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由4减少到3。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；伤害由70增加到80。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "AR-23A “解放者”卡宾枪现已正确实装缩短0.5秒的装填时间，由3秒改为2.5秒。；它现在也使用了正确的弹匣单位。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "水平后坐力减少30%。；人体工学由65增加到70。；装填时间由3秒缩短到2.5秒。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由60增加到70。；耐久伤害由14增加到17。；官方补丁说明错误地声明“耐久伤害由14增加到17”。耐久伤害实际上是由14增加到15。；踉跄值由10增加到15。；可携带最大备用弹匣数由7增加到8。；初始备用弹匣数由5增加到6。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_23a_liberator_carbine",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-23A",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 920,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 22
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 900.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 70
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 18
+            },
+            "recoilProfile": {
+              "driftX": 14.0,
+              "driftY": 20.0,
+              "climbX": 6.0,
+              "climbY": 32.0,
+              "spreadX": 3.0,
+              "spreadY": 3.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《毒蛇突击兵尊享战争债券》第 1 页",
+          "warbondNameZh": "毒蛇突击兵尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "“解放者”卡宾枪可在毒蛇突击兵的第1页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "“解放者”卡宾枪相较标准“解放者”的核心优势在于其极高的射速。在920 RPM下，相同时间内它能向目标倾泻多出40%以上的火力，使其伤害输出可与M-105 盟友这种支援武器媲美——前提是绝地潜兵能驾驭其高后坐力与快速消耗的弹药。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+          },
+          {
+            "textZh": "“解放者”卡宾枪在中近距离交战中表现出色，能在敌人进入近战距离前迅速将其解决。因此，它对终结族非常有效，但对付机器人或光能者时就比较吃力，后者要求更高的精准度和／或穿甲能力。",
+            "subTips": [
+              "由于它使用与原版“解放者”相同的弹药，其弹速与伤害衰减数值也与之相当，这使它在较远距离上比霰弹枪或冲锋枪更有优势。",
+              "尽管它凭借丛林迷彩与所属战争债券被宣传为在沼泽或丛林环境中表现出色，但“解放者”卡宾枪在“水泥丛林”中的表现同样出色、甚至更好。城市能提供更多中距离交战机会，地形也比上述生物群落更可预测，让绝地潜兵有空间装填并从安全距离开火。",
+              "蓄势出击盔甲被动与此武器搭配良好：它不仅能在需要时提供更多可消耗的备用弹药，还能让卡宾枪本就比“解放者”更快的装填速度进一步缩短。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+          },
+          {
+            "textZh": "更高射速带来的缺点是后坐力也随之成比例增大，使瞄准目标变得更加困难。可以通过下蹲、卧倒、穿戴能降低后坐力的盔甲套装（如工程包或强化），或加装垂直前握把与补偿器来缓解。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+          },
+          {
+            "textZh": "虽然它的装填速度比传统“解放者”略快，但何时、何地装填“解放者”卡宾枪仍需谨慎。",
+            "subTips": [
+              "即便两者的战斗携行量相同，但高射速及其带来的后坐力意味着弹药消耗更快、浪费子弹的可能性也更高。这使绝地潜兵更容易在战斗中途打空弹匣。关键是要利用其中距离作战能力，在敌人靠近到能造成伤害之前将其解决。请留意附近的敌人，别让它们在装填时有机可乘；必要时也要准备好退到更安全的位置再装填。",
+              "需要时准备好呼叫重新补给，或在次要特殊地点寻找弹药箱。",
+              "由于它并没有携带更多弹匣来弥补高射速，每一个弹匣都更加宝贵。虽然战术装填仍有助避免在紧接着的交战中打空，但丢弃弹匣前应尽量把它打光。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.ms_resupply"
+            ],
+            "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+          },
+          {
+            "textZh": "使用“解放者”卡宾枪时，挑选一把可靠的次要武器可能更为重要，因为它比其他主武器更频繁地需要充当备用武器。因此，LAS-58 猛爪、P-4 参议员或P-19 救世主这类武器，可能比GP-31 榴弹手枪或P-11 治疗剂手枪这类功能向次要武器更值得选用。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.gp_31_grenade_pistol",
+              "hd2.weapon.p_11_stim_pistol",
+              "hd2.weapon.las_58_talon",
+              "hd2.weapon.p_19_redeemer",
+              "hd2.weapon.p_4_senator"
+            ],
+            "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+          },
+          {
+            "textZh": "作为一款穿甲值为AP2的武器，卡宾枪在这方面与普通“解放者”有着同样的缺陷：需要绝地潜兵瞄准那些带有AP3护甲部位的敌人的弱点。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23a_liberator_carbine"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 13,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_5",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_7",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_4",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.liberator"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.ar_23c_liberator_concussive",
+      "kind": "weapon",
+      "nameZh": "AR-23C 震荡“解放者”",
+      "nameEn": "AR-23C Liberator Concussive",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "震荡“解放者"
+        },
+        {
+          "locale": "en",
+          "text": "Liberator Concussive"
+        }
+      ],
+      "summary": "AR-23C 震荡“解放者”是一把突击步枪，是解放者的变体，改用弹鼓供弹、踉跄能力更强，代价是射速大幅降低。",
+      "portraitAssetKey": "wp_ar_23c_liberator_concussive",
+      "quote": {
+        "textZh": "改良版“解放者”，可连续发射震荡弹。虽然造成的伤害不大，但可击退敌人。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+      },
+      "overviewZh": "AR-23C 震荡“解放者”是一把突击步枪，是解放者的变体，改用弹鼓供弹、踉跄能力更强，代价是射速大幅降低。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "可携带最大短弹匣数由12增加到16。；初始短弹匣数由7增加到9。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由65增加到75。；耐久伤害由30增加到35。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由24减少到4。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.002.201",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "备用弹匣数由5增加到6。；初始弹匣数由2增加到4。；人体工学效果由0增加到-10。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "射速由320增加到400。；未记录的更改；备用弹匣数由6减少到5。；初始弹匣数由4减少到2。；人体工学效果由-10减少到0。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "现在配备可容纳60发子弹的弹鼓，而非原先的30发。；弹匣数由10减少到6。；未记录的更改；耐久伤害由23增加到30。；击退强度由100降低到60。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "对耐久部位造成的射弹伤害比例由23%提高到35%。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由55增加到65。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了菜单中错误的护甲穿透标签。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        {
+          "patchVersion": "1.000.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；武器英文由 AR-23E Liberator Explosive 更名为 AR-23C Liberator Concussive。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_23c_liberator_concussive",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-23C",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 400,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 75
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 75
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      2
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 60
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 800.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 22
+            },
+            "recoilProfile": {
+              "driftX": 25.0,
+              "driftY": 25.0,
+              "climbX": 9.0,
+              "climbY": 30.0,
+              "spreadX": 4.0,
+              "spreadY": 4.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《铁血老兵尊享战争债券》第 1 页",
+          "warbondNameZh": "铁血老兵尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "震荡“解放者”可在铁血老兵的第一页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "震荡“解放者”最主要的优势在于，其眩晕弹能对受到伤害的敌人造成强烈的踉跄与击退效果，足以让狂暴者、阿尔法指挥官、追踪虫和监视者这类敌人当场停下脚步。",
+            "subTips": [
+              "由于只要持续被该武器命中，敌人就会一直处于踉跄状态，因此它们可以被彻底压制得毫无还手之力，任由他人宰割。",
+              "踉跄效果不会叠加，只会随每一发新命中的子弹而重置。因此，最好控制射击节奏，有意识地按一定间隔命中目标，而不是一股脑把子弹全打出去。",
+              "反复命中可以将目标向后推开相当长的一段距离。这不仅对控制敌群非常有用，也可以用来把敌人推向燃烧地面、毒气云和爆炸桶等危险区域。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.berserker",
+              "hd2.enemy.overseer",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+          },
+          {
+            "textZh": "震荡“解放者”的另一项优势是默认配备弹鼓，其容量比标准型“解放者”默认使用的盒型弹匣更大。这使它能够更长时间地维持对敌人的踉跄压制。",
+            "subTips": [
+              "大容量弹鼓让震荡“解放者”能持续作战更长时间。这意味着只要弹鼓没打空，就能一直压制住某个敌人，并持续支援队友，而不必担心装填问题。",
+              "请注意该武器可携带的弹鼓数量有限，尽量少做战术装填。在装填前应尽可能把弹鼓打空。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+          },
+          {
+            "textZh": "与标准型“解放者”不同，震荡“解放者”没有三连发模式，且默认只配备红点瞄准镜。这意味着它在较远距离上会迅速失去精度，因此它更偏向中近距离战斗。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+          },
+          {
+            "textZh": "与标准型“解放者”相比，震荡“解放者”最主要的缺点是由于射速大幅降低而导致的伤害输出偏低。",
+            "subTips": [
+              "虽然单发子弹的伤害只比标准型“解放者”略低，但其低射速进一步放大了这一劣势，导致它连击杀单个敌人都很吃力。因此，震荡“解放者”尤其不擅长应对成群敌人，更像是一款压制型武器：让正在被射击的落单敌人失去行动能力，使其无法反击。",
+              "由于无法迅速击杀目标，震荡“解放者”的作用更像是一把“支援型主武器”——把目标钉在原地，让真正有火力的队友趁其毫无还手之力时将其击杀。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+          },
+          {
+            "textZh": "震荡“解放者”的弹药有一个特点：它造成的耐久伤害几乎是标准型“解放者”的两倍。在对付虫族指挥官、腐蚀喷涌虫和追踪虫这类护甲较轻但耐久值很高的敌人时，这会成为一项优势。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.brood_commander",
+              "hd2.enemy.caustic_spewer",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_ar_23c_liberator_concussive"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_3",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.liberator"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.ar_23l_liberator_legacy",
+      "kind": "weapon",
+      "nameZh": "AR-23L “解放者”传承",
+      "nameEn": "AR-23L Liberator Legacy",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "解放者”传承"
+        },
+        {
+          "locale": "en",
+          "text": "Liberator Legacy"
+        }
+      ],
+      "summary": "AR-23L “解放者”传承是一把突击步枪，所有绝地潜兵均可使用。",
+      "portraitAssetKey": "wp_ar_23l_liberator_legacy",
+      "quote": {
+        "textZh": "AR-23“解放者”的改进型，灵感来自绝地潜兵在第一次星系战争中使用的原版“解放者”。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_23l_liberator_legacy"
+      },
+      "overviewZh": "AR-23L “解放者”传承是一把突击步枪，所有绝地潜兵均可使用。其外观高度仿照《绝地潜兵1》的初始步枪AR-19 解放者。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.201",
+          "date": "2026-10-27",
+          "changeType": "change",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_23l_liberator_legacy"
+        },
+        {
+          "patchVersion": "1.007.201",
+          "date": "2026-10-25",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ar_23l_liberator_legacy"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_23l_liberator_legacy",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-23L",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 660,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 22
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 900.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 60
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 14
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 13.0,
+              "climbX": 7.0,
+              "climbY": 26.0,
+              "spreadX": 2.0,
+              "spreadY": 2.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "2026年解放日",
+          "warbondNameZh": null,
+          "warbondPage": null,
+          "costTextZh": "活动免费领取",
+          "currencyType": "event",
+          "costAmount": 0,
+          "notesZh": "为庆祝2026年解放日，本武器发放给所有在 2026 年 10 月 27 日当天或此前 30 天内活跃过的绝地潜兵。",
+          "sourceId": "wikigg_wp_ar_23l_liberator_legacy"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "“解放者”传承是标准AR-23 解放者的变体，性能与之非常接近，最明显的变化在于外观——它仿照了第一次星系战争时期的AR-19 解放者。",
+            "subTips": [
+              "与标准“解放者”相比，“解放者”传承的射速略有提高（后者为 660，前者为 640），代价是略微提高了后坐力。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_ar_23l_liberator_legacy"
+          },
+          {
+            "textZh": "与标准“解放者”不同，“解放者”传承带有定制前握把：当枪管下挂槽位未装备其他改装件时，该握把会装配在该槽位上。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_23l_liberator_legacy"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 12,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 16,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_3",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.liberator"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.ar_2_coyote",
+      "kind": "weapon",
+      "nameZh": "AR-2 野狼",
+      "nameEn": "AR-2 Coyote",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "野狼"
+        },
+        {
+          "locale": "en",
+          "text": "Coyote"
+        }
+      ],
+      "summary": "AR-2 野狼是一把突击步枪，可发射AP3穿甲的燃烧弹药。",
+      "portraitAssetKey": "wp_ar_2_coyote",
+      "quote": {
+        "textZh": "可靠的突击步枪，配备老式机械瞄具，可发射燃烧弹药。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_2_coyote"
+      },
+      "overviewZh": "AR-2 野狼是一把突击步枪，可发射AP3穿甲的燃烧弹药。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.000",
+          "date": "2025-09-04",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_2_coyote"
+        },
+        {
+          "patchVersion": "1.003.302",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ar_2_coyote"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_2_coyote",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-2",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 600,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 75
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 75
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 12
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 12
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 7.0,
+                      "velocityMps": 650.0,
+                      "massGrams": 8.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 50
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "unknown"
+            },
+            "recoilProfile": {
+              "driftX": 17.0,
+              "driftY": 20.0,
+              "climbX": 6.0,
+              "climbY": 36.0,
+              "spreadX": 4.0,
+              "spreadY": 4.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "燃烧"
+        ],
+        "procurement": {
+          "sourceZh": "“野狼”可在尘卷风的第一页通过花费35 奖章解锁。",
+          "warbondNameZh": null,
+          "warbondPage": 1,
+          "costTextZh": null,
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": null,
+          "sourceId": "wikigg_wp_ar_2_coyote"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "野狼相当于AR-23P 穿甲“解放者”的平行替换选项，提供了更高的标准伤害，代价则是更低的耐久伤害、更高的后坐力与散布，以及有限的配件选择。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator"
+            ],
+            "sourceId": "wikigg_wp_ar_2_coyote"
+          },
+          {
+            "textZh": "野狼的燃烧弹药只需两到三发就能使大多数敌人着火，敌人的体型越大，所需的射击次数就越多。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_2_coyote"
+          },
+          {
+            "textZh": "由于伤害相对较高、弹匣容量大，且具备AP3穿甲能力，野狼在所有战线上都是有效的武器。",
+            "subTips": [
+              "不过，小型机器人只会受到50%的火焰伤害，这削弱了该武器在这条战线上的实用性。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_2_coyote"
+          },
+          {
+            "textZh": "与许多其他突击步枪不同，野狼的弹匣容量无法自定义，限制了它的通用性。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_2_coyote"
+          },
+          {
+            "textZh": "由于它几乎能立刻使中小型敌人着火，练习点射以节省弹药是明智之举：让敌人自行燃烧，期间暂停射击。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_2_coyote"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_no_optics",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_10x_sniper_scope",
+            "variantId": "var_3",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 11,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 16,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ar_32_pacifier",
+      "kind": "weapon",
+      "nameZh": "AR-32 安抚者",
+      "nameEn": "AR-32 Pacifier",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "安抚者"
+        },
+        {
+          "locale": "en",
+          "text": "Pacifier"
+        }
+      ],
+      "summary": "AR-32 安抚者是一把突击步枪，发射AP3穿透的眩晕弹，代价是伤害输出相比大多数其他主武器要低得多。",
+      "portraitAssetKey": "wp_ar_32_pacifier",
+      "quote": {
+        "textZh": "大容量突击步枪，能发射人道主义眩晕弹药。相关致命事件的报告已被证实为谣言。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_32_pacifier"
+      },
+      "overviewZh": "AR-32 安抚者是一把突击步枪，发射AP3穿透的眩晕弹，代价是伤害输出相比大多数其他主武器要低得多。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由50增加到55。；每个射弹的眩晕值由1.5增加到2。",
+          "sourceId": "wikigg_wp_ar_32_pacifier"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了 AR-32 安抚者在装填后一秒内无法开火的问题。",
+          "sourceId": "wikigg_wp_ar_32_pacifier"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "眩晕持续时间由1.5秒增加到3秒。；初始弹匣数由5增加到6。；可携带最大弹匣数由7增加到8。；眩晕累积值由1增加到1.5。",
+          "sourceId": "wikigg_wp_ar_32_pacifier"
+        },
+        {
+          "patchVersion": "1.003.103",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了弹壳不从抛壳口弹出的问题。",
+          "sourceId": "wikigg_wp_ar_32_pacifier"
+        },
+        {
+          "patchVersion": "1.003.101",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_32_pacifier"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_32_pacifier",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-32",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 40,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 700,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 55
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 900.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "stun_medium",
+                        "labelZh": "中度眩晕",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 60
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "unknown"
+            },
+            "recoilProfile": {
+              "driftX": 15.0,
+              "driftY": 20.0,
+              "climbX": 10.0,
+              "climbY": 25.0,
+              "spreadX": 4.0,
+              "spreadY": 4.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "眩晕"
+        ],
+        "procurement": {
+          "sourceZh": "《法律铁腕尊享战争债券》第 1 页",
+          "warbondNameZh": "法律铁腕尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "“安抚者”可在法律铁腕的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_32_pacifier"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "安抚者相当于AR-23P 穿甲“解放者”的平行替换选项，用总体伤害换取了更高的射速以及眩晕敌人的能力。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator"
+            ],
+            "sourceId": "wikigg_wp_ar_32_pacifier"
+          },
+          {
+            "textZh": "安抚者最大的优势在于它能更快地眩晕敌人，代价是伤害值比SMG-72 暴击斗士的85还要低。尽管总体伤害较低，它仍能穿透AP3护甲，例如虫窝护卫的头部。",
+            "subTips": [
+              "更高的穿甲值意味着不必那么精准命中也能造成伤害，使绝地潜兵得以暂时眩晕敌人，再补上更精准的射击。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.smg_72_pummeler",
+              "hd2.enemy.hive_guard"
+            ],
+            "sourceId": "wikigg_wp_ar_32_pacifier"
+          },
+          {
+            "textZh": "由于弹匣容量低于平均水平、射速更高，且无法加装更大的弹匣，绝地潜兵可能需要更频繁地装填才能击杀敌人。",
+            "subTips": [
+              "务必谨慎选择交战时机，以确保装填该武器时的安全。",
+              "穿戴带有蓄势出击或强化肩章被动的盔甲可以缩短装填时间，从而更快地击杀敌人。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_32_pacifier"
+          },
+          {
+            "textZh": "由于眩晕（以及踉跄）类武器更侧重群体控制而非每秒伤害，建议携带背包类装备（例如AX/AR-23 护卫犬无人机）或支援武器来增加每秒伤害，以便高效清理成群的敌人。",
+            "subTips": [
+              "使用眩晕类武器（包括SG-20 止息和SMG-72 暴击斗士）的一个有效战术是：先用主武器眩晕敌人，再切换到大威力副武器或支援武器完成击杀。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator",
+              "hd2.weapon.smg_72_pummeler",
+              "hd2.weapon.sg_20_halt"
+            ],
+            "sourceId": "wikigg_wp_ar_32_pacifier"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ar_59_suppressor",
+      "kind": "weapon",
+      "nameZh": "AR-59 消音器",
+      "nameEn": "AR-59 Suppressor",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "消音器"
+        },
+        {
+          "locale": "en",
+          "text": "Suppressor"
+        }
+      ],
+      "summary": "AR-59 消音器是一把突击步枪，配备消音器以实现无声击杀，尤其适合潜行玩法。",
+      "portraitAssetKey": "wp_ar_59_suppressor",
+      "quote": {
+        "textZh": "配备不可拆卸消音器和亚音速弹药的全自动突击步枪。弹药速度较低，便于执行隐蔽行动。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_59_suppressor"
+      },
+      "overviewZh": "AR-59 消音器是一把突击步枪，配备消音器以实现无声击杀，尤其适合潜行玩法。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "未记录的修复；补上了本应在 1.007.000 版本中生效的短弹匣增强效果。",
+          "sourceId": "wikigg_wp_ar_59_suppressor"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "可携带最大短弹匣数由12增加到16。；初始短弹匣数由7增加到9。；这两项改动实际上均未生效，但已被报告为一个问题。",
+          "sourceId": "wikigg_wp_ar_59_suppressor"
+        },
+        {
+          "patchVersion": "1.005.002",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_59_suppressor"
+        },
+        {
+          "patchVersion": "1.005.001",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ar_59_suppressor"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_59_suppressor",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-59",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 850,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 80
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 80
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 330.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.20000005,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 60
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 13
+            },
+            "recoilProfile": {
+              "driftX": 7.0,
+              "driftY": 14.0,
+              "climbX": 6.0,
+              "climbY": 26.0,
+              "spreadX": 2.0,
+              "spreadY": 2.0
+            },
+            "noiseLevel": "supressor_small",
+            "scopeOptionsMeters": [
+              25,
+              75,
+              150
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "消音",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝密军团尊享战争债券》第 2 页",
+          "warbondNameZh": "绝密军团尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "50 奖章",
+          "currencyType": "medals",
+          "costAmount": 50,
+          "notesZh": "“消音器”可在绝密军团的第二页通过花费50 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_59_suppressor"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为一款消音武器，“消音器”相比其他武器具有更低的被察觉程度。",
+            "subTips": [
+              "消音武器的可听距离为13米。敌人不会立即察觉绝地潜兵的位置，而是会对枪声警觉并开始调查。不过，若连续多次射失，敌人仍会被惊动。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_59_suppressor"
+          },
+          {
+            "textZh": "绝地潜兵可以利用这一优势击杀目标而不暴露自己的位置，例如目标点内的装甲兵。但击杀巡逻队中的任何单位仍会惊动队伍里的其余成员，绝地潜兵将被迫交战。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper"
+            ],
+            "sourceId": "wikigg_wp_ar_59_suppressor"
+          },
+          {
+            "textZh": "建议优先攻击体型较小的机器人单位，例如装甲兵、机枪奇袭者和机械统帅，因为它们能够呼叫增援。",
+            "subTips": [
+              "攻击这些单位时，建议瞄准头部，以便一枪将其击杀，不给它们呼叫增援的机会。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.mg_raider",
+              "hd2.enemy.commissar",
+              "hd2.enemy.trooper"
+            ],
+            "sourceId": "wikigg_wp_ar_59_suppressor"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 16,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_5",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_2",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ar_61_tenderizer",
+      "kind": "weapon",
+      "nameZh": "AR-61 肉锤",
+      "nameEn": "AR-61 Tenderizer",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "肉锤"
+        },
+        {
+          "locale": "en",
+          "text": "Tenderizer"
+        }
+      ],
+      "summary": "AR-61 肉锤是一把突击步枪。",
+      "portraitAssetKey": "wp_ar_61_tenderizer",
+      "quote": {
+        "textZh": "大口径突击步枪，弹匣容量有限，但停止作用较强。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_61_tenderizer"
+      },
+      "overviewZh": "AR-61 肉锤是一把突击步枪。它发射AP2穿甲的大口径弹药，单发伤害在同类型武器中最高。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "耐久伤害由22增加到30。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由4减少到1。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由95增加到105。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "新增武器功能：600/850 RPM。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "弹匣容量由30增加到35。；初始弹匣数由4增加到5。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "补上了 AR-61 肉锤开火时在 PlayStation 5 上缺失的自适应扳机反馈。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由60增加到95。；对耐久部位造成的射弹伤害比例由10%提高到17%。；实际数值似乎是23%。；弹药容量由35减少到30。；弹匣数由10减少到8。；踉跄值由10增加到15。；未记录的更改；现在可从重新补给补满弹药。；现在可从弹药箱获得3个弹匣，而非2个。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.000.304",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "AR-61 肉锤现在使用正确的配色方案。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        {
+          "patchVersion": "1.000.303",
+          "date": "2024-05-09",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_61_tenderizer",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR-61",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 35,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 600,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 105
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 105
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 820.0,
+                      "massGrams": 11.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.33,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.18,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 10
+            },
+            "recoilProfile": {
+              "driftX": 7.0,
+              "driftY": 7.0,
+              "climbX": 5.0,
+              "climbY": 13.0,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              50,
+              100
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《极地爱国者尊享战争债券》第 1 页",
+          "warbondNameZh": "极地爱国者尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "other",
+          "costAmount": null,
+          "notesZh": "“肉锤”可在极地爱国者的第一页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_61_tenderizer"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "肉锤的一大特色是其大口径弹药，单发伤害在全游戏突击步枪中最高。肉锤仅需两三发就能击杀大多数小型目标，面对体型较大但无护甲的敌人时也能靠高射速迅速解决。",
+            "subTips": [
+              "可通过武器轮盘将该武器切换至850 RPM，以获得更高的伤害输出。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ar_61_tenderizer"
+          },
+          {
+            "textZh": "作为更高伤害输出的代价，肉锤的弹匣比AR-23 解放者系列突击步枪更小，容量为35发。",
+            "subTips": [
+              "为避免过快打空弹匣，可将步枪设为三连发或半自动模式。利用高伤害弹药尽量用最少的子弹解决敌人，瞄准无护甲的弱点部位。",
+              "更频繁的装填要求绝地潜兵规划行动路线，以免在敌群之中把弹匣打空而身陷囹圄。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_ar_61_tenderizer"
+          },
+          {
+            "textZh": "弹药战斗携行量偏低的问题，可以通过穿戴带有蓄势出击盔甲被动的盔甲来缓解。也可以携带B-1 补给背包来提升弹药携带量。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_supply_pack"
+            ],
+            "sourceId": "wikigg_wp_ar_61_tenderizer"
+          },
+          {
+            "textZh": "肉锤最直接的竞争对手是BR-14 审判者，它使用AP3穿甲弹药，代价是单发伤害更低、垂直后坐力高得多、射速也更低。",
+            "subTips": [
+              "虽然BR-14 审判者的弹匣更小，但它携带的弹匣数为8个而非7个，这意味着其战斗携行量只比肉锤少5发。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.br_14_adjudicator"
+            ],
+            "sourceId": "wikigg_wp_ar_61_tenderizer"
+          },
+          {
+            "textZh": "使用肉锤的绝地潜兵可能会发现自己不得不频繁走位，去攻击敌人的AP0或AP1身体部位，例如绕开虫窝护卫那覆有AP3护甲的头部，或者绕到侦察纵步者侧面攻击其驾驶员，而不是去打它AP3护甲的腿部。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.scout_strider",
+              "hd2.enemy.hive_guard"
+            ],
+            "sourceId": "wikigg_wp_ar_61_tenderizer"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 16,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ar_gl_21_one_two",
+      "kind": "weapon",
+      "nameZh": "AR/GL-21 幺二",
+      "nameEn": "AR/GL-21 One-Two",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "幺二"
+        },
+        {
+          "locale": "en",
+          "text": "One-Two"
+        }
+      ],
+      "summary": "AR/GL-21 幺二是一种装有下挂式榴弹发射器的突击步枪。",
+      "portraitAssetKey": "wp_ar_gl_21_one_two",
+      "quote": {
+        "textZh": "突击步枪与榴弹发射器的组合武器。用途广泛，但比较像重型武器的操控手感。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ar_gl_21_one_two"
+      },
+      "overviewZh": "AR/GL-21 幺二是一种装有下挂式榴弹发射器的突击步枪。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "初始榴弹数由 2 增加到 3。；可携带最大备用榴弹数由 3 增加到 5。；榴弹补给数由 3 增加到 5。",
+          "sourceId": "wikigg_wp_ar_gl_21_one_two"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "下挂武器的功能键由“下”移至“左”。",
+          "sourceId": "wikigg_wp_ar_gl_21_one_two"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "AR/GL-21 幺二下挂武器的爆炸音效现已修复。；其他绝地潜兵使用 AR/GL-21 幺二步枪开火时，其榴弹发射器的射击与爆炸现已可见。",
+          "sourceId": "wikigg_wp_ar_gl_21_one_two"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ar_gl_21_one_two"
+        },
+        {
+          "patchVersion": "1.004.102",
+          "date": "2025-11-25",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ar_gl_21_one_two"
+        }
+      ],
+      "sourceId": "wikigg_wp_ar_gl_21_one_two",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "AR/GL-21",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 40,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 650,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 95
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 95
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 24
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 12
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 920.0,
+                      "massGrams": 11.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 30
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "unknown"
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 15.0,
+              "climbX": 8.0,
+              "climbY": 20.0,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          },
+          {
+            "configId": "underbarrel",
+            "labelZh": "下挂榴弹发射器",
+            "modelCode": "AR/GL-21 (下挂)",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 1,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 900,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "underbarrel_attack",
+                "nameZh": "下挂榴弹",
+                "damage": {
+                  "status": "known",
+                  "value": 650
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 250
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 250
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 40.0,
+                      "velocityMps": 100.0,
+                      "massGrams": 50.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": 4.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 400
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 400
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.25,
+                    "outerRadiusMeters": 6.5,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "shockwaveRadiusMeters": 8.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 95
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "unknown"
+            },
+            "recoilProfile": {
+              "driftX": 20.0,
+              "driftY": 50.0,
+              "climbX": 3.0,
+              "climbY": 50.0,
+              "spreadX": 30.0,
+              "spreadY": 30.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《蟒蛇突击兵尊享战争债券》第 1 页",
+          "warbondNameZh": "蟒蛇突击兵尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "“幺二”可在蟒蛇突击兵尊享战争债券的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_ar_gl_21_one_two"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "AR/GL-21 幺二的下挂式榴弹发射器拥有95点人机功效，而其突击步枪模式仅拥有30点。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          },
+          {
+            "textZh": "AR/GL-21 幺二的下挂式榴弹发射器提升了配装的灵活性，无需再专门携带爆炸性武器或投掷物来摧毁某些敌方建筑与生成点。",
+            "subTips": [
+              "该下挂式榴弹发射器的数据与GP-31 榴弹手枪完全相同。",
+              "榴弹的爆炸伤害与爆炸半径，让榴弹发射器能用一发消灭多个轻型敌人，或对大型部位（例如腐蚀喷涌虫的尾部）造成可观的伤害。",
+              "但应省着点用，因为榴弹发射器的弹药只有 5 发备用弹，而这些弹药通常更适合用来摧毁敌方生成点建筑。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.weapon.gp_31_grenade_pistol",
+              "hd2.enemy.caustic_spewer"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          },
+          {
+            "textZh": "建议绝地潜兵不要在极近距离发射榴弹发射器，因为其引信设置了安全距离，防止在离发射点过近处起爆。如果榴弹在贴脸距离命中敌人，它只会被弹开并跳弹，在远离预定目标的地方爆炸，甚至可能炸死开火的绝地潜兵本人。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          },
+          {
+            "textZh": "由于初速极低、阻力系数又高，用榴弹发射器在远距离精确命中相当困难，对付机器人构筑者时尤其如此，因为必须把重力考虑在内。建议绝地潜兵经常练习使用榴弹发射器，以便准确预判其弹道。",
+            "subTips": [
+              "其他武器如GL-21 榴弹发射器、GL-28 弹链式榴弹发射器和GL-52 缓和使者也可用于练习，因为这三种武器与 AR/GL-21 幺二的下挂式榴弹发射器拥有相同的物理特性和弹道。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.stratagem.sw_gl_28",
+              "hd2.stratagem.sw_gl_52_de_escalator"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          },
+          {
+            "textZh": "幺二的人体工学效果偏低（30，AR-23 解放者为 65），意味着瞄准时转向速度较慢。",
+            "subTips": [
+              "可穿戴带有健壮体格被动的盔甲来缓解，该被动为所有武器的人体工学效果 +30。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          },
+          {
+            "textZh": "幺二拥有 40 发弹匣与 6 个备用弹匣，但弹药经济性较差（280 发，而解放者为 405 发）。建议绝地潜兵保持精准，并以快速的半自动射击（而非全自动）来让每一发子弹发挥最大价值。",
+            "subTips": [
+              "幺二只有 5 发备用榴弹，而 GP-31 榴弹手枪有 6 发备弹。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.gp_31_grenade_pistol"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          },
+          {
+            "textZh": "幺二的优点在于能在步枪与榴弹发射器之间快速切换，以适应不同战况。建议绝地潜兵为“快速向左转动武器轮盘”设置按键，无需打开武器轮盘即可轻松切换该武器的两种模式。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher"
+            ],
+            "sourceId": "wikigg_wp_ar_gl_21_one_two"
+          }
+        ],
+        "knownIssues": [
+          "在空仓装填后切换弹药类型，或在装填过程中切换弹药类型时，这把 AR/GL-21 幺二可能 无法开火。唯一的解决办法是拾取另一把 AR/GL-21 幺二，或者“重新部署”（即自杀后呼叫新的增援以更换该武器）。"
+        ],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.br_14_adjudicator",
+      "kind": "weapon",
+      "nameZh": "BR-14 审判者",
+      "nameEn": "BR-14 Adjudicator",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "审判者"
+        },
+        {
+          "locale": "en",
+          "text": "Adjudicator"
+        }
+      ],
+      "summary": "BR-14 审判者是一把突击步枪。",
+      "portraitAssetKey": "wp_br_14_adjudicator",
+      "quote": {
+        "textZh": "“审判者”是精准度较高的穿甲步枪，可对中等体型的敌人进行正义审判，但由于弹匣容量有限，对大群敌人的攻击效果也相对受限。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_br_14_adjudicator"
+      },
+      "overviewZh": "BR-14 审判者是一把突击步枪。它发射AP3穿甲弹药，伤害很高，但弹匣容量受限、后坐力中等。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了 BR-14 审判者在使用10倍瞄准镜的200米档位瞄准时，模型会消失的问题。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由90增加到95。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "水平后坐力减少30%。；射弹伤害由80增加到90。；射弹耐久伤害由16增加到23。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        {
+          "patchVersion": "1.000.402",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了错误的后坐力数值。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "弹匣容量由25增加到30。；对耐久部位造成的射弹伤害比例由10%提高到20%。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "现在默认开火模式为全自动。；降低后坐力。；最大弹匣数由6增加到8。；从重新补给中获得的弹匣数由6增加到8。；现在被归类为突击步枪，而非精确射手步枪。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        {
+          "patchVersion": "1.000.202",
+          "date": "2024-04-11",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        }
+      ],
+      "sourceId": "wikigg_wp_br_14_adjudicator",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "BR-14",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 30,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 550,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 95
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 95
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 23
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      1
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 12
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 820.0,
+                      "massGrams": 11.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 1.85,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 40
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 24
+            },
+            "recoilProfile": {
+              "driftX": 17.0,
+              "driftY": 35.0,
+              "climbX": 6.0,
+              "climbY": 50.0,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              50,
+              100
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《民主爆破尊享战争债券》第 1 页",
+          "warbondNameZh": "民主爆破尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "“审判者”可在民主爆破的第1页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_br_14_adjudicator"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与同武器类别中的其他武器相比，“审判者”的优势在于单发伤害高，且能够穿透AP3护甲。",
+            "subTips": [
+              "“审判者”在对付中甲敌人时非常可靠。即便直接瞄准虫族指挥官、虫窝护卫、强化侦察纵步者和蹂躏者的AP3护甲部位，它也能将其解决。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.scout_strider_reinforced",
+              "hd2.enemy.scout_strider",
+              "hd2.enemy.brood_commander",
+              "hd2.enemy.hive_guard",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_br_14_adjudicator"
+          },
+          {
+            "textZh": "“审判者”最主要的缺点是弹匣容量较低、单发后坐力较高，导致难以快速向同一目标连续倾泻多发子弹。",
+            "subTips": [
+              "因此，建议绝地潜兵采用点射，以节省弹药并控制后坐力。",
+              "虽然可以通过补偿器和垂直前握把降低后坐力，但“审判者”无法通过武器配件系统加装加长弹匣或弹鼓。这大概出于平衡性考虑。",
+              "其弹药容量比AR-23P 穿甲“解放者”少1/3（后者则以单发伤害少将近1/3作为交换）。“审判者”的战斗携行量也只比AR-61 肉锤少5发（后者是另一款单发伤害高、无法加装弹匣的突击步枪）。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator",
+              "hd2.weapon.ar_61_tenderizer"
+            ],
+            "sourceId": "wikigg_wp_br_14_adjudicator"
+          },
+          {
+            "textZh": "其较大的后坐力也可以通过穿戴带有工程包或强化盔甲被动的盔甲来削弱。此外，下蹲或卧倒姿势也有助于让枪口持续对准目标。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_br_14_adjudicator"
+          },
+          {
+            "textZh": "而弹药携行量偏低的问题，可以通过穿戴带有蓄势出击盔甲被动的盔甲来缓解。也可以携带B-1 补给背包来提升弹药携带量。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_supply_pack"
+            ],
+            "sourceId": "wikigg_wp_br_14_adjudicator"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_10x_sniper_scope",
+            "variantId": "var_3",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 11,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 16,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
       "entryId": "hd2.weapon.liberator",
       "kind": "weapon",
       "nameZh": "AR-23 解放者",
@@ -15,9 +4574,74 @@
           "text": "Liberator"
         }
       ],
-      "summary": "超级地球标准制式突击步枪，综合性能均衡，适合清理无甲或轻甲单位与破甲后弱点。",
+      "summary": "AR-23 解放者是一把突击步枪，所有绝地潜兵均可使用。",
+      "portraitAssetKey": "wp_ar_23_liberator",
+      "quote": {
+        "textZh": "超级地球武装部队制式突击步枪，火力、射速和重量各方面均较为平衡，是对付小型目标的可靠武器。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_liberator"
+      },
+      "overviewZh": "AR-23 解放者是一把突击步枪，所有绝地潜兵均可使用。\n\n__FORCETOC__",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "可携带最大短弹匣数由12增加到16。；初始短弹匣数由7增加到9。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由80增加到90。；耐久伤害由15增加到22。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由4减少到2。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由70增加到80。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "水平后坐力减少30%。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由60增加到70。；耐久伤害由14增加到17。；官方补丁说明错误地声明“耐久伤害由14增加到17”。耐久伤害实际上是由14增加到15。；踉跄值由10增加到15。；可携带最大备用弹匣数由7增加到8。；初始备用弹匣数由5增加到6。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "对耐久部位造成的射弹伤害比例由10%提高到23%。；耐久伤害由5增加到14。",
+          "sourceId": "wikigg_liberator"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由55增加到60。",
+          "sourceId": "wikigg_liberator"
+        }
+      ],
       "sourceId": "wikigg_liberator",
-      "verifiedPatch": "01.001.200",
+      "verifiedPatch": "01.008.001",
       "weapon": {
         "slot": "primary",
         "weaponClass": "assault_rifle",
@@ -37,9 +4661,9 @@
               "unit": "rpm"
             },
             "fireModes": [
+              "全自动",
               "半自动",
-              "点射",
-              "全自动"
+              "点射"
             ],
             "attacks": [
               {
@@ -69,11 +4693,342 @@
                     "armorPenetration": {
                       "status": "known",
                       "value": 2
-                    }
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 900.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
                   }
                 ]
               }
-            ]
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 11
+            },
+            "recoilProfile": {
+              "driftX": 7.0,
+              "driftY": 10.0,
+              "climbX": 5.0,
+              "climbY": 20.0,
+              "spreadX": 2.0,
+              "spreadY": 2.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              50,
+              100
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "初始默认装备（无需购买）",
+          "warbondNameZh": null,
+          "warbondPage": null,
+          "costTextZh": "免费（初始装备）",
+          "currencyType": "free",
+          "costAmount": 0,
+          "notesZh": "AR-23 解放者默认向所有绝地潜兵开放。",
+          "sourceId": "wikigg_liberator"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为绝地潜兵与SEAF的初始突击步枪，解放者能够在任何战场上迎击民主的敌人。",
+            "subTips": [
+              "尽管是初始装备，但解放者的每秒伤害相当可观，后坐力也相当低，弹药容量更是充裕。即便面对其他武器，它依然是一个称职的选择。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_liberator"
+          },
+          {
+            "textZh": "标配的2倍瞄准镜可以调节，以适应近距离至中距离作战，可选25米、50米和100米，使绝地潜兵能够将子弹精准地命中瞄准点，如蹂躏者的头部。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_liberator"
+          },
+          {
+            "textZh": "其开火模式可在半自动、自动或连射之间切换。在近距离，全自动能以一阵弹雨迅速而轻松地压制敌人；而在较远距离，则可使用连射或半自动射击，将子弹精准地命中远处敌人的弱点。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_liberator"
+          },
+          {
+            "textZh": "枪管下方的手电筒可根据能见度条件进行调节。在“自动”模式下，手电筒只有在瞄准时才会亮起。也可以将其设为始终开启或始终关闭。",
+            "subTips": [
+              "此外，当举枪瞄准时，激光瞄准器会启动，指向子弹射向的位置。队友也能看到它，因此这一功能既能帮助命中目标，也能在队友即将穿过火线时提醒他们。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_liberator"
+          },
+          {
+            "textZh": "请注意，该武器只能穿透AP2护甲，这意味着它对付虫窝护卫和蹂躏者这类中甲敌人时会比较吃力。要消灭这些敌人，必须瞄准其AP0和AP1的身体部位（虫窝护卫的胸部与腹部，或蹂躏者的头部、腰部）。务必考虑搭配一把合适的次要武器或支援武器，以弥补解放者偏低的穿甲能力。或者改用能击穿其护甲的其他武器，如AR-23P 穿甲“解放者”。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator",
+              "hd2.enemy.hive_guard",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_liberator"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 12,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 16,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_3",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
           }
         ]
       },
@@ -82,21 +5037,80 @@
     {
       "entryId": "hd2.weapon.liberator_penetrator",
       "kind": "weapon",
-      "nameZh": "AR-23P 穿甲解放者",
+      "nameZh": "AR-23P 穿甲“解放者”",
       "nameEn": "AR-23P Liberator Penetrator",
       "aliases": [
         {
           "locale": "zh-CN",
-          "text": "穿甲解放者"
+          "text": "穿甲“解放者"
         },
         {
           "locale": "en",
           "text": "Liberator Penetrator"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "AR-23P 穿甲解放者"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "穿甲解放者"
         }
       ],
-      "summary": "解放者突击步枪的中甲穿透改型（AP3），牺牲部分单发伤害换取对中甲部位的稳定输出。",
+      "summary": "AR-23P 穿甲“解放者”是一把突击步枪。",
+      "portraitAssetKey": "wp_ar_23p_liberator_penetrator",
+      "quote": {
+        "textZh": "改装后的“解放者”搭配瞄准镜，可发射穿甲弹，助力使用者击倒装备护甲的目标。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_liberator_penetrator"
+      },
+      "overviewZh": "AR-23P 穿甲“解放者”是一把突击步枪。作为解放者的变体，它具备更强的穿甲能力。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "可携带最大短弹匣数由12增加到16。；初始短弹匣数由7增加到9。",
+          "sourceId": "wikigg_liberator_penetrator"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由60增加到65。",
+          "sourceId": "wikigg_liberator_penetrator"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "初始弹匣数由5增加到6。；可携带最大备用弹匣数由7增加到8。",
+          "sourceId": "wikigg_liberator_penetrator"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "水平后坐力减少30%。；弹匣容量由30增加到45。；备用弹匣数由10减少到7。",
+          "sourceId": "wikigg_liberator_penetrator"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "伤害由45增加到60。；未记录的更改；踉跄值由15降低到10。",
+          "sourceId": "wikigg_liberator_penetrator"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "AR-23P 穿甲“解放者”现在拥有全自动模式。",
+          "sourceId": "wikigg_liberator_penetrator"
+        }
+      ],
       "sourceId": "wikigg_liberator_penetrator",
-      "verifiedPatch": "01.001.200",
+      "verifiedPatch": "01.008.001",
       "weapon": {
         "slot": "primary",
         "weaponClass": "assault_rifle",
@@ -116,9 +5130,9 @@
               "unit": "rpm"
             },
             "fireModes": [
+              "全自动",
               "半自动",
-              "点射",
-              "全自动"
+              "点射"
             ],
             "attacks": [
               {
@@ -135,7 +5149,7 @@
                 "components": [
                   {
                     "componentId": "projectile",
-                    "labelZh": "中穿实弹直击",
+                    "labelZh": "实弹直击",
                     "componentKind": "direct",
                     "normalDamage": {
                       "status": "known",
@@ -148,11 +5162,327 @@
                     "armorPenetration": {
                       "status": "known",
                       "value": 3
-                    }
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 1000.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
                   }
                 ]
               }
-            ]
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 59
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 12
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 15.0,
+              "climbX": 9.0,
+              "climbY": 22.5,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              75,
+              150
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 6 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 6,
+          "costTextZh": "40 奖章",
+          "currencyType": "medals",
+          "costAmount": 40,
+          "notesZh": "穿甲“解放者”可通过花费40 奖章，在绝地潜兵总动员！的第6页解锁。",
+          "sourceId": "wikigg_liberator_penetrator"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为标准“解放者”的平级替代型号，穿甲“解放者”的每发子弹伤害更低，但能够穿透AP3的护甲。其默认瞄准镜也更强，可以缩放到更远的距离。",
+            "subTips": [
+              "更强的穿甲能力，使其在对付受AP2护甲保护的敌人时能造成更高的伤害。标准型“解放者”对AP2护甲目标只能造成其伤害值的65%（不计耐久值因素，约合每发52点伤害），而穿甲“解放者”能打出全额伤害，因此在伤害上拥有15%的优势。",
+              "能够穿透AP3护甲所带来的最大优势，在于它可以对标准型“解放者”无法伤害的敌人部位造成伤害。例如，所有蹂躏者变种的躯干都对标准型“解放者”的伤害完全免疫，但穿甲“解放者”可以对其造成伤害并将其击杀。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_liberator_penetrator"
+          },
+          {
+            "textZh": "请注意，在对付AP0和AP1的敌人及身体部位时，穿甲“解放者”的效率不如标准型“解放者”，因为其穿甲弹的基础伤害更低。",
+            "subTips": [
+              "标准型“解放者”更高的基础伤害，使其在对付大多数中型敌人时所需的射击次数比穿甲“解放者”更少，例如武斗虫和追踪虫。",
+              "各种机器人敌人的某些弱点部位同样是AP0或AP1，这意味着只要瞄准足够精准，标准型“解放者”依然能占据上风，例如攻击蹂躏者和狂暴者的头部或腰部，而不是它们的躯干。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.stalker",
+              "hd2.enemy.warrior",
+              "hd2.enemy.berserker",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_liberator_penetrator"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 11,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_3",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
           }
         ]
       },
@@ -162,6 +5492,563 @@
           "targetId": "hd2.weapon.liberator"
         }
       ]
+    },
+    {
+      "entryId": "hd2.weapon.ma5c_assault_rifle",
+      "kind": "weapon",
+      "nameZh": "MA5C 突击步枪",
+      "nameEn": "MA5C Assault Rifle",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "突击步枪"
+        },
+        {
+          "locale": "en",
+          "text": "Assault Rifle"
+        }
+      ],
+      "summary": "MA5C 突击步枪是一把突击步枪。",
+      "portraitAssetKey": "wp_ma5c_assault_rifle",
+      "quote": {
+        "textZh": "这款突击步枪经常在《民主光环驰援部队》卡通片中出现，配备了便捷的弹药计数器和指南针。由火星军械库生产。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ma5c_assault_rifle"
+      },
+      "overviewZh": "MA5C 突击步枪是一把突击步枪。它装有电子设备套件，可显示弹匣内剩余弹药数以及罗盘方位。\n\n它是绝地潜兵2 × 光环：ODST 联动的一部分。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "耐久伤害由16增加到20。；后坐力垂直漂移从20降低至15。；后坐力垂直上跳从30降低至20。；后坐力水平上跳从12降低至6。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由80增加到90。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        {
+          "patchVersion": "1.004.001",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了多名玩家在超级驱逐舰上装备 MA5C 突击步枪时导致的罕见崩溃。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        {
+          "patchVersion": "1.004.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了多名玩家在超级驱逐舰上装备 MA5C 突击步枪时导致的罕见崩溃。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        {
+          "patchVersion": "1.003.303",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了多名绝地潜兵在舰上装备 MA5C 突击步枪且主机离开时发生的崩溃。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": "2025-08-26",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": "2025-08-19",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        }
+      ],
+      "sourceId": "wikigg_wp_ma5c_assault_rifle",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "MA5C",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 640,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 820.0,
+                      "massGrams": 11.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.15,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.0,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 60
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 19
+            },
+            "recoilProfile": {
+              "driftX": 6.0,
+              "driftY": 15.0,
+              "climbX": 12.0,
+              "climbY": 25.0,
+              "spreadX": 2.0,
+              "spreadY": 2.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              75,
+              150
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《民主光环驰援部队传奇战争债券》第 1 页",
+          "warbondNameZh": "民主光环驰援部队传奇战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "“MA5C”可在民主光环驰援部队传奇战争债券的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_ma5c_assault_rifle"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "在性能方面，MA5C 介于AR-23P 穿甲“解放者”与BR-14 审判者之间，是一个出色的平行替换选项。",
+            "subTips": [
+              "伤害高于穿甲“解放者”（65），但低于审判者（95）。",
+              "弹匣内弹药数少于穿甲“解放者”（默认45发），但略多于审判者（30发）。",
+              "后坐力高于穿甲“解放者”，但低于审判者。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator",
+              "hd2.weapon.br_14_adjudicator"
+            ],
+            "sourceId": "wikigg_wp_ma5c_assault_rifle"
+          },
+          {
+            "textZh": "与其他武器不同，MA5C 的独特之处在于它开镜瞄准（ADS）时完全没有瞄具，在第一人称瞄准时反而保持第三人称的准星。武器持握位置偏离中心，会遮挡屏幕右侧一角。",
+            "subTips": [
+              "在第一人称瞄准时，MA5C 外挂的电子设备套件会显示弹匣内的剩余弹药数，以及朝向正北的罗盘。",
+              "MA5C 没有激光瞄准器，只有一个手电筒。它的工作方式与其他武器上的手电筒很像，可在自动、常亮与常关之间切换。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_ma5c_assault_rifle"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sta_52_assault_rifle",
+      "kind": "weapon",
+      "nameZh": "StA-52 突击步枪",
+      "nameEn": "StA-52 Assault Rifle",
+      "aliases": [],
+      "summary": "StA-52 突击步枪是一种配备弹鼓的突击步枪。",
+      "portraitAssetKey": "wp_sta_52_assault_rifle",
+      "quote": {
+        "textZh": "突击步枪，配备大容量弹鼓，适合持续提供火力。由斯塔尔武装公司生产。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sta_52_assault_rifle"
+      },
+      "overviewZh": "StA-52 突击步枪是一种配备弹鼓的突击步枪。它是正义复仇者传奇战争债券或绝地潜兵×杀戮地带联动包的一部分。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "最大备用弹匣数由6个增加至7个。；后坐力垂直漂移从15降低至7.5。；后坐力垂直上跳从25降低至12.5。；后坐力水平漂移从10降低至5。；后坐力水平上跳从6降低至4。",
+          "sourceId": "wikigg_wp_sta_52_assault_rifle"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；普通伤害由80增加到90。；耐久伤害由15增加到22。；后坐力由19减少到14。",
+          "sourceId": "wikigg_wp_sta_52_assault_rifle"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由4减少到2。",
+          "sourceId": "wikigg_wp_sta_52_assault_rifle"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由70增加到80。",
+          "sourceId": "wikigg_wp_sta_52_assault_rifle"
+        },
+        {
+          "patchVersion": "1.002.003",
+          "date": "2024-12-19",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_sta_52_assault_rifle"
+        }
+      ],
+      "sourceId": "wikigg_wp_sta_52_assault_rifle",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "assault_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "StA-52",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 56,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 790,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 22
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 900.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 4.2,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 55
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 14
+            },
+            "recoilProfile": {
+              "driftX": 5.0,
+              "driftY": 7.5,
+              "climbX": 4.0,
+              "climbY": 12.5,
+              "spreadX": 2.0,
+              "spreadY": 2.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《正义复仇者传奇战争债券》第 1 页",
+          "warbondNameZh": "正义复仇者传奇战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "“StA-52”可在正义复仇者的第一页通过花费35 奖章解锁。此前，在原版联动期间，它可以在超级商店中通过615 超级点数解锁。",
+          "sourceId": "wikigg_wp_sta_52_assault_rifle"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "在性能方面，StA-52 介于AR-23 解放者与AR-23A “解放者”卡宾枪之间，但得益于其更大的弹鼓，它的默认弹匣容量比两者都高。尽管后坐力与射速都高于基础解放者，它依然非常精准且易于操控，使用短促可控的点射开火时，能轻松解决成群的较弱敌人。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.ar_23a_liberator_carbine",
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_sta_52_assault_rifle"
+          },
+          {
+            "textZh": "由于其穿甲能力只有AP2，StA-52 与具备AP3或AP4穿甲的次要武器和支援武器搭配时表现出色。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sta_52_assault_rifle"
+          },
+          {
+            "textZh": "与标准的解放者不同，StA-52 没有激光瞄准器，只有一个手电筒。它的工作方式与其他武器上的手电筒相同，可在自动、常亮与常关之间切换。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sta_52_assault_rifle"
+          },
+          {
+            "textZh": "StA-52 的基础机械瞄具使其在较远距离上更难使用，尤其是它与标准的解放者不同，没有距离调节功能。它也无法切换到三连发模式，只有半自动与自动模式。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sta_52_assault_rifle"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          }
+        ]
+      },
+      "relations": []
     }
   ]
 }

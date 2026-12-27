@@ -95,6 +95,173 @@ data class StratagemInputData(
 )
 
 @Serializable
+data class WeaponProjectileMetricsInput(
+    val caliberMm: Double? = null,
+    val velocityMps: Double? = null,
+    val massGrams: Double? = null,
+    val gravity: Double? = null,
+    val drag: Double? = null,
+    val penetrationSlow: Double? = null,
+    val armingDistanceMeters: Double? = null,
+    val proximityRadiusMeters: Double? = null,
+    val explosionDelaySeconds: Double? = null,
+    val lifetimeSeconds: Double? = null,
+)
+
+typealias WeaponProjectileMetricsOutput = WeaponProjectileMetricsInput
+
+@Serializable
+data class WeaponSpecialDeliveryMetricsInput(
+    val rangeMeters: Double? = null,
+    val falloffStartMeters: Double? = null,
+    val falloffReverseStartMeters: Double? = null,
+    val aimAngleDegrees: Double? = null,
+    val spreadRangeMeters: Double? = null,
+    val chainAngleDegrees: Double? = null,
+    val chainLengthMeters: Double? = null,
+    val splits: Int? = null,
+)
+
+typealias WeaponSpecialDeliveryMetricsOutput = WeaponSpecialDeliveryMetricsInput
+
+@Serializable
+data class WeaponStatusApplicationInput(
+    val statusId: String,
+    val labelZh: String,
+    val value: Double,
+)
+
+typealias WeaponStatusApplicationOutput = WeaponStatusApplicationInput
+
+@Serializable
+data class WeaponRecoilProfileInput(
+    val driftX: Double? = null,
+    val driftY: Double? = null,
+    val climbX: Double? = null,
+    val climbY: Double? = null,
+    val spreadX: Double? = null,
+    val spreadY: Double? = null,
+)
+
+typealias WeaponRecoilProfileOutput = WeaponRecoilProfileInput
+
+@Serializable
+data class WeaponHeatProfileInput(
+    val overheatTemp: Double? = null,
+    val chargeTimeSeconds: Double? = null,
+    val heatPerShot: Double? = null,
+    val heatPerSecond: Double? = null,
+    val coolRateNormal: Double? = null,
+    val coolRateCold: Double? = null,
+    val coolRateHot: Double? = null,
+    val overheatCoolRate: Double? = null,
+    val needsReloadOnOverheat: Boolean? = null,
+)
+
+typealias WeaponHeatProfileOutput = WeaponHeatProfileInput
+
+@Serializable
+data class WeaponChargeProfileInput(
+    val stagesSeconds: List<Double> = emptyList(),
+    val velocityMultiplierMin: Double? = null,
+    val velocityMultiplierMax: Double? = null,
+    val damageMultiplierMin: Double? = null,
+    val damageMultiplierMax: Double? = null,
+    val hasOverchargeSelfDestruct: Boolean = false,
+)
+
+typealias WeaponChargeProfileOutput = WeaponChargeProfileInput
+
+@Serializable
+data class WeaponProcurementInput(
+    val sourceZh: String? = null,
+    val warbondNameZh: String? = null,
+    val warbondPage: Int? = null,
+    val costTextZh: String? = null,
+    val currencyType: String? = null,
+    val costAmount: Int? = null,
+    val notesZh: String? = null,
+    val sourceId: String? = null,
+)
+
+typealias WeaponProcurementOutput = WeaponProcurementInput
+
+@Serializable
+data class WeaponAttachmentMountInput(
+    val slot: String,
+    val attachmentId: String,
+    val variantId: String = "default",
+    val unlockLevel: Int? = null,
+    val costRequisition: Int? = null,
+    val isBuiltIn: Boolean = false,
+    val isDefault: Boolean = false,
+)
+
+typealias WeaponAttachmentMountOutput = WeaponAttachmentMountInput
+
+@Serializable
+data class AttachmentSlotMetaInput(
+    val slotId: String,
+    val labelZh: String,
+    val order: Int,
+)
+
+typealias AttachmentSlotMetaOutput = AttachmentSlotMetaInput
+
+@Serializable
+data class WeaponAttachmentVariantInput(
+    val variantId: String,
+    val labelZh: String? = null,
+    val ergonomicsDelta: String? = null,
+    val swayDelta: String? = null,
+    val horizontalRecoilDelta: String? = null,
+    val verticalRecoilDelta: String? = null,
+    val horizontalSpreadDelta: String? = null,
+    val verticalSpreadDelta: String? = null,
+    val magCapacity: Int? = null,
+    val startMagazines: Int? = null,
+    val maxMagazines: Int? = null,
+    val fullReloadTimeText: String? = null,
+    val partialReloadTimeText: String? = null,
+    val fireRateRpm: Int? = null,
+    val opticRangeMeters: String? = null,
+    val heatsinkOverheat: Int? = null,
+    val heatsinkCooldown: Double? = null,
+    val heatsinkTempPerShot: Double? = null,
+    val heatsinkTempPerSecond: Double? = null,
+    val functionalityZh: String? = null,
+)
+
+typealias WeaponAttachmentVariantOutput = WeaponAttachmentVariantInput
+
+@Serializable
+data class WeaponAttachmentDefinitionInput(
+    val attachmentId: String,
+    val slot: String,
+    val nameZh: String,
+    val nameEn: String? = null,
+    val descriptionZh: String? = null,
+    val imageAssetKey: String? = null,
+    val sourceId: String? = null,
+    val variants: List<WeaponAttachmentVariantInput> = emptyList(),
+)
+
+typealias WeaponAttachmentDefinitionOutput = WeaponAttachmentDefinitionInput
+
+@Serializable
+data class WeaponAttachmentsFileInput(
+    val slots: List<AttachmentSlotMetaInput> = emptyList(),
+    val attachments: List<WeaponAttachmentDefinitionInput> = emptyList(),
+)
+
+@Serializable
+data class WeaponAttachmentsFileOutput(
+    val slots: List<AttachmentSlotMetaOutput> = emptyList(),
+    val attachments: List<WeaponAttachmentDefinitionOutput> = emptyList(),
+    val sources: Map<String, WikiSourceRecord> = emptyMap(),
+)
+
+@Serializable
 data class WeaponDamageComponentInput(
     val componentId: String,
     val labelZh: String,
@@ -107,7 +274,24 @@ data class WeaponDamageComponentInput(
     val sourceId: String? = null,
     val verifiedPatch: String? = null,
     val condition: String? = null,
+    val deliveryType: String? = null,
+    val element: String? = null,
+    val pelletCount: Int = 1,
+    val isShrapnel: Boolean = false,
+    val armorPenetrationAngles: List<Int> = emptyList(),
+    val demolitionForce: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val staggerForce: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val pushForce: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val shockwaveRadiusMeters: Double? = null,
+    val explosionFalloffMode: String? = null,
+    val aoeDurationSeconds: Double? = null,
+    val hitsPerSecond: Double? = null,
+    val projectileMetrics: WeaponProjectileMetricsInput? = null,
+    val specialDeliveryMetrics: WeaponSpecialDeliveryMetricsInput? = null,
+    val inflictedStatusEffects: List<WeaponStatusApplicationInput> = emptyList(),
 )
+
+typealias WeaponDamageComponentOutput = WeaponDamageComponentInput
 
 @Serializable
 data class WeaponAttackInput(
@@ -127,14 +311,46 @@ data class WeaponConfigInput(
     val fireRateRpm: WikiFactRecord<Int> = WikiFactRecord.unknown(),
     val fireModes: List<String> = emptyList(),
     val attacks: List<WeaponAttackInput> = emptyList(),
+    val roundType: String? = null,
+    val chamberCapacity: Int? = null,
+    val startingReserve: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val maxReserve: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val supplyBoxRefill: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val ammoBoxRefill: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val reloadTimeSeconds: WikiFactRecord<Double> = WikiFactRecord.unknown(),
+    val tacticalReloadTimeSeconds: WikiFactRecord<Double> = WikiFactRecord.unknown(),
+    val roundsReloadFirstSeconds: Double? = null,
+    val roundsReloadEachSeconds: Double? = null,
+    val roundsReloadFullSeconds: Double? = null,
+    val ergonomics: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val sway: WikiFactRecord<Double> = WikiFactRecord.unknown(),
+    val recoilPanel: WikiFactRecord<Int> = WikiFactRecord.unknown(),
+    val recoilProfile: WeaponRecoilProfileInput? = null,
+    val noiseLevel: String? = null,
+    val scopeOptionsMeters: List<Int> = emptyList(),
+    val staminaCostRatio: Double? = null,
+    val fuseSeconds: WikiFactRecord<Double> = WikiFactRecord.unknown(),
+    val cookable: Boolean? = null,
+    val heatProfile: WeaponHeatProfileInput? = null,
+    val chargeProfile: WeaponChargeProfileInput? = null,
 )
+
+typealias WeaponConfigOutput = WeaponConfigInput
 
 @Serializable
 data class WeaponInputData(
     val slot: String,
     val weaponClass: String,
     val configurations: List<WeaponConfigInput> = emptyList(),
+    val weaponTraits: List<String> = emptyList(),
+    val procurement: WeaponProcurementInput? = null,
+    val functionalityParagraphs: List<String> = emptyList(),
+    val tacticalTips: List<EnemyTacticalTipRecord> = emptyList(),
+    val knownIssues: List<String> = emptyList(),
+    val attachments: List<WeaponAttachmentMountInput> = emptyList(),
 )
+
+typealias WeaponDetailOutput = WeaponInputData
 
 @Serializable
 data class EnemyHealthPoolInput(
@@ -588,6 +804,9 @@ data class ValidatedContent(
     val portraitAssetFilesByKey: Map<String, File> = emptyMap(),
     val enemyWeaponAssetFilesByKey: Map<String, File> = emptyMap(),
     val expandedEnemyDetailsById: Map<String, EnemyDetailOutput> = emptyMap(),
+    val weaponAttachments: WeaponAttachmentsFileInput? = null,
+    val weaponAssetFilesByKey: Map<String, File> = emptyMap(),
+    val weaponAttachmentAssetFilesByKey: Map<String, File> = emptyMap(),
 )
 
 // --- 输出 JSON 模型（写入 composeResources/files/wiki/） ---
@@ -611,6 +830,9 @@ data class WikiManifestOutput(
     val enemyDefaultsPath: String? = null,
     val portraitAssetPaths: Map<String, String> = emptyMap(),
     val enemyWeaponAssetPaths: Map<String, String> = emptyMap(),
+    val weaponAttachmentsPath: String? = null,
+    val weaponAssetPaths: Map<String, String> = emptyMap(),
+    val weaponAttachmentAssetPaths: Map<String, String> = emptyMap(),
 )
 
 @Serializable
@@ -642,6 +864,9 @@ data class WikiIndexItemOutput(
     val normalizedNameEnCompact: String? = null,
     val normalizedAliases: List<NormalizedTextPairOutput> = emptyList(),
     val normalizedModelCodes: List<NormalizedTextPairOutput> = emptyList(),
+    val weaponMaxAp: Int? = null,
+    val weaponTraits: List<String> = emptyList(),
+    val hasAttachments: Boolean = false,
 )
 
 @Serializable

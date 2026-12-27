@@ -1,0 +1,3695 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.weapon.dbs_2_double_freedom",
+      "kind": "weapon",
+      "nameZh": "DBS-2 双重自由",
+      "nameEn": "DBS-2 Double Freedom",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "双重自由"
+        },
+        {
+          "locale": "en",
+          "text": "Double Freedom"
+        }
+      ],
+      "summary": "DBS-2 双重自由是一把双管霰弹枪，以有限的弹容量换取强大的停止作用力。",
+      "portraitAssetKey": "wp_dbs_2_double_freedom",
+      "quote": {
+        "textZh": "双管单扳机的复古设计，这把霰弹枪是重现历史场景的绝佳道具。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_dbs_2_double_freedom"
+      },
+      "overviewZh": "DBS-2 双重自由是一把双管霰弹枪，以有限的弹容量换取强大的停止作用力。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "将“齐射/半自动模式”的武器模式从武器轮盘右方向键移至左方向键。",
+          "sourceId": "wikigg_wp_dbs_2_double_freedom"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_dbs_2_double_freedom"
+        }
+      ],
+      "sourceId": "wikigg_wp_dbs_2_double_freedom",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "DBS-2",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 2,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 650,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动",
+              "双管齐射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 840
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 70
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 12,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 385.0,
+                      "massGrams": 6.0,
+                      "gravity": 1.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 22,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 40,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 40,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 20,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 1.9,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 1.9,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 163
+            },
+            "recoilProfile": {
+              "driftX": 60.0,
+              "driftY": 120.0,
+              "climbX": 70.0,
+              "climbY": 400.0,
+              "spreadX": 150.0,
+              "spreadY": 120.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "超级商店",
+          "warbondNameZh": "蟒蛇突击兵尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "400 超级点数",
+          "currencyType": "super_credits",
+          "costAmount": 400,
+          "notesZh": "DBS-2 双重自由可在超级商店的蟒蛇突击兵页面以400 超级点数购买。",
+          "sourceId": "wikigg_wp_dbs_2_double_freedom"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "由于弹容量有限，不建议绝地潜兵仅凭双重自由就与大批敌人交战。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_dbs_2_double_freedom"
+          },
+          {
+            "textZh": "绝地潜兵可将双重自由切换至齐射模式，同时射出两根枪管的弹药，提供一次更大的爆发伤害。",
+            "subTips": [
+              "双重自由的齐射模式非常适合近距离打击重型敌人的弱点，例如强袭虫的尾部、巨型者的散热口、穿刺虫的头部或猎杀器的关节。它在其他场合用途不大，因为双重自由高达840的伤害已足以一枪击杀游戏中几乎所有敌人。",
+              "近距离使用齐射模式时，双重自由还能迅速摧毁孢子喷涌虫或生物处理器这类建筑，并击破着陆穿梭舰的护盾。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.harvester",
+              "hd2.enemy.charger",
+              "hd2.enemy.impaler",
+              "hd2.enemy.warp_ship"
+            ],
+            "sourceId": "wikigg_wp_dbs_2_double_freedom"
+          },
+          {
+            "textZh": "由于装填极为频繁，强烈建议使用能提高装填速度的盔甲被动，例如蓄势出击或强化肩章。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_dbs_2_double_freedom"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.m90a_shotgun",
+      "kind": "weapon",
+      "nameZh": "M90A 霰弹枪",
+      "nameEn": "M90A Shotgun",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "霰弹枪"
+        },
+        {
+          "locale": "en",
+          "text": "Shotgun"
+        }
+      ],
+      "summary": "M90A 霰弹枪是一把用较少弹容量换来相当高伤害的主要武器霰弹枪。",
+      "portraitAssetKey": "wp_m90a_shotgun",
+      "quote": {
+        "textZh": "顶部装弹的霰弹枪，在《民主光环驰援部队》大结局中有突出表现。 由火星军械库生产。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_m90a_shotgun"
+      },
+      "overviewZh": "M90A 霰弹枪是一把用较少弹容量换来相当高伤害的主要武器霰弹枪。\n\n它是绝地潜兵2×光环：ODST联动的一部分。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "标准伤害从 55 提高到 66。；耐久伤害从 20 提高到 24。",
+          "sourceId": "wikigg_wp_m90a_shotgun"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "耐久伤害从 15 提高到 20。",
+          "sourceId": "wikigg_wp_m90a_shotgun"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": "2025-08-26",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_m90a_shotgun"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": "2025-08-19",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_m90a_shotgun"
+        }
+      ],
+      "sourceId": "wikigg_wp_m90a_shotgun",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "M90A",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 6,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 726
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 66
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 24
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 11,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 385.0,
+                      "massGrams": 6.0,
+                      "gravity": 1.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 24,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 44,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 44,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 22,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.6,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": 1.5,
+            "roundsReloadEachSeconds": 0.4,
+            "roundsReloadFullSeconds": 3.6,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 83
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 200.0,
+              "spreadX": 120.0,
+              "spreadY": 100.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "《民主光环驰援部队传奇战争债券》第 3 页",
+          "warbondNameZh": "民主光环驰援部队传奇战争债券",
+          "warbondPage": 3,
+          "costTextZh": "65 奖章",
+          "currencyType": "medals",
+          "costAmount": 65,
+          "notesZh": "M90A 霰弹枪可在民主光环驰援部队传奇战争债券的第三页以65 奖章的价格解锁。",
+          "sourceId": "wikigg_wp_m90a_shotgun"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "M90A 霰弹枪在所有主手霰弹枪中伤害排名第二，比SG-8 制裁者的405点单发伤害高出将近 50%。与其他霰弹枪相比，它的散布也十分小。换取单发高伤害的代价是它的弹仓相当小且无法改装，而且与其他霰弹枪一般 76 发最大可携带霰弹数比，它只能携带共 50 发霰弹。",
+            "subTips": [
+              "不过，较小的弹仓除了将总弹药进一步减少10枚外，实际上没有任何影响，因为所有泵动霰弹枪都可以在每次射击之间进行装填。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_8_punisher"
+            ],
+            "sourceId": "wikigg_wp_m90a_shotgun"
+          },
+          {
+            "textZh": "得益于 M90A 霰弹枪的高单发伤害，只需 5 枪或更少就能关闭着陆穿梭舰的护盾。",
+            "subTips": [
+              "该数值基于弹丸全部命中目标这一情况。如果不靠近目标想做到这点会很难。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship"
+            ],
+            "sourceId": "wikigg_wp_m90a_shotgun"
+          },
+          {
+            "textZh": "M90A 霰弹枪有着与 SG-8 制裁者一样的高踉跄值，使其能有效阻滞攻击欲望高的敌人，例如阿尔法指挥官、掠食追踪虫和追踪虫。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_8_punisher",
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.stalker_predator",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_m90a_shotgun"
+          },
+          {
+            "textZh": "作为逐发装填的武器，M90A 霰弹枪一次装填一发霰弹，故它不会浪费弹药。不过也因为如此，比起使用弹匣的武器，它要将空弹仓完全装满会花费略多一点的时间。",
+            "subTips": [
+              "M90A 霰弹枪装填一发的速度与其射速十分接近，故而它可以通过开火一次就装填的一次的办法实现持续射击。在蓄势出击盔甲被动辅助下效果会更加明显。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_m90a_shotgun"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sg_20_halt",
+      "kind": "weapon",
+      "nameZh": "SG-20 止息",
+      "nameEn": "SG-20 Halt",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "止息"
+        },
+        {
+          "locale": "en",
+          "text": "Halt"
+        }
+      ],
+      "summary": "SG-20 止息是一把双管泵动式霰弹枪，可在AP3穿甲的飞镖弹与AP2穿甲的眩晕弹丸之间切换。",
+      "portraitAssetKey": "wp_sg_20_halt",
+      "quote": {
+        "textZh": "符合人道主义的武器，共有两个独立弹匣：一个装备穿甲飞镖霰弹，另一个装备眩晕弹。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_20_halt"
+      },
+      "overviewZh": "SG-20 止息是一把双管泵动式霰弹枪，可在AP3穿甲的飞镖弹与AP2穿甲的眩晕弹丸之间切换。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "将“弹药类型”武器功能的方向由右改为左。",
+          "sourceId": "wikigg_wp_sg_20_halt"
+        },
+        {
+          "patchVersion": "1.002.101",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了装填 SG-20 止息时可能发生的崩溃。",
+          "sourceId": "wikigg_wp_sg_20_halt"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": "2024-10-31",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_sg_20_halt"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_20_halt",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-20",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 16,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "鹿弹（箭形弹）",
+              "眩晕弹"
+            ],
+            "attacks": [
+              {
+                "attackId": "flechette",
+                "nameZh": "箭形弹（鹿弹）",
+                "damage": {
+                  "status": "known",
+                  "value": 385
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 11,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 385.0,
+                      "massGrams": 6.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              },
+              {
+                "attackId": "stun",
+                "nameZh": "眩晕弹",
+                "damage": {
+                  "status": "known",
+                  "value": 120
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 6
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 20,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 5.5,
+                      "velocityMps": 800.0,
+                      "massGrams": 4.5,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "stun_large",
+                        "labelZh": "重度眩晕",
+                        "value": 1.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 30,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.7,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": 1.25,
+            "roundsReloadEachSeconds": 0.2,
+            "roundsReloadFullSeconds": 3.7,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 120
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 200.0,
+              "spreadX": 300.0,
+              "spreadY": 200.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "轻甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "《真理执行者尊享战争债券》第 1 页",
+          "warbondNameZh": "真理执行者尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "“止息”可在真理执行者尊享战争债券的第一页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_20_halt"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "“止息”的弹匣管彼此独立。在危急情况下，使用武器轮盘切换弹匣管有助于避免装填。",
+            "subTips": [
+              "因此，建议绝地潜兵在交战前确保两根弹匣管均已装填。",
+              "弹药共用同一备弹量。弹药不足时，绝地潜兵应优先考虑当下最需要的弹种。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_20_halt"
+          },
+          {
+            "textZh": "当绝地潜兵需要装填飞镖弹管时，可使用眩晕弹有效牵制敌人。",
+            "subTips": [
+              "对于冲上前来、头部已被破坏的终结族阿尔法指挥官，使用眩晕弹是彻底制止其狂暴冲锋的好办法，能争取时间换用支援武器将其击杀，或撤退。",
+              "对任何形式的监视者使用眩晕弹，都能为绝地潜兵争取充足的时间换用P-4 参议员、APW-1 反器材步枪甚至RS-422 磁轨炮，并瞄准其头部开火，将其瞬间击杀。在近距离下，只要足够多的飞镖命中头部，止息自身的飞镖弹也能取得同样效果。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.weapon.p_4_senator",
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.sw_railgun",
+              "hd2.enemy.overseer"
+            ],
+            "sourceId": "wikigg_wp_sg_20_halt"
+          },
+          {
+            "textZh": "止息的散布较大，仅略优于SG-225IE 高燃“破裂者”。因此，不建议在中距离与敌人交战，因为大多数弹丸都无法命中目标。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225ie_breaker_incendiary"
+            ],
+            "sourceId": "wikigg_wp_sg_20_halt"
+          },
+          {
+            "textZh": "止息能迅速在飞镖弹与眩晕弹两种射击模式之间切换，这使其受益匪浅。PC端建议为“快速向左转动武器轮盘”设置一个顺手的按键，以便轻松切换武器的两种模式，而无需每次需要切换模式时都打开武器轮盘。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_20_halt"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_half_choke",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_full_choke",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_duckbill",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sg_225_breaker",
+      "kind": "weapon",
+      "nameZh": "SG-225 破裂者",
+      "nameEn": "SG-225 Breaker",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "破裂者"
+        },
+        {
+          "locale": "en",
+          "text": "Breaker"
+        }
+      ],
+      "summary": "SG-225 破裂者是一把全自动、弹匣供弹的主要武器霰弹枪，能在短时间内倾泻出极为可观的伤害。",
+      "portraitAssetKey": "wp_sg_225_breaker",
+      "quote": {
+        "textZh": "高射速的全自动霰弹枪是群体控制的绝佳选择。需要频繁装弹。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_225_breaker"
+      },
+      "overviewZh": "SG-225 破裂者是一把全自动、弹匣供弹的主要武器霰弹枪，能在短时间内倾泻出极为可观的伤害。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "单发弹丸标准伤害由30增加至36，总标准伤害由330增加至396。；单发弹丸耐久伤害由6增加至8。总耐久伤害由66增加至88。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "最大备用短弹匣数由 9 增加到 11。；初始短弹匣数由 6 增加到 7。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        },
+        {
+          "patchVersion": "1.002.201",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "最大备用弹匣数由 10 减少到 7。；初始弹匣数由 6 减少到 5。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；最大备用弹匣数由 7 增加到 10。；初始弹匣数由 5 增加到 6。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "现在标配加长弹匣，可容纳 16 发霰弹，此前为 13 发。；踉跄值由 10 增加到 15。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        },
+        {
+          "patchVersion": "1.000.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "弹匣容量由 16 发减少到 13 发。；后坐力由 30 增加到 55。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_225_breaker",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-225",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 16,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 300,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 396
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 36
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 8
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 11,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 360.0,
+                      "massGrams": 4.0,
+                      "gravity": 1.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.800000012,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 43
+            },
+            "recoilProfile": {
+              "driftX": 23.0,
+              "driftY": 35.0,
+              "climbX": 35.0,
+              "climbY": 80.0,
+              "spreadX": 100.0,
+              "spreadY": 100.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 4 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 4,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "“破裂者”可在绝地潜兵总动员！战争债券的第四页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_225_breaker"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为一款全自动霰弹枪，“破裂者”擅长在近距离对成群的敌人造成极高伤害。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_225_breaker"
+          },
+          {
+            "textZh": "“破裂者”在对付成群的轻甲敌人时极为有效，例如无票者、装甲兵，以及食腐虫、追猎虫这类脆弱但数量庞大的终结族。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper",
+              "hd2.enemy.voteless",
+              "hd2.enemy.scavenger",
+              "hd2.enemy.hunter"
+            ],
+            "sourceId": "wikigg_wp_sg_225_breaker"
+          },
+          {
+            "textZh": "“破裂者”出色的伤害被其糟糕的弹药经济性所抵消。建议谨慎开火，以免弹药用尽得比预期更早。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_225_breaker"
+          },
+          {
+            "textZh": "作为霰弹枪，“破裂者”的主要缺陷在于较大的散布，这使其在远距离不如其他主要武器好用。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_225_breaker"
+          },
+          {
+            "textZh": "与SG-8 制裁者相比，“破裂者”的踉跄值低得多，这意味着敌人被命中后不会被减速或踉跄，这在对付阿尔法指挥官、追踪虫这类高速移动的敌人时可能成为问题。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_8_punisher",
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_sg_225_breaker"
+          },
+          {
+            "textZh": "与其他“破裂者”变体相比，SG-225 破裂者的散布相对较小，因此适合在比同类稍远的距离上集火单个目标。在这一用途下，加装半喉缩与全喉缩枪口配件还能进一步发挥其优势。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_225_breaker"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_half_choke",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_full_choke",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_duckbill",
+            "variantId": "var_2",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_7",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_8",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_5",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sg_225ie_breaker_incendiary",
+      "kind": "weapon",
+      "nameZh": "SG-225IE 高燃“破裂者”",
+      "nameEn": "SG-225IE Breaker Incendiary",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "高燃“破裂者"
+        },
+        {
+          "locale": "en",
+          "text": "Breaker Incendiary"
+        }
+      ],
+      "summary": "SG-225IE 高燃“破裂者”是一把三连发的主要武器霰弹枪，是标准“破裂者”的变体，可发射燃烧鹿弹。",
+      "portraitAssetKey": "wp_sg_225ie_breaker_incendiary",
+      "quote": {
+        "textZh": "改良后的“破裂者”霰弹枪，可发射燃烧弹。在使用过程中会产生热量，因此会限制连发射击。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+      },
+      "overviewZh": "SG-225IE 高燃“破裂者”是一把三连发的主要武器霰弹枪，是标准“破裂者”的变体，可发射燃烧鹿弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "最大备用短弹匣数由 9 增加到 11。；初始短弹匣数由 6 增加到 7。",
+          "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；移除了弹丸的火焰元素。；状态强度由 100 降低到 0.6。；燃烧伤害由 50 增加到 100。",
+          "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "弹匣数由 6 减少到 4。；后坐力由 28 增加到 41。",
+          "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+        },
+        {
+          "patchVersion": "1.000.302",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "当绝地潜兵不是主机时，持续伤害效果现在也能一致生效。",
+          "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "每发弹丸的伤害由 15 增加到 20。；总伤害由 180 增加到 240。；每次结算的燃烧伤害提高 50%（所有来源）。",
+          "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-225IE",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 26,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 300,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "点射",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 240
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 12,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 120.0,
+                      "massGrams": 2.0,
+                      "gravity": 1.0,
+                      "drag": 0.800000012,
+                      "penetrationSlow": 1.0,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 0.600000024
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 41
+            },
+            "recoilProfile": {
+              "driftX": 20.0,
+              "driftY": 25.0,
+              "climbX": 25.0,
+              "climbY": 60.0,
+              "spreadX": 300.0,
+              "spreadY": 300.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "燃烧",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《铁血老兵尊享战争债券》第 2 页",
+          "warbondNameZh": "铁血老兵尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "60 奖章",
+          "currencyType": "medals",
+          "costAmount": 60,
+          "notesZh": "高燃“破裂者”可在铁血老兵尊享战争债券的第二页通过花费60 奖章解锁。此外，有时也能在较低难度下的次要特殊地点中找到。",
+          "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与其原型武器相比，该款破裂者以标准伤害与弹丸初速为代价，换取了更高的耐久伤害与随时间生效的燃烧伤害。这在许多情况下弥补了其较低的弹丸伤害。",
+            "subTips": [
+              "燃烧效果适合用于打了就跑的战术，或是快速切换目标。它对武斗虫这类杂兵敌人最为有效。需注意，敌人在着火期间仍能行动，可能短时间内继续构成威胁。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225_breaker",
+              "hd2.enemy.warrior"
+            ],
+            "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+          },
+          {
+            "textZh": "由于散布范围大，高燃“破裂者”非常擅长应对成群的敌人，并能同时点燃多个目标。",
+            "subTips": [
+              "建议加装鸭嘴枪口，因为它能将垂直散布减少 70%、水平散布增加 60%。这有助于避免弹丸从目标头顶飞过或落在其前方，同时仍能让弹丸命中邻近的敌人。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+          },
+          {
+            "textZh": "高燃“破裂者”的单发伤害与SG-225SP 千发百中“破裂者”相近，但能点燃敌人以造成额外伤害。作为补偿，高燃“破裂者”的备用弹匣储备低得多。",
+            "subTips": [
+              "持续伤害与更多次直接伤害之间的取舍，其重要性取决于具体攻击的目标。在1.003 版本之前，燃烧对所有敌人的效果相同。如今已不再如此。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225sp_breaker_sprayandpray"
+            ],
+            "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+          },
+          {
+            "textZh": "燃烧效果只伤害敌人的主生命值，因此该武器的燃烧特性对付强袭虫与吐酸泰坦效果较差。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+          },
+          {
+            "textZh": "尽管弹丸伤害低、射程极差，但由于尖啸虫生命值很低，燃烧伤害对付它们极为出色。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.shrieker"
+            ],
+            "sourceId": "wikigg_wp_sg_225ie_breaker_incendiary"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_half_choke",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_full_choke",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_duckbill",
+            "variantId": "var_2",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_5",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_8",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_7",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.sg_225_breaker"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.sg_225sp_breaker_sprayandpray",
+      "kind": "weapon",
+      "nameZh": "SG-225SP 千发百中“破裂者”",
+      "nameEn": "SG-225SP Breaker Spray&Pray",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "千发百中“破裂者"
+        },
+        {
+          "locale": "en",
+          "text": "Breaker Spray&Pray"
+        }
+      ],
+      "summary": "SG-225SP 千发百中“破裂者”是一把全自动主要武器霰弹枪。",
+      "portraitAssetKey": "wp_sg_225sp_breaker_sprayandpray",
+      "quote": {
+        "textZh": "改良后的“破裂者”霰弹枪，可发射鸟弹，分散的细小弹丸足以清除一定区域内的小型目标。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+      },
+      "overviewZh": "SG-225SP 千发百中“破裂者”是一把全自动主要武器霰弹枪。作为标准“破裂者”的变体，它可发射散布范围大、近乎水平的鸟弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "单发弹丸标准伤害由15增加至18，标准伤害由240增加至288。；单发弹丸耐久伤害由4增加至5，耐久伤害由64点增加至80点。",
+          "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "最大备用短弹匣数由 16 增加到 20。；初始短弹匣数由 11 增加到 12。",
+          "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "人体工学性能由 25 提升到 50。",
+          "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "现在配备鸭嘴枪口，使其散布极为水平，但垂直散布更小。；弹丸伤害由 12 增加到 15。；总伤害由 192 增加到 240。",
+          "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+        },
+        {
+          "patchVersion": "1.000.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "每发弹丸数由 12 增加到 16。；每发总伤害由 114 增加到 192。；弹匣容量由 32 减少到 26。；射速由 300 增加到 330。；护甲穿透由 AP1 提升到 AP2。",
+          "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-225SP",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 26,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 330,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 288
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 18
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 16,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 1
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 3.0,
+                      "velocityMps": 250.0,
+                      "massGrams": 1.0,
+                      "gravity": 1.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.800000012,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 45
+            },
+            "recoilProfile": {
+              "driftX": 35.0,
+              "driftY": 35.0,
+              "climbX": 35.0,
+              "climbY": 55.0,
+              "spreadX": 200.0,
+              "spreadY": 200.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 9 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 9,
+          "costTextZh": "60 奖章",
+          "currencyType": "medals",
+          "costAmount": 60,
+          "notesZh": "千发百中“破裂者”可在绝地潜兵总动员！战争债券的第九页通过花费60 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "该武器默认配备鸭嘴枪口与弹鼓。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+          },
+          {
+            "textZh": "该武器的大范围散布使其在近距离清理成群的小型轻甲敌人时极为有效。配装时应考虑到其在单个弹匣内难以应付比虫族指挥官更大的目标这一短板。",
+            "subTips": [
+              "其弹道与单发伤害仅次于SG-225 破裂者。与千发百中“破裂者”相比，其原版型号更擅长对付单个目标，有效射程也略长。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.brood_commander",
+              "hd2.weapon.sg_225_breaker"
+            ],
+            "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+          },
+          {
+            "textZh": "千发百中“破裂者”的单发伤害与SG-225IE 高燃“破裂者”相近，但无法使敌人着火以造成额外伤害。作为补偿，千发百中“破裂者”的备用弹匣储备多得多。",
+            "subTips": [
+              "持续伤害与更多次直接伤害之间的取舍，其重要性取决于具体攻击的目标。在1.003 版本之前，燃烧对所有敌人的效果相同。如今已不再如此。",
+              "千发百中“破裂者”略高的射速与充足的弹药补给，鼓励绝地潜兵如其名所示地使用该武器：不加区分地长时间连射。",
+              "这一特性使千发百中“破裂者”与蓄势出击被动护甲效果形成良好协同。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225ie_breaker_incendiary"
+            ],
+            "sourceId": "wikigg_wp_sg_225sp_breaker_sprayandpray"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_duckbill",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_choke",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_half_choke",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_full_choke",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_6",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_9",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_8",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.sg_225_breaker"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.sg_451_cookout",
+      "kind": "weapon",
+      "nameZh": "SG-451 野炊",
+      "nameEn": "SG-451 Cookout",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "野炊"
+        },
+        {
+          "locale": "en",
+          "text": "Cookout"
+        }
+      ],
+      "summary": "SG-451 野炊是一种主要武器霰弹枪，是制裁者的变体，发射燃烧霰弹。",
+      "portraitAssetKey": "wp_sg_451_cookout",
+      "quote": {
+        "textZh": "泵动式霰弹枪，可连射燃烧磷弹，将目标点燃。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_451_cookout"
+      },
+      "overviewZh": "SG-451 野炊是一种主要武器霰弹枪，是制裁者的变体，发射燃烧霰弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；状态异常施加由 100 减少到 0.6。；燃烧伤害由 50 增加到 100。",
+          "sourceId": "wikigg_wp_sg_451_cookout"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_sg_451_cookout"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_451_cookout",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-451",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 16,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 320
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 16
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 20,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 120.0,
+                      "massGrams": 2.0,
+                      "gravity": 1.0,
+                      "drag": 0.800000012,
+                      "penetrationSlow": 1.0,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 0.600000024
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 30,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 6.45,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": 1.25,
+            "roundsReloadEachSeconds": 0.33,
+            "roundsReloadFullSeconds": 6.45,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 100
+            },
+            "recoilProfile": {
+              "driftX": 35.0,
+              "driftY": 35.0,
+              "climbX": 50.0,
+              "climbY": 165.0,
+              "spreadX": 180.0,
+              "spreadY": 140.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "燃烧",
+          "轻甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "《自由烈焰尊享战争债券》第 1 页",
+          "warbondNameZh": "自由烈焰尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "“野炊”可在自由烈焰尊享战争债券的第一页通过花费20 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_451_cookout"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为制裁者的变体，“野炊”是一款泵动式霰弹枪，能够点燃命中的目标，并以逐发装填的方式分别装填两根各 8 发的弹仓。",
+            "subTips": [
+              "凭借 16 发的内置弹仓与逐发装弹特性，“野炊”的弹药利用率极高，装填时绝不会丢弃任何弹药。",
+              "与“制裁者”不同，“野炊”会发射大量低伤害弹丸，因此覆盖范围更广。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_8_punisher"
+            ],
+            "sourceId": "wikigg_wp_sg_451_cookout"
+          },
+          {
+            "textZh": "“野炊”的总体定位是从远处点燃小型敌人，由持续燃烧随时间造成伤害。",
+            "subTips": [
+              "凭借点燃目标的能力，它在对付食腐虫、尖啸虫和无票者这类小型敌人时格外有效——它们的生命值很低，单靠燃烧就能将其彻底消灭。",
+              "与标准的“制裁者”相比，“野炊”每发弹药的伤害更低，因此面对生命值较多的单一目标时，其原始伤害输出也更低。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.voteless",
+              "hd2.enemy.scavenger",
+              "hd2.enemy.shrieker"
+            ],
+            "sourceId": "wikigg_wp_sg_451_cookout"
+          },
+          {
+            "textZh": "“野炊”可与SG-225IE 高燃“破裂者”相比较，后者同样是一款用燃烧弹药点燃目标的霰弹枪。不过，与高燃“破裂者”不同，“野炊”的霰弹能让大多数被命中的目标踉跄，因此面对强韧敌人时具备一定的停止作用力。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225ie_breaker_incendiary"
+            ],
+            "sourceId": "wikigg_wp_sg_451_cookout"
+          },
+          {
+            "textZh": "“野炊”的理想用法是从远处射击成群的小型敌人，让燃烧随时间对其造成伤害，在它们靠近到足以发动攻击之前将其击杀。",
+            "subTips": [
+              "请注意，燃烧伤害作用于目标的主体，因此无论弹丸命中何处，都不会损伤到任何特定部位。这使得该武器在试图通过摧毁弱点来击杀目标时表现不佳。",
+              "一般来说，应尽可能用弹丸覆盖多个目标，随后撤退，让燃烧伤害在无需交战的情况下持续伤害它们。有效运用这一战术的关键在于以尽可能少的射击让目标保持着火状态；只有当目标身上的火熄灭后，才再次交战将其点燃。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_451_cookout"
+          },
+          {
+            "textZh": "当弹匣中恰好有 8 发弹药时进行装填，最终弹药数会增加一发，变为 17 发。此外，只要弹匣中剩余 8 发或更多弹药，此后每次装填的结果都会是 17 发，直到弹匣中的弹药数降至 8 发以下。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_451_cookout"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.sg_8_punisher"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.sg_8_punisher",
+      "kind": "weapon",
+      "nameZh": "SG-8 制裁者",
+      "nameEn": "SG-8 Punisher",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "制裁者"
+        },
+        {
+          "locale": "en",
+          "text": "Punisher"
+        }
+      ],
+      "summary": "SG-8 制裁者是一把霰弹枪，每发弹药都能造成高额伤害与踉跄，代价则是整体射速偏低。",
+      "portraitAssetKey": "wp_sg_8_punisher",
+      "quote": {
+        "textZh": "强大的双弹夹泵动式霰弹枪，穿甲力有限，这是攻击小型和快速目标的理想之选。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_8_punisher"
+      },
+      "overviewZh": "SG-8 制裁者是一把霰弹枪，每发弹药都能造成高额伤害与踉跄，代价则是整体射速偏低。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "每发弹丸标准伤害由45增加到54，总标准伤害由405增加至486。；单发弹丸耐久伤害由12增加至15，总耐久伤害从108增加至135点。",
+          "sourceId": "wikigg_wp_sg_8_punisher"
+        },
+        {
+          "patchVersion": "1.000.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "最大可携带弹药量由40增加到60。；踉跄值由20增加到35。；每发弹丸标准伤害由40增加到45。（总标准伤害增加 45）；未记录的更改；后坐力由110增加到120。",
+          "sourceId": "wikigg_wp_sg_8_punisher"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_8_punisher",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-8",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 16,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 486
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 54
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 9,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 385.0,
+                      "massGrams": 6.0,
+                      "gravity": 1.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 30,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 6.45,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": 1.25,
+            "roundsReloadEachSeconds": 0.33,
+            "roundsReloadFullSeconds": 6.45,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 83
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 200.0,
+              "spreadX": 150.0,
+              "spreadY": 120.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 1 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 1,
+          "costTextZh": "4 奖章",
+          "currencyType": "medals",
+          "costAmount": 4,
+          "notesZh": "“制裁者”可在绝地潜兵总动员！战争债券的第一页通过花费4 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_8_punisher"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "SG-8 制裁者是近距离作战的霰弹枪，专精于消灭敌方步兵。它每发弹药所带来的高伤害与踉跄，是以相对较低的射速和较差的穿甲值为代价换来的。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          },
+          {
+            "textZh": "不同于SG-225 破裂者的射击，SG-8 制裁者的射击能让大多数小型至中型敌人严重踉跄。只要绝地潜兵持续开火，被瞄准的敌人就无法还击。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_225_breaker"
+            ],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          },
+          {
+            "textZh": "凭借出色的踉跄潜力与高伤害，SG-8 制裁者在对抗掠食变种时是格外有效的选择。",
+            "subTips": [
+              "掠食追踪虫可以被打得毫无还手之力，从而让绝地潜兵有更充裕的时间瞄准更有效的位置。建议瞄准前腿使其致残，或瞄准面部以求一击必杀。",
+              "霰弹的散布也让绝地潜兵在对付掠食追猎虫时更容易命中目标。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.stalker_predator",
+              "hd2.enemy.stalker",
+              "hd2.enemy.hunter_predator",
+              "hd2.enemy.hunter"
+            ],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          },
+          {
+            "textZh": "作为逐发装弹武器，制裁者每次只装填一发霰弹。这意味着装填时不会浪费任何弹药，不过从零开始完全装填会比传统弹匣更慢。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          },
+          {
+            "textZh": "制裁者的装填速度与其射速颇为接近，因此每射出一发后就按下装填键，能更轻松地持续开火。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          },
+          {
+            "textZh": "随着自定义配件的加入，半喉缩与全喉缩可用于降低散布。这能让每颗弹丸更有可能命中瞄准的弱点，代价是对精准度要求更高。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          },
+          {
+            "textZh": "当弹匣中恰好有 8 发弹药时进行装填，最终弹药数会增加一发，变为 17 发。此外，只要弹匣中剩余 8 发或更多弹药，此后每次装填的结果都会是 17 发，直到弹匣中的弹药数降至 8 发以下。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8_punisher"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_half_choke",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_full_choke",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_duckbill",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sg_8s_slugger",
+      "kind": "weapon",
+      "nameZh": "SG-8S 重炮手",
+      "nameEn": "SG-8S Slugger",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "重炮手"
+        },
+        {
+          "locale": "en",
+          "text": "Slugger"
+        }
+      ],
+      "summary": "SG-8S 重炮手是一把霰弹枪，是标准制裁者的变体，发射AP3穿甲独头弹而非霰弹。",
+      "portraitAssetKey": "wp_sg_8s_slugger",
+      "quote": {
+        "textZh": "改良后的“制裁者”霰弹枪，可发射重型高伤害独头弹，是往大型目标身上开洞的完美之选。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_8s_slugger"
+      },
+      "overviewZh": "SG-8S 重炮手是一把霰弹枪，是标准制裁者的变体，发射AP3穿甲独头弹而非霰弹。这意味着它更像一把步枪，每次射击只发射一发弹丸。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由 280 增加到 330。；耐久伤害由 75 增加到 90。",
+          "sourceId": "wikigg_wp_sg_8s_slugger"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "散布由 20 减少到 6。；伤害由 250 增加到 280。",
+          "sourceId": "wikigg_wp_sg_8s_slugger"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "提高了踉跄值。；踉跄值由 20 增加到 30。；提高了散布。；散布由 6 增加到 20。；提高了阻力。；阻力系数由 50% 增加到 200%。",
+          "sourceId": "wikigg_wp_sg_8s_slugger"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "踉跄值由 35 减少到 20。；伤害由 280 减少到 250。；拆毁强度由 20 减少到 10。；修复了菜单中的穿甲标签。；修复了菜单中错误的穿甲标签。",
+          "sourceId": "wikigg_wp_sg_8s_slugger"
+        },
+        {
+          "patchVersion": "1.000.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；备弹由 40 发增加到 60 发。",
+          "sourceId": "wikigg_wp_sg_8s_slugger"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_8s_slugger",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-8S",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 16,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 80,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 330
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 330
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 18.0,
+                      "velocityMps": 390.0,
+                      "massGrams": 50.0,
+                      "gravity": 1.0,
+                      "drag": 2.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 60,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 30,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 6.45,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": 1.25,
+            "roundsReloadEachSeconds": 0.33,
+            "roundsReloadFullSeconds": 6.45,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 83
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 200.0,
+              "spreadX": 6.0,
+              "spreadY": 6.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 8 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 8,
+          "costTextZh": "60 奖章",
+          "currencyType": "medals",
+          "costAmount": 60,
+          "notesZh": "“重炮手”可在绝地潜兵总动员！战争债券的第八页通过花费60 奖章解锁。",
+          "sourceId": "wikigg_wp_sg_8s_slugger"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "重炮手拥有AP3穿甲能力，能够击穿虫窝护卫的头部、腐蚀喷涌虫以及蹂躏者的躯干护甲。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.caustic_spewer",
+              "hd2.enemy.hive_guard",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "尽管描述如此，重炮手并不以出色的耐久伤害见长。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "重炮手的弹匣可容纳 16 发霰弹，最多携带 60 发备弹，总战斗载荷达 76 发。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "弹药箱可补充 30 发备弹，重新补给箱则补充 60 发。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.ms_resupply"
+            ],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "与大多数其他武器不同，SG-8S 重炮手采用逐发装填，而非整弹匣装填。这种做法有利也有弊：",
+            "subTips": [
+              "完全装满 16 发的弹匣需要 6.4 秒。",
+              "任何时刻装填都是安全的，因为不必担心丢弃未满弹匣而浪费弹药。",
+              "装填过程可随时通过开火、切换武器、飞扑或与任何物品互动来中断，且不会丢失已装填部分的进度。只要弹匣中装有 1 发弹药，武器就能随时开火。",
+              "只要在不开火时进行装填，就能确保绝地潜兵的弹仓永不见底。",
+              "当弹匣中恰好有 8 发弹药时进行装填，最终弹药数会增加一发，变为 17 发。此外，只要弹匣中剩余 8 发或更多弹药，此后每次装填的结果都会是 17 发，直到弹匣中的弹药数降至 8 发以下。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "重炮手的独头弹会造成踉跄，这在对付狂暴者、追踪虫这类迅猛好斗的敌人时颇有帮助。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.berserker",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "凭借AP3穿甲能力与高额伤害，它在对付少量至中量的中低级威胁时表现出色。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "由于射速偏低，建议携带能应付小型敌人成群来袭的其他武器，例如MG-43 机枪或AX/AR-23 护卫犬。不过它精准度良好，清理虫群的表现也算尚可。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "第一人称视角适合远距离精准射击，而近距离遭遇战则推荐使用第三人称视角，因为其操控性更佳。请注意，霰弹枪发射的独头弹阻力较大，因此远距离击倒目标需要更多弹药。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          },
+          {
+            "textZh": "射击可穿透一个轻甲部位，因此一发弹药有可能击杀多个目标。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_8s_slugger"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.sg_8_punisher"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.sg_97_sweeper",
+      "kind": "weapon",
+      "nameZh": "SG-97 扫荡者",
+      "nameEn": "SG-97 Sweeper",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "扫荡者"
+        },
+        {
+          "locale": "en",
+          "text": "Sweeper"
+        }
+      ],
+      "summary": "SG-97 扫荡者是一把主要武器霰弹枪，发射AP3穿甲的飞镖弹，每发都能造成高额伤害，代价是弹匣容量大幅缩减。",
+      "portraitAssetKey": "wp_sg_97_sweeper",
+      "quote": {
+        "textZh": "一款速射霰弹枪：扣住扳机即可连续开火射击，采用泵动结构。装填穿甲飞镖弹，并配备加长刺刀。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sg_97_sweeper"
+      },
+      "overviewZh": "SG-97 扫荡者是一把主要武器霰弹枪，发射AP3穿甲的飞镖弹，每发都能造成高额伤害，代价是弹匣容量大幅缩减。它配有刺刀，可提升近战伤害与攻击距离。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "SG-97 扫荡者在持续射击时，现在应能可靠地抛出弹壳。",
+          "sourceId": "wikigg_wp_sg_97_sweeper"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_sg_97_sweeper"
+        }
+      ],
+      "sourceId": "wikigg_wp_sg_97_sweeper",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "shotgun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SG-97",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 7,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 150,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 504
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 42
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 11
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 12,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 12.0,
+                      "velocityMps": 385.0,
+                      "massGrams": 10.0,
+                      "gravity": 1.0,
+                      "drag": 0.300000012,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 46,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 70,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 70,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 35,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 4.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": 1.5,
+            "roundsReloadEachSeconds": 0.43,
+            "roundsReloadFullSeconds": 4.0,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 76
+            },
+            "recoilProfile": {
+              "driftX": 65.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 150.0,
+              "spreadX": 125.0,
+              "spreadY": 105.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "超级商店",
+          "warbondNameZh": "堑壕之师尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "400 超级点数",
+          "currencyType": "super_credits",
+          "costAmount": 400,
+          "notesZh": "“扫荡者”可在超级商店的堑壕之师页面以400 超级点数购买。",
+          "sourceId": "wikigg_wp_sg_97_sweeper"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与SG-20 止息相比，“扫荡者”拥有更高的伤害、更多的弹丸数量、收紧 46% 的散布，以及一把刺刀。作为交换，它无法发射眩晕弹，飞镖弹的弹匣容量也略小。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_20_halt"
+            ],
+            "sourceId": "wikigg_wp_sg_97_sweeper"
+          },
+          {
+            "textZh": "与其他泵动式霰弹枪相比，“扫荡者”的踉跄值低得多，这意味着敌人被命中后受到的减速或踉跄都不那么明显，这在近距离作战中可能成为问题。",
+            "subTips": [
+              "具体而言，“扫荡者”可以“扣住扳机不松手”，即绝地潜兵按住扳机便能一边拉动唧筒、一边持续开火，有效射速几乎是SG-20 止息的两倍。",
+              "这在功能上与常规的全自动射击并无区别。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.sg_20_halt"
+            ],
+            "sourceId": "wikigg_wp_sg_97_sweeper"
+          },
+          {
+            "textZh": "作为逐发装弹武器，“扫荡者”每次只装填一发霰弹，因此装填时不会浪费任何弹药。代价是，从空仓开始完全装填会比传统弹匣更慢。建议绝地潜兵频繁装填，确保弹匣始终处于满弹状态。",
+            "subTips": [
+              "绝地潜兵可以在每次射击后按下装填键来保持连续开火。若装备蓄势出击盔甲被动，执行起来会更加轻松。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_97_sweeper"
+          },
+          {
+            "textZh": "“扫荡者”配有刺刀，能在贴脸距离上提供可观的伤害与踉跄，同时在弹药耗尽时也能提供一种攻击手段。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sg_97_sweeper"
+          }
+        ],
+        "knownIssues": [
+          "1.006.100] 单发射击时存在音效问题；听起来常常像是开了两枪。"
+        ],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_no_optics",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 6,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_half_choke",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_full_choke",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_duckbill",
+            "variantId": "var_2",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}

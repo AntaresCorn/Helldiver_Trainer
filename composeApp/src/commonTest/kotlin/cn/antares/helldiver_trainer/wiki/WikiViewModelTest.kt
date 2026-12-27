@@ -17,6 +17,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.data.wiki.model.RuleMatchupResult
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponApFilter
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponDetail
@@ -88,6 +89,21 @@ class WikiViewModelTest {
                 weaponClass = WeaponClass.ASSAULT_RIFLE,
                 normalizedNameZh = "ac8 机炮",
                 normalizedNameZhCompact = "ac8机炮",
+                weaponMaxAp = 4,
+                weaponTraits = listOf("爆炸", "重型穿甲"),
+                hasAttachments = true,
+            ),
+            "hd2.weapon.liberator" to WikiIndexItem(
+                entryId = "hd2.weapon.liberator",
+                kind = WikiKind.WEAPON,
+                nameZh = "AR-23 解放者",
+                weaponSlot = WeaponSlot.PRIMARY,
+                weaponClass = WeaponClass.ASSAULT_RIFLE,
+                normalizedNameZh = "ar23 解放者",
+                normalizedNameZhCompact = "ar23解放者",
+                weaponMaxAp = 2,
+                weaponTraits = listOf("标准"),
+                hasAttachments = false,
             ),
             "hd2.enemy.charger" to WikiIndexItem(
                 entryId = "hd2.enemy.charger",
@@ -106,8 +122,22 @@ class WikiViewModelTest {
             val delayMs = searchDelays[request.text] ?: 0L
             if (delayMs > 0L) delay(delayMs)
             val matched = items.values.filter { item ->
-                (request.kind == null || item.kind == request.kind) &&
-                        (request.text.isBlank() || item.nameZh.contains(request.text))
+                val matchesKind = request.kind == null || item.kind == request.kind
+                val matchesText = request.text.isBlank() || item.nameZh.contains(request.text)
+                val matchesAp = request.weaponApFilter?.let { filter ->
+                    val maxAp = item.weaponMaxAp
+                    when (filter) {
+                        WeaponApFilter.UNARMORED_ONLY -> maxAp != null && maxAp <= 1
+                        WeaponApFilter.LIGHT_PLUS -> (maxAp ?: -1) >= 2
+                        WeaponApFilter.MEDIUM_PLUS -> (maxAp ?: -1) >= 3
+                        WeaponApFilter.HEAVY_PLUS -> (maxAp ?: -1) >= 4
+                        WeaponApFilter.ANTI_TANK_PLUS -> (maxAp ?: -1) >= 5
+                    }
+                } ?: true
+                val matchesTrait = request.weaponTrait?.takeIf { it.isNotBlank() }?.let { trait ->
+                    if (trait == "可改装") item.hasAttachments else trait in item.weaponTraits
+                } ?: true
+                matchesKind && matchesText && matchesAp && matchesTrait
             }
             return WikiResult.Success(matched.map { WikiSearchHit(it, WikiMatchReason.CATALOG) })
         }
@@ -366,4 +396,50 @@ class WikiViewModelTest {
         assertEquals("head", vm.uiState.value.currentDetailEntry?.selectedPartId)
         assertIs<WikiLoadState.Content<*>>(vm.uiState.value.currentDetailState)
     }
+
+    @Test
+    fun `weapon AP and trait filters filter results and switching kind resets them`() =
+        runTest(testDispatcher) {
+            val vm = WikiViewModel(FakeWikiRepository()).apply { searchDebounceMs = 0L }
+            advanceUntilIdle()
+
+            vm.selectKind(WikiKind.WEAPON)
+            advanceUntilIdle()
+            assertEquals(2, vm.uiState.value.results.size)
+
+            vm.selectWeaponApFilter(WeaponApFilter.HEAVY_PLUS)
+            advanceUntilIdle()
+            assertTrue(vm.uiState.value.query.hasActiveFacet)
+            assertEquals(
+                listOf("hd2.weapon.autocannon"),
+                vm.uiState.value.results.map { it.item.entryId },
+            )
+
+            vm.selectWeaponTrait("可改装")
+            advanceUntilIdle()
+            assertEquals(
+                listOf("hd2.weapon.autocannon"),
+                vm.uiState.value.results.map { it.item.entryId },
+            )
+
+            vm.clearFilters()
+            advanceUntilIdle()
+            assertNull(vm.uiState.value.query.weaponApFilter)
+            assertNull(vm.uiState.value.query.weaponTrait)
+            assertEquals(2, vm.uiState.value.results.size)
+
+            vm.selectWeaponApFilter(WeaponApFilter.LIGHT_PLUS)
+            vm.selectWeaponTrait("爆炸")
+            advanceUntilIdle()
+
+            // 切换大类时自动重置武器穿甲与特质筛选
+            vm.selectKind(WikiKind.ENEMY)
+            advanceUntilIdle()
+            assertNull(vm.uiState.value.query.weaponApFilter)
+            assertNull(vm.uiState.value.query.weaponTrait)
+            assertEquals(
+                listOf("hd2.enemy.charger"),
+                vm.uiState.value.results.map { it.item.entryId },
+            )
+        }
 }

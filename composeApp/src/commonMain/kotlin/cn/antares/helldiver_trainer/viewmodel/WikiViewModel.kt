@@ -17,9 +17,13 @@ import cn.antares.helldiver_trainer.data.wiki.model.PartBreakEffectType
 import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendationResult
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponApFilter
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentsPack
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryBundle
+import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexItem
 import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
 import cn.antares.helldiver_trainer.data.wiki.model.WikiRelatedItem
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
@@ -27,6 +31,8 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchHit
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -44,6 +50,8 @@ data class WikiQueryState(
     val stratagemCategory: StratagemCategory? = null,
     val weaponSlot: WeaponSlot? = null,
     val weaponClass: WeaponClass? = null,
+    val weaponApFilter: WeaponApFilter? = null,
+    val weaponTrait: String? = null,
     val enemyFaction: EnemyFaction? = null,
     val enemySizeClass: EnemySizeClass? = null,
     val firstVisibleItemIndex: Int = 0,
@@ -57,6 +65,8 @@ data class WikiQueryState(
         get() = stratagemCategory != null ||
                 weaponSlot != null ||
                 weaponClass != null ||
+                weaponApFilter != null ||
+                weaponTrait != null ||
                 enemyFaction != null ||
                 enemySizeClass != null
 }
@@ -70,7 +80,15 @@ enum class EnemyDetailTab(val labelZh: String) {
 }
 
 /**
- * 详情浏览栈中的单个节点，记录条目 ID、列表滚动偏移及二期敌人图鉴/对位分析交互状态。
+ * 武器详情页双 Tab 切换枚举。
+ */
+enum class WeaponDetailTab(val labelZh: String) {
+    ENCYCLOPEDIA("百科与配件"),
+    STATS_MATCHUP("数据与对位"),
+}
+
+/**
+ * 详情浏览栈中的单个节点，记录条目 ID、列表滚动偏移、二期敌人图鉴及武器详情/对位分析交互状态。
  */
 data class DetailStackEntry(
     val entryId: String,
@@ -83,10 +101,17 @@ data class DetailStackEntry(
     val goal: RecommendationGoal? = null,
     val selectedAttackRef: AttackRef? = null,
     val targetPatch: String? = null,
+    val weaponTab: WeaponDetailTab = WeaponDetailTab.ENCYCLOPEDIA,
+    val selectedWeaponConfigId: String? = null,
+    val selectedWeaponAttackId: String? = null,
+    val selectedAttachmentSlot: String? = null,
+    val weaponTargetEnemyId: String? = null,
+    val weaponTargetPartId: String? = null,
+    val weaponTargetPartState: EnemyPartState = EnemyPartState.INTACT,
 )
 
 /**
- * 详情页渲染所需的聚合数据包，包含条目正文、关联条目列表及敌人解剖/对位分析状态。
+ * 详情页渲染所需的聚合数据包，包含条目正文、关联条目列表、敌人解剖与武器配件/反向对位状态。
  */
 data class WikiDetailBundle(
     val entry: WikiEntryBundle,
@@ -99,6 +124,10 @@ data class WikiDetailBundle(
     val availableAttacks: List<AttackOption> = emptyList(),
     val recommendationState: WikiLoadState<PartRecommendationResult>? = null,
     val matchupState: WikiLoadState<MatchupEvaluation>? = null,
+    val weaponAttachmentsPack: WeaponAttachmentsPack? = null,
+    val availableEnemies: List<WikiIndexItem> = emptyList(),
+    val weaponTargetEnemyDetail: WikiEntryDetail? = null,
+    val weaponMatchupState: WikiLoadState<MatchupEvaluation>? = null,
 )
 
 /**
@@ -149,9 +178,11 @@ class WikiViewModel(
     private var searchJob: Job? = null
     private var detailJob: Job? = null
     private var analysisJob: Job? = null
+    private var weaponMatchupJob: Job? = null
     private var searchRequestSeq = 0L
     private var detailRequestSeq = 0L
     private var analysisRequestSeq = 0L
+    private var weaponMatchupSeq = 0L
     private var appliedInitialTarget: Pair<String, String?>? = null
     private var pendingInitialTarget: Pair<String, String?>? = null
     private var entryNamesById: Map<String, String> = emptyMap()
@@ -276,6 +307,8 @@ class WikiViewModel(
             detailRequestSeq++
             analysisJob?.cancel()
             analysisRequestSeq++
+            weaponMatchupJob?.cancel()
+            weaponMatchupSeq++
         }
         _uiState.update { state ->
             state.copy(
@@ -305,6 +338,8 @@ class WikiViewModel(
             stratagemCategory = if (kind == WikiKind.STRATAGEM) currentQuery.stratagemCategory else null,
             weaponSlot = if (kind == WikiKind.WEAPON) currentQuery.weaponSlot else null,
             weaponClass = if (kind == WikiKind.WEAPON) currentQuery.weaponClass else null,
+            weaponApFilter = if (kind == WikiKind.WEAPON) currentQuery.weaponApFilter else null,
+            weaponTrait = if (kind == WikiKind.WEAPON) currentQuery.weaponTrait else null,
             enemyFaction = if (kind == WikiKind.ENEMY) currentQuery.enemyFaction else null,
             enemySizeClass = if (kind == WikiKind.ENEMY) currentQuery.enemySizeClass else null,
             firstVisibleItemIndex = 0,
@@ -332,6 +367,8 @@ class WikiViewModel(
             stratagemCategory = category,
             weaponSlot = null,
             weaponClass = null,
+            weaponApFilter = null,
+            weaponTrait = null,
             enemyFaction = null,
             enemySizeClass = null,
             firstVisibleItemIndex = 0,
@@ -390,12 +427,42 @@ class WikiViewModel(
         executeSearch(nextQuery, debounce = false)
     }
 
+    fun selectWeaponApFilter(filter: WeaponApFilter?) {
+        val nextQuery = _uiState.value.query.copy(
+            selectedKind = WikiKind.WEAPON,
+            stratagemCategory = null,
+            weaponApFilter = filter,
+            enemyFaction = null,
+            enemySizeClass = null,
+            firstVisibleItemIndex = 0,
+            firstVisibleItemScrollOffset = 0,
+        )
+        _uiState.update { it.copy(query = nextQuery, searchError = null) }
+        executeSearch(nextQuery, debounce = false)
+    }
+
+    fun selectWeaponTrait(trait: String?) {
+        val nextQuery = _uiState.value.query.copy(
+            selectedKind = WikiKind.WEAPON,
+            stratagemCategory = null,
+            weaponTrait = trait,
+            enemyFaction = null,
+            enemySizeClass = null,
+            firstVisibleItemIndex = 0,
+            firstVisibleItemScrollOffset = 0,
+        )
+        _uiState.update { it.copy(query = nextQuery, searchError = null) }
+        executeSearch(nextQuery, debounce = false)
+    }
+
     fun updateEnemyFaction(faction: EnemyFaction?) {
         val nextQuery = _uiState.value.query.copy(
             selectedKind = WikiKind.ENEMY,
             stratagemCategory = null,
             weaponSlot = null,
             weaponClass = null,
+            weaponApFilter = null,
+            weaponTrait = null,
             enemyFaction = faction,
             firstVisibleItemIndex = 0,
             firstVisibleItemScrollOffset = 0,
@@ -410,6 +477,8 @@ class WikiViewModel(
             stratagemCategory = null,
             weaponSlot = null,
             weaponClass = null,
+            weaponApFilter = null,
+            weaponTrait = null,
             enemySizeClass = sizeClass,
             firstVisibleItemIndex = 0,
             firstVisibleItemScrollOffset = 0,
@@ -423,6 +492,8 @@ class WikiViewModel(
             stratagemCategory = null,
             weaponSlot = null,
             weaponClass = null,
+            weaponApFilter = null,
+            weaponTrait = null,
             enemyFaction = null,
             enemySizeClass = null,
             firstVisibleItemIndex = 0,
@@ -640,6 +711,213 @@ class WikiViewModel(
     }
 
     /**
+     * 切换当前武器详情页的 Tab（百科与配件 / 数据与对位）。
+     */
+    fun selectWeaponTab(tab: WeaponDetailTab) {
+        updateTopDetailEntry { it.copy(weaponTab = tab) }
+    }
+
+    /**
+     * 切换武器配置（同步切换到该配置的首个攻击模式并重算反向对位）。
+     */
+    fun selectWeaponConfig(configId: String) {
+        val content = (_uiState.value.currentDetailState as? WikiLoadState.Content)?.value ?: return
+        val weapon = content.entry.detail.weapon ?: return
+        val config = weapon.configurations.firstOrNull { it.configId == configId } ?: return
+        val firstAttackId = config.attacks.firstOrNull()?.attackId
+        updateTopDetailEntry {
+            it.copy(
+                selectedWeaponConfigId = configId,
+                selectedWeaponAttackId = firstAttackId,
+            )
+        }
+        refreshWeaponMatchup()
+    }
+
+    /**
+     * 切换当前配置下的武器攻击模式并重算反向对位。
+     */
+    fun selectWeaponAttack(attackId: String) {
+        val top = _uiState.value.currentDetailEntry ?: return
+        val content = (_uiState.value.currentDetailState as? WikiLoadState.Content)?.value ?: return
+        val weapon = content.entry.detail.weapon ?: return
+        val config = weapon.configurations.firstOrNull { it.configId == top.selectedWeaponConfigId }
+            ?: weapon.configurations.firstOrNull()
+            ?: return
+        if (config.attacks.none { it.attackId == attackId }) return
+        updateTopDetailEntry { it.copy(selectedWeaponAttackId = attackId) }
+        refreshWeaponMatchup()
+    }
+
+    /**
+     * 切换武器配件改装槽位。
+     */
+    fun selectWeaponAttachmentSlot(slotId: String) {
+        updateTopDetailEntry { it.copy(selectedAttachmentSlot = slotId) }
+    }
+
+    /**
+     * 切换武器反向对位的目标敌人，加载目标敌人详情并默认选中目标部位后执行对位计算。
+     */
+    fun selectWeaponTargetEnemy(enemyId: String, preferredPartId: String? = null) {
+        val top = _uiState.value.currentDetailEntry ?: return
+        val weaponId = top.entryId
+        val content = (_uiState.value.currentDetailState as? WikiLoadState.Content)?.value ?: return
+        if (content.entry.detail.kind != WikiKind.WEAPON) return
+
+        weaponMatchupJob?.cancel()
+        val seq = ++weaponMatchupSeq
+        updateTopDetailEntry {
+            it.copy(
+                weaponTargetEnemyId = enemyId,
+                weaponTargetPartId = preferredPartId,
+            )
+        }
+        updateCurrentDetailContent { bundle ->
+            bundle.copy(weaponMatchupState = WikiLoadState.Loading)
+        }
+
+        weaponMatchupJob = viewModelScope.launch {
+            val enemyEntryRes = repository.getEntry(enemyId)
+            if (seq != weaponMatchupSeq || _uiState.value.currentDetailId != weaponId) return@launch
+
+            when (enemyEntryRes) {
+                is WikiResult.Success -> {
+                    val enemyDetail = enemyEntryRes.data.detail
+                    val resolvedPartId = resolveDefaultTargetPartId(enemyDetail, preferredPartId)
+                    val resolvedPart =
+                        enemyDetail.enemy?.parts?.firstOrNull { it.partId == resolvedPartId }
+                    val resolvedPartState = previewStateForPart(resolvedPart)
+                    updateTopDetailEntry {
+                        it.copy(
+                            weaponTargetEnemyId = enemyId,
+                            weaponTargetPartId = resolvedPartId,
+                            weaponTargetPartState = resolvedPartState,
+                        )
+                    }
+                    updateCurrentDetailContent { bundle ->
+                        bundle.copy(weaponTargetEnemyDetail = enemyDetail)
+                    }
+                    evaluateWeaponMatchupInternal(seq, weaponId)
+                }
+
+                is WikiResult.Missing -> {
+                    updateCurrentDetailContent { bundle ->
+                        bundle.copy(
+                            weaponTargetEnemyDetail = null,
+                            weaponMatchupState = WikiLoadState.Error("未找到目标敌人：${enemyEntryRes.entryId}"),
+                        )
+                    }
+                }
+
+                is WikiResult.ReadError -> {
+                    updateCurrentDetailContent { bundle ->
+                        bundle.copy(
+                            weaponTargetEnemyDetail = null,
+                            weaponMatchupState = WikiLoadState.Error(enemyEntryRes.message),
+                        )
+                    }
+                }
+
+                is WikiResult.UnsupportedVersion -> {
+                    updateCurrentDetailContent { bundle ->
+                        bundle.copy(
+                            weaponTargetEnemyDetail = null,
+                            weaponMatchupState = WikiLoadState.Error(
+                                message = "资料包格式版本不兼容（v${enemyEntryRes.foundVersion}）",
+                                isUnsupportedVersion = true,
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * 切换武器反向对位的目标敌人部位并重算对位。
+     */
+    fun selectWeaponTargetPart(partId: String) {
+        val content = (_uiState.value.currentDetailState as? WikiLoadState.Content)?.value ?: return
+        val part =
+            content.weaponTargetEnemyDetail?.enemy?.parts?.firstOrNull { it.partId == partId }
+                ?: return
+        val nextState = previewStateForPart(part)
+        updateTopDetailEntry {
+            it.copy(
+                weaponTargetPartId = partId,
+                weaponTargetPartState = nextState,
+            )
+        }
+        refreshWeaponMatchup()
+    }
+
+    /**
+     * 切换武器反向对位的目标部位状态（完好/破甲后）并重算对位。
+     */
+    fun selectWeaponTargetPartState(state: EnemyPartState) {
+        updateTopDetailEntry { it.copy(weaponTargetPartState = state) }
+        refreshWeaponMatchup()
+    }
+
+    /**
+     * 重试武器反向对位计算。
+     */
+    fun retryWeaponMatchup() {
+        val top = _uiState.value.currentDetailEntry ?: return
+        val content = (_uiState.value.currentDetailState as? WikiLoadState.Content)?.value ?: return
+        val targetEnemyId = top.weaponTargetEnemyId ?: return
+        if (content.weaponTargetEnemyDetail?.entryId != targetEnemyId) {
+            selectWeaponTargetEnemy(targetEnemyId, top.weaponTargetPartId)
+        } else {
+            refreshWeaponMatchup()
+        }
+    }
+
+    /**
+     * 异步读取指定武器配件图标 key 对应的 WebP 字节数组。
+     */
+    suspend fun loadWeaponAttachmentImageBytes(assetKey: String): WikiResult<ByteArray> {
+        return repository.readWeaponAttachmentImageBytes(assetKey)
+    }
+
+    /**
+     * 从武器反向对位模拟器压栈跳转到目标敌人解剖与对位 Tab，并定位到指定部位。
+     */
+    fun openEnemyPartFromWeapon(enemyId: String, partId: String?) {
+        val current = _uiState.value
+        if (current.currentDetailId == enemyId) return
+        val top = current.currentDetailEntry
+        val weaponAttackRef = if (
+            top != null &&
+            top.selectedWeaponConfigId != null &&
+            top.selectedWeaponAttackId != null
+        ) {
+            AttackRef(
+                entryId = top.entryId,
+                configId = top.selectedWeaponConfigId,
+                attackId = top.selectedWeaponAttackId,
+            )
+        } else {
+            null
+        }
+        val targetEntry = DetailStackEntry(
+            entryId = enemyId,
+            enemyTab = EnemyDetailTab.ANATOMY_MATCHUP,
+            selectedPartId = partId,
+            selectedAttackRef = weaponAttackRef,
+        )
+        val existingIdx = current.detailStack.indexOfFirst { it.entryId == enemyId }
+        val nextStack = if (existingIdx >= 0) {
+            current.detailStack.subList(0, existingIdx) + targetEntry
+        } else {
+            current.detailStack + targetEntry
+        }
+        _uiState.update { it.copy(detailStack = nextStack) }
+        loadDetail(enemyId)
+    }
+
+    /**
      * 异步读取指定解剖底图 key 对应的 WebP 字节数组。
      */
     suspend fun loadAnatomyImageBytes(assetKey: String): WikiResult<ByteArray> {
@@ -675,6 +953,8 @@ class WikiViewModel(
                 detailRequestSeq++
                 analysisJob?.cancel()
                 analysisRequestSeq++
+                weaponMatchupJob?.cancel()
+                weaponMatchupSeq++
                 _uiState.update { it.copy(detailStack = emptyList(), currentDetailState = null) }
             } else {
                 _uiState.update { it.copy(detailStack = popped) }
@@ -718,6 +998,8 @@ class WikiViewModel(
                     weaponClass = query.weaponClass,
                     enemyFaction = query.enemyFaction,
                     enemySizeClass = query.enemySizeClass,
+                    weaponApFilter = query.weaponApFilter,
+                    weaponTrait = query.weaponTrait,
                 ),
             )
             if (seq != searchRequestSeq) return@launch
@@ -763,6 +1045,8 @@ class WikiViewModel(
         detailJob?.cancel()
         analysisJob?.cancel()
         analysisRequestSeq++
+        weaponMatchupJob?.cancel()
+        weaponMatchupSeq++
         val seq = ++detailRequestSeq
         _uiState.update { it.copy(currentDetailState = WikiLoadState.Loading) }
         detailJob = viewModelScope.launch {
@@ -873,6 +1157,122 @@ class WikiViewModel(
                                 refreshMatchup = resolvedAttackRef != null,
                             )
                         }
+                    } else if (detail.kind == WikiKind.WEAPON && detail.weapon != null) {
+                        val weapon = detail.weapon
+                        val (attachmentsRes, enemiesRes) = coroutineScope {
+                            val attachmentsDeferred = async { repository.getWeaponAttachments() }
+                            val enemiesDeferred = async {
+                                repository.search(WikiSearchRequest(kind = WikiKind.ENEMY))
+                            }
+                            attachmentsDeferred.await() to enemiesDeferred.await()
+                        }
+                        if (seq != detailRequestSeq || _uiState.value.currentDetailId != entryId) return@launch
+
+                        val attachmentsPack = when (attachmentsRes) {
+                            is WikiResult.Success -> attachmentsRes.data
+                            else -> null
+                        }
+                        val availableEnemies = when (enemiesRes) {
+                            is WikiResult.Success -> enemiesRes.data.map { it.item }
+                            else -> emptyList()
+                        }
+                        val resolvedRelatedEntryNames = buildMap {
+                            weapon.tacticalTips
+                                .flatMap { it.relatedEntryIds }
+                                .distinct()
+                                .forEach { relatedId ->
+                                    entryNamesById[relatedId]?.let { put(relatedId, it) }
+                                }
+                        }
+
+                        val savedEntry = _uiState.value.currentDetailEntry
+                        val resolvedConfigId = savedEntry?.selectedWeaponConfigId
+                            ?.takeIf { id -> weapon.configurations.any { it.configId == id } }
+                            ?: weapon.configurations.firstOrNull()?.configId
+                        val selectedConfig = weapon.configurations.firstOrNull {
+                            it.configId == resolvedConfigId
+                        }
+                        val resolvedAttackId = savedEntry?.selectedWeaponAttackId
+                            ?.takeIf { id -> selectedConfig?.attacks?.any { it.attackId == id } == true }
+                            ?: selectedConfig?.attacks?.firstOrNull()?.attackId
+
+                        val slotOrder = attachmentsPack?.slots
+                            ?.associate { it.slotId to it.order }
+                            .orEmpty()
+                        val ownedSlots = weapon.attachments
+                            .map { it.slot }
+                            .distinct()
+                            .sortedBy { slotOrder[it] ?: Int.MAX_VALUE }
+                        val resolvedAttachmentSlot = savedEntry?.selectedAttachmentSlot
+                            ?.takeIf { it in ownedSlots }
+                            ?: ownedSlots.firstOrNull()
+
+                        val resolvedEnemyId = savedEntry?.weaponTargetEnemyId
+                            ?.takeIf { id -> availableEnemies.any { it.entryId == id } }
+                            ?: availableEnemies.firstOrNull { it.entryId == "hd2.enemy.charger" }?.entryId
+                            ?: availableEnemies.firstOrNull()?.entryId
+
+                        val targetEnemyDetail = if (resolvedEnemyId != null) {
+                            when (val targetRes = repository.getEntry(resolvedEnemyId)) {
+                                is WikiResult.Success -> targetRes.data.detail
+                                else -> null
+                            }
+                        } else {
+                            null
+                        }
+                        if (seq != detailRequestSeq || _uiState.value.currentDetailId != entryId) return@launch
+
+                        val resolvedTargetPartId = resolveDefaultTargetPartId(
+                            enemyDetail = targetEnemyDetail,
+                            preferredPartId = savedEntry?.weaponTargetPartId,
+                        )
+                        val resolvedTargetPart = targetEnemyDetail?.enemy?.parts?.firstOrNull {
+                            it.partId == resolvedTargetPartId
+                        }
+                        val resolvedTargetPartState =
+                            if (savedEntry?.weaponTargetPartId != null &&
+                                savedEntry.weaponTargetPartId == resolvedTargetPartId
+                            ) {
+                                savedEntry.weaponTargetPartState
+                            } else {
+                                previewStateForPart(resolvedTargetPart)
+                            }
+
+                        updateTopDetailEntry {
+                            it.copy(
+                                selectedWeaponConfigId = resolvedConfigId,
+                                selectedWeaponAttackId = resolvedAttackId,
+                                selectedAttachmentSlot = resolvedAttachmentSlot,
+                                weaponTargetEnemyId = resolvedEnemyId,
+                                weaponTargetPartId = resolvedTargetPartId,
+                                weaponTargetPartState = resolvedTargetPartState,
+                            )
+                        }
+
+                        val canEvaluate = resolvedConfigId != null &&
+                                resolvedAttackId != null &&
+                                resolvedEnemyId != null &&
+                                resolvedTargetPartId != null
+
+                        _uiState.update {
+                            it.copy(
+                                currentDetailState = WikiLoadState.Content(
+                                    WikiDetailBundle(
+                                        entry = entryRes.data,
+                                        related = relatedList,
+                                        resolvedRelatedEntryNames = resolvedRelatedEntryNames,
+                                        weaponAttachmentsPack = attachmentsPack,
+                                        availableEnemies = availableEnemies,
+                                        weaponTargetEnemyDetail = targetEnemyDetail,
+                                        weaponMatchupState = if (canEvaluate) WikiLoadState.Loading else null,
+                                    ),
+                                ),
+                            )
+                        }
+
+                        if (canEvaluate) {
+                            refreshWeaponMatchup()
+                        }
                     } else {
                         _uiState.update {
                             it.copy(
@@ -909,6 +1309,72 @@ class WikiViewModel(
                     }
                 }
             }
+        }
+    }
+
+    private fun resolveDefaultTargetPartId(
+        enemyDetail: WikiEntryDetail?,
+        preferredPartId: String?,
+    ): String? {
+        val parts = enemyDetail?.enemy?.parts.orEmpty()
+        if (parts.isEmpty()) return null
+        return preferredPartId?.takeIf { id -> parts.any { it.partId == id } }
+            ?: parts.firstOrNull { it.partId == "head" }?.partId
+            ?: parts.firstOrNull { it.nameZh.contains("头") || it.nameZh.contains("主") }?.partId
+            ?: parts.first().partId
+    }
+
+    private fun refreshWeaponMatchup() {
+        val top = _uiState.value.currentDetailEntry ?: return
+        val weaponId = top.entryId
+        if (top.selectedWeaponConfigId == null ||
+            top.selectedWeaponAttackId == null ||
+            top.weaponTargetEnemyId == null ||
+            top.weaponTargetPartId == null
+        ) {
+            updateCurrentDetailContent { bundle -> bundle.copy(weaponMatchupState = null) }
+            return
+        }
+
+        weaponMatchupJob?.cancel()
+        val seq = ++weaponMatchupSeq
+        updateCurrentDetailContent { bundle ->
+            bundle.copy(weaponMatchupState = WikiLoadState.Loading)
+        }
+        weaponMatchupJob = viewModelScope.launch {
+            evaluateWeaponMatchupInternal(seq, weaponId)
+        }
+    }
+
+    private suspend fun evaluateWeaponMatchupInternal(seq: Long, weaponId: String) {
+        val top = _uiState.value.currentDetailEntry ?: return
+        val configId = top.selectedWeaponConfigId ?: return
+        val attackId = top.selectedWeaponAttackId ?: return
+        val enemyId = top.weaponTargetEnemyId ?: return
+        val partId = top.weaponTargetPartId ?: return
+
+        val request = MatchupEvaluateRequest(
+            partRef = EnemyPartRef(enemyId = enemyId, partId = partId),
+            partState = top.weaponTargetPartState,
+            attackRef = AttackRef(
+                entryId = weaponId,
+                configId = configId,
+                attackId = attackId,
+            ),
+            targetPatch = top.targetPatch,
+        )
+        val state = when (val res = repository.evaluateMatchup(request)) {
+            is WikiResult.Success -> WikiLoadState.Content(res.data)
+            is WikiResult.Missing -> WikiLoadState.Error("未找到对位评估数据：${res.entryId}")
+            is WikiResult.ReadError -> WikiLoadState.Error(res.message)
+            is WikiResult.UnsupportedVersion -> WikiLoadState.Error(
+                message = "对位规则版本不兼容（v${res.foundVersion}）",
+                isUnsupportedVersion = true,
+            )
+        }
+        if (seq != weaponMatchupSeq || _uiState.value.currentDetailId != weaponId) return
+        updateCurrentDetailContent { bundle ->
+            bundle.copy(weaponMatchupState = state)
         }
     }
 

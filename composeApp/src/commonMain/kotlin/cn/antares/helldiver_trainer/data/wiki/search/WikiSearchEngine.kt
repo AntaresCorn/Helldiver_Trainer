@@ -1,6 +1,7 @@
 package cn.antares.helldiver_trainer.data.wiki.search
 
 import cn.antares.helldiver_trainer.data.wiki.model.NormalizedTextPair
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponApFilter
 import cn.antares.helldiver_trainer.data.wiki.model.WikiDirection
 import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexItem
 import cn.antares.helldiver_trainer.data.wiki.model.WikiIndexPack
@@ -8,6 +9,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
 import cn.antares.helldiver_trainer.data.wiki.model.WikiMatchReason
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchHit
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
+import cn.antares.helldiver_trainer.data.wiki.search.WikiSearchEngine.matchesFilter
 
 /**
  * 资料库离线搜索引擎，基于预构建的 [WikiIndexPack] 执行多维过滤与五档相关度评分。
@@ -71,6 +73,25 @@ object WikiSearchEngine {
         }
         if (request.weaponClass != null && item.weaponClass != request.weaponClass) {
             return false
+        }
+        request.weaponApFilter?.let { apFilter ->
+            val maxAp = item.weaponMaxAp
+            val matchesAp = when (apFilter) {
+                WeaponApFilter.UNARMORED_ONLY -> maxAp != null && maxAp <= 1
+                WeaponApFilter.LIGHT_PLUS -> (maxAp ?: -1) >= 2
+                WeaponApFilter.MEDIUM_PLUS -> (maxAp ?: -1) >= 3
+                WeaponApFilter.HEAVY_PLUS -> (maxAp ?: -1) >= 4
+                WeaponApFilter.ANTI_TANK_PLUS -> (maxAp ?: -1) >= 5
+            }
+            if (!matchesAp) return false
+        }
+        request.weaponTrait?.takeIf { it.isNotBlank() }?.let { trait ->
+            val matchesTrait = if (trait == "可改装") {
+                item.hasAttachments
+            } else {
+                trait in item.weaponTraits
+            }
+            if (!matchesTrait) return false
         }
         if (request.enemyFaction != null && item.enemyFaction != request.enemyFaction) {
             return false

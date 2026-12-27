@@ -1,0 +1,336 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.weapon.r_40_sightliner",
+      "kind": "weapon",
+      "nameZh": "R-40 视界者",
+      "nameEn": "R-40 Sightliner",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "视界者"
+        },
+        {
+          "locale": "en",
+          "text": "Sightliner"
+        }
+      ],
+      "summary": "R-40 视界者是一把狙击步枪分类的主要武器。",
+      "portraitAssetKey": "wp_r_40_sightliner",
+      "quote": {
+        "textZh": "重型栓动狙击步枪。发射高威力穿甲弹，拥有卓越的远距离精度，不论相隔多远，都能确保民主精准送达。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_r_40_sightliner"
+      },
+      "overviewZh": "R-40 视界者是一把狙击步枪分类的主要武器。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_r_40_sightliner"
+        },
+        {
+          "patchVersion": "1.007.101",
+          "date": "2026-10-13",
+          "changeType": "change",
+          "descriptionZh": "已公布",
+          "sourceId": "wikigg_wp_r_40_sightliner"
+        }
+      ],
+      "sourceId": "wikigg_wp_r_40_sightliner",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "sniper_rifle",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "R-40",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 10,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 40,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 350
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 205
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 8.0,
+                      "velocityMps": 950.0,
+                      "massGrams": 11.0,
+                      "gravity": 1.0,
+                      "drag": 0.200000003,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.0,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 40
+            },
+            "sway": {
+              "status": "known",
+              "value": 0.7
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 76
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 50.0,
+              "climbX": 50.0,
+              "climbY": 210.0,
+              "spreadX": 0.100000001,
+              "spreadY": 0.100000001
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "重甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《权威之镜尊享战争债券》第 1 页",
+          "warbondNameZh": "权威之镜尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "R-40 视界者可在权威之镜尊享战争债券的第1页解锁，需要消耗35 奖章。",
+          "sourceId": "wikigg_wp_r_40_sightliner"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "视界者是一把远距离精密武器，拥有强大的瞄准镜和穿甲弹。其高伤害弹药在消灭中大型敌人方面表现出众。",
+            "subTips": [
+              "该武器的枪栓在每次射击后必须手动拉动，这使其成为射速最慢的主要武器之一。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_40_sightliner"
+          },
+          {
+            "textZh": "各条战线上的多种中大型敌人都可以被一枪命中弱点击杀。",
+            "subTips": [
+              "巨型者需要两枪命中眼部才能击杀。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_40_sightliner"
+          },
+          {
+            "textZh": "视界者在远距离表现最佳，可使用其标配的10倍狙击瞄准镜。建议绝地潜兵在远距离交战，因为其糟糕的人体工学和射速使视界者难以应对近距离威胁。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_40_sightliner"
+          },
+          {
+            "textZh": "视界者在第三人称下不提供武器准星，这意味着绝地潜兵必须切换到瞄准（ADS）才能精确瞄准该步枪。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_40_sightliner"
+          },
+          {
+            "textZh": "建议使用可靠的次要武器或速射支援武器来应对近距离敌人。像P-113 裁决和LAS-58 猛爪这样的手枪可以快速消灭单个目标；值得一提的是，与视界者同属一个战争债券的P-44 迷雾射速很高，恰好能弥补视界者的短板；而像MG-43 机枪或M-105 盟友这样的支援武器则是应对多个近距离敌人的有效选择。",
+            "subTips": [
+              "像AX/AR-23 护卫犬或AX/LAS-5 漫游车这样的无人机背包也很有用，能在大多数小型敌人靠得太近之前将其击杀。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_58_talon",
+              "hd2.weapon.p_113_verdict",
+              "hd2.weapon.p_44_mist",
+              "hd2.weapon.liberator",
+              "hd2.weapon.las_5_scythe"
+            ],
+            "sourceId": "wikigg_wp_r_40_sightliner"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_10x_sniper_scope",
+            "variantId": "var_3",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_10",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_9",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}

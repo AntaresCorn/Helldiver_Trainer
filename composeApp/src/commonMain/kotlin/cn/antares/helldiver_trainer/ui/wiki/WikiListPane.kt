@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyFaction
 import cn.antares.helldiver_trainer.data.wiki.model.EnemySizeClass
 import cn.antares.helldiver_trainer.data.wiki.model.StratagemCategory
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponApFilter
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponSlot
 import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
@@ -41,6 +42,23 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchHit
 import cn.antares.helldiver_trainer.util.widget.SuperButton
 import cn.antares.helldiver_trainer.viewmodel.WikiQueryState
+
+private val COMMON_WEAPON_TRAITS = listOf(
+    "可改装",
+    "单手",
+    "爆炸",
+    "热能",
+    "燃烧",
+    "眩晕",
+    "单发装填",
+    "消音",
+    "近战",
+    "腐蚀",
+    "电弧",
+    "光束",
+    "蓄力",
+    "制导",
+)
 
 /**
  * 资料库检索结果与筛选面板。
@@ -63,6 +81,8 @@ fun WikiListPane(
     onSaveScroll: (Int, Int) -> Unit,
     onOpenItem: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onSelectWeaponApFilter: (WeaponApFilter?) -> Unit = {},
+    onSelectWeaponTrait: (String?) -> Unit = {},
     onLoadPortraitBytes: (suspend (String) -> WikiResult<ByteArray>)? = null,
     aiOverviewKey: Any? = null,
     aiOverviewContent: (@Composable () -> Unit)? = null,
@@ -78,6 +98,8 @@ fun WikiListPane(
         query.stratagemCategory,
         query.weaponSlot,
         query.weaponClass,
+        query.weaponApFilter,
+        query.weaponTrait,
         query.enemyFaction,
         query.enemySizeClass,
     ) {
@@ -165,6 +187,46 @@ fun WikiListPane(
                                 onClick = { onSelectWeaponClass(wClass) },
                             )
                         }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    WikiFilterChip(
+                        label = "全部穿甲",
+                        selected = query.weaponApFilter == null,
+                        onClick = { onSelectWeaponApFilter(null) },
+                    )
+                    WeaponApFilter.entries.forEach { apFilter ->
+                        WikiFilterChip(
+                            label = apFilter.labelZh,
+                            selected = query.weaponApFilter == apFilter,
+                            onClick = { onSelectWeaponApFilter(apFilter) },
+                        )
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    WikiFilterChip(
+                        label = "全部特质",
+                        selected = query.weaponTrait == null,
+                        onClick = { onSelectWeaponTrait(null) },
+                    )
+                    COMMON_WEAPON_TRAITS.forEach { trait ->
+                        WikiFilterChip(
+                            label = trait,
+                            selected = query.weaponTrait == trait,
+                            onClick = { onSelectWeaponTrait(trait) },
+                        )
                     }
                 }
                 Spacer(Modifier.height(10.dp))

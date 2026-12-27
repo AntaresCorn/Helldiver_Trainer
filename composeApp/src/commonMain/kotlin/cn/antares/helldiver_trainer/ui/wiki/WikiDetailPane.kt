@@ -63,6 +63,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiRelationType
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
 import cn.antares.helldiver_trainer.data.wiki.model.formatDisplay
 import cn.antares.helldiver_trainer.viewmodel.EnemyDetailTab
+import cn.antares.helldiver_trainer.viewmodel.WeaponDetailTab
 import cn.antares.helldiver_trainer.viewmodel.WikiDetailBundle
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 
@@ -92,6 +93,27 @@ fun WikiDetailPane(
     onLoadAnatomyImageBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
     onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
     onLoadEnemyWeaponImageBytes: suspend (String) -> WikiResult<ByteArray> = { WikiResult.Missing(it) },
+    selectedWeaponTab: WeaponDetailTab = WeaponDetailTab.ENCYCLOPEDIA,
+    selectedWeaponConfigId: String? = null,
+    selectedWeaponAttackId: String? = null,
+    selectedAttachmentSlot: String? = null,
+    weaponTargetEnemyId: String? = null,
+    weaponTargetPartId: String? = null,
+    weaponTargetPartState: EnemyPartState = EnemyPartState.INTACT,
+    onSelectWeaponTab: (WeaponDetailTab) -> Unit = {},
+    onSelectWeaponConfig: (String) -> Unit = {},
+    onSelectWeaponAttack: (String) -> Unit = {},
+    onSelectWeaponAttachmentSlot: (String) -> Unit = {},
+    onSelectWeaponTargetEnemy: (String) -> Unit = {},
+    onSelectWeaponTargetPart: (String) -> Unit = {},
+    onSelectWeaponTargetPartState: (EnemyPartState) -> Unit = {},
+    onRetryWeaponMatchup: () -> Unit = {},
+    onOpenEnemyFromWeapon: (String, String?) -> Unit = { _, _ -> },
+    onLoadWeaponAttachmentImageBytes: suspend (String) -> WikiResult<ByteArray> = {
+        WikiResult.Missing(
+            it,
+        )
+    },
 ) {
     when (detailState) {
         null -> {
@@ -122,6 +144,7 @@ fun WikiDetailPane(
             val detail = bundle.entry.detail
             val related = bundle.related
             val enemy = detail.enemy
+            val weapon = detail.weapon
 
             if (detail.kind == WikiKind.ENEMY && enemy != null) {
                 EnemyDetailContent(
@@ -147,6 +170,34 @@ fun WikiDetailPane(
                     onLoadAnatomyImageBytes = onLoadAnatomyImageBytes,
                     onLoadPortraitBytes = onLoadPortraitBytes,
                     onLoadEnemyWeaponImageBytes = onLoadEnemyWeaponImageBytes,
+                    modifier = modifier,
+                )
+            } else if (detail.kind == WikiKind.WEAPON && weapon != null) {
+                WeaponDetailContent(
+                    bundle = bundle,
+                    detail = detail,
+                    weapon = weapon,
+                    related = related,
+                    isWideScreen = isWideScreen,
+                    selectedTab = selectedWeaponTab,
+                    selectedConfigId = selectedWeaponConfigId,
+                    selectedAttackId = selectedWeaponAttackId,
+                    selectedAttachmentSlot = selectedAttachmentSlot,
+                    targetEnemyId = weaponTargetEnemyId,
+                    targetPartId = weaponTargetPartId,
+                    targetPartState = weaponTargetPartState,
+                    onSelectTab = onSelectWeaponTab,
+                    onSelectConfig = onSelectWeaponConfig,
+                    onSelectAttack = onSelectWeaponAttack,
+                    onSelectAttachmentSlot = onSelectWeaponAttachmentSlot,
+                    onSelectTargetEnemy = onSelectWeaponTargetEnemy,
+                    onSelectTargetPart = onSelectWeaponTargetPart,
+                    onSelectTargetPartState = onSelectWeaponTargetPartState,
+                    onRetryMatchup = onRetryWeaponMatchup,
+                    onOpenRelated = onOpenRelated,
+                    onOpenEnemyAnatomy = onOpenEnemyFromWeapon,
+                    onLoadPortraitBytes = onLoadPortraitBytes,
+                    onLoadAttachmentBytes = onLoadWeaponAttachmentImageBytes,
                     modifier = modifier,
                 )
             } else {
@@ -754,6 +805,193 @@ private fun EnemyDetailContent(
 }
 
 @Composable
+private fun WeaponDetailContent(
+    bundle: WikiDetailBundle,
+    detail: WikiEntryDetail,
+    weapon: WeaponDetail,
+    related: List<WikiRelatedItem>,
+    isWideScreen: Boolean,
+    selectedTab: WeaponDetailTab,
+    selectedConfigId: String?,
+    selectedAttackId: String?,
+    selectedAttachmentSlot: String?,
+    targetEnemyId: String?,
+    targetPartId: String?,
+    targetPartState: EnemyPartState,
+    onSelectTab: (WeaponDetailTab) -> Unit,
+    onSelectConfig: (String) -> Unit,
+    onSelectAttack: (String) -> Unit,
+    onSelectAttachmentSlot: (String) -> Unit,
+    onSelectTargetEnemy: (String) -> Unit,
+    onSelectTargetPart: (String) -> Unit,
+    onSelectTargetPartState: (EnemyPartState) -> Unit,
+    onRetryMatchup: () -> Unit,
+    onOpenRelated: (String) -> Unit,
+    onOpenEnemyAnatomy: (String, String?) -> Unit,
+    onLoadPortraitBytes: suspend (String) -> WikiResult<ByteArray>,
+    onLoadAttachmentBytes: suspend (String) -> WikiResult<ByteArray>,
+    modifier: Modifier = Modifier,
+) {
+    if (isWideScreen) {
+        Column(
+            modifier = modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            WeaponProfileHeaderCard(
+                detail = detail,
+                weapon = weapon,
+                onLoadPortraitBytes = onLoadPortraitBytes,
+            )
+            WeaponDetailTabBar(
+                selectedTab = selectedTab,
+                onSelectTab = onSelectTab,
+            )
+            when (selectedTab) {
+                WeaponDetailTab.ENCYCLOPEDIA -> {
+                    WeaponEncyclopediaTabContent(
+                        detail = detail,
+                        weapon = weapon,
+                        related = related,
+                        attachmentsPack = bundle.weaponAttachmentsPack,
+                        selectedAttachmentSlot = selectedAttachmentSlot,
+                        resolvedRelatedEntryNames = bundle.resolvedRelatedEntryNames,
+                        onSelectAttachmentSlot = onSelectAttachmentSlot,
+                        onOpenRelated = onOpenRelated,
+                        onLoadPortraitBytes = onLoadPortraitBytes,
+                        onLoadAttachmentBytes = onLoadAttachmentBytes,
+                        sourcesSection = { SourcesSection(bundle) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                    )
+                }
+
+                WeaponDetailTab.STATS_MATCHUP -> {
+                    WeaponDataMatchupTabContent(
+                        weapon = weapon,
+                        selectedConfigId = selectedConfigId,
+                        selectedAttackId = selectedAttackId,
+                        availableEnemies = bundle.availableEnemies,
+                        targetEnemyId = targetEnemyId,
+                        targetEnemyDetail = bundle.weaponTargetEnemyDetail,
+                        targetPartId = targetPartId,
+                        targetPartState = targetPartState,
+                        weaponMatchupState = bundle.weaponMatchupState,
+                        onSelectConfig = onSelectConfig,
+                        onSelectAttack = onSelectAttack,
+                        onSelectTargetEnemy = onSelectTargetEnemy,
+                        onSelectTargetPart = onSelectTargetPart,
+                        onSelectTargetPartState = onSelectTargetPartState,
+                        onRetryMatchup = onRetryMatchup,
+                        onOpenEnemyAnatomy = onOpenEnemyAnatomy,
+                        sourcesSection = { SourcesSection(bundle) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                    )
+                }
+            }
+        }
+    } else {
+        LazyColumn(
+            modifier = modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(key = "weapon_profile_header") {
+                WeaponProfileHeaderCard(
+                    detail = detail,
+                    weapon = weapon,
+                    onLoadPortraitBytes = onLoadPortraitBytes,
+                )
+            }
+            item(key = "weapon_detail_tabs") {
+                WeaponDetailTabBar(
+                    selectedTab = selectedTab,
+                    onSelectTab = onSelectTab,
+                )
+            }
+            when (selectedTab) {
+                WeaponDetailTab.ENCYCLOPEDIA -> {
+                    weaponEncyclopediaItems(
+                        detail = detail,
+                        weapon = weapon,
+                        related = related,
+                        attachmentsPack = bundle.weaponAttachmentsPack,
+                        selectedAttachmentSlot = selectedAttachmentSlot,
+                        resolvedRelatedEntryNames = bundle.resolvedRelatedEntryNames,
+                        onSelectAttachmentSlot = onSelectAttachmentSlot,
+                        onOpenRelated = onOpenRelated,
+                        onLoadPortraitBytes = onLoadPortraitBytes,
+                        onLoadAttachmentBytes = onLoadAttachmentBytes,
+                        sourcesSection = { SourcesSection(bundle) },
+                    )
+                }
+
+                WeaponDetailTab.STATS_MATCHUP -> {
+                    weaponDataMatchupItems(
+                        weapon = weapon,
+                        selectedConfigId = selectedConfigId,
+                        selectedAttackId = selectedAttackId,
+                        availableEnemies = bundle.availableEnemies,
+                        targetEnemyId = targetEnemyId,
+                        targetEnemyDetail = bundle.weaponTargetEnemyDetail,
+                        targetPartId = targetPartId,
+                        targetPartState = targetPartState,
+                        weaponMatchupState = bundle.weaponMatchupState,
+                        onSelectConfig = onSelectConfig,
+                        onSelectAttack = onSelectAttack,
+                        onSelectTargetEnemy = onSelectTargetEnemy,
+                        onSelectTargetPart = onSelectTargetPart,
+                        onSelectTargetPartState = onSelectTargetPartState,
+                        onRetryMatchup = onRetryMatchup,
+                        onOpenEnemyAnatomy = onOpenEnemyAnatomy,
+                        sourcesSection = { SourcesSection(bundle) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeaponDetailTabBar(
+    selectedTab: WeaponDetailTab,
+    onSelectTab: (WeaponDetailTab) -> Unit,
+) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(WikiCardBg)
+            .border(1.dp, WikiBorderColor, RoundedCornerShape(10.dp))
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        WeaponDetailTab.entries.forEach { tab ->
+            val selected = tab == selectedTab
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(if (selected) primary else Color.Transparent)
+                    .clickable { onSelectTab(tab) }
+                    .padding(vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = tab.labelZh,
+                    color = if (selected) MaterialTheme.colorScheme.onPrimary else Color.LightGray,
+                    fontSize = 13.sp,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun EnemyDetailTabBar(
     selectedTab: EnemyDetailTab,
     onSelectTab: (EnemyDetailTab) -> Unit,
@@ -1158,6 +1396,7 @@ private fun SourcesSection(bundle: WikiDetailBundle) {
         bundle.anatomy?.sources?.let(::putAll)
         (bundle.recommendationState as? WikiLoadState.Content)?.value?.sources?.let(::putAll)
         (bundle.matchupState as? WikiLoadState.Content)?.value?.sources?.let(::putAll)
+        (bundle.weaponMatchupState as? WikiLoadState.Content)?.value?.sources?.let(::putAll)
     }
 
     val referencedIds = linkedSetOf(detail.sourceId).apply {
@@ -1169,7 +1408,17 @@ private fun SourcesSection(bundle: WikiDetailBundle) {
             s.uses.sourceId?.let(::add)
             s.weaponProfile?.configurations?.collectConfigurationSourceIds(::add)
         }
-        detail.weapon?.configurations?.collectConfigurationSourceIds(::add)
+        detail.weapon?.let { w ->
+            w.procurement?.sourceId?.let(::add)
+            w.tacticalTips.forEach { tip -> tip.sourceId?.let(::add) }
+            w.configurations.collectConfigurationSourceIds(::add)
+            val attDefsById = bundle.weaponAttachmentsPack?.attachments
+                ?.associateBy { it.attachmentId }
+                .orEmpty()
+            w.attachments.forEach { mount ->
+                attDefsById[mount.attachmentId]?.sourceId?.let(::add)
+            }
+        }
         detail.enemy?.let { e ->
             e.minDifficulty?.sourceId?.let(::add)
             e.staggerThreshold?.sourceId?.let(::add)
@@ -1222,6 +1471,10 @@ private fun SourcesSection(bundle: WikiDetailBundle) {
             }
         }
         (bundle.matchupState as? WikiLoadState.Content)?.value?.let { eval ->
+            eval.matchedEvidences.forEach { ev -> add(ev.sourceId) }
+            eval.historicalEvidences.forEach { ev -> add(ev.sourceId) }
+        }
+        (bundle.weaponMatchupState as? WikiLoadState.Content)?.value?.let { eval ->
             eval.matchedEvidences.forEach { ev -> add(ev.sourceId) }
             eval.historicalEvidences.forEach { ev -> add(ev.sourceId) }
         }
@@ -1286,6 +1539,14 @@ private fun List<WeaponConfigDetail>.collectConfigurationSourceIds(add: (String)
     forEach { cfg ->
         cfg.magazineCapacity.sourceId?.let(add)
         cfg.fireRateRpm.sourceId?.let(add)
+        cfg.startingReserve.sourceId?.let(add)
+        cfg.maxReserve.sourceId?.let(add)
+        cfg.reloadTimeSeconds.sourceId?.let(add)
+        cfg.tacticalReloadTimeSeconds.sourceId?.let(add)
+        cfg.ergonomics.sourceId?.let(add)
+        cfg.sway.sourceId?.let(add)
+        cfg.recoilPanel.sourceId?.let(add)
+        cfg.fuseSeconds.sourceId?.let(add)
         cfg.attacks.forEach { atk ->
             atk.damage.sourceId?.let(add)
             atk.armorPenetration.sourceId?.let(add)
@@ -1294,6 +1555,9 @@ private fun List<WeaponConfigDetail>.collectConfigurationSourceIds(add: (String)
                 comp.normalDamage.sourceId?.let(add)
                 comp.durableDamage.sourceId?.let(add)
                 comp.armorPenetration.sourceId?.let(add)
+                comp.demolitionForce.sourceId?.let(add)
+                comp.staggerForce.sourceId?.let(add)
+                comp.pushForce.sourceId?.let(add)
             }
         }
     }

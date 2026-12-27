@@ -1,0 +1,1057 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.weapon.flam_66_torcher",
+      "kind": "weapon",
+      "nameZh": "FLAM-66 火炬手",
+      "nameEn": "FLAM-66 Torcher",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "火炬手"
+        },
+        {
+          "locale": "en",
+          "text": "Torcher"
+        }
+      ],
+      "summary": "FLAM-66 火炬手是一种特殊类主手火焰喷射器。",
+      "portraitAssetKey": "wp_flam_66_torcher",
+      "quote": {
+        "textZh": "轻型火焰喷射器。通过扩散喷嘴喷射加压燃料，形成明火。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_flam_66_torcher"
+      },
+      "overviewZh": "FLAM-66 火炬手是一种特殊类主手火焰喷射器。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "火焰现在会对所有阵营的小型与中型敌人造成减速与混乱效果，同时也会影响大型终结族敌人。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "燃料罐容量增加 25%。；伤害；灼烧伤害现在会随敌人体型改变，对体型更大的敌人会随时间造成更高伤害。；火焰直击伤害量同样会随敌人体型改变。作为补偿，火焰直击的标准伤害已被下调。这意味着大型敌人所受的伤害与之前大致相同，而小型敌人所受的伤害会略低。；点燃所需时间；体型更大的敌人现在需要更长时间才能被点燃。；机械敌人现在比有机敌人更难被点燃。；燃烧弹与激光现在更难以点燃敌人，但一旦点燃，得益于新的伤害变化系统，随之产生的灼烧伤害反而更具威力。；未记录的更改；射流伤害由 4 降低到 2。；燃烧伤害由 50 增加到 100。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了与火焰喷射器和毒气武器相关的罕见崩溃问题。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害增加 50%。；射流伤害由 2 增加到 3，总伤害由 250 增加到 375。；火焰喷射器的机制回退到自由升级更新之前。；护甲穿透由 AP3 增加到 AP4。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        },
+        {
+          "patchVersion": "1.001.004",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了火焰喷射器射流会忽略敌人的问题。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        },
+        {
+          "patchVersion": "1.001.003",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了一个问题：在防护罩生成中继器的护罩内开火时火焰会撞到防护罩上而不是射出去。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        }
+      ],
+      "sourceId": "wikigg_wp_flam_66_torcher",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "special",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "FLAM-66",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 100,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "持续火焰喷射",
+                "damage": {
+                  "status": "known",
+                  "value": 2
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "spray",
+                    "labelZh": "火焰喷射",
+                    "componentKind": "fire",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "spray",
+                    "element": "fire",
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 2.0
+                      },
+                      {
+                        "statusId": "fire_panic",
+                        "labelZh": "火焰恐慌",
+                        "value": 3.0
+                      },
+                      {
+                        "statusId": "flamer_slowed",
+                        "labelZh": "火焰减速",
+                        "value": 1.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.25,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 3.25,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 45
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 1
+            },
+            "recoilProfile": {
+              "driftX": 0.0,
+              "driftY": 0.0,
+              "climbX": 0.0,
+              "climbY": 3.0,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "燃烧"
+        ],
+        "procurement": {
+          "sourceZh": "《自由烈焰尊享战争债券》第 2 页",
+          "warbondNameZh": "自由烈焰尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "40 奖章",
+          "currencyType": "medals",
+          "costAmount": 40,
+          "notesZh": "“火炬手”可在自由烈焰尊享战争债券的第二页通过花费40 奖章解锁。",
+          "sourceId": "wikigg_wp_flam_66_torcher"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "火炬手是FLAM-40 火焰喷射器的紧凑版，占用主武器栏位，因此具备与之相似的特点。",
+            "subTips": [
+              "与基础型火焰喷射器一样，它的射程为 20 米，此数值以第一人称视角测量。",
+              "虽然该武器的燃料罐比 FLAM-40 更小（前者为 100，后者为 150），但装填更快，且可携带更多备用燃料罐（前者为 6，后者为 5）。",
+              "每个燃料罐所含燃料足够持续喷射 12.4 秒，点燃引火头处的长明火并不会消耗燃料。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower"
+            ],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          },
+          {
+            "textZh": "开火前，必须按住开火键约 0.7 秒以点燃长明火。长明火点燃期间，随时都能立即开火。",
+            "subTips": [
+              "在交战前点燃长明火是个好习惯，可确保随时能立即开火。这能保证武器随时准备好应对任何来袭威胁。",
+              "长明火在最后一次开火后仅能维持约 10 秒。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          },
+          {
+            "textZh": "与火焰喷射器一样，火炬手的主要职责是在近距离用火焰喷射目标将其烧为灰烬。它能造成火焰射流伤害，同时通过着火状态效果造成持续伤害。",
+            "subTips": [
+              "凭借不俗的火焰射流伤害，火炬手能迅速消灭中型敌人单位，尤其擅长对付食腐虫、猛扑虫和无票者这类成群的小型敌人。",
+              "请注意，尽管它的操控性优于火焰喷射器，火炬手仍容易遭到侧翼包抄，因为接触火焰杀死目标仍需时间。要随时准备后撤以重新调整姿态应对来袭威胁，因为该武器的近战性质总是让使用者面临被包围和压制的风险。",
+              "由于射程较短，火炬手对机器人通常效果不佳，因为大多数机器人拥有激光与火箭武器，射程远超火炬手。它对终结族和光能者更为有效，这两者拥有大量必须逼近到火炬手攻击距离内才能作战的近战敌人。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.enemy.voteless",
+              "hd2.enemy.scavenger",
+              "hd2.enemy.pouncer"
+            ],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          },
+          {
+            "textZh": "火炬手的一个独特之处在于，与火焰喷射器一样，其射流具有AP4的护甲穿透。这使它能够对付虫窝护卫和监视者这样的中型敌人，甚至能挑战强袭虫和猎杀器这样的重型敌人，不过由于该武器的伤害输出相对较低，仍需花费一段时间才能解决。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.enemy.hive_guard",
+              "hd2.enemy.harvester",
+              "hd2.enemy.overseer",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          },
+          {
+            "textZh": "与其他火焰类武器一样，可以瞄准地面将其点燃，制造出一片火场，任何踏足其中者（无论敌友）都会迅速陷入着火状态效果。",
+            "subTips": [
+              "点燃地面在制造防御缓冲区方面非常有效。若预判敌人会逼近，可点燃一片敌人必经的地面，然后撤退。敌人将被迫走过燃烧的地面，在进入射程之前就受到伤害。",
+              "务必谨慎选择点燃的地面，因为它可能切断队友的行动路线。要随时留意队友与敌人的位置，避免点燃可能成为必要逃生路线的区域。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          },
+          {
+            "textZh": "由于火焰粒子离开武器后的扩散方式，加上使用过程中自然产生的燃烧地形，使用者很容易把自己点燃。因此，强烈建议使用盔甲被动中的易燃易爆、应变自如、动能位移减缓或沙漠突击者，它们能大幅减少被点燃时所受的伤害。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          },
+          {
+            "textZh": "[已知问题] [1.001.100] 重新引入了火焰粒子的碰撞问题，导致火焰喷射器武器的 DPS 低于预期。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower"
+            ],
+            "sourceId": "wikigg_wp_flam_66_torcher"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.jar_5_dominator",
+      "kind": "weapon",
+      "nameZh": "JAR-5 主宰",
+      "nameEn": "JAR-5 Dominator",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "主宰"
+        },
+        {
+          "locale": "en",
+          "text": "Dominator"
+        }
+      ],
+      "summary": "JAR-5 主宰是一种特殊类主武器，发射高伤害弹药，代价是弹匣容量受到严重限制。",
+      "portraitAssetKey": "wp_jar_5_dominator",
+      "quote": {
+        "textZh": "发射喷气推进式子弹，这把“主宰”虽然牺牲了射速和弹匣容量属性，却提高了每颗弹丸的伤害。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_jar_5_dominator"
+      },
+      "overviewZh": "JAR-5 主宰是一种特殊类主武器，发射高伤害弹药，代价是弹匣容量受到严重限制。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "武器摆动由 1 降低到 0.8。",
+          "sourceId": "wikigg_wp_jar_5_dominator"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；更改了“主宰”的开火音效。",
+          "sourceId": "wikigg_wp_jar_5_dominator"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "由爆炸品武器类别移至特殊武器类别。",
+          "sourceId": "wikigg_wp_jar_5_dominator"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "伤害由 300 降低到 275。",
+          "sourceId": "wikigg_wp_jar_5_dominator"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由 200 增加到 300。；提高踉跄值。",
+          "sourceId": "wikigg_wp_jar_5_dominator"
+        }
+      ],
+      "sourceId": "wikigg_wp_jar_5_dominator",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "special",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "JAR-5",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 15,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 250,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 275
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 275
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 15.0,
+                      "velocityMps": 180.0,
+                      "massGrams": 100.0,
+                      "gravity": 0.300000012,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.8,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.65,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 30
+            },
+            "sway": {
+              "status": "known",
+              "value": 0.8
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 58
+            },
+            "recoilProfile": {
+              "driftX": 30.0,
+              "driftY": 30.0,
+              "climbX": 50.0,
+              "climbY": 120.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《铁血老兵尊享战争债券》第 3 页",
+          "warbondNameZh": "铁血老兵尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "80 奖章",
+          "currencyType": "medals",
+          "costAmount": 80,
+          "notesZh": "“主宰”可在铁血老兵尊享战争债券的第三页通过花费80 奖章解锁。",
+          "sourceId": "wikigg_wp_jar_5_dominator"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "“主宰”的功能类似于精确射手步枪，使用威力强大的弹药，能造成高伤害，代价是低射速与极高的后坐力。",
+            "subTips": [
+              "“主宰”的核心特色在于其喷气推进式弹药，能造成高伤害与极强的踉跄效果，同时弹丸阻力为 0（意味着无论距离多远都能造成满额伤害），而且几乎没有弹道下坠。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_jar_5_dominator"
+          },
+          {
+            "textZh": "“主宰”的每一发子弹都能无视命中部位杀死任何小型敌人，同样也能通过命中弱点来消灭中型敌人。",
+            "subTips": [
+              "每一发子弹都能造成可观的耐久伤害，因此即使面对拥有耐久部位（例如阿尔法指挥官）的敌人，“主宰”也能迅速将其解决。",
+              "每一发子弹的踉跄强度度几乎必定能打断其命中目标的行动，即便是重型蹂躏者、狂暴者和追踪虫这样的敌人也不例外。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.devastator_heavy",
+              "hd2.enemy.berserker",
+              "hd2.enemy.devastator",
+              "hd2.enemy.stalker"
+            ],
+            "sourceId": "wikigg_wp_jar_5_dominator"
+          },
+          {
+            "textZh": "“主宰”的人体工学性能偏低，意味着武器跟随玩家准星的速度较慢，通常得被“拖着”移动。可通过装备带有健壮体格被动的盔甲来缓解。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_jar_5_dominator"
+          },
+          {
+            "textZh": "“主宰”默认配备一个无放大倍率的红点瞄准镜，因此在远距离作战中表现不佳。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_jar_5_dominator"
+          },
+          {
+            "textZh": "“主宰”最大的弱点之一是其弹匣容量偏小，仅能容纳 15 发子弹。",
+            "subTips": [
+              "正因如此，让每一发子弹都发挥价值非常重要。对付小型敌人时绝不要多开一枪，并尽量瞄准弱点来高效消灭中型敌人。",
+              "考虑到“主宰”弹药不足且装填时间长，配备一把可靠的次要武器很重要。使用 P-2 和平制造者或P-113 裁决这样的手枪来消灭较弱的敌人，可以把“主宰”稀缺的弹药留给更棘手的对手。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.p_2_peacemaker",
+              "hd2.weapon.p_113_verdict"
+            ],
+            "sourceId": "wikigg_wp_jar_5_dominator"
+          },
+          {
+            "textZh": "4倍战斗瞄准镜与“主宰”实际的射击方向存在偏差，需要使用者手动修正：",
+            "subTips": [
+              "近距离（约 0 米）：将目标对准中心点上方绿色圆环的内缘。这样可以补偿弹丸向上的发射偏移，帮助绝地潜兵干净利落地爆头或稳稳命中躯干中央。",
+              "中距离（约 30 米）：将目标对准中心点。",
+              "远距离（超过 100 米）：将目标对准中心点下方绿色箭头的中央。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_jar_5_dominator"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.vg_70_variable",
+      "kind": "weapon",
+      "nameZh": "VG-70 变数",
+      "nameEn": "VG-70 Variable",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "变数"
+        },
+        {
+          "locale": "en",
+          "text": "Variable"
+        }
+      ],
+      "summary": "VG-70 变数是一种特殊类主武器。",
+      "portraitAssetKey": "wp_vg_70_variable",
+      "quote": {
+        "textZh": "快速装填的齐射枪，具备三种不同的射击模式，以及三种不同射速选项。警告：不同射击模式之间的后坐力差异巨大。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_vg_70_variable"
+      },
+      "overviewZh": "VG-70 变数是一种特殊类主武器。它是一门七管齐射枪，具备三种不同的射击模式：自动、齐射与全射，以及多种可选射速。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "耐久伤害由 20 增加到 23。；修复了 VG-70 变数在开镜瞄准时装填动画的视觉问题。",
+          "sourceId": "wikigg_wp_vg_70_variable"
+        },
+        {
+          "patchVersion": "1.003.201",
+          "date": "2025-07-17",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_vg_70_variable"
+        },
+        {
+          "patchVersion": "1.003.104",
+          "date": "2025-07-10",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_vg_70_variable"
+        }
+      ],
+      "sourceId": "wikigg_wp_vg_70_variable",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "special",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "VG-70",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 49,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 550,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "齐射",
+              "全弹齐射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 85
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 85
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 23
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 9.0,
+                      "velocityMps": 320.0,
+                      "massGrams": 7.0,
+                      "gravity": 1.0,
+                      "drag": 0.600000024,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 0,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.58,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 3.58,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 25
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 7
+            },
+            "recoilProfile": {
+              "driftX": 5.0,
+              "driftY": 10.0,
+              "climbX": 4.0,
+              "climbY": 8.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [
+              25,
+              50,
+              100
+            ],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《变量控制尊享战争债券》第 1 页",
+          "warbondNameZh": "变量控制尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "“变数”可在变量控制尊享战争债券的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_vg_70_variable"
+        },
+        "functionalityParagraphs": [
+          "VG-70 变数，正如其名所示，是一款拥有可变射击模式与射速选项的武器系统。",
+          "自动：全自动，有三种可选射速：300、550 与 750。",
+          "齐射：每一根枪管同时射出一发子弹，一次扣动扳机即可向目标发射共计 7 发子弹。",
+          "该射击模式为半自动，但会受所选射速影响。后坐力相当大。",
+          "全射：将弹匣中所有剩余弹药一次性射光。",
+          "使用该模式会对绝地潜兵的右臂造成 15 点伤害；若未处于趴下状态且一次性发射超过 22 发，还会将其掀翻。",
+          "若绝地潜兵在开火的同时朝地面飞扑，该模式还能当作迷你喷射背包使用。这在已处于较高位置（例如垃圾桶）时，用来翻上小台阶或越过围墙最为实用。"
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "正如其名，“变数”具备 3 种射击模式。",
+            "subTips": [
+              "自动：与标准突击步枪一样的全自动模式，每发造成 85 点标准伤害。",
+              "推荐用于对付步兵或杂兵。",
+              "齐射：每一根枪管同时射出一发子弹，总计 595 点伤害（85×7）。对 100% 耐久值的敌人部位造成 161 点伤害。",
+              "推荐用于对付坚韧的中型敌人（例如阿尔法指挥官的头部、腐蚀喷涌虫的嘴部、蹂躏者或狂暴者的腹部）。",
+              "该射击模式后坐力较大。可通过开镜瞄准、蹲下、趴下，以及穿戴能减少后坐力的盔甲（例如坚韧不拔和工程包）来缓解。",
+              "全射：将所有枪管中已装填的剩余弹药一次性射光。满弹时最高可造成 4,165 点伤害（85×49）。对 100% 耐久值的敌人部位，全射模式的最高耐久伤害为 1,127 点。",
+              "推荐用于攻击重型敌人的弱点，例如巨型者的散热口、强袭虫的尾部、穿刺虫的头部、肉瘤体的头部或猎杀器的激光眼。",
+              "从快速侦察载具的车门探身开火时不会掀翻绝地潜兵，但依然会造成伤害。",
+              "在该模式下，向后扑倒的同时开火，或使用喷射背包并在半空中向后开火，都能借助后坐力让玩家“跳”出远得多的距离，适合用来快速脱身或跨越较大的沟壑。若操作熟练，跳跃距离可超过 50 米，不过也可能因此受到可观的伤害。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.caustic_spewer",
+              "hd2.enemy.berserker",
+              "hd2.enemy.devastator",
+              "hd2.enemy.fleshmob",
+              "hd2.enemy.harvester",
+              "hd2.enemy.charger",
+              "hd2.enemy.impaler",
+              "hd2.stratagem.v_fast_recon_vehicle",
+              "hd2.stratagem.bp_jump_pack"
+            ],
+            "sourceId": "wikigg_wp_vg_70_variable"
+          },
+          {
+            "textZh": "“变数”的弹丸阻力远高于其他突击步枪，导致其单发伤害在较远距离上明显衰减。这一点被“变数”那些一次射出更多子弹的射击模式略微弥补。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_vg_70_variable"
+          },
+          {
+            "textZh": "“变数”的人体工学效果极低。像坚韧不拔和健壮体格这样的盔甲被动有助于缓解这一问题。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_vg_70_variable"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}

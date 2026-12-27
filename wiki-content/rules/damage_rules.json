@@ -1,6 +1,14 @@
 {
   "ruleSets": [
     {
+      "patchVersion": "01.008.001",
+      "penetrateMultiplier": 1.0,
+      "equalArmorMultiplier": 0.65,
+      "ricochetMultiplier": 0.0,
+      "notes": "01.008.001 武器与配件解包对应伤害规则：AP > AV 全额穿透 (100%)；AP == AV 等甲折减 (65%)；AP < AV 跳弹 (0%)。",
+      "sourceId": "wikigg_damage_mechanics"
+    },
+    {
       "patchVersion": "01.001.200",
       "penetrateMultiplier": 1.0,
       "equalArmorMultiplier": 0.65,

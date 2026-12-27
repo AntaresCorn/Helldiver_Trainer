@@ -1,11 +1,1590 @@
 {
   "entries": [
     {
+      "entryId": "hd2.weapon.cqc_19_stun_lance",
+      "kind": "weapon",
+      "nameZh": "CQC-19 眩晕长矛",
+      "nameEn": "CQC-19 Stun Lance",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "眩晕长矛"
+        },
+        {
+          "locale": "en",
+          "text": "Stun Lance"
+        }
+      ],
+      "summary": "CQC-19 眩晕长矛是一把近战武器。",
+      "portraitAssetKey": "wp_cqc_19_stun_lance",
+      "quote": {
+        "textZh": "近战武器，矛头带电刺，可暂时眩晕目标。支持单手操作。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cqc_19_stun_lance"
+      },
+      "overviewZh": "CQC-19 眩晕长矛是一把近战武器。攻击时会以中等速度向前突刺长矛。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "耐力消耗从5%降低至3%",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "标准伤害从110提高至165；耐久伤害从55提高至83",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了数据菜单中的护甲穿透数值。",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "未记录修复；近战武器不再无视可破坏护甲。",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "平衡性更改；所有近战武器现在攻击时消耗更少耐力，消耗从0.1降低至0.05。此更改使近战战斗不再那么严苛，也更容易在攻击之间调整位置。",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        }
+      ],
+      "sourceId": "wikigg_wp_cqc_19_stun_lance",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "secondary",
+        "weaponClass": "melee",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CQC-19",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
+                "damage": {
+                  "status": "known",
+                  "value": 165
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 165
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 83
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "stun_large",
+                        "labelZh": "重度眩晕",
+                        "value": 5.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 8
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0299999993,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "眩晕",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "《都市传奇尊享战争债券》第 1 页",
+          "warbondNameZh": "都市传奇尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "30 奖章",
+          "currencyType": "medals",
+          "costAmount": 30,
+          "notesZh": "眩晕长矛在都市传奇尊享战争债券第一页解锁，花费 30 奖章。",
+          "sourceId": "wikigg_wp_cqc_19_stun_lance"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[眩晕长矛特性] 与其他近战武器不同，眩晕长矛会向前突刺，射程相当不错，因此可以瞄准特定敌人部位（例如头部）造成暴击伤害。",
+            "subTips": [
+              "突刺也只能命中绝地潜兵正前方的目标，如果被多个目标包围，就需要更加小心。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_19_stun_lance"
+          },
+          {
+            "textZh": "[眩晕长矛特性] 该武器与SH-20 防弹护盾搭配良好，因为护盾提供的保护可以弥补其攻击范围狭窄的问题。",
+            "subTips": [
+              "与其他近战武器不同，绝地潜兵不会为了攻击而把护盾移到一侧。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_cqc_19_stun_lance"
+          },
+          {
+            "textZh": "[眩晕长矛特性] 绝地潜兵可以挥动眩晕长矛25次才会耗尽耐力。该次数不受耐力恢复数值或耐力强化强化资源影响。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_19_stun_lance"
+          },
+          {
+            "textZh": "[近战武器] 近战武器会将全部伤害施加到其接触到的任何实体的第一个分段或“部位”上。武器穿过同一单位的其他分段将被忽略。",
+            "subTips": [
+              "穿戴带有健壮体格或坚如磐石被动的盔甲会使近战伤害提高40%，大幅提升致命性。带有强化肩章被动的盔甲会使近战伤害提高20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_19_stun_lance"
+          },
+          {
+            "textZh": "[近战武器] 近战武器一次突刺能够命中多个敌人。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_19_stun_lance"
+          },
+          {
+            "textZh": "[近战武器] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击按钮可以持续攻击，即使耐力已耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_19_stun_lance"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.cqc_2_saber",
+      "kind": "weapon",
+      "nameZh": "CQC-2 军刀",
+      "nameEn": "CQC-2 Saber",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "军刀"
+        },
+        {
+          "locale": "en",
+          "text": "Saber"
+        }
+      ],
+      "summary": "CQC-2 军刀是一把近战武器。",
+      "portraitAssetKey": "wp_cqc_2_saber",
+      "quote": {
+        "textZh": "单手礼仪刀，适合阅兵、开瓶和战斗。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cqc_2_saber"
+      },
+      "overviewZh": "CQC-2 军刀是一把近战武器。攻击时会以较快的速度在短距离内挥砍军刀。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "耐力消耗从5%降低至3%",
+          "sourceId": "wikigg_wp_cqc_2_saber"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "标准伤害从125提高至188；耐久伤害从65提高至98",
+          "sourceId": "wikigg_wp_cqc_2_saber"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "标准伤害从110提高至125；耐久伤害从55提高至65；修复了数据菜单中的护甲穿透数值。",
+          "sourceId": "wikigg_wp_cqc_2_saber"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "未记录修复；近战武器不再无视可破坏护甲。",
+          "sourceId": "wikigg_wp_cqc_2_saber"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cqc_2_saber"
+        }
+      ],
+      "sourceId": "wikigg_wp_cqc_2_saber",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "secondary",
+        "weaponClass": "melee",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CQC-2",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 150,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
+                "damage": {
+                  "status": "known",
+                  "value": 188
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 188
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 98
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 6
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0299999993,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "《典礼官尊享战争债券》第 2 页",
+          "warbondNameZh": "典礼官尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "40 奖章",
+          "currencyType": "medals",
+          "costAmount": 40,
+          "notesZh": "军刀在典礼官尊享战争债券第二页解锁，花费 40 奖章。",
+          "sourceId": "wikigg_wp_cqc_2_saber"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[军刀特性] 就DPS而言，军刀与CQC-5 战斗短柄斧并列成为最致命的近战武器，但其相对较短的射程和缺乏眩晕效果抵消了这一优势。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.cqc_5_combat_hatchet"
+            ],
+            "sourceId": "wikigg_wp_cqc_2_saber"
+          },
+          {
+            "textZh": "[军刀特性] 由于其高伤害和攻击速度，这是击杀无票者的极佳近战武器。",
+            "subTips": [
+              "其攻击模式由从右到左的斜劈、水平中段从左到右、低位从右到左，再回到中段从左到右组成，这使其在砍断无票者群腿部时比CQC-5 战斗短柄斧稳定得多，可以说更适合对付这类单位。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.voteless",
+              "hd2.weapon.cqc_5_combat_hatchet"
+            ],
+            "sourceId": "wikigg_wp_cqc_2_saber"
+          },
+          {
+            "textZh": "[军刀特性] 绝地潜兵可以挥动军刀20次才会耗尽耐力。该次数不受耐力恢复数值或耐力强化强化资源影响。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_2_saber"
+          },
+          {
+            "textZh": "[近战武器] 近战武器会将全部伤害施加到其接触到的任何实体的第一个分段或“部位”上。武器穿过同一单位的其他分段将被忽略。",
+            "subTips": [
+              "穿戴带有健壮体格或坚如磐石被动的盔甲会使近战伤害提高40%，大幅提升致命性。带有强化肩章被动的盔甲会使近战伤害提高20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_2_saber"
+          },
+          {
+            "textZh": "[近战武器] 近战武器一次挥砍能够命中多个敌人。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_2_saber"
+          },
+          {
+            "textZh": "[近战武器] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击按钮可以持续攻击，即使耐力已耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_2_saber"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.cqc_42_machete",
+      "kind": "weapon",
+      "nameZh": "CQC-42 砍刀",
+      "nameEn": "CQC-42 Machete",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "砍刀"
+        },
+        {
+          "locale": "en",
+          "text": "Machete"
+        }
+      ],
+      "summary": "CQC-42 砍刀是一把近战武器。",
+      "portraitAssetKey": "wp_cqc_42_machete",
+      "quote": {
+        "textZh": "沉重的单手刀。挥舞速度比其他近战武器慢，但造成的伤害更高。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cqc_42_machete"
+      },
+      "overviewZh": "CQC-42 砍刀是一把近战武器。攻击时会以较慢的速度在短距离内挥砍。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害从200提高到300；耐久伤害从100提高到150",
+          "sourceId": "wikigg_wp_cqc_42_machete"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害从170提高到200；耐久伤害从80提高到100",
+          "sourceId": "wikigg_wp_cqc_42_machete"
+        },
+        {
+          "patchVersion": "1.004.000",
+          "date": "2025-09-04",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cqc_42_machete"
+        },
+        {
+          "patchVersion": "1.003.302",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_cqc_42_machete"
+        }
+      ],
+      "sourceId": "wikigg_wp_cqc_42_machete",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "secondary",
+        "weaponClass": "melee",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CQC-42",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 72,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
+                "damage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 150
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0500000007,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "超级商店",
+          "warbondNameZh": "尘卷风尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "200 超级点数",
+          "currencyType": "super_credits",
+          "costAmount": 200,
+          "notesZh": "砍刀可在超级商店的尘卷风页面以200 超级点数购买。",
+          "sourceId": "wikigg_wp_cqc_42_machete"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[砍刀特有] 砍刀的挥砍速度明显慢于其他近战武器，作为交换，它的伤害更高。想用得有效率，需要精细把握时机与距离，因为挥空代价很大。",
+            "subTips": [
+              "虽然挥砍本身的速度只比长矛突刺稍慢，但「挥砍慢」主要来自挥砍后的收招延迟，这个延迟还会影响绝地潜兵的移动与冲刺。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[砍刀特有] 砍刀的攻击轨迹基本是横向的，因此是击杀无票者的堪用近战武器，但缓慢的挥砍速度拖了后腿。",
+            "subTips": [
+              "其攻击轨迹如下：从右上到左下，从左上到右下，从右下到左上，最后从左下到右上。这个 X 形循环会无限重复。挥砍远比竖向更偏横向，最后一刀尤其如此。与 CQC-5 战斗短柄斧相比，它砍断无票者潮的腿要稳定得多，可以说更适合对付这类单位。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.voteless",
+              "hd2.weapon.cqc_5_combat_hatchet"
+            ],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[砍刀特有] 强烈建议搭配SH-20 防弹护盾背包，用护盾提供的防护来弥补砍刀攻击缓慢的短板；注意挥砍时护盾会被移到左侧，为砍刀让位。",
+            "subTips": [
+              "不过，在挥砍起始后立刻举盾，护盾会在两次攻击之间漫长的收招时间里举起，从而在你最脆弱的阶段保护你。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[砍刀特有] 与其他近战武器相比，砍刀的硬直力高于平均水平，能够打出蹂躏者、狂暴者与中型终结族的硬直。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.berserker",
+              "hd2.enemy.devastator"
+            ],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[砍刀特有] 由于攻击缓慢，绝地潜兵挥舞砍刀时耐力永远不会被完全耗尽。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[砍刀特有] 利用动画取消技巧可以让砍刀挥得更快。",
+            "subTips": [
+              "做法是把「打开武器轮盘」改绑到其他按键，在挥砍过程中打开菜单，即可反复触发第一段挥砍动画，比其余挥砍快得多。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[近战武器通用] 近战武器造成的全部伤害都作用于其接触到的实体的第一个部位（“身体部位”）。武器穿过同一单位的其他部位会被忽略。",
+            "subTips": [
+              "穿戴拥有健壮体格或坚如磐石被动的盔甲可使近战伤害提高40%，大幅提升其杀伤力。拥有强化肩章被动的盔甲可使近战伤害提高20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[近战武器通用] 砍刀一次挥砍可以命中多个敌人。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          },
+          {
+            "textZh": "[近战武器通用] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击键可以持续攻击，即使耐力已经耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_42_machete"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.cqc_5_combat_hatchet",
+      "kind": "weapon",
+      "nameZh": "CQC-5 战斗短柄斧",
+      "nameEn": "CQC-5 Combat Hatchet",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "战斗短柄斧"
+        },
+        {
+          "locale": "en",
+          "text": "Combat Hatchet"
+        }
+      ],
+      "summary": "CQC-5 战斗短柄斧是一把近战武器。",
+      "portraitAssetKey": "wp_cqc_5_combat_hatchet",
+      "quote": {
+        "textZh": "重型单手近战武器。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+      },
+      "overviewZh": "CQC-5 战斗短柄斧是一把近战武器。攻击时会以较短距离快速挥动短柄斧。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "变更；耐力消耗由 5% 降至 4%",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "变更；标准伤害由 160 提升至 240；耐久伤害由 80 提升至 120",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "变更；标准伤害由 110 提升至 160；耐久伤害由 55 提升至 80；攻击速度略微降低；修复了数据菜单中的护甲穿透数值。",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "未记录的修复；近战武器不再无视可破坏护甲。",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "所有近战武器的攻击耐力消耗现已降低，由 0.1 降至 0.05。此改动减轻了近战战斗的惩罚性，并使各次攻击之间更容易调整站位。",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        },
+        {
+          "patchVersion": "1.002.101",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        }
+      ],
+      "sourceId": "wikigg_wp_cqc_5_combat_hatchet",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "secondary",
+        "weaponClass": "melee",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CQC-5",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 100,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
+                "damage": {
+                  "status": "known",
+                  "value": 240
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 240
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 120
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 8
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0399999991,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "超级商店",
+          "warbondNameZh": "自由公仆尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "200 超级点数",
+          "currencyType": "super_credits",
+          "costAmount": 200,
+          "notesZh": "战斗短柄斧可在超级商店的永久目录中，通过自由公仆页面以 200 超级点数 购买。",
+          "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[战斗短柄斧特有] 就每秒伤害而言，战斗短柄斧与CQC-2 军刀并列为最致命的近战武器，但这是以其相对较短的攻击距离和缺乏眩晕效果为代价的。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.cqc_2_saber"
+            ],
+            "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+          },
+          {
+            "textZh": "[战斗短柄斧特有] 得益于其高伤害与攻击速度，战斗短柄斧是消灭无票者的绝佳近战武器。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.voteless"
+            ],
+            "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+          },
+          {
+            "textZh": "[战斗短柄斧特有] 绝地潜兵可挥动战斗短柄斧 20 次才会耗尽耐力。该次数不受耐力恢复数值或耐力强化强化资源影响。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+          },
+          {
+            "textZh": "[近战武器] 近战武器会将全部伤害施加于其接触到的任意实体的第一个分段（即“部位”）。武器随后穿过的同一单位的其他分段将被忽略。",
+            "subTips": [
+              "穿戴带有健壮体格或坚如磐石被动效果的盔甲，可将近战伤害提高 40%，大幅提升其杀伤力。带有强化肩章被动效果的盔甲则将近战伤害提高 20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+          },
+          {
+            "textZh": "[近战武器] 近战武器一次挥击可同时命中多个敌人。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+          },
+          {
+            "textZh": "[近战武器] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击键即可连续攻击，即使耐力已耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_5_combat_hatchet"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.cqc_63_crysknife",
+      "kind": "weapon",
+      "nameZh": "CQC-63 晶刃匕",
+      "nameEn": "CQC-63 Crysknife",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "晶刃匕"
+        },
+        {
+          "locale": "en",
+          "text": "Crysknife"
+        }
+      ],
+      "summary": "CQC-63 晶刃匕是一把近战次要武器。",
+      "portraitAssetKey": "wp_cqc_63_crysknife",
+      "quote": {
+        "textZh": "据说这把刀是用传说野兽的牙齿雕刻而成，很适合被残酷世界磨炼出坚韧意志的人。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cqc_63_crysknife"
+      },
+      "overviewZh": "CQC-63 晶刃匕是一把近战次要武器。攻击时会快速在短距离内挥舞刀刃。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.001",
+          "date": "2026-12-15",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cqc_63_crysknife"
+        },
+        {
+          "patchVersion": "1.008.000",
+          "date": "2026-12-08",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_cqc_63_crysknife"
+        }
+      ],
+      "sourceId": "wikigg_wp_cqc_63_crysknife",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "secondary",
+        "weaponClass": "melee",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CQC-63",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
+                "damage": {
+                  "status": "known",
+                  "value": 188
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 188
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 98
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "gas",
+                        "labelZh": "毒气腐蚀",
+                        "value": 100.0
+                      },
+                      {
+                        "statusId": "gas_confusion",
+                        "labelZh": "毒气混乱",
+                        "value": 100.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0299999993,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "腐蚀",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "《沙漠军团士兵传奇战争债券》第 1 页",
+          "warbondNameZh": "沙漠军团士兵传奇战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "晶刃匕可在沙漠军团士兵传奇战争债券的第一页以35 奖章的价格解锁。",
+          "sourceId": "wikigg_wp_cqc_63_crysknife"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[晶刃匕特有] 晶刃匕有两种不同的攻击方式：",
+            "subTips": [
+              "直接按下攻击键，晶刃匕会以快速的横扫动作攻击。",
+              "瞄准后按攻击键，晶刃匕会使用较慢的向前突刺进行“重”攻击。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_63_crysknife"
+          },
+          {
+            "textZh": "[晶刃匕特有] 晶刃匕的“重”近战攻击独特地对敌人施加毒气效果，使其陷入毒气混乱；这可有效扰乱本来会在近战距离内攻击绝地潜兵的敌人。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_63_crysknife"
+          },
+          {
+            "textZh": "[近战武器通用] 近战武器会将全部伤害施加到其接触到的任何实体的第一个分段或“部位”上。武器穿过同一单位的其他分段将被忽略。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_63_crysknife"
+          },
+          {
+            "textZh": "[近战武器通用] 近战武器一次挥砍可以命中多个敌人。",
+            "subTips": [
+              "穿戴带有健壮体格或坚如磐石被动的盔甲会使近战伤害提高40%，大幅提升其杀伤力。带有强化肩章被动的盔甲会使近战伤害提高20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_63_crysknife"
+          },
+          {
+            "textZh": "[近战武器通用] 单手近战武器很适合搭配SH-20 防弹护盾背包，因为它能提供有效的掩护来抵御来袭攻击。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_cqc_63_crysknife"
+          },
+          {
+            "textZh": "[近战武器通用] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击按钮可以让绝地潜兵持续攻击，即使耐力耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_63_crysknife"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.cqc_73_entrenchment_tool",
+      "kind": "weapon",
+      "nameZh": "CQC-73 堑壕工具",
+      "nameEn": "CQC-73 Entrenchment Tool",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "堑壕工具"
+        },
+        {
+          "locale": "en",
+          "text": "Entrenchment Tool"
+        }
+      ],
+      "summary": "CQC-73 堑壕工具是一把近战武器，同时也可当作铲子使用。",
+      "portraitAssetKey": "wp_cqc_73_entrenchment_tool",
+      "quote": {
+        "textZh": "一把既可用作近战武器，也可用来在地面挖坑的工兵铲。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+      },
+      "overviewZh": "CQC-73 堑壕工具是一把近战武器，同时也可当作铲子使用。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "变更；耐力消耗由 5% 降至 3%",
+          "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "date": "2026-03-17",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+        }
+      ],
+      "sourceId": "wikigg_wp_cqc_73_entrenchment_tool",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "secondary",
+        "weaponClass": "melee",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CQC-72",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 150,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
+                "damage": {
+                  "status": "known",
+                  "value": 165
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 165
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 83
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0299999993,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "《堑壕之师尊享战争债券》",
+          "warbondNameZh": "堑壕之师尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "20 奖章",
+          "currencyType": "medals",
+          "costAmount": 20,
+          "notesZh": "CQC-73 堑壕工具可在堑壕之师尊享战争债券中以 20 奖章 解锁。",
+          "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[CQC-73 特有] 堑壕工具的主要功能是挖掘松软的地面材质：按住“瞄准”键，再按“开火”键即可。该动作会像近战攻击一样消耗耐力。",
+            "subTips": [
+              "绝地潜兵即使在耐力耗尽后也不会停止挖掘。",
+              "挖掘动作同样会造成近战伤害，且可朝任意方向进行。",
+              "大多数坚硬材质（如城市中的路面）无法挖穿，靠近建筑或目标（如逃生舱）的某些区域也不行。不过，挖掘处仍会叠加一层贴图。",
+              "与使用爆炸物相比，用堑壕工具挖掘更慢，但更精确，且不消耗弹药。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          },
+          {
+            "textZh": "[CQC-73 特有] 用堑壕工具挖出的堑壕与散兵坑，可为绝地潜兵及其装备在原本开阔的区域提供掩蔽。",
+            "subTips": [
+              "由于采用间接射击，A/M-12 迫击哨戒炮及其变体置于堑壕中尤为受益。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_mortar_sentry"
+            ],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          },
+          {
+            "textZh": "[CQC-73 特有] 得益于其高伤害与攻击速度，这是消灭无票者的合适近战武器。",
+            "subTips": [
+              "不瞄准时，其标准攻击方式为交替的斜向挥击，与CQC-5 战斗短柄斧相同。",
+              "若不打算挖掘地形，CQC-2 军刀的伤害与攻击速度略高，且在瞄准时（例如举起SH-20 防弹护盾背包时）仍能保持宽幅攻击方式。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.voteless",
+              "hd2.weapon.cqc_5_combat_hatchet",
+              "hd2.weapon.cqc_2_saber",
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          },
+          {
+            "textZh": "[CQC-73 特有] 绝地潜兵可挥动堑壕工具 20 次才会耗尽耐力。该次数不受耐力恢复数值或耐力强化强化资源影响。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          },
+          {
+            "textZh": "[近战武器] 近战武器会将全部伤害施加于其接触到的任意实体的第一个分段（即“部位”）。武器随后穿过的同一单位的其他分段将被忽略。",
+            "subTips": [
+              "穿戴带有健壮体格或坚如磐石被动效果的盔甲，可将近战伤害提高 40%，大幅提升其杀伤力。带有强化肩章被动效果的盔甲则将近战伤害提高 20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          },
+          {
+            "textZh": "[近战武器] 近战武器一次挥击可同时命中多个敌人。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          },
+          {
+            "textZh": "[近战武器] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击键即可连续攻击，即使耐力已耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cqc_73_entrenchment_tool"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
       "entryId": "hd2.weapon.stun_baton",
       "kind": "weapon",
-      "nameZh": "CQC-30 眩晕棍",
+      "nameZh": "CQC-30 眩晕短棍",
       "nameEn": "CQC-30 Stun Baton",
       "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "眩晕短棍"
+        },
+        {
+          "locale": "en",
+          "text": "Stun Baton"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "CQC-30 眩晕棍"
+        },
         {
           "locale": "zh-CN",
           "text": "眩晕棍"
@@ -13,15 +1592,69 @@
         {
           "locale": "zh-CN",
           "text": "电棍"
-        },
-        {
-          "locale": "en",
-          "text": "Stun Baton"
         }
       ],
-      "summary": "近战电击警棍，可快速眩晕并控制近身轻中型敌人。",
+      "summary": "CQC-30 眩晕短棍是一种近战武器。",
+      "portraitAssetKey": "wp_cqc_30_stun_baton",
+      "quote": {
+        "textZh": "轻型近战武器，可暂时眩晕敌人。可单手操作。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_stun_baton"
+      },
+      "overviewZh": "CQC-30 眩晕短棍是一种近战武器。攻击时会以较短距离快速挥动短棍。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "变更；耐力消耗由 5% 降至 3%；标准伤害由 75 提升至 120；耐久伤害由 38 提升至 60",
+          "sourceId": "wikigg_stun_baton"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "变更；标准伤害由 50 提升至 75；耐久伤害由 25 提升至 38",
+          "sourceId": "wikigg_stun_baton"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了数据菜单中的护甲穿透数值。",
+          "sourceId": "wikigg_stun_baton"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "未记录的修复；近战武器不再无视可破坏护甲。",
+          "sourceId": "wikigg_stun_baton"
+        },
+        {
+          "patchVersion": "1.003.101",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的变更；手持眩晕短棍操作终端时不再遮挡视野，因为它现在会像其他所有正在持用的武器一样被放下",
+          "sourceId": "wikigg_stun_baton"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "所有近战武器的攻击耐力消耗现已降低，由 0.1 降至 0.05。此改动减轻了近战战斗的惩罚性，并使各次攻击之间更容易调整站位。",
+          "sourceId": "wikigg_stun_baton"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_stun_baton"
+        }
+      ],
       "sourceId": "wikigg_stun_baton",
-      "verifiedPatch": "01.002.000",
+      "verifiedPatch": "01.008.001",
       "weapon": {
         "slot": "secondary",
         "weaponClass": "melee",
@@ -37,22 +1670,177 @@
               "status": "not_applicable"
             },
             "fireModes": [
-              "近战挥击"
+              "全自动"
             ],
             "attacks": [
               {
-                "attackId": "melee_strike",
-                "nameZh": "电击挥击",
+                "attackId": "primary_attack",
+                "nameZh": "近战挥击",
                 "damage": {
-                  "status": "unknown"
+                  "status": "known",
+                  "value": 120
                 },
                 "armorPenetration": {
-                  "status": "unknown"
-                }
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "direct",
+                    "labelZh": "近战挥击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 120
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 60
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "melee",
+                    "element": "melee",
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "stun_large",
+                        "labelZh": "重度眩晕",
+                        "value": 5.0
+                      }
+                    ]
+                  }
+                ]
               }
-            ]
+            ],
+            "roundType": "melee",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "not_applicable"
+            },
+            "maxReserve": {
+              "status": "not_applicable"
+            },
+            "supplyBoxRefill": {
+              "status": "not_applicable"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 8
+            },
+            "recoilProfile": {
+              "driftX": 2.5,
+              "driftY": 10.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 10.0,
+              "spreadY": 10.0
+            },
+            "noiseLevel": "none",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": 0.0299999993,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
           }
-        ]
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "眩晕",
+          "近战"
+        ],
+        "procurement": {
+          "sourceZh": "超级商店",
+          "warbondNameZh": "都市传奇尊享战争债券",
+          "warbondPage": null,
+          "costTextZh": "200 超级点数",
+          "currencyType": "super_credits",
+          "costAmount": 200,
+          "notesZh": "眩晕短棍可在超级商店的永久目录中，通过都市传奇页面以 200 超级点数 购买。",
+          "sourceId": "wikigg_stun_baton"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "[眩晕短棍特有] 与其他近战武器不同，眩晕短棍通常会在击中第一个敌人时停住；因此在大多数情况下，它只会对这一个单位造成伤害。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_stun_baton"
+          },
+          {
+            "textZh": "[眩晕短棍特有] 其伤害输出低于其他近战武器；但宽幅而快速的挥击加上强力的眩晕效果，使眩晕短棍成为对付近战单位的实用防御武器。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_stun_baton"
+          },
+          {
+            "textZh": "[眩晕短棍特有] 绝地潜兵可挥动眩晕短棍 20 次才会耗尽耐力。该次数不受耐力恢复数值或耐力强化强化资源影响。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_stun_baton"
+          },
+          {
+            "textZh": "[近战武器] 近战武器会将全部伤害施加于其接触到的任意实体的第一个分段（即“部位”）。武器随后穿过的同一单位的其他分段将被忽略。",
+            "subTips": [
+              "穿戴带有健壮体格或坚如磐石被动效果的盔甲，可将近战伤害提高 40%，大幅提升其杀伤力。带有强化肩章被动效果的盔甲则将近战伤害提高 20%。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_stun_baton"
+          },
+          {
+            "textZh": "[近战武器] 使用近战武器攻击会消耗耐力。",
+            "subTips": [
+              "按住攻击键即可连续攻击，即使耐力已耗尽。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_stun_baton"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
       },
       "relations": []
     }

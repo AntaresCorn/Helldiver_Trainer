@@ -104,6 +104,8 @@ data class ComponentMatchupResult(
     val estimatedPartDamage: Double?,
     val estimatedMainDamage: Double?,
     val missingReasons: List<String> = emptyList(),
+    val pelletCount: Int = 1,
+    val isShrapnel: Boolean = false,
 )
 
 data class RuleMatchupResult(

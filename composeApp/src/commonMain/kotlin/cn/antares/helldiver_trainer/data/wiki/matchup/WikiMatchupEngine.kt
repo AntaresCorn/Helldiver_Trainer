@@ -283,7 +283,7 @@ object WikiMatchupEngine {
         }
 
         val nonStatusResults = componentResults.filter {
-            it.componentKind != DamageComponentKind.STATUS
+            it.componentKind != DamageComponentKind.STATUS && !it.isShrapnel
         }
 
         val overallVerdict = when {
@@ -319,6 +319,14 @@ object WikiMatchupEngine {
 
         val pool = enemyDetail.enemy?.pools?.firstOrNull { it.poolId == part.healthPoolRef }
         val assumptions = mutableListOf(RULE_ASSUMPTION)
+
+        for (compRes in componentResults) {
+            if (compRes.isShrapnel) {
+                assumptions += "含 ${compRes.pelletCount} 枚破片（单枚伤害未计入保底直击）"
+            } else if (compRes.pelletCount > 1) {
+                assumptions += "${compRes.labelZh} 按全部 ${compRes.pelletCount} 枚弹丸命中估算"
+            }
+        }
 
         var totalMainDamagePerShot = rawTotalMainDamagePerShot
         if (
@@ -400,6 +408,8 @@ object WikiMatchupEngine {
                 explosiveMultiplier = null,
                 estimatedPartDamage = null,
                 estimatedMainDamage = null,
+                pelletCount = comp.pelletCount,
+                isShrapnel = comp.isShrapnel,
             )
         }
 
@@ -419,6 +429,8 @@ object WikiMatchupEngine {
                 estimatedPartDamage = null,
                 estimatedMainDamage = null,
                 missingReasons = listOf("穿甲或护甲等级未知"),
+                pelletCount = comp.pelletCount,
+                isShrapnel = comp.isShrapnel,
             )
         }
 
@@ -446,6 +458,8 @@ object WikiMatchupEngine {
                 },
                 estimatedPartDamage = 0.0,
                 estimatedMainDamage = 0.0,
+                pelletCount = comp.pelletCount,
+                isShrapnel = comp.isShrapnel,
             )
         }
 
@@ -508,19 +522,24 @@ object WikiMatchupEngine {
                 estimatedPartDamage = null,
                 estimatedMainDamage = null,
                 missingReasons = missing,
+                pelletCount = comp.pelletCount,
+                isShrapnel = comp.isShrapnel,
             )
         }
 
-        val partDamage = ((1.0 - durability) * normalDamage + durability * durableDamage) *
+        val perPelletPartDamage = ((1.0 - durability) * normalDamage + durability * durableDamage) *
                 mArmor * mExplosive
-        val mainDamage = if (
+        val perPelletMainDamage = if (
             part.toMainRatio.status == WikiFactStatus.KNOWN &&
             part.toMainRatio.value != null
         ) {
-            partDamage * part.toMainRatio.value
+            perPelletPartDamage * part.toMainRatio.value
         } else {
             null
         }
+        val pelletMultiplier = if (comp.pelletCount > 1 && !comp.isShrapnel) comp.pelletCount else 1
+        val partDamage = perPelletPartDamage * pelletMultiplier
+        val mainDamage = perPelletMainDamage?.let { it * pelletMultiplier }
 
         return ComponentMatchupResult(
             componentId = comp.componentId,
@@ -531,6 +550,8 @@ object WikiMatchupEngine {
             explosiveMultiplier = mExplosive,
             estimatedPartDamage = partDamage,
             estimatedMainDamage = mainDamage,
+            pelletCount = comp.pelletCount,
+            isShrapnel = comp.isShrapnel,
         )
     }
 

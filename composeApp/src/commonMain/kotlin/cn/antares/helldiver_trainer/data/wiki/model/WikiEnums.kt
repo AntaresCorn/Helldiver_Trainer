@@ -79,6 +79,9 @@ enum class WeaponClass(val labelZh: String) {
     @SerialName("energy_based")
     ENERGY_BASED("能量武器"),
 
+    @SerialName("sniper_rifle")
+    SNIPER_RIFLE("狙击步枪"),
+
     @SerialName("pistol")
     PISTOL("手枪"),
 
@@ -117,6 +120,7 @@ enum class WeaponSlot(val labelZh: String) {
             WeaponClass.SHOTGUN,
             WeaponClass.EXPLOSIVE,
             WeaponClass.ENERGY_BASED,
+            WeaponClass.SNIPER_RIFLE,
             WeaponClass.SPECIAL,
         )
 
@@ -131,6 +135,27 @@ enum class WeaponSlot(val labelZh: String) {
             WeaponClass.SPECIAL,
         )
     }
+}
+
+/**
+ * 武器穿甲筛选条件枚举，用于资料库列表与检索按穿甲档位过滤武器。
+ */
+@Serializable
+enum class WeaponApFilter(val labelZh: String) {
+    @SerialName("unarmored_only")
+    UNARMORED_ONLY("无甲 AP0-1"),
+
+    @SerialName("light_plus")
+    LIGHT_PLUS("轻穿 AP2+"),
+
+    @SerialName("medium_plus")
+    MEDIUM_PLUS("中穿 AP3+"),
+
+    @SerialName("heavy_plus")
+    HEAVY_PLUS("重穿 AP4+"),
+
+    @SerialName("anti_tank_plus")
+    ANTI_TANK_PLUS("反坦 AP5+"),
 }
 
 /**

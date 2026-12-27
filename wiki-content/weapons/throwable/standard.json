@@ -3,25 +3,52 @@
     {
       "entryId": "hd2.weapon.g12_high_explosive",
       "kind": "weapon",
-      "nameZh": "G-12 高爆手雷",
+      "nameZh": "G-12 高爆弹",
       "nameEn": "G-12 High Explosive",
       "aliases": [
         {
           "locale": "zh-CN",
-          "text": "高爆手雷"
-        },
-        {
-          "locale": "zh-CN",
-          "text": "G-12 高爆弹"
+          "text": "高爆弹"
         },
         {
           "locale": "en",
-          "text": "High Explosive Grenade"
+          "text": "High Explosive"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "G-12 高爆手雷"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "高爆手雷"
         }
       ],
-      "summary": "标准高爆手雷，内圈具备 AP4 重甲穿透与 800 点爆炸伤害，适合摧毁虫巢、机器人制造厂与重甲目标。",
+      "summary": "G-12 高爆弹是一种标配投掷武器，爆炸伤害高，且具备重甲穿透能力。",
+      "portraitAssetKey": "wp_g_12_high_explosive",
+      "quote": {
+        "textZh": "高爆榴弹，能伤害轻型装甲的目标。引爆时可在小范围内造成较高伤害。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_g12_high_explosive"
+      },
+      "overviewZh": "G-12 高爆弹是一种标配投掷武器，爆炸伤害高，且具备重甲穿透能力。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "初始携带数量由3提高到4；补充量由2提高到3；最大携带数量由4提高到5",
+          "sourceId": "wikigg_g12_high_explosive"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由400提高到800",
+          "sourceId": "wikigg_g12_high_explosive"
+        }
+      ],
       "sourceId": "wikigg_g12_high_explosive",
-      "verifiedPatch": "01.001.200",
+      "verifiedPatch": "01.008.001",
       "weapon": {
         "slot": "throwable",
         "weaponClass": "standard",
@@ -31,9 +58,7 @@
             "labelZh": "基础配置",
             "modelCode": "G-12",
             "magazineCapacity": {
-              "status": "known",
-              "value": 4,
-              "unit": "rounds"
+              "status": "not_applicable"
             },
             "fireRateRpm": {
               "status": "not_applicable"
@@ -43,8 +68,8 @@
             ],
             "attacks": [
               {
-                "attackId": "he_explosion",
-                "nameZh": "高爆爆炸（内圈）",
+                "attackId": "primary_attack",
+                "nameZh": "爆炸伤害",
                 "damage": {
                   "status": "known",
                   "value": 800
@@ -56,7 +81,7 @@
                 "components": [
                   {
                     "componentId": "blast",
-                    "labelZh": "高爆冲击波（内圈）",
+                    "labelZh": "爆炸伤害",
                     "componentKind": "explosive",
                     "normalDamage": {
                       "status": "known",
@@ -71,13 +96,1219 @@
                       "value": 4
                     },
                     "innerRadiusMeters": 2.5,
-                    "outerRadiusMeters": 7.0
+                    "outerRadiusMeters": 7.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "shockwaveRadiusMeters": 9.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
                   }
                 ]
               }
-            ]
+            ],
+            "roundType": "throwable",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "not_applicable"
+            },
+            "sway": {
+              "status": "not_applicable"
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": null,
+            "noiseLevel": null,
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "known",
+              "value": 3.5,
+              "unit": "s"
+            },
+            "cookable": true,
+            "heatProfile": null,
+            "chargeProfile": null
           }
-        ]
+        ],
+        "weaponTraits": [
+          "爆炸",
+          "重甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "初始默认装备（无需购买）",
+          "warbondNameZh": null,
+          "warbondPage": null,
+          "costTextZh": "免费（初始装备）",
+          "currencyType": "free",
+          "costAmount": 0,
+          "notesZh": "G-12 高爆弹是全体绝地潜兵在完成训练后配发的标配投掷武器。",
+          "sourceId": "wikigg_g12_high_explosive"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "G-12 高爆弹伤害很高，对几乎所有敌人类型都有效；不过 3.5 秒的引信时间让它在对付敌人时，比G-16 冲击弹更难用。",
+            "subTips": [
+              "绝地潜兵可以握着手雷进行“温雷”，以便准确地伤到正在追击自己的敌人，尤其是巨型者或强袭虫这类重型敌人。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.g_16_impact",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_g12_high_explosive"
+          },
+          {
+            "textZh": "只要投进内部，这枚手榴弹就能摧毁虫穴、机器人构筑者、巨型构筑者与穿梭舰。",
+            "subTips": [
+              "这也让它们能够摧毁位于某些次要特殊地点的货物集装箱箱门。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship",
+              "hd2.stratagem.ms_cargo_container"
+            ],
+            "sourceId": "wikigg_g12_high_explosive"
+          },
+          {
+            "textZh": "与TED-63 炸药、G-6 破片弹等同类相比，G-12 的爆炸半径更小且没有破片，因此在近距离下比其他爆炸类投掷武器更“安全”。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.ted_63_dynamite",
+              "hd2.weapon.g_6_frag"
+            ],
+            "sourceId": "wikigg_g12_high_explosive"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.g_10_incendiary",
+      "kind": "weapon",
+      "nameZh": "G-10 燃烧弹",
+      "nameEn": "G-10 Incendiary",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "燃烧弹"
+        },
+        {
+          "locale": "en",
+          "text": "Incendiary"
+        }
+      ],
+      "summary": "G-10 燃烧弹是一种标配投掷武器，以更低的爆炸伤害换取让地面和敌人燃烧的能力，使敌人不断受到伤害。",
+      "portraitAssetKey": "wp_g_10_incendiary",
+      "quote": {
+        "textZh": "燃烧榴弹，可点燃爆炸范围内任何目标和地面。请谨慎使用。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_g_10_incendiary"
+      },
+      "overviewZh": "G-10 燃烧弹是一种标配投掷武器，以更低的爆炸伤害换取让地面和敌人燃烧的能力，使敌人不断受到伤害。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "初始携带数量由3提高到4；补充量由2提高到3；最大携带数量由4提高到5",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "榴弹内的燃料量提高，燃烧持续时间因此变长。；持续时间由16秒提高到20秒。",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "灼烧伤害现在会随敌人体型变化，对体型更大的敌人造成的持续伤害更高。；未记录的更改；燃烧伤害由50提高到100。",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "提高了燃烧持续时间",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "爆炸伤害由150提高到300",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        {
+          "patchVersion": "1.000.302",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "持续伤害效果现在在客机玩家身上也能稳定生效。",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "每跳火焰伤害提高 50%（所有来源）。",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        }
+      ],
+      "sourceId": "wikigg_wp_g_10_incendiary",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "throwable",
+        "weaponClass": "standard",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "G-10",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "2.9秒定时引信"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "爆炸伤害",
+                "damage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "blast",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 1.0,
+                    "outerRadiusMeters": 7.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "shockwaveRadiusMeters": 9.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 50.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "throwable",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "not_applicable"
+            },
+            "sway": {
+              "status": "not_applicable"
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": null,
+            "noiseLevel": null,
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "known",
+              "value": 2.9,
+              "unit": "s"
+            },
+            "cookable": true,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸",
+          "燃烧"
+        ],
+        "procurement": {
+          "sourceZh": "《铁血老兵尊享战争债券》第 2 页",
+          "warbondNameZh": "铁血老兵尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "25 奖章",
+          "currencyType": "medals",
+          "costAmount": 25,
+          "notesZh": "G-10 燃烧弹可在铁血老兵尊享战争债券的第2页花费25 奖章解锁。",
+          "sourceId": "wikigg_wp_g_10_incendiary"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与G-13 燃烧冲击弹相比，G-10 燃烧弹的持续燃烧时间为 20 秒，比燃烧冲击弹长 33%；其爆炸伤害也是后者的两倍。",
+            "subTips": [
+              "因此，G-10 燃烧弹更擅长清杂，例如终结族 终结族或光能者 光能者的大批单位。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.g_13_incendiary_impact"
+            ],
+            "sourceId": "wikigg_wp_g_10_incendiary"
+          },
+          {
+            "textZh": "只要投进内部，这枚榴弹就能摧毁虫穴、机器人构筑者、巨型构筑者与穿梭舰。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship"
+            ],
+            "sourceId": "wikigg_wp_g_10_incendiary"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.g_6_frag",
+      "kind": "weapon",
+      "nameZh": "G-6 破片弹",
+      "nameEn": "G-6 Frag",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "破片弹"
+        },
+        {
+          "locale": "en",
+          "text": "Frag"
+        }
+      ],
+      "summary": "G-6 破片弹是一种标配投掷武器，爆炸半径大，并会射出可造成额外伤害的破片。",
+      "portraitAssetKey": "wp_g_6_frag",
+      "quote": {
+        "textZh": "反步兵破片榴弹，引爆时可在大范围造成伤害。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_g_6_frag"
+      },
+      "overviewZh": "G-6 破片弹是一种标配投掷武器，爆炸半径大，并会射出可造成额外伤害的破片。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "使用次数由5提高到6",
+          "sourceId": "wikigg_wp_g_6_frag"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "破片大角度穿甲由 AP3 降低到 AP2；破片数量由30提高到35",
+          "sourceId": "wikigg_wp_g_6_frag"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由250提高到500",
+          "sourceId": "wikigg_wp_g_6_frag"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "破片伤害约提高 50%。；破片的标准伤害由80提高到110。；破片的耐久伤害由8提高到35。；直击穿甲由 AP2 提高到 AP3。；小角度穿甲由 AP2 提高到 AP3。；大角度穿甲由 AP2 提高到 AP3。；最大数量由4提高到5。；补充量由2提高到3。；爆炸半径提高。；内半径由 2米 提高到 4米。；外半径由 8米 提高到 10米。；冲击波半径由 12米 提高到 14米。",
+          "sourceId": "wikigg_wp_g_6_frag"
+        }
+      ],
+      "sourceId": "wikigg_wp_g_6_frag",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "throwable",
+        "weaponClass": "standard",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "G-6",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "2.4秒定时引信"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "爆炸伤害",
+                "damage": {
+                  "status": "known",
+                  "value": 500
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "blast",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 500
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 500
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 4.0,
+                    "outerRadiusMeters": 10.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "shockwaveRadiusMeters": 14.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "shrapnel",
+                    "labelZh": "破片散射",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 110
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "shrapnel",
+                    "element": "ballistic",
+                    "pelletCount": 35,
+                    "isShrapnel": true,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 30.0,
+                      "massGrams": 100.0,
+                      "gravity": 1.0,
+                      "drag": 0.400000006,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "throwable",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "not_applicable"
+            },
+            "sway": {
+              "status": "not_applicable"
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": null,
+            "noiseLevel": null,
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "known",
+              "value": 2.4,
+              "unit": "s"
+            },
+            "cookable": true,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "爆炸"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 1 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 1,
+          "costTextZh": "2 奖章",
+          "currencyType": "medals",
+          "costAmount": 2,
+          "notesZh": "G-6 破片弹可在绝地潜兵总动员！战争债券的第1页花费2 奖章解锁。",
+          "sourceId": "wikigg_wp_g_6_frag"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "引信时间短、半径大、还带破片，使这枚手雷能够伤害成群的敌人，即使敌人较为分散。",
+            "subTips": [
+              "如果手雷意外脱手，这对绝地潜兵自身和附近的队友来说相当致命，因为破片弹的引信时间仅为2.4秒，且爆炸内圈大，即使在外圈趴下也可能被崩裂的破片射杀。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_g_6_frag"
+          },
+          {
+            "textZh": "只要能投进内部弱点，破片弹就能摧毁虫穴、机器人构筑者、巨型构筑者与穿梭舰，但无法摧毁吐酸泰坦虫穴。",
+            "subTips": [
+              "这也让破片雷能够炸毁位于某些次要特殊地点的货物集装箱箱门。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan",
+              "hd2.enemy.warp_ship",
+              "hd2.stratagem.ms_cargo_container"
+            ],
+            "sourceId": "wikigg_wp_g_6_frag"
+          },
+          {
+            "textZh": "从补给背包或重新补给战略配备获得补给时，这枚手雷会补充 4 次使用次数。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_supply_pack",
+              "hd2.stratagem.ms_resupply"
+            ],
+            "sourceId": "wikigg_wp_g_6_frag"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.g_7_pineapple",
+      "kind": "weapon",
+      "nameZh": "G-7 菠萝",
+      "nameEn": "G-7 Pineapple",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "菠萝"
+        },
+        {
+          "locale": "en",
+          "text": "Pineapple"
+        }
+      ],
+      "summary": "G-7 菠萝是一种标配投掷武器，会在炸开后部署若干小型爆弹，能够在大范围内造成伤害。",
+      "portraitAssetKey": "wp_g_7_pineapple",
+      "quote": {
+        "textZh": "一种集束破片手榴弹。弹片能够在大范围内造成伤害。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_g_7_pineapple"
+      },
+      "overviewZh": "G-7 菠萝是一种标配投掷武器，会在炸开后部署若干小型爆弹，能够在大范围内造成伤害。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "初始携带数量由3提高到4；补充量由2提高到3；最大携带数量由4提高到5",
+          "sourceId": "wikigg_wp_g_7_pineapple"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "最大使用次数由3提高到4；初始使用次数由2提高到3",
+          "sourceId": "wikigg_wp_g_7_pineapple"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "主爆炸的破片数量由7提高到18；主爆炸的拆毁强度由20提高到30；破片爆炸的内半径由 1米 提高到 2.5米；破片爆炸的伤害由70提高到100；移除了破片的存活时间；破片爆炸产生的破片数量由6降低到0；修复了统计菜单中的穿甲数值。",
+          "sourceId": "wikigg_wp_g_7_pineapple"
+        },
+        {
+          "patchVersion": "1.004.000",
+          "date": "2025-09-04",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_g_7_pineapple"
+        },
+        {
+          "patchVersion": "1.003.302",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_g_7_pineapple"
+        }
+      ],
+      "sourceId": "wikigg_wp_g_7_pineapple",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "throwable",
+        "weaponClass": "standard",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "G-7",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "2.4秒定时引信"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "爆炸伤害",
+                "damage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "blast",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 4.0,
+                    "outerRadiusMeters": 10.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "shockwaveRadiusMeters": 14.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "shrapnel",
+                    "labelZh": "破片散射",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 300
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "shrapnel",
+                    "element": "ballistic",
+                    "pelletCount": 18,
+                    "isShrapnel": true,
+                    "armorPenetrationAngles": [
+                      3,
+                      0,
+                      0,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 40.0,
+                      "velocityMps": 25.0,
+                      "massGrams": 150.0,
+                      "gravity": 4.0,
+                      "drag": 0.5,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": 15.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "shrapnel_explosion",
+                    "labelZh": "破片二次爆炸",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.5,
+                    "outerRadiusMeters": 5.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "shockwaveRadiusMeters": 14.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "throwable",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "not_applicable"
+            },
+            "sway": {
+              "status": "not_applicable"
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": null,
+            "noiseLevel": null,
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "known",
+              "value": 2.4,
+              "unit": "s"
+            },
+            "cookable": true,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸"
+        ],
+        "procurement": {
+          "sourceZh": "《尘卷风尊享战争债券》第 3 页",
+          "warbondNameZh": "尘卷风尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "65 奖章",
+          "currencyType": "medals",
+          "costAmount": 65,
+          "notesZh": "G-7 菠萝可在尘卷风尊享战争债券的第3页花费65 奖章解锁。",
+          "sourceId": "wikigg_wp_g_7_pineapple"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "菠萝可以对付无票者或食腐虫这类大群无甲低生命值敌人。它在终结族与光能者战线尤其有用，但在消灭机器人的装甲兵与巡逻队时同样能派上用场。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper",
+              "hd2.enemy.voteless",
+              "hd2.enemy.scavenger"
+            ],
+            "sourceId": "wikigg_wp_g_7_pineapple"
+          },
+          {
+            "textZh": "如果温雷得当，可以把它扔到强袭虫这类较大型的终结族身下，命中它们的低护甲弱点以造成极高的弹道与爆炸伤害。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_g_7_pineapple"
+          },
+          {
+            "textZh": "菠萝本质上是RL-77 空爆火箭弹发射器火箭的丐版，小型爆弹数量更少、爆炸伤害和范围也明显更低。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_airburst_rocket_launcher"
+            ],
+            "sourceId": "wikigg_wp_g_7_pineapple"
+          },
+          {
+            "textZh": "因为小型爆弹的爆炸拆毁强度为20，对若干虫穴上方的空中进行温雷后投掷来空爆，有可能只用一个手雷就可以封闭多个虫穴——前提是每个虫穴至少落进一枚小型爆弹，不过这种做法并不稳定。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_g_7_pineapple"
+          },
+          {
+            "textZh": "菠萝的本体和小型爆弹的冲击力为40，踉跄值为25，冲击范围为14米，且小型爆弹伤害低，加上其集束炸弹的特性，很适合进行大范围群体控制，也很容易将自己和队友炸到非常远的地方。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_g_7_pineapple"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.ted_63_dynamite",
+      "kind": "weapon",
+      "nameZh": "TED-63 炸药",
+      "nameEn": "TED-63 Dynamite",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "炸药"
+        },
+        {
+          "locale": "en",
+          "text": "Dynamite"
+        }
+      ],
+      "summary": "TED-63 炸药是一种标配投掷武器，爆炸范围广、伤害高，代价是引信时间比一般投掷武器更长。",
+      "portraitAssetKey": "wp_ted_63_dynamite",
+      "quote": {
+        "textZh": "引发大范围燃烧爆炸，适合对小规模自由之敌实施群体控制。配备可编程定时器，增强战术灵活性。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_ted_63_dynamite"
+      },
+      "overviewZh": "TED-63 炸药是一种标配投掷武器，爆炸范围广、伤害高，代价是引信时间比一般投掷武器更长。其独特之处在于配备了可编程引信定时器，可以通过武器轮盘调整。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了在装备 TED-63 炸药并操作固定武器时，切换炸药的计时器可能导致的崩溃。",
+          "sourceId": "wikigg_wp_ted_63_dynamite"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "最大携带数量由3提高到4",
+          "sourceId": "wikigg_wp_ted_63_dynamite"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由700提高到1,000；穿甲值由 AP3 提高到 AP4；拆毁强度由30提高到40；踉跄由30提高到40；使用次数由4减少到3",
+          "sourceId": "wikigg_wp_ted_63_dynamite"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": "2025-03-20",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_ted_63_dynamite"
+        }
+      ],
+      "sourceId": "wikigg_wp_ted_63_dynamite",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "throwable",
+        "weaponClass": "standard",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "TED-63",
+            "magazineCapacity": {
+              "status": "not_applicable"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "5秒定时引信"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "爆炸伤害",
+                "damage": {
+                  "status": "known",
+                  "value": 1000
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "blast",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 1000
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 1000
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "innerRadiusMeters": 6.0,
+                    "outerRadiusMeters": 12.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "shockwaveRadiusMeters": 16.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "throwable",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "not_applicable"
+            },
+            "reloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "not_applicable"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "not_applicable"
+            },
+            "sway": {
+              "status": "not_applicable"
+            },
+            "recoilPanel": {
+              "status": "not_applicable"
+            },
+            "recoilProfile": null,
+            "noiseLevel": null,
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "known",
+              "value": 5.0,
+              "unit": "s"
+            },
+            "cookable": true,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸",
+          "重甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《临界正义尊享战争债券》第 3 页",
+          "warbondNameZh": "临界正义尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "65 奖章",
+          "currencyType": "medals",
+          "costAmount": 65,
+          "notesZh": "TED-63 炸药可在临界正义尊享战争债券的第3页花费65 奖章解锁。",
+          "sourceId": "wikigg_wp_ted_63_dynamite"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "炸药可以视作 G-12 高爆弹的升级版：伤害高 25%，内、外半径更大，拆毁强度也更高（40 对 30）。唯一的缺点是携带数量少 1 枚、引信时间为5秒。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.g12_high_explosive"
+            ],
+            "sourceId": "wikigg_wp_ted_63_dynamite"
+          },
+          {
+            "textZh": "得益于 40 点拆毁强度，这枚手雷无需投进虫穴、吐酸泰坦虫穴或机器人构筑者内部，就能将其摧毁。",
+            "subTips": [
+              "不过，巨型构筑者与地面上的穿梭舰则需要把炸药投进弱点内部才行。",
+              "由于半径大且拆毁强度高，某些较小布局的虫巢可以用一枚炸药全部炸毁。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan",
+              "hd2.enemy.warp_ship"
+            ],
+            "sourceId": "wikigg_wp_ted_63_dynamite"
+          },
+          {
+            "textZh": "可编程引信定时器可以设为 5 秒、15 秒或 60 秒。定时越长，越难炸中移动中的敌人，但可以利用其大范围效果在不被发现的情况下清掉低速行进的巡逻队与固定任务目标——因为在爆炸惊动敌人之前，绝地潜兵可以直接在敌人反应前撤出危险区域，且定时器和炸药本身是不会惊动敌人的。",
+            "subTips": [
+              "在使用键盘操作时，须使用投掷武器键（默认为单击数字键4）拿出投掷武器才可使用武器轮盘更改计时器，而不是使用快速投掷武器（默认为按住G）键，因为这么做会直接温雷。",
+              "60 秒定时器在突击任务中潜行清理前哨站或其他破坏目标时效果极佳。与B-1 补给背包搭配时，它可作为B/MD C4背包的替代品，同时使用时可以补充主要武器，次要武器，支援武器的弹药，还能获得两根治疗剂。",
+              "与B/MD C4背包相比，这套组合的“容量”更高（4 枚炸药 + 8 枚来自补给的炸药，对比 6 个 C4 装药），但穿甲更低（AP4 对 AP7）、伤害也更低（1,000 对 2,000）。不过，炸药＋补给背包的组合能腾出支援武器栏位，而 C4 背包不行。最后，C4 背包可以随时手动引爆，而炸药只能依靠定时器。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_supply_pack",
+              "hd2.stratagem.bp_c4_pack"
+            ],
+            "sourceId": "wikigg_wp_ted_63_dynamite"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": []
       },
       "relations": []
     }

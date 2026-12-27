@@ -10,6 +10,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.EnemyStatusEffectProfile
 import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectBaseline
 import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectDefault
 import cn.antares.helldiver_trainer.data.wiki.model.StatusEffectOverride
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WikiChangeType
 import cn.antares.helldiver_trainer.data.wiki.model.WikiFactStatus
 import cn.antares.helldiver_trainer.data.wiki.model.WikiResult
@@ -47,10 +48,10 @@ class WikiRepositoryPhase3Test {
     private fun phase3Files(): MutableMap<String, ByteArray> = mutableMapOf(
         "files/wiki/manifest.json" to """
             {
-              "schemaVersion": 3,
-              "packVersion": "3.0.0",
-              "generatedFromAppVersion": "1.9.0",
-              "entryCount": 1,
+              "schemaVersion": 4,
+              "packVersion": "4.0.0",
+              "generatedFromAppVersion": "1.10.0",
+              "entryCount": 2,
               "indexPath": "files/wiki/index.json",
               "detailPaths": {
                 "stratagem": "files/wiki/details/stratagem.json",
@@ -63,6 +64,13 @@ class WikiRepositoryPhase3Test {
               },
               "enemyWeaponAssetPaths": {
                 "charger_charge": "files/wiki/media_assets/enemy_weapons/charger_charge.webp"
+              },
+              "weaponAttachmentsPath": "files/wiki/weapon_attachments.json",
+              "weaponAssetPaths": {
+                "wp_ar23_liberator": "files/wiki/media_assets/weapons/wp_ar23_liberator.webp"
+              },
+              "weaponAttachmentAssetPaths": {
+                "att_reflex_sight": "files/wiki/media_assets/weapon_attachments/att_reflex_sight.webp"
               }
             }
         """.trimIndent().encodeToByteArray(),
@@ -78,9 +86,107 @@ class WikiRepositoryPhase3Test {
                   "enemySizeClass": "heavy",
                   "normalizedNameZh": "强袭虫",
                   "normalizedNameZhCompact": "强袭虫"
+                },
+                {
+                  "entryId": "hd2.weapon.liberator",
+                  "kind": "weapon",
+                  "nameZh": "AR-23 解放者",
+                  "portraitAssetKey": "wp_ar23_liberator",
+                  "weaponSlot": "primary",
+                  "weaponClass": "assault_rifle",
+                  "weaponMaxAp": 2,
+                  "weaponTraits": ["制式"],
+                  "hasAttachments": true,
+                  "normalizedNameZh": "ar23 解放者",
+                  "normalizedNameZhCompact": "ar23解放者"
                 }
               ],
               "relations": []
+            }
+        """.trimIndent().encodeToByteArray(),
+        "files/wiki/details/weapon.json" to """
+            {
+              "kind": "weapon",
+              "entries": {
+                "hd2.weapon.liberator": {
+                  "entryId": "hd2.weapon.liberator",
+                  "kind": "weapon",
+                  "nameZh": "AR-23 解放者",
+                  "portraitAssetKey": "wp_ar23_liberator",
+                  "sourceId": "src_wpn",
+                  "verifiedPatch": "01.003.000",
+                  "weapon": {
+                    "slot": "primary",
+                    "weaponClass": "assault_rifle",
+                    "weaponTraits": ["制式"],
+                    "procurement": {
+                      "sourceZh": "免费战争债券《绝地潜兵动员》第 1 页",
+                      "warbondNameZh": "绝地潜兵动员",
+                      "warbondPage": 1,
+                      "costTextZh": "免费（初始装备）",
+                      "currencyType": "free",
+                      "costAmount": 0
+                    },
+                    "functionalityParagraphs": ["均衡的全自动突击步枪。"],
+                    "knownIssues": ["暂无已知问题。"],
+                    "attachments": [
+                      {
+                        "slot": "optics",
+                        "attachmentId": "att_reflex_sight",
+                        "variantId": "default",
+                        "unlockLevel": 1,
+                        "costRequisition": 0,
+                        "isBuiltIn": false,
+                        "isDefault": true
+                      }
+                    ],
+                    "configurations": [
+                      {
+                        "configId": "base",
+                        "labelZh": "默认配置",
+                        "roundType": "mags",
+                        "chamberCapacity": 1,
+                        "startingReserve": { "status": "known", "value": 8 },
+                        "maxReserve": { "status": "known", "value": 8 },
+                        "reloadTimeSeconds": { "status": "known", "value": 2.4, "unit": "seconds" },
+                        "tacticalReloadTimeSeconds": { "status": "known", "value": 1.8, "unit": "seconds" },
+                        "ergonomics": { "status": "known", "value": 60 },
+                        "sway": { "status": "known", "value": 1.0 },
+                        "recoilPanel": { "status": "known", "value": 15 },
+                        "recoilProfile": { "driftX": 7.0, "climbY": 20.0 },
+                        "noiseLevel": "weapon_medium",
+                        "scopeOptionsMeters": [25, 50, 100],
+                        "attacks": [
+                          {
+                            "attackId": "std",
+                            "nameZh": "标准弹药",
+                            "damage": { "status": "known", "value": 80 },
+                            "armorPenetration": { "status": "known", "value": 2 },
+                            "components": [
+                              {
+                                "componentId": "proj",
+                                "labelZh": "弹头直击",
+                                "componentKind": "direct",
+                                "deliveryType": "projectile",
+                                "element": "ballistic",
+                                "pelletCount": 1,
+                                "isShrapnel": false,
+                                "normalDamage": { "status": "known", "value": 80 },
+                                "durableDamage": { "status": "known", "value": 17 },
+                                "armorPenetration": { "status": "known", "value": 2 },
+                                "projectileMetrics": { "caliberMm": 5.5, "velocityMps": 900.0 }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "sources": {
+                "src_wpn": { "sourceId": "src_wpn", "title": "Weapons", "sourceType": "wiki_gg" }
+              }
             }
         """.trimIndent().encodeToByteArray(),
         "files/wiki/details/enemy.json" to """
@@ -213,6 +319,43 @@ class WikiRepositoryPhase3Test {
             0x42,
             0x50,
         ),
+        "files/wiki/weapon_attachments.json" to """
+            {
+              "slots": [
+                { "slotId": "optics", "labelZh": "瞄准镜", "order": 1 }
+              ],
+              "attachments": [
+                {
+                  "attachmentId": "att_reflex_sight",
+                  "slot": "optics",
+                  "nameZh": "反射瞄准镜",
+                  "nameEn": "Reflex Sight",
+                  "descriptionZh": "红点瞄具",
+                  "imageAssetKey": "att_reflex_sight",
+                  "sourceId": "src_att",
+                  "variants": [
+                    {
+                      "variantId": "default",
+                      "ergonomicsDelta": "-1",
+                      "opticRangeMeters": "25m / 50m / 100m"
+                    }
+                  ]
+                }
+              ]
+            }
+        """.trimIndent().encodeToByteArray(),
+        "files/wiki/media_assets/weapons/wp_ar23_liberator.webp" to byteArrayOf(
+            0x57,
+            0x50,
+            0x4E,
+            0x34,
+        ),
+        "files/wiki/media_assets/weapon_attachments/att_reflex_sight.webp" to byteArrayOf(
+            0x41,
+            0x54,
+            0x54,
+            0x34,
+        ),
     )
 
     @Test
@@ -243,9 +386,9 @@ class WikiRepositoryPhase3Test {
         val files = phase3Files()
         files["files/wiki/manifest.json"] = """
             {
-              "schemaVersion": 3,
-              "packVersion": "3.0.0",
-              "generatedFromAppVersion": "1.9.0",
+              "schemaVersion": 4,
+              "packVersion": "4.0.0",
+              "generatedFromAppVersion": "1.10.0",
               "entryCount": 1,
               "indexPath": "files/wiki/index.json",
               "detailPaths": {
@@ -300,7 +443,7 @@ class WikiRepositoryPhase3Test {
         }
 
     @Test
-    fun `schemaVersion 3 enemy detail deserializes all new fields and difficulty formatter works`() =
+    fun `schemaVersion 4 enemy detail deserializes all new fields and difficulty formatter works`() =
         runTest {
             val repo = WikiRepositoryImpl(FakePackDataSource(phase3Files()))
             val bundle = assertIs<WikiResult.Success<*>>(repo.getEntry("hd2.enemy.charger")).data
@@ -410,4 +553,82 @@ class WikiRepositoryPhase3Test {
         assertTrue(extraRow.immune)
         assertEquals("电磁减速", extraRow.labelZh)
     }
+
+    @Test
+    fun `getWeaponAttachments deduplicates concurrent loads and recovers after error`() = runTest {
+        val files = phase3Files()
+        val ds = FakePackDataSource(files, readDelayMs = 20L)
+        val repo = WikiRepositoryImpl(ds)
+
+        ds.files["files/wiki/weapon_attachments.json"] = "{ invalid".encodeToByteArray()
+        assertIs<WikiResult.ReadError>(repo.getWeaponAttachments())
+
+        ds.files["files/wiki/weapon_attachments.json"] =
+            phase3Files().getValue("files/wiki/weapon_attachments.json")
+        val results = (1..6).map {
+            async { repo.getWeaponAttachments() }
+        }.awaitAll()
+
+        assertTrue(results.all { it is WikiResult.Success })
+        assertEquals(2, ds.readCounts["files/wiki/weapon_attachments.json"])
+        val pack = (results.first() as WikiResult.Success).data
+        assertEquals(1, pack.slots.size)
+        assertEquals("反射瞄准镜", pack.attachments.single().nameZh)
+        assertEquals("-1", pack.attachments.single().variants.single().ergonomicsDelta)
+    }
+
+    @Test
+    fun `readWeaponImageBytes, readWeaponAttachmentImageBytes and portrait fallback to weaponAssetPaths work`() =
+        runTest {
+            val files = phase3Files()
+            val ds = FakePackDataSource(files, readDelayMs = 15L)
+            val repo = WikiRepositoryImpl(ds)
+
+            assertIs<WikiResult.Missing>(repo.readWeaponImageBytes("unknown_wp"))
+            assertIs<WikiResult.Missing>(repo.readWeaponAttachmentImageBytes("unknown_att"))
+
+            // readPortraitImageBytes 自动回退读取 weaponAssetPaths 并与 readWeaponImageBytes 共享缓存
+            val fallbackPortrait = assertIs<WikiResult.Success<ByteArray>>(
+                repo.readPortraitImageBytes("wp_ar23_liberator"),
+            )
+            assertContentEquals(byteArrayOf(0x57, 0x50, 0x4E, 0x34), fallbackPortrait.data)
+            val directWeapon = assertIs<WikiResult.Success<ByteArray>>(
+                repo.readWeaponImageBytes("wp_ar23_liberator"),
+            )
+            assertContentEquals(byteArrayOf(0x57, 0x50, 0x4E, 0x34), directWeapon.data)
+            assertEquals(
+                1,
+                ds.readCounts["files/wiki/media_assets/weapons/wp_ar23_liberator.webp"],
+            )
+
+            val attRes = assertIs<WikiResult.Success<ByteArray>>(
+                repo.readWeaponAttachmentImageBytes("att_reflex_sight"),
+            )
+            assertContentEquals(byteArrayOf(0x41, 0x54, 0x54, 0x34), attRes.data)
+            assertEquals(
+                1,
+                ds.readCounts["files/wiki/media_assets/weapon_attachments/att_reflex_sight.webp"],
+            )
+        }
+
+    @Test
+    fun `schemaVersion 4 weapon detail deserializes procurement, config, metrics and attachments`() =
+        runTest {
+            val repo = WikiRepositoryImpl(FakePackDataSource(phase3Files()))
+            val bundle = assertIs<WikiResult.Success<*>>(repo.getEntry("hd2.weapon.liberator")).data
+                    as cn.antares.helldiver_trainer.data.wiki.model.WikiEntryBundle
+            val weapon = assertNotNull(bundle.detail.weapon)
+            assertEquals(WeaponClass.ASSAULT_RIFLE, weapon.weaponClass)
+            assertEquals(listOf("制式"), weapon.weaponTraits)
+            assertEquals("绝地潜兵动员", weapon.procurement?.warbondNameZh)
+            assertEquals(1, weapon.attachments.size)
+            assertEquals("att_reflex_sight", weapon.attachments.single().attachmentId)
+
+            val cfg = weapon.configurations.single()
+            assertEquals(60, cfg.ergonomics.value)
+            assertEquals(2.4, cfg.reloadTimeSeconds.value)
+            assertEquals(listOf(25, 50, 100), cfg.scopeOptionsMeters)
+            assertEquals(20.0, cfg.recoilProfile?.climbY)
+            assertEquals(5.5, cfg.attacks.single().components.single().projectileMetrics?.caliberMm)
+        }
 }

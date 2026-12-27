@@ -1,0 +1,1294 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.weapon.cb_9_exploding_crossbow",
+      "kind": "weapon",
+      "nameZh": "CB-9 爆燃弩",
+      "nameEn": "CB-9 Exploding Crossbow",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "爆燃弩"
+        },
+        {
+          "locale": "en",
+          "text": "Exploding Crossbow"
+        }
+      ],
+      "summary": "CB-9 爆燃弩是一种炸弹类主要武器，会发射带有爆炸箭头的弩箭，并造成范围爆炸伤害。",
+      "portraitAssetKey": "wp_cb_9_exploding_crossbow",
+      "quote": {
+        "textZh": "发射威力强大的爆炸弩箭，对直接命中的目标造成最大伤害。瞄准时必须考虑重力因素。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+      },
+      "overviewZh": "CB-9 爆燃弩是一种炸弹类主要武器，会发射带有爆炸箭头的弩箭，并造成范围爆炸伤害。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了装填 CB-9 爆燃弩时切换武器，有时会在并未实际装填的情况下丢弃整个弹匣的错误",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "未记录的更改；射弹拆毁强度由25提高到30。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "爆炸半径增加50%。；内半径由2米增加到3米。；外半径由4米增加到6米。；冲击波半径由5米增加到7米。；爆炸伤害由150提高到350。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "改为单手操作。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "爆炸穿甲值提高到与射弹一致。；爆炸穿甲值由 AP2 提高到 AP3；拆毁强度由15提高到20（可摧毁虫穴与机器人构筑者建筑）。；新增中甲穿透标签。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "爆炸范围略微缩小。；内半径由4米减小到2米；外半径由6米减小到4米；踉跄值增加。；最大弹匣数由12减少到8；从重新补给获得的弹匣数由6增加到8；人体工学性能略微降低。；人体工学性能由65降低到45；枪口初速由50米/秒提高到100米/秒。；爆炸类武器不再将玩家向爆炸中心拉扯。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        {
+          "patchVersion": "1.000.202",
+          "date": "2024-04-11",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        }
+      ],
+      "sourceId": "wikigg_wp_cb_9_exploding_crossbow",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "explosive",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "CB-9",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 50,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 620
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 270
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 50
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 15.0,
+                      "velocityMps": 100.0,
+                      "massGrams": 100.0,
+                      "gravity": 0.5,
+                      "drag": 1.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": 0.100000001,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 350
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 350
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 3.0,
+                    "outerRadiusMeters": 6.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "shockwaveRadiusMeters": 7.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 8,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.33,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 3.33,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 45
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 26
+            },
+            "recoilProfile": {
+              "driftX": 25.0,
+              "driftY": 25.0,
+              "climbX": 10.0,
+              "climbY": 45.0,
+              "spreadX": 0.5,
+              "spreadY": 0.5
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手",
+          "爆炸"
+        ],
+        "procurement": {
+          "sourceZh": "《民主爆破尊享战争债券》第 3 页",
+          "warbondNameZh": "民主爆破尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "80 奖章",
+          "currencyType": "medals",
+          "costAmount": 80,
+          "notesZh": "CB-9 爆燃弩可通过花费80 奖章，在民主爆破尊享战争债券的第3页解锁。",
+          "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "爆燃弩可在撞击点周围造成爆炸，并对直接命中的目标造成最高伤害，因此在战术运用上十分灵活：既能对单个目标造成较高伤害，也能在爆炸范围内造成可观的范围伤害。",
+            "subTips": [
+              "该武器发射的爆炸弩箭初速较慢，且极易受重力影响，对付远距离目标较为棘手，需要多加练习以熟悉其弹道。",
+              "作为炸弹类主要武器，爆燃弩射速极低且弹匣容量较小，装备该武器意味着在需要近距离防身时，绝地潜兵必须依赖次要武器或支援武器。P-19 救世主和M-105 盟友等不具备爆炸伤害的武器可弥补这一短板。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.p_19_redeemer"
+            ],
+            "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+          },
+          {
+            "textZh": "爆燃弩发射的爆炸弩箭用途广泛，能够应对各类民主之敌的威胁。",
+            "subTips": [
+              "弩箭直击即可对单个目标造成高伤害，配合爆炸效果能对轻甲与中甲目标造成更大伤害，因此擅长消灭没有重甲或更高护甲保护的单个敌人。",
+              "爆炸箭头使弩箭即使没有直击目标，也能在落点造成类似于G-16 冲击弹的爆炸效果，因此可以瞄准敌群中心，对多个目标造成强力的爆炸范围伤害。",
+              "与其他爆炸武器的碰炸引信不同，爆燃弩的箭头若未能以接近垂直的角度击中目标，可能会在目标表面跳弹。这会使弩箭沿地面或敌人身体滑行甚至弹开，不仅无法命中敌人，还可能炸到不该炸的目标，例如易燃易爆的队友和需要保护的任务目标。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.g_16_impact"
+            ],
+            "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+          },
+          {
+            "textZh": "爆燃弩拥有多个强力特性，使其成为一把用途广泛的武器。",
+            "subTips": [
+              "虽然发射的是弩箭，但它并非消音武器，半径30米内的敌人会听到开火声并进入警戒。",
+              "该武器具有单手操作特性，因此可配合SH-20 防弹护盾背包使用，也允许绝地潜兵在单手搬运次要目标物品时使用，例如超级固态硬盘、超级绝地俯冲难度下终结族超巨巢穴中的变异虫卵，以及机器人堡垒中的机密数据。",
+              "爆炸箭头能摧毁敌方的生产设施，在破坏虫穴、摧毁两种机器人构筑者以及地面上的光能者穿梭舰时非常有用；但该武器无法摧毁泰坦巢穴。其半自动特性与充裕的弹匣容量非常适合拆除巢穴，即使远距离射失也能快速修正弹道，直到命中为止。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack",
+              "hd2.enemy.warp_ship"
+            ],
+            "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+          },
+          {
+            "textZh": "与其他爆炸武器一样，爆燃弩在近距离使用时极易炸伤或炸死自己与周围的队友。当敌人靠得过近时，可以改用其他武器，或射击敌人周围的掩体与地形，使敌人受到爆炸伤害，也可以直接向后飞扑以离开爆炸内圈，利用绝地潜兵趴下时减少90%爆炸伤害的加成。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_cb_9_exploding_crossbow"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.gl_15_evictor",
+      "kind": "weapon",
+      "nameZh": "GL-15 驱逐者",
+      "nameEn": "GL-15 Evictor",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "驱逐者"
+        },
+        {
+          "locale": "en",
+          "text": "Evictor"
+        }
+      ],
+      "summary": "GL-15 驱逐者是一种炸弹类主要武器，会发射榴弹，榴弹撞击表面时会发生爆炸。",
+      "portraitAssetKey": "wp_gl_15_evictor",
+      "quote": {
+        "textZh": "这种泵动式榴弹发射器以精度为代价，换取了毁灭性的范围杀伤力。需手动单发装填。小队如果需要依靠爆破手段来解决问题，可以用这件武器有条不紊地处理状况。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_gl_15_evictor"
+      },
+      "overviewZh": "GL-15 驱逐者是一种炸弹类主要武器，会发射榴弹，榴弹撞击表面时会发生爆炸。每次射击后需推拉一次唧筒完成上膛，与泵动式霰弹枪类似。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_gl_15_evictor"
+        },
+        {
+          "patchVersion": "1.007.002",
+          "date": "2026-09-15",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_gl_15_evictor"
+        }
+      ],
+      "sourceId": "wikigg_wp_gl_15_evictor",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "explosive",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "GL-15",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 4,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 60,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 490
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 50
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 40.0,
+                      "velocityMps": 100.0,
+                      "massGrams": 50.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": 7.0,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 440
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 440
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 2.25,
+                    "outerRadiusMeters": 5.5,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 25
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "shockwaveRadiusMeters": 8.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "rounds",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 24,
+              "unit": "rounds"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 32,
+              "unit": "rounds"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 16,
+              "unit": "rounds"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.67,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": 1.45,
+            "roundsReloadEachSeconds": 0.45,
+            "roundsReloadFullSeconds": 2.75,
+            "ergonomics": {
+              "status": "known",
+              "value": 65
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 83
+            },
+            "recoilProfile": {
+              "driftX": 40.0,
+              "driftY": 40.0,
+              "climbX": 50.0,
+              "climbY": 200.0,
+              "spreadX": 15.0,
+              "spreadY": 12.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "爆炸",
+          "单发装填"
+        ],
+        "procurement": {
+          "sourceZh": "《铁甲民主尊享战争债券》第 3 页",
+          "warbondNameZh": "铁甲民主尊享战争债券",
+          "warbondPage": 3,
+          "costTextZh": "65 奖章",
+          "currencyType": "medals",
+          "costAmount": 65,
+          "notesZh": "GL-15 驱逐者可通过花费65 奖章，在铁甲民主尊享战争债券的第3页解锁。",
+          "sourceId": "wikigg_wp_gl_15_evictor"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "驱逐者单发伤害可观，但射速极低、弹匣容量仅有4发；其优势在于每打出一发即可立即装填，从而持续输出直到备弹耗尽。",
+            "subTips": [
+              "弹匣内仍有备弹时，每次射击后都需推拉一次唧筒，因此大约每秒只能射出一发榴弹。绝地潜兵可在推拉唧筒的过程中疾跑，从而进一步与敌人拉开距离。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_gl_15_evictor"
+          },
+          {
+            "textZh": "驱逐者发射的榴弹既能直击造成较小的单体伤害，也能爆炸造成范围伤害，这一点与GL-21 榴弹发射器不同。",
+            "subTips": [
+              "中大型敌人会同时受到榴弹直击与爆炸范围伤害，这些混合伤害通常能在一到两发内消灭大多数中型敌人。",
+              "该武器对成群的杂兵十分有效，因为它们很容易被爆炸伤害消灭。",
+              "这在对付终结族时尤为有效，可以轻易消灭巡逻队中的猛扑虫、腐蚀喷涌虫、武斗虫及其变种，甚至会使腐蚀喷涌虫、腐蚀强袭虫等胆囊被摧毁或死亡时会自爆的虫子发生连锁爆炸，但附近有队友时需当心误伤。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.enemy.charger_caustic",
+              "hd2.enemy.caustic_spewer",
+              "hd2.enemy.charger",
+              "hd2.enemy.warrior",
+              "hd2.enemy.pouncer"
+            ],
+            "sourceId": "wikigg_wp_gl_15_evictor"
+          },
+          {
+            "textZh": "驱逐者榴弹爆炸时的拆毁强度为30，只需一发打入弱点即可摧毁虫穴、机器人构筑者及其变种和地面上的光能者穿梭舰，但无法摧毁泰坦巢。",
+            "subTips": [
+              "驱逐者可以像霰弹枪一样快速装填，也可以使用打一填一的技巧，在近距离连续拆巢时表现优于多数武器（如GP-31 榴弹手枪和R-36 爆裂铳）。这在深入敌方巢穴时非常有用，因为绝地潜兵必须不断移动以躲避敌方攻击。相比之下，爆燃弩的装填时间较长，但可以单手射击，更加灵活。",
+              "除APW-1 反器材步枪等即使进入第三人称瞄准也不显示准心的武器外，其余武器均可在设置的 HUD 选项中将「显示十字线」一项改为「始终显示」，这样即使未开镜也会显示准心与枪口指向。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship",
+              "hd2.weapon.gp_31_grenade_pistol",
+              "hd2.weapon.r_36_eruptor",
+              "hd2.stratagem.sw_anti_materiel_rifle"
+            ],
+            "sourceId": "wikigg_wp_gl_15_evictor"
+          },
+          {
+            "textZh": "由于装有安全引信，近距离射出的榴弹会先弹跳一次再爆炸，因此需当心弹跳炸伤或炸死绝地潜兵、超级地球武装部队步兵、超级地球公民，以及部分可被破坏的任务目标和防御型战略配备。误伤的后果可能十分严重：轻则扣除申购点、引起队内摩擦（可用聊天轮盘道歉）、导致任务目标重启或提前损坏（如 NUX-233 地狱火炸弹、虫窝破坏者、TCS 终端），重则主要任务失败，被超级地球视作叛徒并遭到轨道精准打击处决。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.ms_hellbomb"
+            ],
+            "sourceId": "wikigg_wp_gl_15_evictor"
+          },
+          {
+            "textZh": "被敌人近身时，需要可靠的次要武器或支援武器来应对近距离威胁，以避免误伤。P-4 参议员和LAS-58 猛爪等手枪可以近距离快速点杀目标，而MG-43 机枪或M-105 盟友等支援武器则适合同时对付多种近战敌人。",
+            "subTips": [
+              "AX/AR-23 “护卫犬”、AX/FLAM-75 热狗或AX/TX-13 腐息等无人机背包同样有用，能在敌人靠近前将其击杀或控制，从而更好地拉开距离以安全使用榴弹。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.las_58_talon",
+              "hd2.weapon.p_4_senator",
+              "hd2.stratagem.bp_guard_dog",
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_gl_15_evictor"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_no_optics",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.r_36_eruptor",
+      "kind": "weapon",
+      "nameZh": "R-36 爆裂铳",
+      "nameEn": "R-36 Eruptor",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "爆裂铳"
+        },
+        {
+          "locale": "en",
+          "text": "Eruptor"
+        }
+      ],
+      "summary": "R-36 爆裂铳是一种炸弹类主要武器，会发射以喷气辅助推进的炮弹，炮弹命中时会向四面八方炸裂出破片。",
+      "portraitAssetKey": "wp_r_36_eruptor",
+      "quote": {
+        "textZh": "这种栓动步枪透过喷气辅助发射炮弹，炮弹触及撞击面时向四面八方崩裂碎片。不建议近战使用。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_r_36_eruptor"
+      },
+      "overviewZh": "R-36 爆裂铳是一种炸弹类主要武器，会发射以喷气辅助推进的炮弹，炮弹命中时会向四面八方炸裂出破片。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了在最大视野（FoV）下开镜装填下一发子弹时，装配2倍红点瞄准镜的 R-36 爆裂铳会出现镜头穿模的问题。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了 R-36 爆裂铳在装配无倍率瞄准镜配件时显示错误倍率选项的问题。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "破片的大角度穿甲值由 AP3 降低至 AP2；散射由10降低到5；人体工学性能由-14提高到25；摆动由1降低到0.8；射速由25提高到32；修复了一个允许玩家取消爆裂铳上膛动画、从而变相提高射速的错误",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.002.201",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了命中表面时产生的破片被强制朝西南方向飞散的问题。现在破片会朝着命中表面的方向，以约180度的扇形范围正确飞散。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "射弹穿甲值由 AP3 提高到 AP4；射弹存在时间由0.7秒延长到1秒",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；更改了爆裂铳的开火音效。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "重新引入破片。；将原本的破片替换为G-6 破片弹的破片，使其不再能瞬间一击杀死绝地潜兵，仅在少数运气不佳命中头部的情况下例外。；同时增加了破片的数量。；破片的投射物数量设为30。；破片伤害设为110。；爆炸伤害由340降低到225。；爆炸半径增加33%（内半径增加17%，外半径增加50%）。；内半径由2米增加到4米。；外半径由6米增加到7米。；冲击波半径由6.5米增加到8米。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "每发总伤害由420提高到570。；爆炸伤害由190提高到340，射弹伤害不变。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.000.302",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "爆炸伤害增加40，并移除了爆炸产生的破片。；修复了部分武器瞄准镜在第一人称视角下未对齐的问题。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "略微增加了爆炸伤害的衰减。；最大弹匣数由12减少到6。；爆炸类武器不再将玩家向爆炸中心拉扯。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        {
+          "patchVersion": "1.000.202",
+          "date": "2024-04-11",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        }
+      ],
+      "sourceId": "wikigg_wp_r_36_eruptor",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "explosive",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "R-36",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 5,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 32,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 455
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 230
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 115
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 15.0,
+                      "velocityMps": 180.0,
+                      "massGrams": 100.0,
+                      "gravity": 0.300000012,
+                      "drag": 0.0,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": 0.100000001,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": 1.0
+                    },
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "explosion",
+                    "labelZh": "爆炸伤害",
+                    "componentKind": "explosive",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 225
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 225
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "innerRadiusMeters": 4.0,
+                    "outerRadiusMeters": 7.0,
+                    "deliveryType": "explosion",
+                    "element": "explosion",
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 40
+                    },
+                    "shockwaveRadiusMeters": 8.0,
+                    "explosionFalloffMode": "fast",
+                    "aoeDurationSeconds": null,
+                    "inflictedStatusEffects": []
+                  },
+                  {
+                    "componentId": "shrapnel",
+                    "labelZh": "破片散射",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 110
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 35
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "shrapnel",
+                    "element": "ballistic",
+                    "pelletCount": 30,
+                    "isShrapnel": true,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 10.0,
+                      "velocityMps": 30.0,
+                      "massGrams": 100.0,
+                      "gravity": 1.0,
+                      "drag": 0.400000006,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 6,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 4.67,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.75,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 25
+            },
+            "sway": {
+              "status": "known",
+              "value": 0.8
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 58
+            },
+            "recoilProfile": {
+              "driftX": 30.0,
+              "driftY": 30.0,
+              "climbX": 50.0,
+              "climbY": 120.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_medium",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "爆炸",
+          "重甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《民主爆破尊享战争债券》第 2 页",
+          "warbondNameZh": "民主爆破尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "60 奖章",
+          "currencyType": "medals",
+          "costAmount": 60,
+          "notesZh": "R-36 爆裂铳可通过花费60 奖章，在民主爆破尊享战争债券的第2页解锁。",
+          "sourceId": "wikigg_wp_r_36_eruptor"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "爆裂铳的单发威力极高，但射速极低，且弹匣量十分有限。",
+            "subTips": [
+              "该武器每次射击后都必须手动拉动枪机完成上膛，是游戏中射速最慢的主要武器。",
+              "未携带护甲被动时，爆裂铳的弹匣容量为5发，备用弹匣为6个，总携弹量仅有35发。",
+              "装备带有蓄势出击被动效果的盔甲可增加备用弹匣数量并提高装填速度，从而缓解这一问题。",
+              "弹匣内仅剩1发时进行战术装填最为高效，这样既不会浪费弹药，装填速度也更快。由于爆裂铳的携弹量十分有限，每一发子弹都相当宝贵，将多余子弹连同弹匣一并丢弃会造成浪费，也可以使用补给背包大幅提升所有武器的续航。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_supply_pack"
+            ],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          },
+          {
+            "textZh": "爆裂铳的基础人体工学性能为25，与VG-70 变数并列为主要武器中最低，这意味着瞄准时转动武器的速度更慢。",
+            "subTips": [
+              "穿戴带有健壮体格被动效果的盔甲可将所有武器的人体工学性能提高30点，从而缓解这一问题。",
+              "此外，为爆裂铳装配机械瞄具和直角前握把，可将其实际人体工学性能由21提高到35，从而改善其糟糕的操控手感，但使用机械瞄具可能会在第一人称瞄准中难以打击远程目标。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.vg_70_variable"
+            ],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          },
+          {
+            "textZh": "爆裂铳的喷气辅助炮弹用途十分广泛，既能对单个目标造成高额伤害，也能造成范围伤害，且因为初速恒定同时是爆炸武器，伤害不会随距离衰减。",
+            "subTips": [
+              "中型与大型敌人会同时受到射弹直击、爆炸和破片的伤害。这些伤害叠加后，通常只需一到两发即可消灭大多数中型敌人。",
+              "直击、爆炸和破片的混合造伤使爆裂铳在对付某些无护甲的光能者目标时格外有效，例如肉瘤体、粉碎者，以及猎杀器所使用的能量护盾，与此同时，造成的爆炸和破片还可以消灭混编敌群。",
+              "小型敌人会同时受到爆炸与破片的伤害，因此可以迅速消灭杂兵群。",
+              "这在对付终结族时尤为有效，绝大多数情况只需一个弹匣甚至一发炮弹即可消灭整支猛扑虫、腐蚀吐沫虫巡逻队，甚至通过连锁反应炸死腐蚀喷涌虫和附近的所有杂兵。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.fleshmob",
+              "hd2.enemy.harvester",
+              "hd2.enemy.crusher",
+              "hd2.enemy.caustic_spewer",
+              "hd2.enemy.caustic_spitter",
+              "hd2.enemy.pouncer"
+            ],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          },
+          {
+            "textZh": "爆裂铳爆炸时产生的拆毁强度使其能够有效摧毁敌方生产设施和部分任务目标。一发炮弹命中弱点即可摧毁一座虫穴、机器人构筑者或地面上的光能者穿梭舰。",
+            "subTips": [
+              "部分可选目标，例如非法广播塔、孢子喷涌虫和尖啸虫巢穴，只需很少几发即可摧毁。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship",
+              "hd2.enemy.shrieker"
+            ],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          },
+          {
+            "textZh": "借助喷气炮弹和标配的10倍狙击瞄准镜，爆裂铳在远距离作战时表现最佳。由于操控性差、射速低，且破片存在误伤风险，绝地潜兵应当在较远距离上接敌，因为爆裂铳在近距离交战中相当危险。",
+            "subTips": [
+              "爆裂铳的炮弹存在时间为1秒，最大射程为185米，超过后炮弹会自动爆炸。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          },
+          {
+            "textZh": "由于炮弹会在命中点产生爆炸和破片，绝地潜兵在射击距离过近的目标时很容易误伤自己，对队友同样需要保持这一警惕。有时即使间隔近百米远也有可能会打伤自己和队友。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          },
+          {
+            "textZh": "应对近距离敌人时，需要搭配一把可靠的次要武器或高射速支援武器。P-113 裁决和LAS-58 猛爪等手枪可迅速解决单个目标，而MG-43 机枪或M-105 盟友等支援武器则适合同时应对多个近距离敌人。也可以在开火的瞬间向后飞扑，获得趴下时减少90%爆炸伤害加成的同时将破片击中自己的概率最小化。",
+            "subTips": [
+              "AX/AR-23 “护卫犬”或AX/LAS-5 漫游车等无人机背包同样有用，可在大多数小型敌人靠近前将其消灭。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.p_113_verdict",
+              "hd2.weapon.las_58_talon",
+              "hd2.stratagem.bp_guard_dog",
+              "hd2.weapon.liberator",
+              "hd2.weapon.las_5_scythe"
+            ],
+            "sourceId": "wikigg_wp_r_36_eruptor"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_10x_sniper_scope",
+            "variantId": "var_3",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 14,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}

@@ -1,0 +1,3219 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.weapon.m7s_smg",
+      "kind": "weapon",
+      "nameZh": "M7S 冲锋枪",
+      "nameEn": "M7S SMG",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "冲锋枪"
+        },
+        {
+          "locale": "en",
+          "text": "SMG"
+        }
+      ],
+      "summary": "M7S 冲锋枪是一把冲锋枪，射速适中，并配有消音器以实现无声击杀，尤其适合潜行玩法。",
+      "portraitAssetKey": "wp_m7s_smg",
+      "quote": {
+        "textZh": "发射无壳弹药的冲锋枪，且配备了不可拆卸的消音器。 由火星军械库生产。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_m7s_smg"
+      },
+      "overviewZh": "M7S 冲锋枪是一把冲锋枪，射速适中，并配有消音器以实现无声击杀，尤其适合潜行玩法。它是绝地潜兵2 × 光环：ODST 联动的一部分。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "将弹道偏移量向瞄具收拢，使其在开镜瞄准模式下更易使用。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "武器摆动系数由1.2降低至1。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        {
+          "patchVersion": "1.005.002",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "消音武器开火时的噪音半径约降低50%。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由80增加到90。；耐久伤害由16增加到18。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由70增加到80。；耐久伤害由7增加到16。；弹道阻力由0.6增加到1.2。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": "2025-08-26",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        {
+          "patchVersion": "1.003.202",
+          "date": "2025-08-19",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_m7s_smg"
+        }
+      ],
+      "sourceId": "wikigg_wp_m7s_smg",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "M7S",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 48,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 872,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 18
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 9.0,
+                      "velocityMps": 320.0,
+                      "massGrams": 7.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.0,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.0,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 90
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 8
+            },
+            "recoilProfile": {
+              "driftX": 7.0,
+              "driftY": 14.0,
+              "climbX": 2.5,
+              "climbY": 10.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "supressor_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "消音",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《民主光环驰援部队传奇战争债券》第 2 页",
+          "warbondNameZh": "民主光环驰援部队传奇战争债券",
+          "warbondPage": 2,
+          "costTextZh": "50 奖章",
+          "currencyType": "medals",
+          "costAmount": 50,
+          "notesZh": "“M7S”可在民主光环驰援部队传奇战争债券的第二页通过花费50 奖章解锁。",
+          "sourceId": "wikigg_wp_m7s_smg"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为一款消音武器，M7S 相比其他武器更不易被察觉，这是它的一大优势。",
+            "subTips": [
+              "消音武器的枪声更小。敌人不会立刻察觉到绝地潜兵的位置，而是会对枪声起疑并开始搜索。不过在连续多次射击未命中后，敌人仍会被惊动。",
+              "绝地潜兵可以利用这一优势，在不暴露位置的情况下消灭任务目标上的装甲兵等敌人。但要注意，击杀巡逻队中的任何单位仍会惊动队伍中的其余成员，并导致交战。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper"
+            ],
+            "sourceId": "wikigg_wp_m7s_smg"
+          },
+          {
+            "textZh": "M7S 冲锋枪与StA-11 冲锋枪部分属性相同，但射速更低，换来了更易控制的后坐力。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.sta_11_smg"
+            ],
+            "sourceId": "wikigg_wp_m7s_smg"
+          },
+          {
+            "textZh": "M7S 没有激光瞄准器，只有一个手电筒。它的工作方式与其他武器上的手电筒很像，可在自动、常亮与常关之间切换。",
+            "subTips": [
+              "由于缺少激光引导，搭配防弹护盾背包时，M7S 在第一人称下可能很难使用。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_m7s_smg"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": null,
+            "isBuiltIn": true,
+            "isDefault": true
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.mp_98_knight",
+      "kind": "weapon",
+      "nameZh": "MP-98 骑士",
+      "nameEn": "MP-98 Knight",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "骑士"
+        },
+        {
+          "locale": "en",
+          "text": "Knight"
+        }
+      ],
+      "summary": "MP-98 骑士是一把冲锋枪，射速极高。",
+      "portraitAssetKey": "wp_mp_98_knight",
+      "quote": {
+        "textZh": "射速极高的冲锋枪，可单手操控。同时处理多重任务时的理想之选。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_mp_98_knight"
+      },
+      "overviewZh": "MP-98 骑士是一把冲锋枪，射速极高。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "武器摆动系数由1.2降低至1。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由70增加到90。；耐久伤害由7增加到18。；弹道阻力由0.6增加到1.2。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由25降低到5。；弹道阻力由0.3增加到0.6。；武器摆动由1增加到1.2。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由65增加到70。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "伤害由50增加到65。；耐久伤害由5增加到7。；拾取补给时现在会完全补满弹匣。；后坐力由20降低到15。；未记录的更改；击退强度由4增加到5。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        },
+        {
+          "patchVersion": "1.000.004",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "修复了装备 MP-98 骑士时导致游戏崩溃退出的问题。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        }
+      ],
+      "sourceId": "wikigg_wp_mp_98_knight",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "MP-98",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 50,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 1380,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 90
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 18
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 9.0,
+                      "velocityMps": 375.0,
+                      "massGrams": 7.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 90
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 12
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 20.0,
+              "climbX": 2.5,
+              "climbY": 15.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵2》超级公民版专属奖励",
+          "warbondNameZh": null,
+          "warbondPage": null,
+          "costTextZh": "超级公民版附赠",
+          "currencyType": "preorder",
+          "costAmount": null,
+          "notesZh": "MP-98 骑士包含在超级公民版中，该版本可以 💲20 美元或等值外币购买。",
+          "sourceId": "wikigg_wp_mp_98_knight"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "骑士是一款擅长近身作战的冲锋枪。其极高的射速与单发伤害，使其在普通每秒伤害上甚至超过了M-105 盟友。",
+            "subTips": [
+              "MP-98 骑士的射速在所有主要武器中最高（与SMG-203 英勇无畏并列），在所有绝地潜兵可携带的武器中射速位居第二，仅次于M-1000 重装机枪。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.smg_203_gallant",
+              "hd2.stratagem.sw_maxigun"
+            ],
+            "sourceId": "wikigg_wp_mp_98_knight"
+          },
+          {
+            "textZh": "骑士的弹匣消耗很快。使用短点射或改用其他开火模式，有助于避免在濒死目标上过度倾泻弹药。全自动开火最好留给生命值、耐久值都高且护甲值低的目标，例如肉瘤体，或是强袭虫的尾部。",
+            "subTips": [
+              "强烈建议使用蓄势出击盔甲被动：在默认弹匣下可额外获得 2 个弹匣，若使用加长弹匣下可额外获得 1 个弹匣。同时建议携带B-1 补给背包，因为这把武器会迅速耗尽备弹。",
+              "加长弹匣增加 20 发弹药——每次装填仅多出不到一秒的全自动射击时间，代价是损失 2 个备弹匣。",
+              "不过，使用加长弹匣时的总携弹量为 420 发，而标准弹匣为 400 发。",
+              "组合特定的握把与枪口装置，可以让三连发模式打出极其紧凑的弹着散布。理论上，这足以与R-63 勤勉一较高下。但实际上，骑士那低速、高阻力的子弹，让它作为“精确射手步枪”在大多数交战距离上都不太可靠。",
+              "对付任何杂兵单位时也应考虑使用连发，例如无票者、装甲兵与食腐虫，这样能大幅降低弹药消耗，同时保持杀伤力。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.fleshmob",
+              "hd2.enemy.charger",
+              "hd2.stratagem.bp_supply_pack",
+              "hd2.weapon.r_63_diligence",
+              "hd2.enemy.trooper",
+              "hd2.enemy.voteless",
+              "hd2.enemy.scavenger"
+            ],
+            "sourceId": "wikigg_wp_mp_98_knight"
+          },
+          {
+            "textZh": "将骑士与P-4 参议员、P-113 裁决或PLAS-15 忠诚者这类高伤害次要武器搭配，有助于弥补其 AP2 穿透在面对 AP3 护甲的终结族与机器人时的不足。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.plas_15_loyalist",
+              "hd2.weapon.p_113_verdict",
+              "hd2.weapon.p_4_senator"
+            ],
+            "sourceId": "wikigg_wp_mp_98_knight"
+          },
+          {
+            "textZh": "骑士非常擅长摧毁光能者的能量护盾。面对该阵营时，它的轻甲穿透限制要小得多，因此副武器的选择没那么重要。GP-31 榴弹手枪与P-72 迅击分别以快速摧毁光能者营地和拦截追击中的无票者见长。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.gp_31_grenade_pistol",
+              "hd2.weapon.p_72_crisper",
+              "hd2.enemy.voteless"
+            ],
+            "sourceId": "wikigg_wp_mp_98_knight"
+          },
+          {
+            "textZh": "与大多数冲锋枪一样，骑士拥有“单手操作”特性，使持用者可以一手持骑士、另一手搬运物品。这让骑士可以搭配SH-20 防弹护盾背包，或在检索有价值的数据任务中搬运超级固态硬盘等重要任务物品，或在 难度 10 难度下搬运巨型敌方建筑群中的高价值物品。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_mp_98_knight"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 12,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_4",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_4",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.smg_203_gallant",
+      "kind": "weapon",
+      "nameZh": "SMG-203 英勇无畏",
+      "nameEn": "SMG-203 Gallant",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "英勇无畏"
+        },
+        {
+          "locale": "en",
+          "text": "Gallant"
+        }
+      ],
+      "summary": "SMG-203 英勇无畏是MP-98 骑士的变体，以牺牲伤害为代价换取 AP3 护甲穿透。",
+      "portraitAssetKey": "wp_smg_203_gallant",
+      "quote": {
+        "textZh": "配备加长枪管的冲锋枪，枪口初速更高且具备更强的护甲穿透能力。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_smg_203_gallant"
+      },
+      "overviewZh": "SMG-203 英勇无畏是MP-98 骑士的变体，以牺牲伤害为代价换取 AP3 护甲穿透。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "未记录的更改；武器摆动由1.2降低到1。",
+          "sourceId": "wikigg_wp_smg_203_gallant"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_smg_203_gallant"
+        },
+        {
+          "patchVersion": "1.006.102",
+          "date": "2026-04-21",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_smg_203_gallant"
+        }
+      ],
+      "sourceId": "wikigg_wp_smg_203_gallant",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SMG-203",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 50,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 1380,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 65
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 13
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 9.0,
+                      "velocityMps": 450.0,
+                      "massGrams": 7.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.5,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 80
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 15
+            },
+            "recoilProfile": {
+              "driftX": 15.0,
+              "driftY": 24.0,
+              "climbX": 2.5,
+              "climbY": 18.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透",
+          "单手"
+        ],
+        "procurement": {
+          "sourceZh": "《外骨骼装甲专家尊享战争债券》第 1 页",
+          "warbondNameZh": "外骨骼装甲专家尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "SMG-203 英勇无畏可在外骨骼装甲专家尊享战争债券的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_smg_203_gallant"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与 MP-98 骑士相比，英勇无畏的输出伤害更低，但具备 AP3 护甲穿透。这使它在对付蹂躏者、监视者与腐蚀喷涌虫等敌人时更为有效。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.mp_98_knight",
+              "hd2.enemy.caustic_spewer",
+              "hd2.enemy.devastator",
+              "hd2.enemy.overseer"
+            ],
+            "sourceId": "wikigg_wp_smg_203_gallant"
+          },
+          {
+            "textZh": "英勇无畏的弹匣消耗很快。使用短点射或改用其他开火模式，有助于避免在濒死目标上过度倾泻弹药。全自动开火最好留给生命值、耐久值都高且护甲值低的目标，例如肉瘤体、穿刺虫的面部，或是强袭虫的尾部。",
+            "subTips": [
+              "强烈建议使用蓄势出击盔甲被动，它可以弥补本就不佳的弹药经济性。此外，B-1 补给背包也有助于维持英勇无畏的弹药数。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.fleshmob",
+              "hd2.enemy.charger",
+              "hd2.enemy.impaler",
+              "hd2.stratagem.bp_supply_pack"
+            ],
+            "sourceId": "wikigg_wp_smg_203_gallant"
+          },
+          {
+            "textZh": "与大多数冲锋枪一样，英勇无畏拥有“单手操作”特性，使持用者可以一手持英勇无畏、另一手搬运物品。这让它可以搭配SH-20 防弹护盾背包，或在检索有价值的数据任务中搬运超级固态硬盘等重要任务物品，或在 难度 10 难度下搬运巨型敌方建筑群中的高价值物品。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_smg_203_gallant"
+          },
+          {
+            "textZh": "与MP-98 骑士相比，英勇无畏的枪口初速也略高（前者为450m/s，后者为 375m/s），使其在远距离命中目标上稍胜一筹。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.mp_98_knight"
+            ],
+            "sourceId": "wikigg_wp_smg_203_gallant"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 12,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_4",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_4",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.smg_32_reprimand",
+      "kind": "weapon",
+      "nameZh": "SMG-32 训斥",
+      "nameEn": "SMG-32 Reprimand",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "训斥"
+        },
+        {
+          "locale": "en",
+          "text": "Reprimand"
+        }
+      ],
+      "summary": "SMG-32 训斥是一把冲锋枪，伤害高、能够打穿AP3护甲的敌人，代价是弹匣容量受限。",
+      "portraitAssetKey": "wp_smg_32_reprimand",
+      "quote": {
+        "textZh": "重型冲锋枪，可发射大口径子弹，但由于后坐力较大，射速较慢。适合中近距离使用。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_smg_32_reprimand"
+      },
+      "overviewZh": "SMG-32 训斥是一把冲锋枪，伤害高、能够打穿AP3护甲的敌人，代价是弹匣容量受限。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由135增加到140。",
+          "sourceId": "wikigg_wp_smg_32_reprimand"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由125增加到135。；弹道阻力由0.6增加到1.2。",
+          "sourceId": "wikigg_wp_smg_32_reprimand"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由40降低到5。；弹道阻力系数由30%增加到60%。",
+          "sourceId": "wikigg_wp_smg_32_reprimand"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由50降低到40。",
+          "sourceId": "wikigg_wp_smg_32_reprimand"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "date": "2024-10-31",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_smg_32_reprimand"
+        }
+      ],
+      "sourceId": "wikigg_wp_smg_32_reprimand",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SMG-32",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 25,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 490,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 140
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 3
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 140
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 32
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 3
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      3,
+                      3,
+                      3,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 12.0,
+                      "velocityMps": 285.0,
+                      "massGrams": 15.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 9,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 9,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 4,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 3.55,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.1,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 55
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 32
+            },
+            "recoilProfile": {
+              "driftX": 25.0,
+              "driftY": 40.0,
+              "climbX": 6.0,
+              "climbY": 55.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "中甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《真理执行者尊享战争债券》第 2 页",
+          "warbondNameZh": "真理执行者尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "40 奖章",
+          "currencyType": "medals",
+          "costAmount": 40,
+          "notesZh": "训斥可在真理执行者尊享战争债券的第二页通过花费40 奖章解锁。",
+          "sourceId": "wikigg_wp_smg_32_reprimand"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "凭借大口径弹药与短枪管，训斥擅长在近距离对付重甲敌人。",
+            "subTips": [
+              "训斥最主要的特征是它发射穿甲值为AP3 的子弹，单发伤害相当可观。代价是更高的后坐力、更差的人体工学性能、更小的弹匣容量，以及更长的空仓装填时间。",
+              "与SMG-37 防卫者一样，训斥的射速较低，这限制了它快速把子弹倾泻到目标上的能力。因此，最好尽量让每一发都命中，利用单发的高停止作用。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.smg_37_defender"
+            ],
+            "sourceId": "wikigg_wp_smg_32_reprimand"
+          },
+          {
+            "textZh": "训斥能从多种盔甲被动中获益。",
+            "subTips": [
+              "工程包或强化可将武器后坐力降低 30%，有助于在全自动射击时控制住这把武器。",
+              "健壮体格可以改善武器的操控性，因为它的人体工学性能在冲锋枪中最差，更接近突击步枪的水平。",
+              "蓄势出击与强化肩章可以提升装填速度，这对装填偏慢的训斥收益格外明显。",
+              "蓄势出击还会额外提供 2 个备用弹匣，有助于抵消弹匣容量小、需要频繁装填的问题。"
+            ],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_smg_32_reprimand"
+          },
+          {
+            "textZh": "训斥的一大缺点是：与游戏中其他所有冲锋枪不同，它无法单手使用。这意味着它无法搭配SH-51 定向护盾这类战略配备，也无法在 难度 10 难度下搬运超级固态硬盘或高价值物品这类重要任务装备。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.ms_sssd_delivery",
+              "hd2.stratagem.bp_directional_shield"
+            ],
+            "sourceId": "wikigg_wp_smg_32_reprimand"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_iron_sight",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.smg_37_defender",
+      "kind": "weapon",
+      "nameZh": "SMG-37 防卫者",
+      "nameEn": "SMG-37 Defender",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "防卫者"
+        },
+        {
+          "locale": "en",
+          "text": "Defender"
+        }
+      ],
+      "summary": "SMG-37 防卫者是一把冲锋枪，射速中等。",
+      "portraitAssetKey": "wp_smg_37_defender",
+      "quote": {
+        "textZh": "可单手操控的大口径冲锋枪。射速相对较低。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_smg_37_defender"
+      },
+      "overviewZh": "SMG-37 防卫者是一把冲锋枪，射速中等。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "备用短弹匣由9增加到12。；初始短弹匣由6增加到8。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "武器摆动系数由1.2降低至1。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由100增加到110。；耐久伤害由20增加到22。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由80增加到100。；耐久伤害由8增加到18。；官方更新日志错误地写成“耐久伤害由8增加到18”。实际耐久伤害已提高到20。；弹道阻力由0.6增加到1.2。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "SMG-37 防卫者不再会触发反坦克地雷。；散布由20降低到5。；弹道阻力由0.3增加到0.6。；武器摆动由1增加到1.2。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由75增加到80。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由70增加到75。；耐久伤害由7增加到8。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        }
+      ],
+      "sourceId": "wikigg_wp_smg_37_defender",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SMG-37",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 520,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 110
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 110
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 22
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 12.0,
+                      "velocityMps": 285.0,
+                      "massGrams": 15.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.8,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 90
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 9
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 10.0,
+              "climbX": 5.0,
+              "climbY": 10.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《绝地潜兵总动员！战争债券》第 3 页",
+          "warbondNameZh": "绝地潜兵总动员！战争债券",
+          "warbondPage": 3,
+          "costTextZh": "15 奖章",
+          "currencyType": "medals",
+          "costAmount": 15,
+          "notesZh": "防卫者可在绝地潜兵总动员！战争债券的第三页通过花费15 奖章解锁。",
+          "sourceId": "wikigg_wp_smg_37_defender"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "防卫者较低的射速与低后坐力相结合，意味着它很容易操控，即使全自动射击或腰射时也是如此。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_smg_37_defender"
+          },
+          {
+            "textZh": "与AR-23 解放者相比，防卫者的单发伤害更高、人体工学性能更好（即瞄准时转动枪口更快），并且可以单手持有。代价是射速更低、备弹匣更少，且伤害衰减更严重。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator"
+            ],
+            "sourceId": "wikigg_wp_smg_37_defender"
+          },
+          {
+            "textZh": "防卫者的单发伤害远高于解放者，这使它能够利用某些敌人的生命值阈值，例如在近距离一枪打中装甲兵躯干将其击杀。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.trooper"
+            ],
+            "sourceId": "wikigg_wp_smg_37_defender"
+          },
+          {
+            "textZh": "“单手操作”特性意味着防卫者可以在搬运物品时使用，例如超级固态硬盘，或在使用SH-20 防弹护盾背包时。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.stratagem.ms_sssd_delivery",
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ],
+            "sourceId": "wikigg_wp_smg_37_defender"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 8,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 3,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 13,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 21,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_flashlight_vertical_foregrip",
+            "variantId": "default",
+            "unlockLevel": 17,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_angled_foregrip",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_2",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.smg_72_pummeler",
+      "kind": "weapon",
+      "nameZh": "SMG-72 暴击斗士",
+      "nameEn": "SMG-72 Pummeler",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "暴击斗士"
+        },
+        {
+          "locale": "en",
+          "text": "Pummeler"
+        }
+      ],
+      "summary": "SMG-72 暴击斗士是一把冲锋枪，发射可停住敌人的眩晕弹。",
+      "portraitAssetKey": "wp_smg_72_pummeler",
+      "quote": {
+        "textZh": "可连续发射震荡弹击退敌人。射速比其他冲锋枪慢。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_smg_72_pummeler"
+      },
+      "overviewZh": "SMG-72 暴击斗士是一把冲锋枪，发射可停住敌人的眩晕弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "备用短弹匣由9增加到12。；初始短弹匣由6增加到8。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.006.101",
+          "date": null,
+          "changeType": "fix",
+          "descriptionZh": "当武器的弹匣内仍有子弹时，SMG-72 暴击斗士现在可以重新装填。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "武器摆动系数由1.2降低至1。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由70增加到85。；耐久伤害由7增加到18。；官方补丁信息中错误地声明“耐久伤害由7增加到18”，实际上耐久伤害由7增加到17。；每发弹丸的眩晕值由1.5增加到2。；弹道阻力由0.6增加到1.2。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "眩晕持续时间由1.5秒增加到3秒。；眩晕累积值由1.25增加到1.5。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由20降低到5。；弹道阻力系数由30%增加到60%。；武器摆动由1增加到1.2。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "伤害由65增加到70。；每发子弹的眩晕累积值由1.0增加到1.25。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "降低眩晕累积值。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        {
+          "patchVersion": "1.000.303",
+          "date": "2024-05-09",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        }
+      ],
+      "sourceId": "wikigg_wp_smg_72_pummeler",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SMG-72",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 475,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动",
+              "半自动",
+              "点射"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 85
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 85
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 17
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 12.0,
+                      "velocityMps": 210.0,
+                      "massGrams": 15.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "stun_medium",
+                        "labelZh": "中度眩晕",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.8,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "unknown"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 90
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 9
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 10.0,
+              "climbX": 5.0,
+              "climbY": 10.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《极地爱国者尊享战争债券》第 2 页",
+          "warbondNameZh": "极地爱国者尊享战争债券",
+          "warbondPage": 2,
+          "costTextZh": "60 奖章",
+          "currencyType": "medals",
+          "costAmount": 60,
+          "notesZh": "暴击斗士可在极地爱国者尊享战争债券的第二页通过花费60 奖章解锁。",
+          "sourceId": "wikigg_wp_smg_72_pummeler"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "与SMG-37 防卫者相比，SMG-72 暴击斗士的伤害与射速都更低，但它发射的特种弹药可以眩晕敌人。",
+            "subTips": [
+              "与AR-23C 震荡“解放者”和AR-32 安抚者相比，SMG-72 暴击斗士在三把“控场型”主要武器中单发伤害最高。",
+              "尽管伤害数值更高，但作为冲锋枪，它同样受制于显著的弹道阻力，伤害随距离急剧衰减，主要在中近距离（35 米以内）有效。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.smg_37_defender",
+              "hd2.weapon.ar_23c_liberator_concussive",
+              "hd2.weapon.ar_32_pacifier"
+            ],
+            "sourceId": "wikigg_wp_smg_72_pummeler"
+          },
+          {
+            "textZh": "SMG-72 暴击斗士与 AR-32 安抚者拥有相同的眩晕效果，可使敌人失去行动能力三秒。",
+            "subTips": [
+              "一般来说，目标体型越大，对眩晕效果的抗性越高：小型目标只需一两枪就会被打断，而强袭虫这类大型目标则需要持续射击才能维持眩晕。",
+              "吐酸泰坦这类大型敌人以及加农炮台这类工事则无法被眩晕。",
+              "眩晕效果可以对同一目标反复施加，这会刷新眩晕的持续时间，但不会延长其时长。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.ar_32_pacifier",
+              "hd2.enemy.charger",
+              "hd2.enemy.bile_titan"
+            ],
+            "sourceId": "wikigg_wp_smg_72_pummeler"
+          },
+          {
+            "textZh": "眩晕敌人在战斗中提供了显著优势，使绝地潜兵能够迅速中止敌人的任何行动与攻击，并让敌人暴露在火力之下。",
+            "subTips": [
+              "眩晕效果对终结族与守望者极为有效，因为这能打断它们呼叫增援的能力。",
+              "在对付虫族指挥官与阿尔法指挥官时尤其有用——它们的头部被摧毁往往并不致命，因为即使掉了脑袋，它们仍能召唤武斗虫。",
+              "眩晕还可用于控制多个敌人：将射击分散到不同目标上，为其他绝地潜兵争取喘息之机。",
+              "由于光能者的非重型单位缺乏中甲，暴击斗士对付它们相当有效。不过，肉瘤体对踉跄有抗性，建议改用伤害更高的支援武器将其击杀。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.watcher",
+              "hd2.enemy.alpha_commander",
+              "hd2.enemy.brood_commander",
+              "hd2.enemy.warrior",
+              "hd2.enemy.fleshmob"
+            ],
+            "sourceId": "wikigg_wp_smg_72_pummeler"
+          },
+          {
+            "textZh": "除了眩晕效果，SMG-72 暴击斗士的踉跄值也高于大多数冲锋枪，足以在追猎虫扑击途中将其打断。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.enemy.hunter"
+            ],
+            "sourceId": "wikigg_wp_smg_72_pummeler"
+          },
+          {
+            "textZh": "作为冲锋枪，SMG-72 暴击斗士同样可以单手使用，因而能搭配SH-20 防弹护盾背包或SH-51 定向护盾，或搬运超级固态硬盘等物品。",
+            "subTips": [
+              "绝地潜兵还可以在不瞄准的情况下开火，并能向后射击，这使它非常适合拉近与敌人的距离，或与追击的敌人拉开距离。不过这样做时精度会大幅下降。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack",
+              "hd2.stratagem.bp_directional_shield"
+            ],
+            "sourceId": "wikigg_wp_smg_72_pummeler"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 18,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_flash_hider",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 13,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_laser_sight_w_flashlight",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "underbarrel",
+            "attachmentId": "att_no_underbarrel",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_2",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_2",
+            "unlockLevel": 7,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "default",
+            "unlockLevel": 23,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.weapon.smg_37_defender"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.weapon.smg_flam_34_stoker",
+      "kind": "weapon",
+      "nameZh": "SMG/FLAM-34 司炉者",
+      "nameEn": "SMG/FLAM-34 Stoker",
+      "aliases": [
+        {
+          "locale": "zh-CN",
+          "text": "司炉者"
+        },
+        {
+          "locale": "en",
+          "text": "Stoker"
+        }
+      ],
+      "summary": "SMG/FLAM-34 司炉者是一把冲锋枪，下挂一把火焰喷射器。",
+      "portraitAssetKey": "wp_smg_flam_34_stoker",
+      "quote": {
+        "textZh": "一款多用途冲锋枪，配备机械瞄具，具备前线炽灼能力。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_smg_flam_34_stoker"
+      },
+      "overviewZh": "SMG/FLAM-34 司炉者是一把冲锋枪，下挂一把火焰喷射器。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "最大备用短弹匣数由10增加到13。；初始短弹匣数由6增加到7。；装填时间由2.8秒降低到2.3秒。",
+          "sourceId": "wikigg_wp_smg_flam_34_stoker"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "date": null,
+          "changeType": "added",
+          "descriptionZh": "加入游戏。",
+          "sourceId": "wikigg_wp_smg_flam_34_stoker"
+        },
+        {
+          "patchVersion": "1.006.003",
+          "date": "2026-03-10",
+          "changeType": "added",
+          "descriptionZh": "正式公布",
+          "sourceId": "wikigg_wp_smg_flam_34_stoker"
+        }
+      ],
+      "sourceId": "wikigg_wp_smg_flam_34_stoker",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "SMG/FLAM-34",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 45,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 420,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 130
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 130
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 30
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 15
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 12.0,
+                      "velocityMps": 285.0,
+                      "massGrams": 15.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.8,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 1.73,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 60
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 9
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 5.0,
+              "climbX": 5.0,
+              "climbY": 15.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          },
+          {
+            "configId": "underbarrel",
+            "labelZh": "下挂火焰喷射器",
+            "modelCode": "SMG/FLAM-34 (下挂)",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 50,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "not_applicable"
+            },
+            "fireModes": [
+              "半自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "underbarrel_attack",
+                "nameZh": "下挂火焰喷射",
+                "damage": {
+                  "status": "known",
+                  "value": 2
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 4
+                },
+                "components": [
+                  {
+                    "componentId": "spray",
+                    "labelZh": "火焰喷射",
+                    "componentKind": "fire",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 4
+                    },
+                    "deliveryType": "spray",
+                    "element": "fire",
+                    "armorPenetrationAngles": [
+                      4,
+                      4,
+                      4,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "inflictedStatusEffects": [
+                      {
+                        "statusId": "fire",
+                        "labelZh": "燃烧",
+                        "value": 2.0
+                      },
+                      {
+                        "statusId": "flamer_slowed",
+                        "labelZh": "火焰减速",
+                        "value": 0.5
+                      },
+                      {
+                        "statusId": "fire_panic",
+                        "labelZh": "火焰恐慌",
+                        "value": 2.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": null,
+            "startingReserve": {
+              "status": "unknown"
+            },
+            "maxReserve": {
+              "status": "unknown"
+            },
+            "supplyBoxRefill": {
+              "status": "unknown"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 2,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.3,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 2.3,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 70
+            },
+            "sway": {
+              "status": "known",
+              "value": 1.0
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 9
+            },
+            "recoilProfile": {
+              "driftX": 0.0,
+              "driftY": 0.0,
+              "climbX": 3.0,
+              "climbY": 3.0,
+              "spreadX": 1.0,
+              "spreadY": 1.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "燃烧",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《堑壕之师尊享战争债券》第 1 页",
+          "warbondNameZh": "堑壕之师尊享战争债券",
+          "warbondPage": 1,
+          "costTextZh": "35 奖章",
+          "currencyType": "medals",
+          "costAmount": 35,
+          "notesZh": "司炉者可在堑壕之师尊享战争债券的第一页通过花费35 奖章解锁。",
+          "sourceId": "wikigg_wp_smg_flam_34_stoker"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "司炉者下挂一把火焰喷射器，可在极近距离打出大范围高伤害。",
+            "subTips": [
+              "这把火焰喷射器与P-72 迅击上的几乎完全相同，伤害、射程（20 米，以第一人称视角测量）与容量（50）都一致。",
+              "燃料罐内的燃料足够持续喷射 6.1 秒，而点燃引火头处的长明火时不消耗燃料。",
+              "燃料罐容量与所装备的弹匣容量无关。",
+              "绝地潜兵可以把“快速向左转动武器轮盘”绑定到一个顺手按键上，以便在火焰喷射器与枪械之间快速切换。",
+              "一种用法是：先点燃大型敌人（例如肉瘤体），再切到弹药模式进行全自动射击，再切回火焰喷射器重新点燃敌人，最后切回弹药模式完成击杀。",
+              "弹药弹匣打空时，火焰喷射器也可以充当强力的近距离备用手段。",
+              "在狭小空间内使用火焰喷射器时应格外小心，以免不慎引火烧身。",
+              "为减轻自伤影响，建议装备带有易燃易爆被动的盔甲。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.weapon.p_72_crisper",
+              "hd2.enemy.fleshmob"
+            ],
+            "sourceId": "wikigg_wp_smg_flam_34_stoker"
+          },
+          {
+            "textZh": "下挂火焰喷射器非常擅长对强袭虫、肉瘤体与阿尔法指挥官这类大型敌人造成伤害并使其陷入混乱。",
+            "subTips": [
+              "得益于 1.006.100 版本加入的轻度混乱效果，火焰喷射器能出色地打乱这些敌人的行动——即使它们正在冲锋——从而让绝地潜兵占据上风。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.alpha_commander",
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.enemy.fleshmob",
+              "hd2.enemy.charger"
+            ],
+            "sourceId": "wikigg_wp_smg_flam_34_stoker"
+          },
+          {
+            "textZh": "它的基础人体工学性能为 55（SMG-37 防卫者为 80），意味着瞄准时锁定目标的速度明显慢于其他冲锋枪。",
+            "subTips": [],
+            "relatedEntryIds": [
+              "hd2.weapon.smg_37_defender"
+            ],
+            "sourceId": "wikigg_wp_smg_flam_34_stoker"
+          },
+          {
+            "textZh": "司炉者的射速为 420 RPM，是所有冲锋枪中最低的。使用这把武器时，绝地潜兵在瞄准上要格外谨慎。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_smg_flam_34_stoker"
+          }
+        ],
+        "knownIssues": [],
+        "attachments": [
+          {
+            "slot": "optics",
+            "attachmentId": "att_no_optics",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight",
+            "variantId": "default",
+            "unlockLevel": 2,
+            "costRequisition": 3000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_holographic_sight",
+            "variantId": "default",
+            "unlockLevel": 4,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_reflex_sight_mk2",
+            "variantId": "default",
+            "unlockLevel": 7,
+            "costRequisition": 5000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_4x_combat_scope",
+            "variantId": "default",
+            "unlockLevel": 9,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_1_5x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 12,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "optics",
+            "attachmentId": "att_2x_tube_red_dot",
+            "variantId": "default",
+            "unlockLevel": 19,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_no_attachment",
+            "variantId": "default",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_muzzle_brake",
+            "variantId": "var_2",
+            "unlockLevel": 14,
+            "costRequisition": 7000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "muzzle",
+            "attachmentId": "att_compensator",
+            "variantId": "default",
+            "unlockLevel": 22,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_extended_magazine",
+            "variantId": "var_10",
+            "unlockLevel": 1,
+            "costRequisition": 0,
+            "isBuiltIn": false,
+            "isDefault": true
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_short_magazine",
+            "variantId": "var_11",
+            "unlockLevel": 17,
+            "costRequisition": 13000,
+            "isBuiltIn": false,
+            "isDefault": false
+          },
+          {
+            "slot": "magazine",
+            "attachmentId": "att_drum_magazine",
+            "variantId": "var_7",
+            "unlockLevel": 24,
+            "costRequisition": 25000,
+            "isBuiltIn": false,
+            "isDefault": false
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.weapon.sta_11_smg",
+      "kind": "weapon",
+      "nameZh": "StA-11 冲锋枪",
+      "nameEn": "StA-11 SMG",
+      "aliases": [],
+      "summary": "StA-11 冲锋枪是一把冲锋枪，射速极高。",
+      "portraitAssetKey": "wp_sta_11_smg",
+      "quote": {
+        "textZh": "冲锋枪，配备螺旋式供弹弹匣，弹药容量增加，但前重后轻。由斯塔尔武装生产。",
+        "attributionZh": "军械库描述",
+        "sourceId": "wikigg_wp_sta_11_smg"
+      },
+      "overviewZh": "StA-11 冲锋枪是一把冲锋枪，射速极高。它是绝地潜兵2×杀戮地带传奇战争债券或绝地潜兵×杀戮地带联动包的一部分。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "标准伤害由90增加到100。；耐久伤害由18增加到20。；后坐力垂直漂移从20降低至12。；后坐力垂直上跳从10降低至8。；人体工学性能由80增加至90。",
+          "sourceId": "wikigg_wp_sta_11_smg"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "标准伤害由70增加到90。；耐久伤害由7增加到18。；弹道阻力由0.6增加到1.2。",
+          "sourceId": "wikigg_wp_sta_11_smg"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "date": null,
+          "changeType": "change",
+          "descriptionZh": "散布由25降低到5。；弹道阻力由30%增加到60%。；武器摆动由1增加到1.2。；官方更新日志错误地写成“武器摆动由1增加到1.2”。实际摆动值由1.2降低到0.7。",
+          "sourceId": "wikigg_wp_sta_11_smg"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "date": null,
+          "changeType": "buff",
+          "descriptionZh": "标准伤害由65增加到70。",
+          "sourceId": "wikigg_wp_sta_11_smg"
+        },
+        {
+          "patchVersion": "1.002.003",
+          "date": "2024-12-19",
+          "changeType": "added",
+          "descriptionZh": "加入游戏，并作为节日礼物赠送。",
+          "sourceId": "wikigg_wp_sta_11_smg"
+        }
+      ],
+      "sourceId": "wikigg_wp_sta_11_smg",
+      "verifiedPatch": "01.008.001",
+      "weapon": {
+        "slot": "primary",
+        "weaponClass": "submachine_gun",
+        "configurations": [
+          {
+            "configId": "base",
+            "labelZh": "基础配置",
+            "modelCode": "StA-11",
+            "magazineCapacity": {
+              "status": "known",
+              "value": 48,
+              "unit": "rounds"
+            },
+            "fireRateRpm": {
+              "status": "known",
+              "value": 1050,
+              "unit": "rpm"
+            },
+            "fireModes": [
+              "全自动"
+            ],
+            "attacks": [
+              {
+                "attackId": "primary_attack",
+                "nameZh": "标准弹药",
+                "damage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetration": {
+                  "status": "known",
+                  "value": 2
+                },
+                "components": [
+                  {
+                    "componentId": "projectile",
+                    "labelZh": "实弹直击",
+                    "componentKind": "direct",
+                    "normalDamage": {
+                      "status": "known",
+                      "value": 100
+                    },
+                    "durableDamage": {
+                      "status": "known",
+                      "value": 20
+                    },
+                    "armorPenetration": {
+                      "status": "known",
+                      "value": 2
+                    },
+                    "deliveryType": "projectile",
+                    "element": "ballistic",
+                    "pelletCount": 1,
+                    "isShrapnel": false,
+                    "armorPenetrationAngles": [
+                      2,
+                      2,
+                      2,
+                      0
+                    ],
+                    "demolitionForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "staggerForce": {
+                      "status": "known",
+                      "value": 10
+                    },
+                    "pushForce": {
+                      "status": "known",
+                      "value": 5
+                    },
+                    "projectileMetrics": {
+                      "caliberMm": 9.0,
+                      "velocityMps": 375.0,
+                      "massGrams": 7.0,
+                      "gravity": 1.0,
+                      "drag": 1.20000005,
+                      "penetrationSlow": 0.25,
+                      "armingDistanceMeters": null,
+                      "proximityRadiusMeters": null,
+                      "explosionDelaySeconds": null,
+                      "lifetimeSeconds": null
+                    },
+                    "inflictedStatusEffects": []
+                  }
+                ]
+              }
+            ],
+            "roundType": "mags",
+            "chamberCapacity": 1,
+            "startingReserve": {
+              "status": "known",
+              "value": 5,
+              "unit": "mags"
+            },
+            "maxReserve": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "supplyBoxRefill": {
+              "status": "known",
+              "value": 7,
+              "unit": "mags"
+            },
+            "ammoBoxRefill": {
+              "status": "known",
+              "value": 3,
+              "unit": "mags"
+            },
+            "reloadTimeSeconds": {
+              "status": "known",
+              "value": 2.6,
+              "unit": "s"
+            },
+            "tacticalReloadTimeSeconds": {
+              "status": "known",
+              "value": 1.7,
+              "unit": "s"
+            },
+            "roundsReloadFirstSeconds": null,
+            "roundsReloadEachSeconds": null,
+            "roundsReloadFullSeconds": null,
+            "ergonomics": {
+              "status": "known",
+              "value": 90
+            },
+            "sway": {
+              "status": "known",
+              "value": 0.7
+            },
+            "recoilPanel": {
+              "status": "known",
+              "value": 11
+            },
+            "recoilProfile": {
+              "driftX": 10.0,
+              "driftY": 12.0,
+              "climbX": 5.0,
+              "climbY": 8.0,
+              "spreadX": 5.0,
+              "spreadY": 5.0
+            },
+            "noiseLevel": "weapon_small",
+            "scopeOptionsMeters": [],
+            "staminaCostRatio": null,
+            "fuseSeconds": {
+              "status": "not_applicable"
+            },
+            "cookable": null,
+            "heatProfile": null,
+            "chargeProfile": null
+          }
+        ],
+        "weaponTraits": [
+          "单手",
+          "轻甲穿透"
+        ],
+        "procurement": {
+          "sourceZh": "《正义复仇者传奇战争债券》第 3 页",
+          "warbondNameZh": "正义复仇者传奇战争债券",
+          "warbondPage": 3,
+          "costTextZh": "65 奖章",
+          "currencyType": "medals",
+          "costAmount": 65,
+          "notesZh": "StA-11 冲锋枪可在正义复仇者传奇战争债券的第三页通过花费65 奖章解锁。此前，它曾在绝地潜兵×杀戮地带联动活动的第二阶段，免费发放给所有登录游戏的玩家。",
+          "sourceId": "wikigg_wp_sta_11_smg"
+        },
+        "functionalityParagraphs": [],
+        "tacticalTips": [
+          {
+            "textZh": "作为联动武器，StA-11 冲锋枪无法通过配件系统进行任何自定义。",
+            "subTips": [],
+            "relatedEntryIds": [],
+            "sourceId": "wikigg_wp_sta_11_smg"
+          },
+          {
+            "textZh": "StA-11 是一款射速极高的冲锋枪，最接近的对比对象是MP-98 骑士：它的后坐力更小、射速更低、弹匣容量略小，伤害更高。",
+            "subTips": [
+              "与同类武器一样，它以牺牲远距离的精度与杀伤力为代价换取近身作战的潜力，而其又不自带任何下挂武器配件。",
+              "更低的后坐力与射速意味着它比骑士稳定得多，枪口上扬也不那么剧烈。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.mp_98_knight"
+            ],
+            "sourceId": "wikigg_wp_sta_11_smg"
+          }
+        ],
+        "knownIssues": [
+          "装填过程被打断后，继续装填会立即消耗一个弹匣，即使装填尚未完成。装填过程每次被打断都可能触发该问题，导致多个弹匣被白白浪费，而武器仍未进入可开火状态。"
+        ],
+        "attachments": []
+      },
+      "relations": []
+    }
+  ]
+}

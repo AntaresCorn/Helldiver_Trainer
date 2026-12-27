@@ -1,6 +1,7 @@
 package cn.antares.helldiver_trainer.data.wiki.assistant
 
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
+import cn.antares.helldiver_trainer.data.wiki.model.DamageComponentKind
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyAttack
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyDetail
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
@@ -12,6 +13,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.ResolvedElementalMultiplier
 import cn.antares.helldiver_trainer.data.wiki.model.ResolvedStatusEffectRow
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttackDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WikiEntryDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WikiFact
 import cn.antares.helldiver_trainer.data.wiki.model.WikiFactStatus
@@ -693,6 +695,9 @@ class WikiAssistantEngine(
                     val facts = mutableListOf<Pair<String, String>>(
                         "槽位 / 类型" to "${w.slot.labelZh} · ${w.weaponClass.labelZh}",
                     )
+                    if (w.weaponTraits.isNotEmpty()) {
+                        facts += "武器特性" to w.weaponTraits.joinToString("、")
+                    }
                     if (cfg != null) {
                         facts += "配置" to cfg.labelZh
                         facts += "弹匣容量" to cfg.magazineCapacity.formatDisplay()
@@ -700,10 +705,22 @@ class WikiAssistantEngine(
                         if (cfg.fireModes.isNotEmpty()) {
                             facts += "射击模式" to cfg.fireModes.joinToString(" / ")
                         }
+                        if (cfg.ergonomics.status == WikiFactStatus.KNOWN) {
+                            facts += "人机" to cfg.ergonomics.formatDisplay()
+                        }
+                        if (cfg.reloadTimeSeconds.status == WikiFactStatus.KNOWN) {
+                            facts += "换弹时间" to cfg.reloadTimeSeconds.formatDisplay()
+                        }
                         cfg.attacks.firstOrNull()?.let { atk ->
                             facts += "伤害 (${atk.nameZh})" to atk.damage.formatDisplay()
                             facts += "穿甲等级" to formatArmorPenetration(atk.armorPenetration)
                         }
+                    }
+                    w.procurement?.sourceZh?.takeIf { it.isNotBlank() }?.let {
+                        facts += "获取途径" to it
+                    }
+                    if (w.attachments.isNotEmpty()) {
+                        facts += "可装配件" to "${w.attachments.size} 项"
                     }
                     cards += WikiAssistantCard.EntryAttributeCard(
                         entryId = entry.entryId,
@@ -719,7 +736,10 @@ class WikiAssistantEngine(
                         val introText = buildString {
                             append("${w.slot.labelZh} · ${w.weaponClass.labelZh}")
                             entry.nameEn?.let { append("（").append(it).append("）") }
-                            entry.summary?.takeIf { it.isNotBlank() }
+                            if (w.weaponTraits.isNotEmpty()) {
+                                append("；特性：").append(w.weaponTraits.joinToString("、"))
+                            }
+                            (entry.overviewZh ?: entry.summary)?.takeIf { it.isNotBlank() }
                                 ?.let { append("；简介：").append(it) }
                         }
                         evidences += WikiEvidenceItem(
@@ -731,6 +751,15 @@ class WikiAssistantEngine(
                             verifiedPatch = entry.verifiedPatch,
                         )
                     }
+
+                    injectOnDemandWeaponEvidences(
+                        question = question,
+                        entry = entry,
+                        weapon = w,
+                        cfg = cfg,
+                        evidences = evidences,
+                    )
+
                     if (cfg != null) {
                         val atk = cfg.attacks.firstOrNull()
                         if (atk != null && evidences.size < MAX_EVIDENCE_COUNT) {
@@ -993,11 +1022,28 @@ class WikiAssistantEngine(
                 rightAtk?.damage ?: WikiFact.unknown(),
             ),
             compareIntFactRow(
+                "耐用伤害",
+                extractAttackDurableDamage(leftAtk),
+                extractAttackDurableDamage(rightAtk),
+            ),
+            compareIntFactRow(
+                "弹丸总伤",
+                extractAttackTotalPelletDamage(leftAtk),
+                extractAttackTotalPelletDamage(rightAtk),
+            ),
+            compareIntFactRow(
                 "穿甲等级",
                 leftAtk?.armorPenetration ?: WikiFact.unknown(),
                 rightAtk?.armorPenetration ?: WikiFact.unknown(),
                 prefix = "AP",
             ),
+            compareIntFactRow(
+                "最高穿甲",
+                extractConfigMaxAp(leftCfg),
+                extractConfigMaxAp(rightCfg),
+                prefix = "AP",
+            ),
+            compareIntFactRow("人机", leftCfg.ergonomics, rightCfg.ergonomics),
         )
         val patchMismatch = left.verifiedPatch != right.verifiedPatch || left.verifiedPatch == null
 
@@ -1532,6 +1578,10 @@ class WikiAssistantEngine(
                     append("普通").append(formatFactForEvidence(comp.normalDamage))
                     append("/耐久").append(formatFactForEvidence(comp.durableDamage))
                     append("/").append(formatArmorPenetration(comp.armorPenetration))
+                    if (comp.pelletCount > 1) {
+                        append("×").append(comp.pelletCount)
+                        append(if (comp.isShrapnel) "破片" else "弹丸")
+                    }
                     comp.outerRadiusMeters?.let { append(", 半径${it}m") }
                     append(")")
                 }
@@ -1542,13 +1592,87 @@ class WikiAssistantEngine(
 
     private fun formatConfigSummary(cfg: WeaponConfigDetail): String {
         val atk = cfg.attacks.firstOrNull()
+        val durable = extractAttackDurableDamage(atk)
+        val pelletTotal = extractAttackTotalPelletDamage(atk)
+        val maxAp = extractConfigMaxAp(cfg)
         return buildString {
             append("弹匣容量 ").append(formatFactForEvidence(cfg.magazineCapacity))
             append(", 射速 ").append(formatFactForEvidence(cfg.fireRateRpm))
             if (atk != null) {
                 append(", 伤害 ").append(formatFactForEvidence(atk.damage))
+                if (durable.status == WikiFactStatus.KNOWN) {
+                    append(", 耐用伤害 ").append(durable.formatDisplay())
+                }
+                if (pelletTotal.status == WikiFactStatus.KNOWN) {
+                    append(", 弹丸总伤 ").append(pelletTotal.formatDisplay())
+                }
                 append(", 穿甲 ").append(formatArmorPenetration(atk.armorPenetration))
             }
+            if (maxAp.status == WikiFactStatus.KNOWN) {
+                append(", 最高穿甲 ").append(formatArmorPenetration(maxAp))
+            }
+            if (cfg.ergonomics.status == WikiFactStatus.KNOWN) {
+                append(", 人机 ").append(cfg.ergonomics.formatDisplay())
+            }
+        }
+    }
+
+    private fun extractAttackDurableDamage(atk: WeaponAttackDetail?): WikiFact<Int> {
+        if (atk == null) return WikiFact.unknown()
+        val activeComps = atk.components.filter {
+            it.componentKind != DamageComponentKind.STATUS && !it.isShrapnel
+        }
+        if (activeComps.isEmpty()) return WikiFact.unknown()
+        if (activeComps.all {
+                it.durableDamage.status == WikiFactStatus.KNOWN && it.durableDamage.value != null
+            }
+        ) {
+            val total = activeComps.sumOf { it.durableDamage.value!! * it.pelletCount }
+            return WikiFact(WikiFactStatus.KNOWN, total)
+        }
+        if (activeComps.size == 1) {
+            return activeComps.first().durableDamage
+        }
+        return WikiFact.unknown()
+    }
+
+    private fun extractAttackTotalPelletDamage(atk: WeaponAttackDetail?): WikiFact<Int> {
+        if (atk == null) return WikiFact.unknown()
+        val activeComps = atk.components.filter {
+            it.componentKind != DamageComponentKind.STATUS && !it.isShrapnel
+        }
+        if (activeComps.isNotEmpty()) {
+            if (activeComps.all {
+                    it.normalDamage.status == WikiFactStatus.KNOWN && it.normalDamage.value != null
+                }
+            ) {
+                val total = activeComps.sumOf { it.normalDamage.value!! * it.pelletCount }
+                return WikiFact(WikiFactStatus.KNOWN, total)
+            }
+            if (activeComps.size == 1 && activeComps.first().pelletCount == 1) {
+                return activeComps.first().normalDamage
+            }
+            return WikiFact.unknown()
+        }
+        return atk.damage
+    }
+
+    private fun extractConfigMaxAp(cfg: WeaponConfigDetail): WikiFact<Int> {
+        val apFacts = cfg.attacks.flatMap { atk ->
+            listOf(atk.armorPenetration) +
+                    atk.components
+                        .filter { it.componentKind != DamageComponentKind.STATUS && !it.isShrapnel }
+                        .map { it.armorPenetration }
+        }
+        val knownValues = apFacts.mapNotNull {
+            if (it.status == WikiFactStatus.KNOWN) it.value else null
+        }
+        return when {
+            knownValues.isNotEmpty() -> WikiFact(WikiFactStatus.KNOWN, knownValues.max())
+            apFacts.isNotEmpty() && apFacts.all { it.status == WikiFactStatus.NOT_APPLICABLE } ->
+                WikiFact(WikiFactStatus.NOT_APPLICABLE)
+
+            else -> WikiFact.unknown()
         }
     }
 
@@ -1809,6 +1933,117 @@ class WikiAssistantEngine(
             )
         }
 
+        injectChangeHistoryEvidence(question = question, entry = entry, evidences = evidences)
+    }
+
+    private suspend fun injectOnDemandWeaponEvidences(
+        question: String,
+        entry: WikiEntryDetail,
+        weapon: WeaponDetail,
+        cfg: WeaponConfigDetail?,
+        evidences: MutableList<WikiEvidenceItem>,
+    ) {
+        if (question.isBlank()) return
+
+        if (WEAPON_PROCUREMENT_KEYWORDS.any { question.contains(it) } &&
+            weapon.procurement != null &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            val p = weapon.procurement
+            val parts = mutableListOf<String>()
+            p.sourceZh?.takeIf { it.isNotBlank() }?.let { parts += it }
+            p.warbondNameZh?.takeIf { it.isNotBlank() }?.let { wb ->
+                val wbText = if (p.warbondPage != null) "$wb 第${p.warbondPage}页" else wb
+                if (parts.none { it.contains(wb) }) {
+                    parts += "债券: $wbText"
+                }
+            }
+            val costDisplay = p.costTextZh?.takeIf { it.isNotBlank() } ?: run {
+                p.costAmount?.let { amt ->
+                    val currencyLabel = when (p.currencyType) {
+                        "free" -> "免费"
+                        "medals" -> "奖章"
+                        "super_credits" -> "超级货币"
+                        "requisition" -> "征用点"
+                        else -> p.currencyType.orEmpty()
+                    }
+                    if (currencyLabel == "免费") "免费" else "$amt $currencyLabel".trim()
+                }
+            }
+            costDisplay?.takeIf { it.isNotBlank() }?.let { parts += "价格: $it" }
+            p.notesZh?.takeIf { it.isNotBlank() }?.let { parts += it }
+            if (parts.isNotEmpty()) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "获取与债券",
+                    displayValue = parts.joinToString("；"),
+                    verifiedPatch = entry.verifiedPatch,
+                    sourceId = p.sourceId,
+                )
+            }
+        }
+
+        if (WEAPON_CONFIG_KEYWORDS.any { question.contains(it) } &&
+            cfg != null &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            val configText = formatWeaponConfigOnDemandDetails(question, cfg)
+            if (configText.isNotEmpty()) {
+                evidences += WikiEvidenceItem(
+                    refId = "E${evidences.size + 1}",
+                    entryId = entry.entryId,
+                    entryNameZh = entry.nameZh,
+                    fieldLabel = "操控与机制[${cfg.labelZh}]",
+                    displayValue = configText,
+                    verifiedPatch = entry.verifiedPatch,
+                )
+            }
+        }
+
+        if (WEAPON_ATTACHMENT_KEYWORDS.any { question.contains(it) } &&
+            weapon.attachments.isNotEmpty() &&
+            evidences.size < MAX_EVIDENCE_COUNT
+        ) {
+            val attachmentsPack =
+                (repository.getWeaponAttachments() as? WikiResult.Success)?.data
+            val slotsById = attachmentsPack?.slots?.associateBy { it.slotId }.orEmpty()
+            val defsById = attachmentsPack?.attachments?.associateBy { it.attachmentId }.orEmpty()
+            val summaryItems = weapon.attachments.take(6).map { mount ->
+                val slotLabel = slotsById[mount.slot]?.labelZh ?: defaultWeaponSlotLabel(mount.slot)
+                val attName = defsById[mount.attachmentId]?.nameZh ?: mount.attachmentId
+                val tags = buildList {
+                    if (mount.isDefault) add("默认")
+                    if (mount.isBuiltIn) add("内置")
+                    mount.unlockLevel?.let { add("Lv.$it") }
+                }
+                val suffix = if (tags.isNotEmpty()) "(${tags.joinToString("/")})" else ""
+                "$slotLabel:$attName$suffix"
+            }
+            val header = if (weapon.attachments.size > 6) {
+                "共 ${weapon.attachments.size} 项配件（展示前 6 项）："
+            } else {
+                "可装配件："
+            }
+            evidences += WikiEvidenceItem(
+                refId = "E${evidences.size + 1}",
+                entryId = entry.entryId,
+                entryNameZh = entry.nameZh,
+                fieldLabel = "配件改装",
+                displayValue = header + summaryItems.joinToString("；"),
+                verifiedPatch = entry.verifiedPatch,
+            )
+        }
+
+        injectChangeHistoryEvidence(question = question, entry = entry, evidences = evidences)
+    }
+
+    private fun injectChangeHistoryEvidence(
+        question: String,
+        entry: WikiEntryDetail,
+        evidences: MutableList<WikiEvidenceItem>,
+    ) {
         if (HISTORY_KEYWORDS.any { question.contains(it) } &&
             entry.changeHistory.isNotEmpty() &&
             evidences.size < MAX_EVIDENCE_COUNT
@@ -1830,6 +2065,144 @@ class WikiAssistantEngine(
                 verifiedPatch = entry.verifiedPatch,
             )
         }
+    }
+
+    private fun formatWeaponConfigOnDemandDetails(
+        question: String,
+        cfg: WeaponConfigDetail,
+    ): String {
+        val reloadParts = buildList {
+            if (cfg.reloadTimeSeconds.status != WikiFactStatus.UNKNOWN) {
+                add("空仓换弹 ${formatFactForEvidence(cfg.reloadTimeSeconds)}")
+            }
+            if (cfg.tacticalReloadTimeSeconds.status != WikiFactStatus.UNKNOWN) {
+                add("战术换弹 ${formatFactForEvidence(cfg.tacticalReloadTimeSeconds)}")
+            }
+            if (cfg.roundsReloadFirstSeconds != null ||
+                cfg.roundsReloadEachSeconds != null ||
+                cfg.roundsReloadFullSeconds != null
+            ) {
+                val rStr = listOfNotNull(
+                    cfg.roundsReloadFirstSeconds?.let { "首发${formatCleanDouble(it)}s" },
+                    cfg.roundsReloadEachSeconds?.let { "单发${formatCleanDouble(it)}s" },
+                    cfg.roundsReloadFullSeconds?.let { "全满${formatCleanDouble(it)}s" },
+                ).joinToString("/")
+                add("逐发装填 $rStr")
+            }
+        }
+        val handlingParts = buildList {
+            if (cfg.ergonomics.status != WikiFactStatus.UNKNOWN) {
+                add("人机 ${formatFactForEvidence(cfg.ergonomics)}")
+            }
+            if (cfg.sway.status != WikiFactStatus.UNKNOWN) {
+                add("晃动 ${formatFactForEvidence(cfg.sway)}")
+            }
+            if (cfg.recoilPanel.status != WikiFactStatus.UNKNOWN) {
+                add("面板后坐力 ${formatFactForEvidence(cfg.recoilPanel)}")
+            }
+            cfg.recoilProfile?.let { r ->
+                val details = listOfNotNull(
+                    r.climbX?.let { "水平爬升${formatCleanDouble(it)}" },
+                    r.climbY?.let { "垂直爬升${formatCleanDouble(it)}" },
+                    r.spreadX?.let { "水平散布${formatCleanDouble(it)}" },
+                    r.spreadY?.let { "垂直散布${formatCleanDouble(it)}" },
+                )
+                if (details.isNotEmpty()) add("后坐力曲线(${details.joinToString("/")})")
+            }
+            cfg.noiseLevel?.takeIf { it.isNotBlank() }?.let {
+                add("噪音等级 ${formatNoiseLevelLabel(it)}")
+            }
+            if (cfg.scopeOptionsMeters.isNotEmpty()) {
+                add("倍镜档位 ${cfg.scopeOptionsMeters.joinToString("/")}m")
+            }
+            cfg.staminaCostRatio?.let {
+                add("耐力消耗倍率 ${formatCleanDouble(it)}")
+            }
+        }
+        val reserveParts = buildList {
+            if (cfg.startingReserve.status != WikiFactStatus.UNKNOWN) {
+                add("起始备弹 ${formatFactForEvidence(cfg.startingReserve)}")
+            }
+            if (cfg.maxReserve.status != WikiFactStatus.UNKNOWN) {
+                add("最大备弹 ${formatFactForEvidence(cfg.maxReserve)}")
+            }
+            if (cfg.supplyBoxRefill.status != WikiFactStatus.UNKNOWN) {
+                add("补给箱补充 ${formatFactForEvidence(cfg.supplyBoxRefill)}")
+            }
+            if (cfg.ammoBoxRefill.status != WikiFactStatus.UNKNOWN) {
+                add("弹药箱补充 ${formatFactForEvidence(cfg.ammoBoxRefill)}")
+            }
+            cfg.chamberCapacity?.let { add("膛内预装 $it") }
+        }
+        val heatParts = cfg.heatProfile?.let { h ->
+            buildList {
+                h.overheatTemp?.let { add("过热阈值 ${formatCleanDouble(it)}") }
+                h.heatPerShot?.let { add("单发产热 ${formatCleanDouble(it)}") }
+                h.heatPerSecond?.let { add("每秒产热 ${formatCleanDouble(it)}") }
+                h.coolRateNormal?.let { add("常温散热 ${formatCleanDouble(it)}/s") }
+                h.needsReloadOnOverheat?.let { add(if (it) "过热需换弹" else "过热无需换弹") }
+            }
+        }.orEmpty()
+        val chargeParts = cfg.chargeProfile?.let { c ->
+            buildList {
+                if (c.stagesSeconds.isNotEmpty()) {
+                    add("蓄力阶段 ${c.stagesSeconds.joinToString("/") { "${formatCleanDouble(it)}s" }}")
+                }
+                if (c.damageMultiplierMin != null && c.damageMultiplierMax != null) {
+                    add(
+                        "伤害倍率 ${formatCleanDouble(c.damageMultiplierMin)}~${
+                            formatCleanDouble(
+                                c.damageMultiplierMax,
+                            )
+                        }x",
+                    )
+                }
+                if (c.hasOverchargeSelfDestruct) add("过载自爆")
+            }
+        }.orEmpty()
+        val fuseParts = buildList {
+            if (cfg.fuseSeconds.status != WikiFactStatus.UNKNOWN) {
+                add("引信 ${formatFactForEvidence(cfg.fuseSeconds)}")
+            }
+            cfg.cookable?.let { add(if (it) "可捏雷延时" else "不可捏雷") }
+        }
+
+        val prioritized = mutableListOf<String>()
+        val fallback = mutableListOf<String>()
+        fun collect(matches: Boolean, items: List<String>) {
+            if (matches) prioritized += items else fallback += items
+        }
+        collect(listOf("换弹", "装填").any { question.contains(it) }, reloadParts)
+        collect(
+            listOf("人机", "操纵", "后坐力", "晃动", "摇晃", "消音", "噪音", "声音", "倍镜", "归零")
+                .any { question.contains(it) },
+            handlingParts,
+        )
+        collect(listOf("备弹", "弹药", "补充", "补给").any { question.contains(it) }, reserveParts)
+        collect(listOf("散热", "过热", "冷却").any { question.contains(it) }, heatParts)
+        collect(listOf("蓄力", "充能").any { question.contains(it) }, chargeParts)
+        collect(listOf("引信", "捏雷").any { question.contains(it) }, fuseParts)
+
+        return (prioritized + fallback).distinct().take(8).joinToString("；")
+    }
+
+    private fun formatNoiseLevelLabel(noiseLevel: String): String = when (noiseLevel) {
+        "none" -> "无声"
+        "supressor_small" -> "消音（极小）"
+        "weapon_small" -> "小"
+        "weapon_medium" -> "中"
+        "weapon_large" -> "大"
+        "explosion_small" -> "小型爆炸"
+        "explosion_large" -> "大型爆炸"
+        else -> noiseLevel
+    }
+
+    private fun defaultWeaponSlotLabel(slot: String): String = when (slot) {
+        "optics" -> "瞄准镜"
+        "muzzle" -> "枪口"
+        "underbarrel" -> "下挂"
+        "magazine" -> "弹匣/散热"
+        else -> "其他"
     }
 
     private fun formatPrimaryAttackCardSummary(attack: EnemyAttack): String {
@@ -2002,6 +2375,29 @@ class WikiAssistantEngine(
         )
         private val HISTORY_KEYWORDS = listOf(
             "历史", "更新", "补丁", "改动", "削弱", "加强", "修复",
+        )
+        private val WEAPON_PROCUREMENT_KEYWORDS = listOf(
+            "获取",
+            "解锁",
+            "怎么拿",
+            "怎么买",
+            "在哪买",
+            "债券",
+            "价格",
+            "勋章",
+            "超级货币",
+            "招募",
+            "商店",
+            "来源",
+        )
+        private val WEAPON_CONFIG_KEYWORDS = listOf(
+            "换弹", "装填", "人机", "操纵", "后坐力", "晃动", "摇晃", "备弹", "弹药", "补充",
+            "补给", "散热", "过热", "冷却", "蓄力", "充能", "消音", "噪音", "声音", "引信",
+            "捏雷", "倍镜", "归零", "体能", "耐力",
+        )
+        private val WEAPON_ATTACHMENT_KEYWORDS = listOf(
+            "配件", "改装", "挂件", "瞄具", "瞄准镜", "枪口", "下挂", "握把", "弹匣", "散热器",
+            "解锁等级",
         )
     }
 }

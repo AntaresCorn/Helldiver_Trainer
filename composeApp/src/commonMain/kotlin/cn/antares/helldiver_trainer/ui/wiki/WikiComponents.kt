@@ -495,7 +495,30 @@ fun WikiIndexItemCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val portraitKey = item.portraitAssetKey
-            if (portraitKey != null && onLoadPortraitBytes != null) {
+            if (item.kind == WikiKind.WEAPON && portraitKey != null && onLoadPortraitBytes != null) {
+                Box(
+                    modifier = Modifier
+                        .size(width = 68.dp, height = 42.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(WikiPanelBg)
+                        .border(1.dp, WikiBorderColor, RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    WikiWebpImage(
+                        cacheKey = "weapon:$portraitKey",
+                        assetKey = portraitKey,
+                        loadBytes = onLoadPortraitBytes,
+                        contentDescription = item.nameZh,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .size(width = 68.dp, height = 42.dp)
+                            .padding(3.dp),
+                        fallback = {
+                            WikiIconBadge(iconKey = item.iconKey, kind = item.kind, size = 42.dp)
+                        },
+                    )
+                }
+            } else if (portraitKey != null && onLoadPortraitBytes != null) {
                 Box(
                     modifier = Modifier
                         .size(48.dp)
@@ -547,6 +570,31 @@ fun WikiIndexItemCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (item.kind == WikiKind.WEAPON &&
+                    (item.weaponMaxAp != null || item.hasAttachments || item.weaponTraits.isNotEmpty())
+                ) {
+                    Spacer(Modifier.height(5.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        item.weaponMaxAp?.let { maxAp ->
+                            WeaponApBadge(ap = maxAp)
+                        }
+                        if (item.hasAttachments) {
+                            WeaponCompactChip(
+                                text = "可改装",
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        item.weaponTraits
+                            .filter { it != "可改装" }
+                            .take(2)
+                            .forEach { trait ->
+                                WeaponCompactChip(text = trait, tint = Color.LightGray)
+                            }
+                    }
+                }
                 if (item.kind == WikiKind.STRATAGEM && item.directions.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
                     DirectionArrowRow(directions = item.directions, arrowSize = 16.dp)
@@ -563,4 +611,52 @@ fun WikiIndexItemCard(
             }
         }
     }
+}
+
+/**
+ * 武器穿甲等级彩色胶囊（AP0~AP10）。
+ */
+@Composable
+fun WeaponApBadge(ap: Int) {
+    val (label, tint) = weaponApLabelAndTint(ap)
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(tint.copy(alpha = 0.16f))
+            .border(1.dp, tint.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 7.dp, vertical = 2.dp),
+    ) {
+        Text(
+            text = label,
+            color = tint,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+    }
+}
+
+@Composable
+private fun WeaponCompactChip(text: String, tint: Color) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(WikiPanelBg)
+            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    ) {
+        Text(
+            text = text,
+            color = tint,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Medium,
+        )
+    }
+}
+
+internal fun weaponApLabelAndTint(ap: Int): Pair<String, Color> = when {
+    ap <= 1 -> "AP$ap 无甲" to Color(0xFF90A4AE)
+    ap == 2 -> "AP2 轻穿" to Color(0xFF81C784)
+    ap == 3 -> "AP3 中穿" to Color(0xFFFFB74D)
+    ap == 4 -> "AP4 重穿" to Color(0xFFFF8A65)
+    else -> "AP$ap 反坦" to Color(0xFFFF8A80)
 }

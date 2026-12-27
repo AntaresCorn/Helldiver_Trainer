@@ -54,10 +54,56 @@ object WikiValidator {
             "shotgun",
             "explosive",
             "energy_based",
+            "sniper_rifle",
             "special",
         ),
         "secondary" to setOf("pistol", "melee", "special"),
         "throwable" to setOf("standard", "special"),
+    )
+    private val validDeliveryTypes = setOf(
+        "projectile",
+        "explosion",
+        "beam",
+        "arc",
+        "spray",
+        "melee",
+        "status",
+        "shrapnel",
+    )
+    private val validElements = setOf(
+        "ballistic",
+        "explosion",
+        "fire",
+        "arc",
+        "gas",
+        "acid",
+        "plasma",
+        "laser",
+        "melee",
+        "stun",
+        "none",
+        "special",
+    )
+    private val validExplosionFalloffModes = setOf("fast", "slow")
+    private val validRoundTypes = setOf("mags", "rounds", "heat", "throwable", "melee")
+    private val validNoiseLevels = setOf(
+        "none",
+        "supressor_small",
+        "weapon_small",
+        "weapon_medium",
+        "weapon_large",
+        "explosion_small",
+        "explosion_large",
+    )
+    private val validAttachmentSlots = setOf("optics", "muzzle", "underbarrel", "magazine", "other")
+    private val validProcurementCurrencies = setOf(
+        "free",
+        "medals",
+        "super_credits",
+        "requisition",
+        "preorder",
+        "event",
+        "other",
     )
     private val validFactions = setOf("terminid", "automaton", "illuminate")
     private val validEnemySizeClasses = setOf("small", "medium", "heavy", "massive")
@@ -172,8 +218,29 @@ object WikiValidator {
             maxHeight = WikiAnatomyValidation.MAX_MEDIA_IMAGE_HEIGHT,
             fail = ::fail,
         )
+        val weaponAssets = WikiAnatomyValidation.loadAndValidateWebpAssets(
+            assetsDir = File(contentDir, "assets/weapons"),
+            relDirPrefix = "assets/weapons",
+            maxBytes = WikiAnatomyValidation.MAX_MEDIA_WEBP_BYTES,
+            maxWidth = WikiAnatomyValidation.MAX_MEDIA_IMAGE_WIDTH,
+            maxHeight = WikiAnatomyValidation.MAX_MEDIA_IMAGE_HEIGHT,
+            fail = ::fail,
+        )
+        val weaponAttachmentAssets = WikiAnatomyValidation.loadAndValidateWebpAssets(
+            assetsDir = File(contentDir, "assets/weapon_attachments"),
+            relDirPrefix = "assets/weapon_attachments",
+            maxBytes = WikiAnatomyValidation.MAX_ATTACHMENT_WEBP_BYTES,
+            maxWidth = WikiAnatomyValidation.MAX_ATTACHMENT_IMAGE_WIDTH,
+            maxHeight = WikiAnatomyValidation.MAX_ATTACHMENT_IMAGE_HEIGHT,
+            fail = ::fail,
+        )
         val enemyDefaults = loadAndValidateEnemyDefaults(
             rulesFile = File(contentDir, "rules/enemy_defaults.json"),
+            sourcesById = sourcesById,
+        )
+        val weaponAttachments = loadAndValidateWeaponAttachments(
+            rulesFile = File(contentDir, "rules/weapon_attachments.json"),
+            weaponAttachmentAssets = weaponAttachmentAssets,
             sourcesById = sourcesById,
         )
 
@@ -358,13 +425,24 @@ object WikiValidator {
                 fail(rel, e.entryId, "iconKey", "moko-resources 中不存在图标: ${e.iconKey}")
             }
             e.portraitAssetKey?.let { key ->
-                if (key.isBlank() || key !in portraitAssets) {
-                    fail(
-                        rel,
-                        e.entryId,
-                        "portraitAssetKey",
-                        "assets/portraits 中不存在立绘 WebP: $key",
-                    )
+                if (e.kind == "weapon") {
+                    if (key.isBlank() || key !in weaponAssets) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "portraitAssetKey",
+                            "assets/weapons 中不存在武器 WebP: $key",
+                        )
+                    }
+                } else {
+                    if (key.isBlank() || key !in portraitAssets) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "portraitAssetKey",
+                            "assets/portraits 中不存在立绘 WebP: $key",
+                        )
+                    }
                 }
             }
             e.quote?.let { quote ->
@@ -411,7 +489,7 @@ object WikiValidator {
                     trainingOrders,
                 )
 
-                "weapon" -> validateWeapon(loaded, sourcesById)
+                "weapon" -> validateWeapon(loaded, sourcesById, weaponAttachments)
                 "enemy" -> validateEnemyStructure(
                     loaded = loaded,
                     sourcesById = sourcesById,
@@ -460,6 +538,21 @@ object WikiValidator {
                                 e.entryId,
                                 "relations",
                                 "variant_of 只允许同类型 weapon/enemy 指向，实际为 ${e.kind} -> ${targetLoaded.entry.kind}",
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (e.kind == "weapon") {
+                for (tip in e.weapon?.tacticalTips.orEmpty()) {
+                    for (relatedId in tip.relatedEntryIds) {
+                        if (relatedId !in entryById) {
+                            fail(
+                                rel,
+                                e.entryId,
+                                "weapon.tacticalTips.relatedEntryIds",
+                                "关联条目不存在: $relatedId",
                             )
                         }
                     }
@@ -585,6 +678,9 @@ object WikiValidator {
             portraitAssetFilesByKey = portraitAssets.mapValues { it.value.file },
             enemyWeaponAssetFilesByKey = enemyWeaponAssets.mapValues { it.value.file },
             expandedEnemyDetailsById = expandedEnemyDetailsById,
+            weaponAttachments = weaponAttachments,
+            weaponAssetFilesByKey = weaponAssets.mapValues { it.value.file },
+            weaponAttachmentAssetFilesByKey = weaponAttachmentAssets.mapValues { it.value.file },
         )
     }
 
@@ -687,9 +783,14 @@ object WikiValidator {
     }
 
     /**
-     * 校验 `kind=weapon` 条目：槽位/子类与目录路径一致性，并复用武器配置与多分量校验。
+     * 校验 `kind=weapon` 条目：槽位/子类与目录路径一致性、扩展百科/采购/配件挂载校验，
+     * 并复用武器配置与多分量校验。
      */
-    private fun validateWeapon(loaded: LoadedEntry, sourcesById: Map<String, WikiSourceRecord>) {
+    private fun validateWeapon(
+        loaded: LoadedEntry,
+        sourcesById: Map<String, WikiSourceRecord>,
+        weaponAttachments: WeaponAttachmentsFileInput?,
+    ) {
         val rel = loaded.relativePath
         val e = loaded.entry
         val w = e.weapon ?: fail(rel, e.entryId, "weapon", "kind=weapon 时缺少 weapon 对象")
@@ -724,6 +825,132 @@ object WikiValidator {
                 "条目的 weaponClass (${w.weaponClass}) 与所在文件 (${loaded.expectedWeaponClass}.json) 不一致",
             )
         }
+        if (w.weaponTraits.any { it.isBlank() }) {
+            fail(rel, e.entryId, "weapon.weaponTraits", "weaponTraits 不能包含空白串")
+        }
+        w.procurement?.let { proc ->
+            if (proc.sourceId != null && proc.sourceId !in sourcesById) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "weapon.procurement.sourceId",
+                    "未登记的 sourceId: ${proc.sourceId}",
+                )
+            }
+            if (proc.currencyType != null && proc.currencyType !in validProcurementCurrencies) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "weapon.procurement.currencyType",
+                    "非法 currencyType: ${proc.currencyType}",
+                )
+            }
+            proc.warbondPage?.let { page ->
+                if (page < 0) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "weapon.procurement.warbondPage",
+                        "warbondPage 不能为负: $page",
+                    )
+                }
+            }
+            proc.costAmount?.let { cost ->
+                if (cost < 0) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "weapon.procurement.costAmount",
+                        "costAmount 不能为负: $cost",
+                    )
+                }
+            }
+        }
+        if (w.functionalityParagraphs.any { it.isBlank() }) {
+            fail(
+                rel,
+                e.entryId,
+                "weapon.functionalityParagraphs",
+                "functionalityParagraphs 不能包含空白串",
+            )
+        }
+        if (w.knownIssues.any { it.isBlank() }) {
+            fail(rel, e.entryId, "weapon.knownIssues", "knownIssues 不能包含空白串")
+        }
+        for (tip in w.tacticalTips) {
+            if (tip.textZh.isBlank()) {
+                fail(rel, e.entryId, "weapon.tacticalTips.textZh", "tacticalTips.textZh 不能为空")
+            }
+            if (tip.subTips.any { it.isBlank() }) {
+                fail(rel, e.entryId, "weapon.tacticalTips.subTips", "subTips 不能包含空白串")
+            }
+            if (tip.sourceId != null && tip.sourceId !in sourcesById) {
+                fail(
+                    rel,
+                    e.entryId,
+                    "weapon.tacticalTips.sourceId",
+                    "未登记的 sourceId: ${tip.sourceId}",
+                )
+            }
+        }
+        if (w.attachments.isNotEmpty()) {
+            val attLib = weaponAttachments ?: fail(
+                rel,
+                e.entryId,
+                "weapon.attachments",
+                "声明 attachments 时必须存在 rules/weapon_attachments.json",
+            )
+            val definedSlotIds = attLib.slots.mapTo(hashSetOf()) { it.slotId }
+            val attById = attLib.attachments.associateBy { it.attachmentId }
+            for (mount in w.attachments) {
+                if (mount.slot.isBlank() ||
+                    (mount.slot !in definedSlotIds && mount.slot !in validAttachmentSlots)
+                ) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "weapon.attachments.slot",
+                        "非法配件槽位: ${mount.slot}",
+                    )
+                }
+                val attDef = attById[mount.attachmentId] ?: fail(
+                    rel,
+                    e.entryId,
+                    "weapon.attachments.attachmentId",
+                    "weapon_attachments.json 中不存在 attachmentId: ${mount.attachmentId}",
+                )
+                if (mount.variantId.isBlank() ||
+                    attDef.variants.none { it.variantId == mount.variantId }
+                ) {
+                    fail(
+                        rel,
+                        e.entryId,
+                        "weapon.attachments.variantId",
+                        "配件 ${mount.attachmentId} 中不存在 variantId: ${mount.variantId}",
+                    )
+                }
+                mount.unlockLevel?.let { lvl ->
+                    if (lvl < 0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "weapon.attachments.unlockLevel",
+                            "unlockLevel 不能为负: $lvl",
+                        )
+                    }
+                }
+                mount.costRequisition?.let { cost ->
+                    if (cost < 0) {
+                        fail(
+                            rel,
+                            e.entryId,
+                            "weapon.attachments.costRequisition",
+                            "costRequisition 不能为负: $cost",
+                        )
+                    }
+                }
+            }
+        }
         validateWeaponConfigurations(
             rel = rel,
             entryId = e.entryId,
@@ -757,6 +984,21 @@ object WikiValidator {
             if (config.labelZh.isBlank()) {
                 fail(rel, entryId, "$fieldPrefix.configurations.labelZh", "labelZh 不能为空")
             }
+            config.roundType?.let { rt ->
+                if (rt !in validRoundTypes) {
+                    fail(rel, entryId, "$fieldPrefix.roundType", "非法 roundType: $rt")
+                }
+            }
+            config.chamberCapacity?.let { cc ->
+                if (cc < 0) {
+                    fail(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.chamberCapacity",
+                        "chamberCapacity 不能为负: $cc",
+                    )
+                }
+            }
             validateFactInt(
                 rel,
                 entryId,
@@ -768,11 +1010,212 @@ object WikiValidator {
             validateFactInt(
                 rel,
                 entryId,
+                "$fieldPrefix.startingReserve",
+                config.startingReserve,
+                sourcesById,
+                allowUnlimited = true,
+            )
+            validateFactInt(
+                rel,
+                entryId,
+                "$fieldPrefix.maxReserve",
+                config.maxReserve,
+                sourcesById,
+                allowUnlimited = true,
+            )
+            validateFactInt(
+                rel,
+                entryId,
+                "$fieldPrefix.supplyBoxRefill",
+                config.supplyBoxRefill,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            validateFactInt(
+                rel,
+                entryId,
+                "$fieldPrefix.ammoBoxRefill",
+                config.ammoBoxRefill,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            validateFactInt(
+                rel,
+                entryId,
                 "$fieldPrefix.fireRateRpm",
                 config.fireRateRpm,
                 sourcesById,
                 allowUnlimited = false,
             )
+            validateFactDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.reloadTimeSeconds",
+                config.reloadTimeSeconds,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            validateFactDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.tacticalReloadTimeSeconds",
+                config.tacticalReloadTimeSeconds,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            validateOptionalNonNegativeDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.roundsReloadFirstSeconds",
+                config.roundsReloadFirstSeconds,
+            )
+            validateOptionalNonNegativeDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.roundsReloadEachSeconds",
+                config.roundsReloadEachSeconds,
+            )
+            validateOptionalNonNegativeDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.roundsReloadFullSeconds",
+                config.roundsReloadFullSeconds,
+            )
+            validateFactInt(
+                rel,
+                entryId,
+                "$fieldPrefix.ergonomics",
+                config.ergonomics,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            validateFactDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.sway",
+                config.sway,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            validateFactInt(
+                rel,
+                entryId,
+                "$fieldPrefix.recoilPanel",
+                config.recoilPanel,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            config.noiseLevel?.let { nl ->
+                if (nl !in validNoiseLevels) {
+                    fail(rel, entryId, "$fieldPrefix.noiseLevel", "非法 noiseLevel: $nl")
+                }
+            }
+            if (config.scopeOptionsMeters.any { it < 0 }) {
+                fail(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.scopeOptionsMeters",
+                    "scopeOptionsMeters 不能包含负数: ${config.scopeOptionsMeters}",
+                )
+            }
+            validateOptionalNonNegativeDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.staminaCostRatio",
+                config.staminaCostRatio,
+            )
+            validateFactDouble(
+                rel,
+                entryId,
+                "$fieldPrefix.fuseSeconds",
+                config.fuseSeconds,
+                sourcesById,
+                allowUnlimited = false,
+            )
+            config.heatProfile?.let { hp ->
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.overheatTemp",
+                    hp.overheatTemp,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.chargeTimeSeconds",
+                    hp.chargeTimeSeconds,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.heatPerShot",
+                    hp.heatPerShot,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.heatPerSecond",
+                    hp.heatPerSecond,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.coolRateNormal",
+                    hp.coolRateNormal,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.coolRateCold",
+                    hp.coolRateCold,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.coolRateHot",
+                    hp.coolRateHot,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.heatProfile.overheatCoolRate",
+                    hp.overheatCoolRate,
+                )
+            }
+            config.chargeProfile?.let { cp ->
+                for (stage in cp.stagesSeconds) {
+                    validateOptionalNonNegativeDouble(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.chargeProfile.stagesSeconds",
+                        stage,
+                    )
+                }
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.chargeProfile.velocityMultiplierMin",
+                    cp.velocityMultiplierMin,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.chargeProfile.velocityMultiplierMax",
+                    cp.velocityMultiplierMax,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.chargeProfile.damageMultiplierMin",
+                    cp.damageMultiplierMin,
+                )
+                validateOptionalNonNegativeDouble(
+                    rel,
+                    entryId,
+                    "$fieldPrefix.chargeProfile.damageMultiplierMax",
+                    cp.damageMultiplierMax,
+                )
+            }
             val attackIds = mutableSetOf<String>()
             for (attack in config.attacks) {
                 val attackId = attack.attackId
@@ -829,6 +1272,52 @@ object WikiValidator {
                             "非法 componentKind: ${comp.componentKind}",
                         )
                     }
+                    comp.deliveryType?.let { dt ->
+                        if (dt !in validDeliveryTypes) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.deliveryType",
+                                "非法 deliveryType: $dt",
+                            )
+                        }
+                    }
+                    comp.element?.let { el ->
+                        if (el !in validElements) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.element",
+                                "非法 element: $el",
+                            )
+                        }
+                    }
+                    if (comp.pelletCount < 1) {
+                        fail(
+                            rel,
+                            entryId,
+                            "$fieldPrefix.attacks.components.pelletCount",
+                            "pelletCount 必须 >= 1: ${comp.pelletCount}",
+                        )
+                    }
+                    if (comp.armorPenetrationAngles.isNotEmpty()) {
+                        if (comp.armorPenetrationAngles.size !in 3..4) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.armorPenetrationAngles",
+                                "armorPenetrationAngles 为空或长度必须为 3..4，实际为 ${comp.armorPenetrationAngles.size}",
+                            )
+                        }
+                        if (comp.armorPenetrationAngles.any { it !in 0..10 }) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.armorPenetrationAngles",
+                                "armorPenetrationAngles 每项必须在 0..10 范围内: ${comp.armorPenetrationAngles}",
+                            )
+                        }
+                    }
                     if (comp.sourceId != null && comp.sourceId !in sourcesById) {
                         fail(
                             rel,
@@ -861,26 +1350,48 @@ object WikiValidator {
                         sourcesById,
                         allowUnlimited = false,
                     )
-                    comp.innerRadiusMeters?.let { r ->
-                        if (!r.isFinite() || r < 0.0) {
-                            fail(
-                                rel,
-                                entryId,
-                                "$fieldPrefix.attacks.components.innerRadiusMeters",
-                                "内半径必须为非负有限数: $r",
-                            )
-                        }
-                    }
-                    comp.outerRadiusMeters?.let { r ->
-                        if (!r.isFinite() || r < 0.0) {
-                            fail(
-                                rel,
-                                entryId,
-                                "$fieldPrefix.attacks.components.outerRadiusMeters",
-                                "外半径必须为非负有限数: $r",
-                            )
-                        }
-                    }
+                    validateFactInt(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.demolitionForce",
+                        comp.demolitionForce,
+                        sourcesById,
+                        allowUnlimited = false,
+                    )
+                    validateFactInt(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.staggerForce",
+                        comp.staggerForce,
+                        sourcesById,
+                        allowUnlimited = false,
+                    )
+                    validateFactInt(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.pushForce",
+                        comp.pushForce,
+                        sourcesById,
+                        allowUnlimited = false,
+                    )
+                    validateOptionalNonNegativeDouble(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.innerRadiusMeters",
+                        comp.innerRadiusMeters,
+                    )
+                    validateOptionalNonNegativeDouble(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.outerRadiusMeters",
+                        comp.outerRadiusMeters,
+                    )
+                    validateOptionalNonNegativeDouble(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.shockwaveRadiusMeters",
+                        comp.shockwaveRadiusMeters,
+                    )
                     if (comp.innerRadiusMeters != null &&
                         comp.outerRadiusMeters != null &&
                         comp.innerRadiusMeters > comp.outerRadiusMeters
@@ -892,8 +1403,89 @@ object WikiValidator {
                             "内半径 (${comp.innerRadiusMeters}) 不能大于外半径 (${comp.outerRadiusMeters})",
                         )
                     }
+                    if (comp.outerRadiusMeters != null &&
+                        comp.shockwaveRadiusMeters != null &&
+                        comp.outerRadiusMeters > comp.shockwaveRadiusMeters
+                    ) {
+                        fail(
+                            rel,
+                            entryId,
+                            "$fieldPrefix.attacks.components.outerRadiusMeters",
+                            "外半径 (${comp.outerRadiusMeters}) 不能大于冲击波半径 (${comp.shockwaveRadiusMeters})",
+                        )
+                    }
+                    if (comp.innerRadiusMeters != null &&
+                        comp.shockwaveRadiusMeters != null &&
+                        comp.innerRadiusMeters > comp.shockwaveRadiusMeters
+                    ) {
+                        fail(
+                            rel,
+                            entryId,
+                            "$fieldPrefix.attacks.components.innerRadiusMeters",
+                            "内半径 (${comp.innerRadiusMeters}) 不能大于冲击波半径 (${comp.shockwaveRadiusMeters})",
+                        )
+                    }
+                    comp.explosionFalloffMode?.let { mode ->
+                        if (mode !in validExplosionFalloffModes) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.explosionFalloffMode",
+                                "非法 explosionFalloffMode: $mode",
+                            )
+                        }
+                    }
+                    validateOptionalNonNegativeDouble(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.aoeDurationSeconds",
+                        comp.aoeDurationSeconds,
+                    )
+                    validateOptionalNonNegativeDouble(
+                        rel,
+                        entryId,
+                        "$fieldPrefix.attacks.components.hitsPerSecond",
+                        comp.hitsPerSecond,
+                    )
+                    for (st in comp.inflictedStatusEffects) {
+                        if (st.statusId.isBlank()) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.inflictedStatusEffects.statusId",
+                                "statusId 不能为空",
+                            )
+                        }
+                        if (st.labelZh.isBlank()) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.inflictedStatusEffects.labelZh",
+                                "labelZh 不能为空",
+                            )
+                        }
+                        if (!st.value.isFinite() || st.value < 0.0) {
+                            fail(
+                                rel,
+                                entryId,
+                                "$fieldPrefix.attacks.components.inflictedStatusEffects.value",
+                                "状态施加值必须为非负有限数: ${st.value}",
+                            )
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    private fun validateOptionalNonNegativeDouble(
+        rel: String,
+        entryId: String,
+        field: String,
+        value: Double?,
+    ) {
+        if (value != null && (!value.isFinite() || value < 0.0)) {
+            fail(rel, entryId, field, "数值必须为非负有限数: $value")
         }
     }
 
@@ -2361,6 +2953,91 @@ object WikiValidator {
             result[anatomy.enemyId] = anatomy
         }
         return result
+    }
+
+    private fun loadAndValidateWeaponAttachments(
+        rulesFile: File,
+        weaponAttachmentAssets: Map<String, WikiAnatomyValidation.ValidatedWebpAsset>,
+        sourcesById: Map<String, WikiSourceRecord>,
+    ): WeaponAttachmentsFileInput? {
+        if (!rulesFile.exists()) return null
+        val rel = "rules/weapon_attachments.json"
+        val parsed = runCatching {
+            json.decodeFromString<WeaponAttachmentsFileInput>(rulesFile.readText(Charsets.UTF_8))
+        }.getOrElse { e ->
+            fail(rel, "-", "json", "解析 weapon_attachments.json 失败: ${e.message}")
+        }
+        val slotIds = mutableSetOf<String>()
+        for (slotMeta in parsed.slots) {
+            if (slotMeta.slotId.isBlank() || !slotIds.add(slotMeta.slotId)) {
+                fail(
+                    rel,
+                    slotMeta.slotId,
+                    "slots.slotId",
+                    "slotId 为空或重复: ${slotMeta.slotId}",
+                )
+            }
+            if (slotMeta.labelZh.isBlank()) {
+                fail(rel, slotMeta.slotId, "slots.labelZh", "labelZh 不能为空")
+            }
+        }
+        val attachmentIds = mutableSetOf<String>()
+        for (att in parsed.attachments) {
+            if (att.attachmentId.isBlank() || !attachmentIds.add(att.attachmentId)) {
+                fail(
+                    rel,
+                    att.attachmentId,
+                    "attachments.attachmentId",
+                    "attachmentId 为空或重复: ${att.attachmentId}",
+                )
+            }
+            if (att.slot.isBlank() ||
+                (att.slot !in slotIds && att.slot !in validAttachmentSlots)
+            ) {
+                fail(
+                    rel,
+                    att.attachmentId,
+                    "attachments.slot",
+                    "非法配件槽位: ${att.slot}",
+                )
+            }
+            if (att.nameZh.isBlank()) {
+                fail(rel, att.attachmentId, "attachments.nameZh", "nameZh 不能为空")
+            }
+            att.imageAssetKey?.let { key ->
+                if (key.isBlank() || key !in weaponAttachmentAssets) {
+                    fail(
+                        rel,
+                        att.attachmentId,
+                        "attachments.imageAssetKey",
+                        "assets/weapon_attachments 中不存在配件 WebP: $key",
+                    )
+                }
+            }
+            if (att.sourceId != null && att.sourceId !in sourcesById) {
+                fail(
+                    rel,
+                    att.attachmentId,
+                    "attachments.sourceId",
+                    "未登记的 sourceId: ${att.sourceId}",
+                )
+            }
+            if (att.variants.isEmpty()) {
+                fail(rel, att.attachmentId, "attachments.variants", "variants 不能为空")
+            }
+            val variantIds = mutableSetOf<String>()
+            for (variant in att.variants) {
+                if (variant.variantId.isBlank() || !variantIds.add(variant.variantId)) {
+                    fail(
+                        rel,
+                        att.attachmentId,
+                        "attachments.variants.variantId",
+                        "variantId 为空或重复: ${variant.variantId}",
+                    )
+                }
+            }
+        }
+        return parsed
     }
 
     private fun loadAndValidateDamageRules(

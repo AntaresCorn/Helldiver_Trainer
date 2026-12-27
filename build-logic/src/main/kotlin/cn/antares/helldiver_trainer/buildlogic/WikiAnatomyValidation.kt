@@ -13,6 +13,9 @@ internal object WikiAnatomyValidation {
     const val MAX_MEDIA_WEBP_BYTES = 150 * 1024
     const val MAX_MEDIA_IMAGE_WIDTH = 640
     const val MAX_MEDIA_IMAGE_HEIGHT = 640
+    const val MAX_ATTACHMENT_WEBP_BYTES = 60 * 1024
+    const val MAX_ATTACHMENT_IMAGE_WIDTH = 256
+    const val MAX_ATTACHMENT_IMAGE_HEIGHT = 256
     const val MAX_HITMAP_DIM = 600
 
     data class ValidatedWebpAsset(

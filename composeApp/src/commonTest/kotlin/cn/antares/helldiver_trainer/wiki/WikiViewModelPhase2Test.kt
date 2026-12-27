@@ -2,6 +2,7 @@ package cn.antares.helldiver_trainer.wiki
 
 import cn.antares.helldiver_trainer.data.wiki.model.AnatomyHitMap
 import cn.antares.helldiver_trainer.data.wiki.model.AnatomyView
+import cn.antares.helldiver_trainer.data.wiki.model.AttachmentSlotMeta
 import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
 import cn.antares.helldiver_trainer.data.wiki.model.ElementalDefault
@@ -22,6 +23,11 @@ import cn.antares.helldiver_trainer.data.wiki.model.PartBreakEffectType
 import cn.antares.helldiver_trainer.data.wiki.model.PartRecommendationResult
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.data.wiki.model.RuleMatchupResult
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentDefinition
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentMount
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentVariant
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttachmentsPack
+import cn.antares.helldiver_trainer.data.wiki.model.WeaponAttackDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponClass
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponConfigDetail
 import cn.antares.helldiver_trainer.data.wiki.model.WeaponDetail
@@ -40,6 +46,7 @@ import cn.antares.helldiver_trainer.data.wiki.model.WikiSearchRequest
 import cn.antares.helldiver_trainer.data.wiki.model.WikiSource
 import cn.antares.helldiver_trainer.data.wiki.repository.WikiRepository
 import cn.antares.helldiver_trainer.viewmodel.EnemyDetailTab
+import cn.antares.helldiver_trainer.viewmodel.WeaponDetailTab
 import cn.antares.helldiver_trainer.viewmodel.WikiDetailBundle
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import cn.antares.helldiver_trainer.viewmodel.WikiViewModel
@@ -78,6 +85,8 @@ class WikiViewModelPhase2Test {
         var failAnatomy = false
         var failRecommendation = false
         var provideEnemyDefaults = false
+        var missingWeaponAttachments = false
+        var lastEvaluatedRequest: MatchupEvaluateRequest? = null
 
         val eatRef = AttackRef("hd2.stratagem.eat", "base", "rocket")
         val rifleRef = AttackRef("hd2.weapon.liberator", "base", "bullet")
@@ -99,6 +108,15 @@ class WikiViewModelPhase2Test {
                 normalizedNameZh = "强袭虫",
                 normalizedNameZhCompact = "强袭虫",
             )
+            val scavenger = WikiIndexItem(
+                entryId = "hd2.enemy.scavenger",
+                kind = WikiKind.ENEMY,
+                nameZh = "食腐虫",
+                enemyFaction = EnemyFaction.TERMINID,
+                enemySizeClass = EnemySizeClass.SMALL,
+                normalizedNameZh = "食腐虫",
+                normalizedNameZhCompact = "食腐虫",
+            )
             val eat = WikiIndexItem(
                 entryId = "hd2.stratagem.eat",
                 kind = WikiKind.STRATAGEM,
@@ -106,12 +124,21 @@ class WikiViewModelPhase2Test {
                 normalizedNameZh = "消耗性反坦克炮",
                 normalizedNameZhCompact = "消耗性反坦克炮",
             )
-            return WikiResult.Success(
-                listOf(
-                    WikiSearchHit(charger, WikiMatchReason.CATALOG),
-                    WikiSearchHit(eat, WikiMatchReason.CATALOG),
-                ),
+            val halt = WikiIndexItem(
+                entryId = "hd2.weapon.halt",
+                kind = WikiKind.WEAPON,
+                nameZh = "SG-20 停火",
+                weaponSlot = WeaponSlot.PRIMARY,
+                weaponClass = WeaponClass.SHOTGUN,
+                normalizedNameZh = "sg20 停火",
+                normalizedNameZhCompact = "sg20停火",
+                weaponMaxAp = 3,
+                weaponTraits = listOf("中甲穿透", "眩晕", "单发装填"),
+                hasAttachments = true,
             )
+            val all = listOf(charger, scavenger, eat, halt)
+                .filter { request.kind == null || it.kind == request.kind }
+            return WikiResult.Success(all.map { WikiSearchHit(it, WikiMatchReason.CATALOG) })
         }
 
         override suspend fun getEntry(entryId: String): WikiResult<WikiEntryBundle> {
@@ -159,6 +186,112 @@ class WikiViewModelPhase2Test {
                                         partId = "abdomen",
                                         nameZh = "尾部臀部",
                                         armor = WikiFact(WikiFactStatus.KNOWN, 0),
+                                    ),
+                                ),
+                            ),
+                        ),
+                        sources = mapOf("src" to WikiSource("src", "Wiki", "wiki_gg")),
+                    ),
+                )
+
+                "hd2.enemy.scavenger" -> WikiResult.Success(
+                    WikiEntryBundle(
+                        detail = WikiEntryDetail(
+                            entryId = entryId,
+                            kind = WikiKind.ENEMY,
+                            nameZh = "食腐虫",
+                            sourceId = "src",
+                            enemy = EnemyDetail(
+                                faction = EnemyFaction.TERMINID,
+                                sizeClass = EnemySizeClass.SMALL,
+                                familyKey = "scavenger",
+                                parts = listOf(
+                                    EnemyPartDetail(
+                                        partId = "body",
+                                        nameZh = "躯干",
+                                        armor = WikiFact(WikiFactStatus.KNOWN, 0),
+                                    ),
+                                    EnemyPartDetail(
+                                        partId = "head",
+                                        nameZh = "头部",
+                                        armor = WikiFact(WikiFactStatus.KNOWN, 1),
+                                    ),
+                                ),
+                            ),
+                        ),
+                        sources = mapOf("src" to WikiSource("src", "Wiki", "wiki_gg")),
+                    ),
+                )
+
+                "hd2.weapon.halt" -> WikiResult.Success(
+                    WikiEntryBundle(
+                        detail = WikiEntryDetail(
+                            entryId = entryId,
+                            kind = WikiKind.WEAPON,
+                            nameZh = "SG-20 停火",
+                            sourceId = "src",
+                            weapon = WeaponDetail(
+                                slot = WeaponSlot.PRIMARY,
+                                weaponClass = WeaponClass.SHOTGUN,
+                                weaponTraits = listOf("中甲穿透", "眩晕", "单发装填"),
+                                tacticalTips = listOf(
+                                    EnemyTacticalTip(
+                                        textZh = "可切换眩晕弹控场强袭虫",
+                                        relatedEntryIds = listOf("hd2.enemy.charger"),
+                                    ),
+                                ),
+                                attachments = listOf(
+                                    WeaponAttachmentMount(
+                                        slot = "magazine",
+                                        attachmentId = "att_tube",
+                                        isDefault = true,
+                                    ),
+                                    WeaponAttachmentMount(
+                                        slot = "optics",
+                                        attachmentId = "att_reflex",
+                                        unlockLevel = 2,
+                                        costRequisition = 1500,
+                                    ),
+                                ),
+                                configurations = listOf(
+                                    WeaponConfigDetail(
+                                        configId = "tube_primary",
+                                        labelZh = "主弹管（飞镖/眩晕）",
+                                        attacks = listOf(
+                                            WeaponAttackDetail(
+                                                attackId = "flechette",
+                                                nameZh = "钢针飞镖弹",
+                                                damage = WikiFact(WikiFactStatus.KNOWN, 385),
+                                                armorPenetration = WikiFact(
+                                                    WikiFactStatus.KNOWN,
+                                                    3,
+                                                ),
+                                            ),
+                                            WeaponAttackDetail(
+                                                attackId = "stun",
+                                                nameZh = "眩晕弹",
+                                                damage = WikiFact(WikiFactStatus.KNOWN, 110),
+                                                armorPenetration = WikiFact(
+                                                    WikiFactStatus.KNOWN,
+                                                    2,
+                                                ),
+                                            ),
+                                        ),
+                                    ),
+                                    WeaponConfigDetail(
+                                        configId = "alt_slug",
+                                        labelZh = "独头弹测试构型",
+                                        attacks = listOf(
+                                            WeaponAttackDetail(
+                                                attackId = "slug",
+                                                nameZh = "重型独头弹",
+                                                damage = WikiFact(WikiFactStatus.KNOWN, 450),
+                                                armorPenetration = WikiFact(
+                                                    WikiFactStatus.KNOWN,
+                                                    4,
+                                                ),
+                                            ),
+                                        ),
                                     ),
                                 ),
                             ),
@@ -264,22 +397,55 @@ class WikiViewModelPhase2Test {
         override suspend fun readEnemyWeaponImageBytes(assetKey: String): WikiResult<ByteArray> =
             WikiResult.Missing(assetKey)
 
-        override suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation> =
-            WikiResult.Success(
+        override suspend fun getWeaponAttachments(): WikiResult<WeaponAttachmentsPack> =
+            if (missingWeaponAttachments) {
+                WikiResult.Missing("weapon_attachments")
+            } else {
+                WikiResult.Success(
+                    WeaponAttachmentsPack(
+                        slots = listOf(
+                            AttachmentSlotMeta("optics", "瞄准镜", order = 1),
+                            AttachmentSlotMeta("magazine", "弹匣", order = 2),
+                        ),
+                        attachments = listOf(
+                            WeaponAttachmentDefinition(
+                                attachmentId = "att_reflex",
+                                slot = "optics",
+                                nameZh = "反射瞄准镜",
+                                variants = listOf(
+                                    WeaponAttachmentVariant("default", ergonomicsDelta = "-1"),
+                                ),
+                            ),
+                            WeaponAttachmentDefinition(
+                                attachmentId = "att_tube",
+                                slot = "magazine",
+                                nameZh = "双管供弹器",
+                            ),
+                        ),
+                    ),
+                )
+            }
+
+        override suspend fun evaluateMatchup(request: MatchupEvaluateRequest): WikiResult<MatchupEvaluation> {
+            lastEvaluatedRequest = request
+            return WikiResult.Success(
                 MatchupEvaluation(
                     partRef = request.partRef,
                     partState = request.partState,
                     attackRef = request.attackRef,
                     targetPatch = "1.0",
                     ruleResult = RuleMatchupResult(
-                        overallVerdict = if (request.attackRef == eatRef) {
+                        overallVerdict = if (request.attackRef == eatRef || request.attackRef.attackId == "slug") {
                             MatchVerdict.STRIPS_ARMOR
+                        } else if (request.partState == EnemyPartState.BROKEN) {
+                            MatchVerdict.PENETRATES
                         } else {
                             MatchVerdict.RICOCHET
                         },
                     ),
                 ),
             )
+        }
 
         override suspend fun recommendForPart(
             partRef: EnemyPartRef,
@@ -529,5 +695,104 @@ class WikiViewModelPhase2Test {
                 EnemyDetailTab.ANATOMY_MATCHUP,
                 vm.uiState.value.currentDetailEntry?.enemyTab,
             )
+        }
+
+    @Test
+    fun `loading weapon initializes attachments enemies default charger matchup and supports 2-tab and config switching`() =
+        runTest(testDispatcher) {
+            val repo = Phase2FakeRepository()
+            val vm = WikiViewModel(repo).apply { searchDebounceMs = 0L }
+            advanceUntilIdle()
+
+            vm.openResultItem("hd2.weapon.halt", isWideScreen = false)
+            advanceUntilIdle()
+
+            val top = vm.uiState.value.currentDetailEntry
+            assertNotNull(top)
+            assertEquals(WeaponDetailTab.ENCYCLOPEDIA, top.weaponTab)
+            assertEquals("tube_primary", top.selectedWeaponConfigId)
+            assertEquals("flechette", top.selectedWeaponAttackId)
+            // 按 slots order 排序，optics(order=1) 优先于 magazine(order=2)
+            assertEquals("optics", top.selectedAttachmentSlot)
+            assertEquals("hd2.enemy.charger", top.weaponTargetEnemyId)
+            assertEquals("leg_armor", top.weaponTargetPartId)
+            assertEquals(EnemyPartState.INTACT, top.weaponTargetPartState)
+
+            val bundle =
+                assertIs<WikiLoadState.Content<WikiDetailBundle>>(vm.uiState.value.currentDetailState).value
+            assertNotNull(bundle.weaponAttachmentsPack)
+            assertEquals(2, bundle.availableEnemies.size)
+            assertEquals("hd2.enemy.charger", bundle.weaponTargetEnemyDetail?.entryId)
+            assertEquals(mapOf("hd2.enemy.charger" to "强袭虫"), bundle.resolvedRelatedEntryNames)
+            assertIs<WikiLoadState.Content<MatchupEvaluation>>(bundle.weaponMatchupState)
+
+            // 切换到 STATS_MATCHUP Tab 与另一配件槽位
+            vm.selectWeaponTab(WeaponDetailTab.STATS_MATCHUP)
+            vm.selectWeaponAttachmentSlot("magazine")
+            assertEquals(
+                WeaponDetailTab.STATS_MATCHUP,
+                vm.uiState.value.currentDetailEntry?.weaponTab,
+            )
+            assertEquals("magazine", vm.uiState.value.currentDetailEntry?.selectedAttachmentSlot)
+
+            // 切换攻击模式重新计算对位
+            vm.selectWeaponAttack("stun")
+            advanceUntilIdle()
+            assertEquals("stun", vm.uiState.value.currentDetailEntry?.selectedWeaponAttackId)
+            assertEquals("stun", repo.lastEvaluatedRequest?.attackRef?.attackId)
+
+            // 切换配置自动切换到新配置的首个攻击模式并重新计算对位
+            vm.selectWeaponConfig("alt_slug")
+            advanceUntilIdle()
+            assertEquals("alt_slug", vm.uiState.value.currentDetailEntry?.selectedWeaponConfigId)
+            assertEquals("slug", vm.uiState.value.currentDetailEntry?.selectedWeaponAttackId)
+            assertEquals("slug", repo.lastEvaluatedRequest?.attackRef?.attackId)
+            val slugEval =
+                assertIs<WikiLoadState.Content<MatchupEvaluation>>(
+                    (vm.uiState.value.currentDetailState as WikiLoadState.Content).value.weaponMatchupState,
+                ).value
+            assertEquals(MatchVerdict.STRIPS_ARMOR, slugEval.ruleResult.overallVerdict)
+
+            // 切换目标敌人与部位状态
+            vm.selectWeaponTargetEnemy("hd2.enemy.scavenger")
+            advanceUntilIdle()
+            assertEquals(
+                "hd2.enemy.scavenger",
+                vm.uiState.value.currentDetailEntry?.weaponTargetEnemyId,
+            )
+            // 默认优先选中头部
+            assertEquals("head", vm.uiState.value.currentDetailEntry?.weaponTargetPartId)
+
+            vm.selectWeaponTargetPart("body")
+            advanceUntilIdle()
+            assertEquals("body", vm.uiState.value.currentDetailEntry?.weaponTargetPartId)
+
+            vm.selectWeaponTargetPartState(EnemyPartState.BROKEN)
+            advanceUntilIdle()
+            assertEquals(
+                EnemyPartState.BROKEN,
+                vm.uiState.value.currentDetailEntry?.weaponTargetPartState,
+            )
+            assertEquals(EnemyPartState.BROKEN, repo.lastEvaluatedRequest?.partState)
+
+            // 从武器反向对位跳转到敌人解剖页后返回，应完整保留武器交互现场
+            vm.openEnemyPartFromWeapon("hd2.enemy.charger", "abdomen")
+            advanceUntilIdle()
+            assertEquals("hd2.enemy.charger", vm.uiState.value.currentDetailEntry?.entryId)
+            assertEquals(
+                EnemyDetailTab.ANATOMY_MATCHUP,
+                vm.uiState.value.currentDetailEntry?.enemyTab,
+            )
+            assertEquals("abdomen", vm.uiState.value.currentDetailEntry?.selectedPartId)
+
+            assertTrue(vm.onBack())
+            advanceUntilIdle()
+            val restoredWeapon = vm.uiState.value.currentDetailEntry
+            assertEquals("hd2.weapon.halt", restoredWeapon?.entryId)
+            assertEquals(WeaponDetailTab.STATS_MATCHUP, restoredWeapon?.weaponTab)
+            assertEquals("alt_slug", restoredWeapon?.selectedWeaponConfigId)
+            assertEquals("slug", restoredWeapon?.selectedWeaponAttackId)
+            assertEquals("hd2.enemy.scavenger", restoredWeapon?.weaponTargetEnemyId)
+            assertEquals("body", restoredWeapon?.weaponTargetPartId)
         }
 }
