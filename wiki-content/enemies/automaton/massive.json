@@ -1,0 +1,2811 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.enemy.dropship",
+      "kind": "enemy",
+      "nameZh": "运输舰",
+      "nameEn": "Dropship",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Dropship"
+        }
+      ],
+      "summary": "无武装的机器人运输舰船，收到空投信号后会运送并投放增援部队。",
+      "iconKey": "ic_automaton",
+      "portraitAssetKey": "dropship_portrait",
+      "quote": {
+        "textZh": "运输舰上载满机器人步兵，可以快速部署盲目执行命令的机械化专制势力。",
+        "attributionZh": "绝地潜兵2的PlayStation商店页面"
+      },
+      "overviewZh": "运输舰是机器人专门用于运送和空投增援部队的飞行器，不配备武器。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.001",
+          "changeType": "change",
+          "descriptionZh": "更改：机器人运输舰投放部队时的飞行更平稳。"
+        },
+        {
+          "patchVersion": "1.004.002",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：推进器对爆炸伤害的抗性从100%降至0%。"
+        },
+        {
+          "patchVersion": "1.002.200",
+          "changeType": "change",
+          "descriptionZh": "更改：运输舰主体生命值从2,500提高至3,500。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：运输舰主体生命值从1,500提高至2,500。 推进器生命值从500提高至1,500。"
+        },
+        {
+          "patchVersion": "1.000.103",
+          "changeType": "fix",
+          "descriptionZh": "修复：修复了机器人运输舰被击落后出现的网络不同步问题。"
+        }
+      ],
+      "sourceId": "wikigg_dropship",
+      "enemy": {
+        "faction": "automaton",
+        "sizeClass": "massive",
+        "familyKey": "dropship",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3500
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "thrusters_pool",
+            "labelZh": "推进器血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "healthPoolRef": "main",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "fuselage",
+            "nameZh": "机身",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "main",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "thrusters",
+            "nameZh": "推进器（4）",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "healthPoolRef": "thrusters_pool",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "破坏推进器导致失控坠落击毁"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "无武装的机器人运输舰船，收到空投信号后会运送并投放增援部队。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": null,
+        "attacks": [
+          {
+            "attackId": "death_explosion",
+            "nameZh": "坠毁爆炸（大范围）",
+            "imageAssetKey": "death_explosion",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "explosive_1",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 4.0,
+                "outerRadiusMeters": 8.0,
+                "shockwaveRadiusMeters": 16.0
+              }
+            ],
+            "descriptionZh": "运输舰坠毁时产生的大范围爆炸。"
+          },
+          {
+            "attackId": "death_explosion_2",
+            "nameZh": "坠毁爆炸（小范围）",
+            "imageAssetKey": "death_explosion",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosive_1",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetrationAngles": [],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 4.0,
+                "shockwaveRadiusMeters": 8.0,
+                "notes": "爆炸穿甲：4（内圈）"
+              }
+            ],
+            "descriptionZh": "运输舰坠毁时产生的小范围爆炸。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "破坏航空基地任务中，“摧毁运输舰”目标所指的运输舰停放在地面上，生命值和护甲值均与飞行中的运输舰不同。具体数值见该任务页面。"
+          },
+          {
+            "textZh": "同一次任务中，运输舰总是从同一方向飞来。绝地潜兵可据此提前拦截后续来舰。"
+          },
+          {
+            "textZh": "EAT-411 荡平者、FAF-14 飞矛、MS-11 单兵导弹发射井和TD-220 堡垒MK XVI的主炮都能将运输舰拦腰击断，连同舰上搭载的机器人一并摧毁。",
+            "subTips": [
+              "要一并消灭全部增援部队，必须在运输舰开始投放前击断机身。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_eat_411",
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.ds_solo_silo",
+              "hd2.stratagem.v_bastion"
+            ]
+          },
+          {
+            "textZh": "运输舰的推进器是其弱点。",
+            "subTips": [
+              "摧毁四个推进器中的任意一个即可击落运输舰。坠落的运输舰可能砸中刚投放的部队并发生爆炸。"
+            ]
+          },
+          {
+            "textZh": "超级地球武装部队地对空导弹基地启用后，会自动攻击运输舰和其他机器人飞行器。能否在运输舰投放部队前将其击落，取决于运输舰的位置和航线。"
+          },
+          {
+            "textZh": "机器人悬挂在运输舰机腹下方，在投放前和投放过程中都可能受到攻击。GL-21 榴弹发射器等能造成范围伤害的武器可同时击中多个目标。运输舰即将飞离时，直接攻击机腹下方的部队往往比连续命中同一个推进器更容易。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher"
+            ]
+          },
+          {
+            "textZh": "运输舰两侧各有6个挂位，共12个。不同型号的机器人占用的挂位数各不相同。",
+            "subTips": [
+              "各型装甲兵和蹂躏者均占1个挂位。",
+              "侦察纵步者及其强化型虽然体型较大，但也只占1个挂位。",
+              "各型巨型者均占4个挂位。",
+              "战争纵步者占8个挂位。",
+              "各型坦克和移动工厂均占满12个挂位。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.war_strider",
+              "hd2.enemy.factory_strider"
+            ]
+          },
+          {
+            "textZh": "在城市中，运输舰会像穿梭舰一样从高空直接下降，留给绝地潜兵的拦截时间比平时更短。",
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.factory_strider",
+      "kind": "enemy",
+      "nameZh": "移动工厂",
+      "nameEn": "Factory Strider",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Factory Strider"
+        }
+      ],
+      "summary": "机器人的大型四足步行载具，装备双联装聚变加特林机炮和一门大型连发炮，可制造并部署蹂躏者小队。",
+      "iconKey": "ic_automaton",
+      "portraitAssetKey": "factory_strider_portrait",
+      "quote": {
+        "textZh": "机器人部署了一种新型重型单位：移动工厂。此前它仅以极有限的数量投入战场，很可能只是原型机。这座庞大的可憎之物本身就是一座会行走的机器人构筑者。它武装到牙齿、装甲厚重，应当以协调一致的火力与毫不迟疑的攻势加以应对。",
+        "attributionZh": "超级地球战报"
+      },
+      "overviewZh": "移动工厂是机器人的大型四足步行载具，每隔一段时间就会部署一支由四名蹂躏者组成的小队。其武器包括双联装聚变加特林机炮和一门聚变连发炮，后者可连续发射三枚爆炸弹。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：聚变连发炮射弹的大角度穿甲值从AP4提高至AP5。 聚变连发炮的爆炸穿甲值从AP3提高至AP4。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "修复：在摧毁机器人构筑者任务中，摧毁移动工厂不再计入任务进度。 未公布的改动：聚变加特林机炮的耐久伤害从4提高至6。"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "changeType": "fix",
+          "descriptionZh": "修复：修复了移动工厂被摧毁时会异常飞上天空的问题。 修复了命中移动工厂的绝地喷射舱会在移动工厂被摧毁后悬在空中的问题。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "更改：略微降低移动工厂受到的火焰伤害。（火焰伤害倍率从200%降至150%。）"
+        },
+        {
+          "patchVersion": "1.003.101",
+          "changeType": "change",
+          "descriptionZh": "更改：腿部结构值从1,500提高至2,000。（腿部有效生命值为3,500。）"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "changeType": "change",
+          "descriptionZh": "更改：普通小型射弹的伤害从40降至35。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：主体生命值从5,000提高至10,000。"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：移动工厂的主炮改为三发点射。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "fix",
+          "descriptionZh": "修复：修复了绝地潜兵靠近移动工厂残骸时可能被抛向空中的问题。 修复了移动工厂被摧毁后有时会额外生成一个模型的问题。"
+        },
+        {
+          "patchVersion": "1.000.202",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：移动工厂随消灭机器人移动工厂任务回归，出现频率提高。"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "changeType": "change",
+          "descriptionZh": "未公布的改动：加入游戏。急速拆解行动结束后不再生成。"
+        }
+      ],
+      "sourceId": "wikigg_factory_strider",
+      "enemy": {
+        "faction": "automaton",
+        "sizeClass": "massive",
+        "familyKey": "factory_strider",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 10000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "stratagem_scrambler_pool",
+            "labelZh": "战略配备 扰频器血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5000
+            }
+          },
+          {
+            "poolId": "cannon_turret_pool",
+            "labelZh": "加农炮台血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 900
+            }
+          },
+          {
+            "poolId": "gatling_guns_pool",
+            "labelZh": "聚变加特林 机炮血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "head_armor_pool",
+            "labelZh": "头部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "head_body_pool",
+            "labelZh": "头部 本体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2500
+            }
+          },
+          {
+            "poolId": "neck_armor_pool",
+            "labelZh": "颈部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "neck_pool",
+            "labelZh": "颈部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2500
+            }
+          },
+          {
+            "poolId": "front_top_armor_pool",
+            "labelZh": "前顶部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "front_engine_weakspot_pool",
+            "labelZh": "前引擎 弱点血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2000
+            }
+          },
+          {
+            "poolId": "front_armor_pool",
+            "labelZh": "前部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "side_armor_pool",
+            "labelZh": "侧面 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "rear_engine_armor_pool",
+            "labelZh": "后引擎 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "rear_engine_weakspot_pool",
+            "labelZh": "后引擎 弱点血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "rear_armor_pool",
+            "labelZh": "后部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "leg_armor_pool",
+            "labelZh": "腿部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "knee_armor_pool",
+            "labelZh": "膝部 护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "leg_assembly_pool",
+            "labelZh": "右前腿 组件血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            },
+            "bleedHealth": 2000
+          },
+          {
+            "poolId": "leg_assembly_2_pool",
+            "labelZh": "其余腿部 组件血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            },
+            "bleedHealth": 2000
+          },
+          {
+            "poolId": "belly_panels_pool",
+            "labelZh": "腹部 舱门血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            },
+            "bleedHealth": 1200
+          },
+          {
+            "poolId": "broken_front_circuits_pool",
+            "labelZh": "前部电路 （前部护甲已破坏）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            },
+            "bleedHealth": 1200
+          },
+          {
+            "poolId": "broken_circuits_pool",
+            "labelZh": "侧面电路 （侧面护甲已破坏）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            },
+            "bleedHealth": 1200
+          },
+          {
+            "poolId": "broken_rear_circuits_pool",
+            "labelZh": "后部电路 （后部护甲已破坏）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            },
+            "bleedHealth": 1200
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "main",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "stratagem_scrambler",
+            "nameZh": "战略配备 扰频器",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "healthPoolRef": "stratagem_scrambler_pool",
+            "notes": "护卫队特殊配置部位（AV0，5000 HP），拆毁强度需求 40。"
+          },
+          {
+            "partId": "cannon_turret",
+            "nameZh": "加农炮台",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.5
+            },
+            "healthPoolRef": "cannon_turret_pool"
+          },
+          {
+            "partId": "gatling_guns",
+            "nameZh": "聚变加特林 机炮（2）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "gatling_guns_pool"
+          },
+          {
+            "partId": "head_armor",
+            "nameZh": "头部 护甲",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "head_armor_pool",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_head_body_exposed",
+                "descriptionZh": "外层护甲破坏后暴露内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "head_body",
+            "nameZh": "头部 本体",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "head_body_pool",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "neck_armor",
+            "nameZh": "颈部 护甲",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "neck_armor_pool",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_neck_exposed",
+                "descriptionZh": "外层护甲破坏后暴露内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "neck",
+            "nameZh": "颈部",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "neck_pool",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "front_top_armor",
+            "nameZh": "前顶部 护甲",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "front_top_armor_pool"
+          },
+          {
+            "partId": "front_engine_weakspot",
+            "nameZh": "前引擎 弱点",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "front_engine_weakspot_pool"
+          },
+          {
+            "partId": "front_armor",
+            "nameZh": "前部 护甲",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "front_armor_pool",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_front_circuits",
+                "descriptionZh": "外层护甲破坏后暴露内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "side_armor",
+            "nameZh": "侧面 护甲（2）",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "side_armor_pool",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_circuits",
+                "descriptionZh": "外层护甲破坏后暴露内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "rear_engine_armor",
+            "nameZh": "后引擎 护甲",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "rear_engine_armor_pool"
+          },
+          {
+            "partId": "rear_engine_weakspot",
+            "nameZh": "后引擎 弱点",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "rear_engine_weakspot_pool"
+          },
+          {
+            "partId": "rear_armor",
+            "nameZh": "后部 护甲",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "rear_armor_pool",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_rear_circuits",
+                "descriptionZh": "外层护甲破坏后暴露内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "leg_armor",
+            "nameZh": "腿部 护甲（8）",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "leg_armor_pool",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_exposed_leg_assembly",
+                "descriptionZh": "外层护甲破坏后暴露内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "knee_armor",
+            "nameZh": "膝部 护甲（4）",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "knee_armor_pool"
+          },
+          {
+            "partId": "leg_assembly",
+            "nameZh": "右前腿 组件",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "leg_assembly_pool",
+            "notes": "拥有 2000 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "leg_assembly_2",
+            "nameZh": "其余腿部 组件（3）",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "leg_assembly_2_pool",
+            "notes": "拥有 2000 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "belly_panels",
+            "nameZh": "腹部 舱门（2）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "belly_panels_pool",
+            "notes": "拥有 1200 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_head_body_exposed",
+            "nameZh": "头部本体 （头部护甲已破坏）",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "head_body_pool",
+            "protectedByPartIds": [
+              "head_armor"
+            ],
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_neck_exposed",
+            "nameZh": "颈部",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "neck_pool",
+            "protectedByPartIds": [
+              "neck_armor"
+            ],
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_front_circuits",
+            "nameZh": "前部电路 （前部护甲已破坏）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "broken_front_circuits_pool",
+            "protectedByPartIds": [
+              "front_armor"
+            ],
+            "notes": "拥有 1200 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_circuits",
+            "nameZh": "侧面电路（2） （侧面护甲已破坏）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "broken_circuits_pool",
+            "protectedByPartIds": [
+              "side_armor"
+            ],
+            "notes": "拥有 1200 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_rear_circuits",
+            "nameZh": "后部电路 （后部护甲已破坏）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "broken_rear_circuits_pool",
+            "protectedByPartIds": [
+              "rear_armor"
+            ],
+            "notes": "拥有 1200 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_exposed_leg_assembly",
+            "nameZh": "右前腿组件 （腿部护甲已破坏）",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "leg_assembly_pool",
+            "protectedByPartIds": [
+              "leg_armor"
+            ],
+            "notes": "拥有 2000 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "broken_exposed_leg_assembly_2",
+            "nameZh": "其余腿部组件（3） （腿部护甲已破坏）",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.4
+            },
+            "healthPoolRef": "leg_assembly_2_pool",
+            "protectedByPartIds": [
+              "leg_armor"
+            ],
+            "notes": "拥有 2000 HP 体质副血池（流血速率 0/s，不会随时间自然掉血）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "机器人的大型四足步行载具，装备双联装聚变加特林机炮和一门大型连发炮，可制造并部署蹂躏者小队。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从4 - 充满挑战起，移动工厂会在消灭机器人移动工厂任务中出现。",
+            "从7 - 玩命任务起，移动工厂还会随机器人空投抵达战场，或驻守重型机器人哨站。若有生化人军团参战，则从6 - 极难起就会出现这种情况。",
+            "次要目标拦截车队中，五台移动工厂会从地图一端巡逻至另一端。其中一台的武器配置与普通型不同，左前方装有一门聚变加特林机炮，另配有一台外形酷似小型战略配备干扰装置的战略配备扰频器。",
+            "在遭生化人军团入侵的星球上，从7 - 玩命任务起，噪轰引擎会取代移动工厂。拦截车队中的移动工厂也会被替换，但任务目标图标保持不变。"
+          ],
+          "spawnTags": [
+            "任务与目标",
+            "机器人空投增援",
+            "哨站与据点守卫",
+            "生化人军团",
+            "拦截车队"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从4 - 充满挑战起，移动工厂会在消灭机器人移动工厂任务中出现。"
+            },
+            {
+              "minDifficulty": 6,
+              "textZh": "从7 - 玩命任务起，移动工厂还会随机器人空投抵达战场，或驻守重型机器人哨站。若有生化人军团参战，则从6 - 极难起就会出现这种情况。"
+            },
+            {
+              "minDifficulty": 7,
+              "textZh": "在遭生化人军团入侵的星球上，从7 - 玩命任务起，噪轰引擎会取代移动工厂。拦截车队中的移动工厂也会被替换，但任务目标图标保持不变。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "发现绝地潜兵后，移动工厂会发出一声咆哮，各门火炮会分别向视野内的目标开火。主炮能独立于机身旋转360°，通常会率先开火。只要目标仍在视野内且距离不太近，主炮就能连续发射最多三发炮弹。",
+            "聚变加特林机炮主要随头部转动，自身转动范围有限，射速可达1200RPM。移动工厂行进时还可能撞倒绝地潜兵并造成伤害。",
+            "移动工厂每隔50–55s就会部署四名蹂躏者。部署时能听到类似机械门开启的声音。",
+            "受到致命伤害后，移动工厂会发出尖啸，随即发生剧烈爆炸。倒下的机身可能压死附近的绝地潜兵。"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 2.5,
+              "damageMultiplier": 2.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "spawner_heavy_fusion_cannon",
+            "nameZh": "聚变连发炮",
+            "imageAssetKey": "spawner_heavy_fusion_cannon",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ballistic_1",
+                "labelZh": "直射射弹",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 1500
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 1500
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  5,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 60
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "notes": "射速/冷却：60RPM（每轮3发） 6s（装填周期）；散布：↔[20.00] ↕[20.00]；踉跄：（布娃娃效果）"
+              },
+              {
+                "componentId": "explosive_2",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 70
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "innerRadiusMeters": 1.2,
+                "outerRadiusMeters": 6.0,
+                "shockwaveRadiusMeters": 8.0,
+                "notes": "踉跄：（布娃娃效果）"
+              }
+            ],
+            "descriptionZh": "聚变连发炮由战炮大幅改装而成，依靠移动工厂的大型发电机供能，每轮最多能连射三发。只有坚固的工事才能承受这样的炮击。"
+          },
+          {
+            "attackId": "spawner_fusion_gatling_guns",
+            "nameZh": "聚变加特林机炮",
+            "imageAssetKey": "spawner_fusion_gatling_guns",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "ballistic_1",
+                "labelZh": "直射射弹",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 6
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  2,
+                  1,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "射速/冷却：1200RPM（扫射2s） 预热约1s 冷却3s；散布：↔[150.00] ↕[100.00]"
+              }
+            ],
+            "descriptionZh": "与口径更大的重型聚变连发枪相比，聚变加特林机炮的制止力和精度较低，但火力密集，适合压制敌人和打击轻甲步兵。"
+          },
+          {
+            "attackId": "spawner_death_explosion",
+            "nameZh": "灾难性爆炸",
+            "imageAssetKey": "spawner_death_explosion",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosive_1",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 5.0,
+                "outerRadiusMeters": 12.0,
+                "shockwaveRadiusMeters": 18.0,
+                "notes": "踉跄：（可能产生布娃娃效果）"
+              }
+            ],
+            "descriptionZh": "移动工厂的聚变发电机比机器人的重型坦克还大，负责为机体各系统供能。反应堆熔毁时会引发剧烈爆炸。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "移动工厂的主体生命值很高，即使遭到进攻型战略配备打击也可能幸存。“飞鹰”500KG炸弹、轨道精准攻击、“飞鹰”机枪扫射和轨道380MM高爆弹火力网均有可能摧毁移动工厂。若未能直接摧毁，绝地潜兵可再用穿甲值为AP5的支援武器攻击。",
+            "relatedEntryIds": [
+              "hd2.stratagem.eagle_500kg_bomb",
+              "hd2.stratagem.orbital_precision_strike",
+              "hd2.stratagem.eagle_strafing_run",
+              "hd2.stratagem.orbital_380mm_he_barrage"
+            ]
+          },
+          {
+            "textZh": "EAT-411 荡平者和MS-11 单兵导弹发射井命中移动工厂的任一部位都能将其摧毁。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_eat_411",
+              "hd2.stratagem.ds_solo_silo"
+            ]
+          },
+          {
+            "textZh": "移动工厂的聚变加特林机炮对正面近距离内的绝地潜兵威胁很大。APW-1 反器材步枪、AC-8 机炮和LAS-98 激光大炮等穿甲值达到AP3的支援武器均可摧毁机炮。",
+            "subTips": [
+              "只要头部未被机炮击中，绝地潜兵就有机会靠注射治疗剂在扫射中存活。",
+              "移动工厂的聚变加特林机炮不会向外骨骼装甲开火，主炮仍会攻击外骨骼装甲。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_laser_cannon"
+            ]
+          },
+          {
+            "textZh": "移动工厂的“眼部”是致命弱点，武器的穿甲值需达到AP4才能击穿。头部露在装甲外的部分很小，先摧毁聚变加特林机炮能给绝地潜兵留出瞄准的时间。",
+            "subTips": [
+              "EAT-17 消耗性反坦克武器、GR-8 无后坐力炮和LAS-99 类星体加农炮只需命中1发即可摧毁头部装甲，E/AT-12 反坦克炮台和MLS-4X 突击兵则需命中2发。装甲破坏后，整个头部都会暴露在外，穿甲值达到AP4的支援武器就能击穿。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_quasar_cannon",
+              "hd2.stratagem.ds_anti_tank_emplacement",
+              "hd2.stratagem.sw_commando"
+            ]
+          },
+          {
+            "textZh": "移动工厂的腹部舱门也是弱点，生命值略低于眼部，穿甲值达到AP3的武器即可击穿。舱门的结构值衰减为0，可计入生命值，合计有效生命值为2,400。要命中舱门，绝地潜兵必须靠近移动工厂或进入机腹下方，可能遭到刚部署的蹂躏者攻击。先摧毁聚变加特林机炮可降低接近时的风险。",
+            "subTips": [
+              "两扇腹部舱门的生命值各自独立，集中射击同一扇舱门可更快将其摧毁。",
+              "使用机枪射击舱门时，调至最高射速可在短时间内打出更多子弹。",
+              "突击兵的两枚导弹命中同一扇舱门可造成2,316点伤害。此后，任何穿甲值达到AP3的武器都能继续攻击并摧毁这扇舱门。"
+            ]
+          },
+          {
+            "textZh": "移动工厂的足部也是弱点。足部的结构值衰减为0，可计入生命值，合计有效生命值为3,500。摧毁同一只脚，E/AT-12 反坦克炮台需命中3发，GR-8 无后坐力炮、EAT-17 消耗性反坦克武器和LAS-99 类星体加农炮需命中2发，堡垒的主炮只需命中1发。",
+            "subTips": [
+              "车队中的移动工厂沿固定路线行进，绝地潜兵可提前在沿途布设MD-17 反坦克地雷。一台移动工厂触发2至3枚地雷即可被摧毁。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_anti_tank_emplacement",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_quasar_cannon",
+              "hd2.stratagem.v_bastion",
+              "hd2.stratagem.ds_anti_tank_mines"
+            ]
+          },
+          {
+            "textZh": "摧毁移动工厂的主炮需要穿甲值达到AP5的武器，如FAF-14 飞矛或GR-8 无后坐力炮。轨道炮攻击和“飞鹰”110MM火箭巢会自动瞄准目标中心，有时会先击毁主炮。若驱逐舰不在移动工厂正上方，轨道炮攻击通常会命中机身。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.orbital_railcannon_strike",
+              "hd2.stratagem.eagle_110mm_rocket_pods"
+            ]
+          },
+          {
+            "textZh": "移动工厂的主炮能摧毁拆毁强度阈值为50的建筑。绝地潜兵可诱使主炮向机器人构筑者、巨型构筑者、探测塔、战略配备干扰装置或叛变科研站开火，借助炮火将其摧毁。"
+          },
+          {
+            "textZh": "在运输舰开始投放前击毁其机身，舰上搭载的移动工厂也会立即被摧毁。",
+            "subTips": [
+              "超级地球武装部队地对空导弹基地启用后，会自动攻击运送移动工厂的运输舰。从下方等角度飞来的导弹可能先击中并摧毁移动工厂，运输舰则可能幸存。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.dropship"
+            ]
+          },
+          {
+            "textZh": "头部装甲破坏后，E/AT-12 反坦克炮台、EAT-17 消耗性反坦克武器和LAS-99 类星体加农炮命中头部2发即可摧毁移动工厂，GR-8 无后坐力炮只需命中1发。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_anti_tank_emplacement",
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_quasar_cannon",
+              "hd2.stratagem.sw_recoilless_rifle"
+            ]
+          },
+          {
+            "textZh": "B-100 便携式地狱火炸弹可摧毁爆炸范围内的移动工厂。",
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_hellbomb_portable"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.vox_engine",
+      "kind": "enemy",
+      "nameZh": "噪轰引擎",
+      "nameEn": "Vox Engine",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Vox Engine"
+        }
+      ],
+      "summary": "装备重型聚变加农炮、导弹阵列与加特林机炮的巨型生化人机甲。",
+      "iconKey": "ic_automaton",
+      "portraitAssetKey": "vox_engine_portrait",
+      "quote": {
+        "textZh": "这些庞大的宣传机器只会喷吐谎言与猛烈火力。任何遭遇噪轰引擎的战斗人员，都建议捂住耳朵、引爆炸药，或高唱国歌，以盖过它那些反民主的宣传。",
+        "attributionZh": "PlayStation《绝地潜兵2》官方页面"
+      },
+      "overviewZh": "噪轰引擎是生化人军团的重型战争机器。它以履带行进，装甲厚重，配备多种重型武器。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "更改：生命值从11,000降至9,000。 上身最大转向角度降低，无法再像此前那样大幅转向（从180度降至140度） 同时在场的噪轰引擎上限为3台。 其加农炮台的生命值从8,000降至3,500。 其加农炮台的护甲从AV5降至AV4。 加农炮台的耐久从1降至0.7。 提高了加农炮台被摧毁时的爆炸伤害，使爆炸能重创噪轰引擎。（爆炸标准伤害从300增加至5,000。）（爆炸耐久伤害从300增加至5,000。） 未公布的改动：躯干生命值从21,000降至9,000。 底盘行走装置生命值从11,000降至9,000。 加农炮被摧毁时的爆炸半径变更（内半径从0.8m增加至1m。）（外半径从8m降至4m。）（冲击波半径从12m降至6m。） 等离子巨型长炮爆炸穿甲值从AP3提高至AP4。 伊卡洛斯导弹发射巢爆炸穿甲值从AP4提高至AP5。 等离子除尘机枪组直射角度穿甲从AP2提高至AP3。"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "changeType": "change",
+          "descriptionZh": "更改：生成率降低。 上身转向速率降低。 主炮射击的散布范围增大。 噪轰引擎被摧毁时，两侧的机枪炮塔会同时失效。 噪轰引擎不再用主炮射击过近的目标。 修复：修复了敌人能穿过噪轰引擎的履带攻击绝地潜兵的问题。 修复了榴弹落入噪轰引擎弱点时游戏偶尔崩溃的问题。 未公布的改动：等离子除尘机枪组/加特林机炮的耐久伤害从4点增加至6点"
+        },
+        {
+          "patchVersion": "1.006.003",
+          "changeType": "added",
+          "descriptionZh": "新增：加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_vox_engine",
+      "enemy": {
+        "faction": "automaton",
+        "sizeClass": "massive",
+        "familyKey": "vox_engine",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 9000
+            },
+            "bleedHealth": 50000,
+            "bleedRatePerSecond": 10000.0,
+            "isMain": true
+          },
+          {
+            "poolId": "sarcophagus_pool",
+            "labelZh": "棺舱血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 7000
+            }
+          },
+          {
+            "poolId": "torso_pool",
+            "labelZh": "躯干血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 9000
+            }
+          },
+          {
+            "poolId": "cannons_pool",
+            "labelZh": "加农炮血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3500
+            }
+          },
+          {
+            "poolId": "missile_launchers_pool",
+            "labelZh": "导弹 发射器血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            }
+          },
+          {
+            "poolId": "gatling_guns_pool",
+            "labelZh": "机枪组血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "speakers_pool",
+            "labelZh": "扬声器血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "fog_lights_pool",
+            "labelZh": "雾灯血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 50
+            }
+          },
+          {
+            "poolId": "torso_flaps_pool",
+            "labelZh": "躯干 盖板血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "vents_pool",
+            "labelZh": "通风口血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "undercarriage_pool",
+            "labelZh": "底盘行走装置血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 9000
+            }
+          },
+          {
+            "poolId": "trackpod_latches_pool",
+            "labelZh": "履带舱 锁扣血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2000
+            }
+          },
+          {
+            "poolId": "tracks_pool",
+            "labelZh": "履带血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3000
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "healthPoolRef": "main",
+            "notes": "破坏后进入流血状态：副血池 50000 HP（-10000/s）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "sarcophagus",
+            "nameZh": "棺舱",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "sarcophagus_pool",
+            "notes": "破坏不会直接致死（Wiki 注明存在待核实的客服说明）。"
+          },
+          {
+            "partId": "torso",
+            "nameZh": "躯干",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.6
+            },
+            "healthPoolRef": "torso_pool"
+          },
+          {
+            "partId": "cannons",
+            "nameZh": "加农炮（2）",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.6
+            },
+            "healthPoolRef": "cannons_pool"
+          },
+          {
+            "partId": "missile_launchers",
+            "nameZh": "导弹 发射器（2）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "missile_launchers_pool"
+          },
+          {
+            "partId": "gatling_guns",
+            "nameZh": "机枪组（2）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "gatling_guns_pool"
+          },
+          {
+            "partId": "speakers",
+            "nameZh": "扬声器（2）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "speakers_pool"
+          },
+          {
+            "partId": "fog_lights",
+            "nameZh": "雾灯（2）",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "fog_lights_pool"
+          },
+          {
+            "partId": "torso_flaps",
+            "nameZh": "躯干 盖板（2）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.6
+            },
+            "healthPoolRef": "torso_flaps_pool"
+          },
+          {
+            "partId": "vents",
+            "nameZh": "通风口（6）",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "healthPoolRef": "vents_pool"
+          },
+          {
+            "partId": "hatches",
+            "nameZh": "舱门（2）",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "unknown"
+            },
+            "toMainRatio": {
+              "status": "unknown"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "unknown"
+            },
+            "notes": "Wiki 原文生命值、耐久、主体传导率与爆抗均标注为“-”，破坏即致命。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "undercarriage",
+            "nameZh": "底盘行走装置",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.6
+            },
+            "healthPoolRef": "undercarriage_pool"
+          },
+          {
+            "partId": "trackpod_latches",
+            "nameZh": "履带舱 锁扣（4）",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.6
+            },
+            "healthPoolRef": "trackpod_latches_pool"
+          },
+          {
+            "partId": "tracks",
+            "nameZh": "履带（4）",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.6
+            },
+            "healthPoolRef": "tracks_pool"
+          }
+        ],
+        "subFactionZh": "生化人军团",
+        "infoboxDescriptionZh": "装备重型聚变加农炮、导弹阵列与加特林机炮的巨型生化人机甲。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 7
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "只有在生化人军团活动的星球上才能遇到噪轰引擎。从7 - 玩命任务起，它们会随巡逻队行动、作为增援抵达战场，或驻守敌方据点。",
+            "在次要目标拦截车队中，五台噪轰引擎会从地图一端巡逻至另一端。"
+          ],
+          "spawnTags": [
+            "巡逻队",
+            "机器人空投增援",
+            "哨站与据点守卫",
+            "任务与目标",
+            "生化人军团",
+            "拦截车队"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 7,
+              "textZh": "只有在生化人军团活动的星球上才能遇到噪轰引擎。从7 - 玩命任务起，它们会随巡逻队行动、作为增援抵达战场，或驻守敌方据点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "在有生化人活动的星球上，从7 - 玩命任务起，噪轰引擎会取代移动工厂。",
+            "噪轰引擎会高声播放生化人的宣传广播。潜兵往往能从广播声中察觉它正在接近。",
+            "噪轰引擎有三种武器，左右各装一套。",
+            "躯干两侧各装有一门等离子巨型长炮。",
+            "底盘两侧各装有一组等离子除尘机枪。",
+            "躯干背部装有两个伊卡洛斯导弹发射巢，分别位于两门巨型长炮后方。",
+            "噪轰引擎一旦警觉，顶部的扬声器便会发出警报。它会一边逼近绝地潜兵，一边根据距离选用不同的武器。"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "hydrogen_macro_culverin",
+            "nameZh": "等离子巨型长炮",
+            "imageAssetKey": "hydrogen_macro_culverin",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ballistic_1",
+                "labelZh": "直射射弹",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 80
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 80
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 25
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "notes": "射速/冷却：2s（充能时间） 235RPM（每门炮） 1.3s（直射连射，6发一轮） 2–4s（横扫齐射，12–30发一轮）；散布：↔[160.00] ↕[160.00]"
+              },
+              {
+                "componentId": "explosive_2",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "innerRadiusMeters": 1.2,
+                "outerRadiusMeters": 6.0,
+                "shockwaveRadiusMeters": 8.0
+              }
+            ],
+            "descriptionZh": "这组连发炮是噪轰引擎的主武器，能快速发射高温等离子弹，杀伤步兵、摧毁工事并熔穿载具装甲。"
+          },
+          {
+            "attackId": "hydrogen_dusters",
+            "nameZh": "等离子除尘机枪组",
+            "imageAssetKey": "hydrogen_dusters",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "ballistic_1",
+                "labelZh": "直射射弹",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 20
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 6
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  2,
+                  2,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "射速/冷却：1500RPM（2.2s连射） 1.3s（预转时间） 3s（冷却）；散布：↔[500.00] ↕[250.00]"
+              }
+            ],
+            "descriptionZh": "两侧的机枪用于拦截从侧翼包抄的敌人。机枪射速很高，精度较低，密集的火力足以撕碎步兵。"
+          },
+          {
+            "attackId": "icarus_launcher_pod",
+            "nameZh": "伊卡洛斯导弹发射巢",
+            "imageAssetKey": "icarus_launcher_pod",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "ballistic_1",
+                "labelZh": "直射射弹",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 35
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 25
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "damageSummaryZh": "载具伤害属性（VehicleDamage）",
+                "notes": "射速/冷却：300RPM（齐射） 16枚导弹（每轮） 约40s（发射巢装填）；散布：↔[800.00] ↕[500.00]"
+              },
+              {
+                "componentId": "explosive_2",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 250
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 250
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  4,
+                  5
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 7.0,
+                "shockwaveRadiusMeters": 5.0
+              }
+            ],
+            "descriptionZh": "伊卡洛斯导弹发射巢可接连发射数十枚制导破甲导弹，杀伤步兵并重创装甲载具。导弹直接命中堡垒时造成3.0倍伤害。"
+          },
+          {
+            "attackId": "cain_deaththroes",
+            "nameZh": "反应堆严重故障",
+            "imageAssetKey": "cain_deaththroes",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosive_1",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 2000
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 70
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 60
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 12.0,
+                "shockwaveRadiusMeters": 25.0
+              }
+            ],
+            "descriptionZh": "反应堆遭到致命损伤后会熔毁，引发连环爆炸。最后一次爆炸威力最大，会将燃烧的残骸抛向四周。"
+          },
+          {
+            "attackId": "plummeting_sarcophagi",
+            "nameZh": "坠落的棺舱",
+            "imageAssetKey": "plummeting_sarcophagi",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosive_1",
+                "labelZh": "范围爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 80
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  2,
+                  3
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 4.0,
+                "shockwaveRadiusMeters": 3.0
+              }
+            ],
+            "descriptionZh": "爆炸会将损毁的棺舱抛向空中。棺舱十分沉重，落地时仍可能砸死下方的目标。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "噪轰引擎有9,000点主体生命值，正面火力密集。潜兵从正面进攻时容易遭到多种武器的集中射击。"
+          },
+          {
+            "textZh": "噪轰引擎有6个发黄光的散热器。上方3个位于躯干背面，下方3个分布在底盘后部和底面。",
+            "subTips": [
+              "摧毁上方3个散热器，顶部舱门就会打开。摧毁下方3个散热器，背部舱门就会打开。向任一打开的舱门内投入一枚榴弹，即可摧毁噪轰引擎。 这种方法适用于K-2 飞刀以外的投掷武器，与武器的伤害或拆毁强度无关。 AC-8 机炮、GL-21 榴弹发射器等武器发射的爆炸性弹丸无法触发这一效果。",
+              "每个散热器有300点生命值。散热器被摧毁前，所受伤害会全额传给主体。每摧毁一个散热器，主体还会额外受到700点伤害。摧毁全部6个散热器至少能对主体造成6,000点伤害。 因此，用RS-422 磁轨炮或切换到“全弹发射”模式的VG-70 变数等武器射击散热器，能将单次命中的高额非爆炸伤害传给主体。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.stratagem.sw_railgun"
+            ]
+          },
+          {
+            "textZh": "正面交战时，潜兵可用B/MD C4背包在底盘行走装置上安放两枚炸药并引爆。用两枚G-123 铝热弹或两发GP-20 最后通牒命中该处，也能摧毁噪轰引擎。",
+            "subTips": [
+              "MS-11 单兵导弹发射井或EAT-411 荡平者命中躯干时，一发即可摧毁噪轰引擎。在150m内用GR-8 无后坐力炮从正面射击则需要三发。",
+              "一次轨道炮攻击通常就能摧毁噪轰引擎。 轨道炮有时会击中扬声器。由于扬声器能传给主体的溢出伤害有上限，噪轰引擎可能幸存。",
+              "两次“飞鹰”机枪扫射可摧毁噪轰引擎。",
+              "缺少上述战略配备时，潜兵也可用E/MG-101 重机枪部署支架持续射击履带舱锁扣、履带和躯干盖板，耗尽主体生命值。 即使履带已经损毁，继续射击仍能造成伤害。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_c4_pack",
+              "hd2.stratagem.ds_solo_silo",
+              "hd2.stratagem.sw_eat_411",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.orbital_railcannon_strike",
+              "hd2.stratagem.eagle_strafing_run",
+              "hd2.stratagem.ds_hmg_emplacement"
+            ]
+          },
+          {
+            "textZh": "噪轰引擎的三组武器都可以单独破坏。",
+            "subTips": [
+              "先摧毁机枪组有助于潜兵从侧翼包抄。RS-422 磁轨炮和AC-8 机炮等耐久伤害较高的武器能迅速击毁机枪组。",
+              "每摧毁一门巨型长炮，爆炸都会对噪轰引擎造成2,000点伤害。爆炸的基础伤害为5,000点，噪轰引擎可减免其中的60%。 摧毁两门巨型长炮即可摧毁噪轰引擎。每门炮有3,500点生命值，FAF-14 飞矛或TD-220 堡垒MK XVI的主炮只需一发就能摧毁一门，其他反坦克武器通常需要两发。E/AT-12 反坦克炮台和EXO-45 “爱国者”外骨骼装甲需要三发，MLS-4X 突击兵需要四发。巨型长炮的装甲等级为AV4，穿甲值达到AP4的武器都能击穿，但由于长炮的耐久值和生命值都很高，伤害较低的武器需要持续射击。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_railgun",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.v_bastion",
+              "hd2.stratagem.ds_anti_tank_emplacement",
+              "hd2.stratagem.v_patriot_exosuit",
+              "hd2.stratagem.sw_commando"
+            ]
+          },
+          {
+            "textZh": "距离较远时，噪轰引擎会齐射一轮导弹。地面的黄光会提前标出导弹的落点。",
+            "subTips": [
+              "来不及避开落点时，卧倒能减轻爆炸伤害。",
+              "只要摧毁一侧的导弹发射器，噪轰引擎就无法再发射导弹。",
+              "噪轰引擎的巨型长炮能垂直向下射击，潜兵即使站在机体正下方也可能中弹。 巨型长炮的拆毁强度为50。潜兵可诱使噪轰引擎开炮，借其火力摧毁战略配备干扰装置和探测塔。"
+            ]
+          },
+          {
+            "textZh": "噪轰引擎爆炸时会把残骸抛向空中。坠落的残骸可能砸死绝地潜兵。",
+            "subTips": [
+              "噪轰引擎被摧毁时，棺舱会从机体正面向前弹出。"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.fleet_carrier",
+      "kind": "enemy",
+      "nameZh": "舰队航母",
+      "nameEn": "Fleet Carrier",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Fleet Carrier"
+        }
+      ],
+      "summary": "机器人的大型主力舰，负责指挥地面部队。",
+      "iconKey": "ic_automaton",
+      "portraitAssetKey": null,
+      "quote": {
+        "textZh": "机器人操控着这些巨舰，一步步侵入超级地球控制的行星。巨舰高悬在云层之上，投下令人压抑的阴影。",
+        "attributionZh": "绝地潜兵2 PlayStation 商店页面"
+      },
+      "overviewZh": "舰队航母是绝地潜兵2中机器人的一种主力舰，也是击沉舰队航母任务的主要目标。\n\n舰队航母最初随机器人网络中队一同出现。这支大型入侵舰队的目标是夺回由超级地球控制的星球。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.000",
+          "changeType": "added",
+          "descriptionZh": "新增：加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_fleet_carrier",
+      "enemy": {
+        "faction": "automaton",
+        "sizeClass": "massive",
+        "familyKey": "fleet_carrier",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 18001
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "hull_pool",
+            "labelZh": "舰身血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 18001
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "armor": {
+              "status": "known",
+              "value": 10
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "healthPoolRef": "main",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "部位破坏即摧毁"
+              }
+            ]
+          },
+          {
+            "partId": "hull",
+            "nameZh": "舰身",
+            "armor": {
+              "status": "known",
+              "value": 10
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "healthPoolRef": "hull_pool"
+          }
+        ],
+        "infoboxDescriptionZh": "机器人的大型主力舰，负责指挥地面部队。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "舰队航母仅在击沉舰队航母任务中出现。"
+          ],
+          "spawnTags": [
+            "任务与目标"
+          ]
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": null,
+        "attacks": [],
+        "tacticalTips": [
+          {
+            "textZh": "舰队航母停留在城市上空，不会像围攻巡洋舰那样定期炮击绝地潜兵。",
+            "relatedEntryIds": [
+              "hd2.enemy.siege_cruiser"
+            ]
+          },
+          {
+            "textZh": "舰队航母遭到攻击时会呼叫运输舰，在绝地潜兵所在区域投放增援部队。除此之外，舰队航母目前不会直接干预地面战斗。",
+            "relatedEntryIds": [
+              "hd2.enemy.dropship"
+            ]
+          },
+          {
+            "textZh": "舰队航母没有弱点。行星防御加农炮命中舰体的任何部位，造成的伤害都相同。"
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.siege_cruiser",
+      "kind": "enemy",
+      "nameZh": "围攻巡洋舰",
+      "nameEn": "Siege Cruiser",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Siege Cruiser"
+        }
+      ],
+      "summary": "从低轨道炮击超级地球部队的大型战舰。",
+      "iconKey": "ic_automaton",
+      "portraitAssetKey": null,
+      "quote": {
+        "textZh": "这些可憎的战舰是机器人舰队的主力。如今，机器人已将它们部署到低轨道，炮击地面战场。绝地潜兵，注意头顶！",
+        "attributionZh": "绝地潜兵2 PlayStation 商店页面"
+      },
+      "overviewZh": "围攻巡洋舰是《绝地潜兵2》中隶属机器人网络中队的机器人战舰，负责从低轨道炮击绝地潜兵等地面目标。\n\n围攻巡洋舰在“湮灭之翼”更新中加入游戏，开始对战场实施轨道炮击。\n\n机器人在入侵超级地球控制的星球时，会派遣围攻巡洋舰支援地面部队。\n\n在收复行动和“名正言顺”行动等大规模战役中，都曾出现过围攻巡洋舰。它们常在星球轨道上与超级驱逐舰交战。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.000",
+          "changeType": "added",
+          "descriptionZh": "新增：加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_siege_cruiser",
+      "enemy": {
+        "faction": "automaton",
+        "sizeClass": "massive",
+        "familyKey": "siege_cruiser",
+        "mainPoolId": null,
+        "pools": [],
+        "parts": [],
+        "subFactionZh": "机器人网络中队",
+        "infoboxDescriptionZh": "从低轨道炮击超级地球部队的大型战舰。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "围攻巡洋舰只出现在机器人网络中队占领的星球上。执行任务时，绝地潜兵可以在空中看到它们。",
+            "击沉舰队航母任务的目标是舰队航母。这种战舰与围攻巡洋舰属于不同舰种。"
+          ],
+          "spawnTags": [
+            "任务与目标",
+            "机器人网络中队"
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "围攻巡洋舰会不时炮击绝地潜兵所在的位置，对大范围内的目标造成高额伤害。"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": null,
+        "attacks": [],
+        "tacticalTips": [
+          {
+            "textZh": "FX-12 防护罩生成中继器的护盾通常能挡住两至三发炮弹。在疏散高价值目标任务中，设施内可供躲避的空间有限，防护罩还能保护发电机免遭炮弹直接命中。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_shield_generator_relay"
+            ]
+          },
+          {
+            "textZh": "围攻巡洋舰开始炮击时，落点附近的潜兵会听到提示音，屏幕上方也会出现“轰击来袭”的提示。",
+            "subTips": [
+              "炮击开始时，整个任务区域都能听到刺耳的警报声。"
+            ]
+          },
+          {
+            "textZh": "潜兵能看见围攻巡洋舰发射的炮弹，可据此判断落点，提前避开。"
+          },
+          {
+            "textZh": "炮弹的落点会像轨道游走火力网一样逐步逼近潜兵所在的位置。潜兵持续转移就能降低被击中的风险。",
+            "relatedEntryIds": [
+              "hd2.stratagem.orbital_walking_barrage"
+            ]
+          },
+          {
+            "textZh": "在特大城市中，高楼和向外伸出的大型建筑结构能挡住炮弹。"
+          },
+          {
+            "textZh": "围攻巡洋舰的炮弹具有很高的拆毁强度，潜兵可以借助炮击摧毁战略配备干扰装置和探测塔等建筑。"
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}
