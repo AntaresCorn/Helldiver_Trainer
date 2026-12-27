@@ -514,22 +514,27 @@ private fun UpdateChecker(vm: AppViewModel = koinInject()) {
 
     @Composable
     fun UpdateDialog() {
-        val titleText = when (updateState) {
+        val currentState = updateState
+        val titleText = when (currentState) {
             is AppViewModel.UpdateState.NewRelease -> "检测到有新版本"
             is AppViewModel.UpdateState.UpToDate -> "当前已是最新版本"
             is AppViewModel.UpdateState.Error -> "更新检查失败"
             else -> ""
         }
-        val messageText = when (updateState) {
+        val messageText = when (currentState) {
             is AppViewModel.UpdateState.NewRelease -> {
-                val entity = (updateState as AppViewModel.UpdateState.NewRelease).release
-                "${entity.releaseName}\n${entity.description}"
+                val release = currentState.release
+                if (release.description.isNotBlank()) {
+                    "${release.releaseName}\n${release.description}"
+                } else {
+                    release.releaseName
+                }
             }
 
-            is AppViewModel.UpdateState.Error -> (updateState as AppViewModel.UpdateState.Error).message
+            is AppViewModel.UpdateState.Error -> currentState.message
             else -> ""
         }
-        val confirmButtonText = when (updateState) {
+        val confirmButtonText = when (currentState) {
             is AppViewModel.UpdateState.NewRelease -> "前往下载"
             is AppViewModel.UpdateState.UpToDate,
             is AppViewModel.UpdateState.Error,
@@ -542,16 +547,15 @@ private fun UpdateChecker(vm: AppViewModel = koinInject()) {
             confirmButtonText = confirmButtonText,
             confirmButtonCallback = {
                 showDialog = false
-                if (updateState is AppViewModel.UpdateState.NewRelease) {
+                if (currentState is AppViewModel.UpdateState.NewRelease) {
                     openWebPage(
-                        (updateState as? AppViewModel.UpdateState.NewRelease)?.release?.url
-                            ?: LinkStore.GITHUB_REPO,
+                        currentState.downloadUrl.ifBlank { LinkStore.GITHUB_REPO },
                         useSystemBrowser = true,
                     )
                 }
             },
-            dismissButtonText = if (updateState is AppViewModel.UpdateState.NewRelease) "取消" else null,
-            dismissButtonCallback = if (updateState is AppViewModel.UpdateState.NewRelease) {
+            dismissButtonText = if (currentState is AppViewModel.UpdateState.NewRelease) "取消" else null,
+            dismissButtonCallback = if (currentState is AppViewModel.UpdateState.NewRelease) {
                 {
                     showDialog = false
                 }

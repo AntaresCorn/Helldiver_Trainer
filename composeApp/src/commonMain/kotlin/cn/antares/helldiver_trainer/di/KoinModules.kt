@@ -13,6 +13,10 @@ import cn.antares.helldiver_trainer.data.github.datastore.GithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.datastore.createGithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.repository.GithubRepository
 import cn.antares.helldiver_trainer.data.github.repository.GithubRepositoryImpl
+import cn.antares.helldiver_trainer.data.update.AppUpdateRepository
+import cn.antares.helldiver_trainer.data.update.AppUpdateRepositoryImpl
+import cn.antares.helldiver_trainer.data.update.CnbReleaseRemoteSource
+import cn.antares.helldiver_trainer.data.update.GithubReleaseRemoteSource
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantEngine
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiReplyVerifier
 import cn.antares.helldiver_trainer.data.wiki.datasource.ComposeResourceWikiDataSource
@@ -43,6 +47,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -59,7 +64,7 @@ val GlobalComponentModule = module {
 
 val ViewModelModule = module {
     viewModelOf(::GameViewModel)
-    viewModelOf(::AppViewModel)
+    viewModel { AppViewModel(appUpdateRepository = get()) }
     viewModelOf(::ArrowButtonViewModel)
     viewModelOf(::PipeGameViewModel)
     viewModelOf(::WikiViewModel)
@@ -68,6 +73,11 @@ val ViewModelModule = module {
 val DataModule = module {
     single<HttpClient> {
         HttpClient(CIO) {
+            install(HttpTimeout) {
+                connectTimeoutMillis = 5_000L
+                socketTimeoutMillis = 8_000L
+                requestTimeoutMillis = 10_000L
+            }
             install(ContentNegotiation) {
                 json(
                     Json {
@@ -106,6 +116,16 @@ val DataModule = module {
     }
     single<GithubCloudDataStore> { get<Ktorfit>(named(KoinQualifier.GitHubKtorfit)).createGithubCloudDataStore() }
     singleOf(::GithubRepositoryImpl) { bind<GithubRepository>() }
+    single { CnbReleaseRemoteSource(httpClient = get()) }
+    single { GithubReleaseRemoteSource(githubRepository = get()) }
+    single<AppUpdateRepository> {
+        AppUpdateRepositoryImpl(
+            listOf(
+                get<CnbReleaseRemoteSource>(),
+                get<GithubReleaseRemoteSource>(),
+            ),
+        )
+    }
     single<ModelStoragePlatform> { createPlatformModelStorage() }
     single<ModelDownloader> {
         KtorModelDownloader(
