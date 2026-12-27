@@ -76,13 +76,6 @@ private val MatchupGreen = Color(0xFF81C784)
 private val MatchupRed = Color(0xFFFF8A80)
 private val MatchupBlue = Color(0xFF64B5F6)
 
-private val QUICK_TARGET_ENEMY_IDS = listOf(
-    "hd2.enemy.scavenger",
-    "hd2.enemy.charger",
-    "hd2.enemy.hulk_bruiser",
-    "hd2.enemy.bile_titan",
-)
-
 /**
  * 武器「数据与对位」Tab 完整滚动视图。
  */
@@ -784,10 +777,6 @@ fun WeaponReverseMatchupCard(
     var pickerExpanded by remember { mutableStateOf(false) }
     var searchKeyword by remember { mutableStateOf("") }
 
-    val quickEnemies = remember(availableEnemies) {
-        val byId = availableEnemies.associateBy { it.entryId }
-        QUICK_TARGET_ENEMY_IDS.mapNotNull { byId[it] }
-    }
     val selectedEnemyIndex = remember(availableEnemies, targetEnemyId) {
         availableEnemies.firstOrNull { it.entryId == targetEnemyId }
     }
@@ -822,27 +811,6 @@ fun WeaponReverseMatchupCard(
             if (availableEnemies.isEmpty()) {
                 Text("暂无可用的敌人索引数据", color = Color.LightGray, fontSize = 13.sp)
             } else {
-                if (quickEnemies.isNotEmpty()) {
-                    Text(text = "常用靶标", color = Color.LightGray, fontSize = 12.sp)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        quickEnemies.forEach { enemy ->
-                            WikiFilterChip(
-                                label = enemy.nameZh,
-                                selected = enemy.entryId == targetEnemyId,
-                                onClick = {
-                                    pickerExpanded = false
-                                    onSelectTargetEnemy(enemy.entryId)
-                                },
-                            )
-                        }
-                    }
-                }
-
                 // 敌人下拉选择触发器
                 Row(
                     modifier = Modifier

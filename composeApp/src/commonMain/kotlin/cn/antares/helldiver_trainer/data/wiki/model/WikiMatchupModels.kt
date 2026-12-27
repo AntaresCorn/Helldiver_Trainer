@@ -139,6 +139,7 @@ data class CuratedRecommendationItem(
     val recommendation: PartRecommendation,
     val attackOption: AttackOption,
     val evidences: List<MatchEvidence> = emptyList(),
+    val evaluation: MatchupEvaluation? = null,
 )
 
 data class ViableWeaponRecommendation(

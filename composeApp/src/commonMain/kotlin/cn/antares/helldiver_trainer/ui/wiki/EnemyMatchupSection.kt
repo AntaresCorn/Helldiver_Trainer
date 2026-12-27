@@ -7,15 +7,23 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -25,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +41,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,7 +54,6 @@ import cn.antares.helldiver_trainer.data.wiki.model.AttackOption
 import cn.antares.helldiver_trainer.data.wiki.model.AttackRef
 import cn.antares.helldiver_trainer.data.wiki.model.ComponentMatchupResult
 import cn.antares.helldiver_trainer.data.wiki.model.ConflictStatus
-import cn.antares.helldiver_trainer.data.wiki.model.CuratedRecommendationItem
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartDetail
 import cn.antares.helldiver_trainer.data.wiki.model.MatchVerdict
 import cn.antares.helldiver_trainer.data.wiki.model.MatchupEvaluation
@@ -52,8 +64,44 @@ import cn.antares.helldiver_trainer.data.wiki.model.formatDisplay
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import kotlin.math.roundToInt
 
+private const val INITIAL_VIABLE_WEAPON_COUNT = 3
+
 /**
- * 部位武器推荐区块：支持切换推荐目的、展示外甲遮挡提示，并分“编辑实证推荐”与“其他可用武器”两栏展示可点击跳转卡片。
+ * 合并部位推荐结果中的全部可用武器（含原实证条目对应的计算结果，防止隐藏编辑推荐后遗漏最优武器）并按穿透与单发伤害排序。
+ */
+private fun collectAllViableWeapons(
+    result: PartRecommendationResult,
+): List<ViableWeaponRecommendation> {
+    val curatedAsViable = result.curatedRecommendations.mapNotNull { curated ->
+        val eval = curated.evaluation ?: return@mapNotNull null
+        val verdict = eval.ruleResult.overallVerdict
+        if (verdict != MatchVerdict.PENETRATES && verdict != MatchVerdict.REDUCED) {
+            return@mapNotNull null
+        }
+        ViableWeaponRecommendation(
+            attackOption = curated.attackOption,
+            evaluation = eval,
+        )
+    }
+    if (curatedAsViable.isEmpty()) return result.otherViableWeapons
+    val seen = HashSet<AttackRef>()
+    return (curatedAsViable + result.otherViableWeapons)
+        .filter { seen.add(it.attackOption.ref) }
+        .sortedWith(
+            compareBy(
+                { if (it.evaluation.ruleResult.overallVerdict == MatchVerdict.PENETRATES) 0 else 1 },
+                { -(it.evaluation.ruleResult.totalPartDamagePerShot ?: -1.0) },
+                { it.attackOption.ownerNameZh },
+                { it.attackOption.ref.entryId },
+                { it.attackOption.ref.configId },
+                { it.attackOption.ref.attackId },
+            ),
+        )
+}
+
+/**
+ * 部位武器推荐区块：支持切换推荐目的、展示外甲遮挡提示；
+ * 默认仅在方框内渲染前 3 条可用武器，点击展开后在方框内通过有界高度的 LazyColumn 按视口虚拟化动态加载其余条目。
  */
 @Composable
 fun PartRecommendationSection(
@@ -66,6 +114,19 @@ fun PartRecommendationSection(
     modifier: Modifier = Modifier,
 ) {
     val primary = MaterialTheme.colorScheme.primary
+    val partResult = (recommendationState as? WikiLoadState.Content)?.value
+    var expanded by remember(
+        selectedPart?.partId,
+        goal,
+        partResult?.partRef,
+        partResult?.partState,
+    ) { mutableStateOf(false) }
+
+    val allViableWeapons = remember(partResult) {
+        partResult?.let(::collectAllViableWeapons).orEmpty()
+    }
+    val hasMore = allViableWeapons.size > INITIAL_VIABLE_WEAPON_COUNT
+
     WikiSurfaceCard(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -107,7 +168,10 @@ fun PartRecommendationSection(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(color = primary, modifier = Modifier.size(28.dp))
+                        CircularProgressIndicator(
+                            color = primary,
+                            modifier = Modifier.size(28.dp),
+                        )
                     }
                 }
 
@@ -125,52 +189,195 @@ fun PartRecommendationSection(
                         WarningBanner(text = result.blockedNoticeZh)
                     }
 
-                    Text(
-                        text = "编辑实证推荐",
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    if (result.curatedRecommendations.isEmpty()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
-                            text = "暂无编辑实证推荐",
-                            color = Color.LightGray,
-                            fontSize = 12.sp,
+                            text = if (allViableWeapons.isNotEmpty()) {
+                                "可用武器（共 ${allViableWeapons.size} 项）"
+                            } else {
+                                "可用武器"
+                            },
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
                         )
-                    } else {
-                        result.curatedRecommendations.forEach { item ->
-                            CuratedRecommendationCard(
-                                item = item,
-                                onClick = { onOpenRecommendedAttack(item.recommendation.attackRef) },
-                            )
+                        if (expanded && hasMore) {
+                            Row(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .clickable { expanded = false }
+                                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                            ) {
+                                Text(
+                                    text = "收起",
+                                    color = primary,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                )
+                                Icon(
+                                    imageVector = Icons.Rounded.ExpandLess,
+                                    contentDescription = "收起可用武器列表",
+                                    tint = primary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
                         }
                     }
 
-                    HorizontalDivider(color = WikiBorderColor)
-
-                    Text(
-                        text = "其他可用武器",
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    if (result.otherViableWeapons.isEmpty()) {
+                    if (allViableWeapons.isEmpty()) {
                         Text(
-                            text = "当前条件下暂无其他匹配武器",
+                            text = "当前条件下暂无匹配武器",
                             color = Color.LightGray,
                             fontSize = 12.sp,
                         )
-                    } else {
-                        result.otherViableWeapons.forEach { item ->
+                    } else if (!expanded || !hasMore) {
+                        allViableWeapons.take(INITIAL_VIABLE_WEAPON_COUNT).forEach { item ->
                             ViableWeaponCard(
                                 item = item,
                                 onClick = { onOpenRecommendedAttack(item.attackOption.ref) },
                             )
                         }
+                        if (hasMore) {
+                            ViableWeaponsToggleRow(
+                                label = "展开其余 ${allViableWeapons.size - INITIAL_VIABLE_WEAPON_COUNT} 项可用武器",
+                                expanded = false,
+                                onClick = { expanded = true },
+                            )
+                        }
+                    } else {
+                        val listState = rememberLazyListState()
+                        LaunchedEffect(
+                            selectedPart?.partId,
+                            goal,
+                            partResult?.partRef,
+                            partResult?.partState,
+                        ) {
+                            listState.scrollToItem(0, 0)
+                        }
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 420.dp)
+                                .verticalLazyScrollbar(
+                                    state = listState,
+                                    thumbColor = primary,
+                                ),
+                            contentPadding = PaddingValues(end = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            items(
+                                items = allViableWeapons,
+                                key = { item ->
+                                    val ref = item.attackOption.ref
+                                    "viable_weapon_${ref.entryId}_${ref.configId}_${ref.attackId}"
+                                },
+                            ) { item ->
+                                ViableWeaponCard(
+                                    item = item,
+                                    onClick = { onOpenRecommendedAttack(item.attackOption.ref) },
+                                )
+                            }
+                        }
+                        ViableWeaponsToggleRow(
+                            label = "收起至前 $INITIAL_VIABLE_WEAPON_COUNT 项",
+                            expanded = true,
+                            onClick = { expanded = false },
+                        )
                     }
                 }
             }
         }
+    }
+}
+
+/**
+ * 跨平台竖向滚动条绘制修饰符（适用于 `LazyColumn`），在列表内容超出视口高度时于右侧绘制圆角轨道与滑块。
+ */
+private fun Modifier.verticalLazyScrollbar(
+    state: LazyListState,
+    thumbColor: Color,
+    trackColor: Color = WikiBorderColor.copy(alpha = 0.45f),
+): Modifier = drawWithContent {
+    drawContent()
+    val layoutInfo = state.layoutInfo
+    val totalItems = layoutInfo.totalItemsCount
+    val visibleItems = layoutInfo.visibleItemsInfo
+    if (totalItems <= 0 || visibleItems.isEmpty()) return@drawWithContent
+
+    val viewportHeight = (layoutInfo.viewportEndOffset - layoutInfo.viewportStartOffset).toFloat()
+    if (viewportHeight <= 0f) return@drawWithContent
+
+    val spacing = layoutInfo.mainAxisItemSpacing.toFloat()
+    val avgItemHeight = visibleItems.sumOf { it.size }.toFloat() / visibleItems.size
+    val itemStep = (avgItemHeight + spacing).coerceAtLeast(1f)
+    val estimatedContentHeight = totalItems * itemStep - spacing
+    if (estimatedContentHeight <= viewportHeight + 1f) return@drawWithContent
+
+    val firstVisible = visibleItems.first()
+    val scrollOffset = (firstVisible.index * itemStep - firstVisible.offset)
+        .coerceIn(0f, (estimatedContentHeight - viewportHeight).coerceAtLeast(1f))
+    val maxScroll = (estimatedContentHeight - viewportHeight).coerceAtLeast(1f)
+    val progress = (scrollOffset / maxScroll).coerceIn(0f, 1f)
+
+    val barWidthPx = 4.dp.toPx()
+    val cornerRadiusPx = 2.dp.toPx()
+    val minThumbPx = 24.dp.toPx()
+    val thumbHeightPx = (size.height * (viewportHeight / estimatedContentHeight))
+        .coerceIn(minThumbPx, size.height)
+    val thumbTopPx = progress * (size.height - thumbHeightPx)
+    val barLeftPx = size.width - barWidthPx
+
+    drawRoundRect(
+        color = trackColor,
+        topLeft = Offset(barLeftPx, 0f),
+        size = Size(barWidthPx, size.height),
+        cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx),
+    )
+    drawRoundRect(
+        color = thumbColor,
+        topLeft = Offset(barLeftPx, thumbTopPx),
+        size = Size(barWidthPx, thumbHeightPx),
+        cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx),
+    )
+}
+
+@Composable
+private fun ViableWeaponsToggleRow(
+    label: String,
+    expanded: Boolean,
+    onClick: () -> Unit,
+) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(WikiPanelBg)
+            .border(1.dp, WikiBorderColor, RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            color = primary,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        Spacer(Modifier.width(4.dp))
+        Icon(
+            imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+            contentDescription = label,
+            tint = primary,
+            modifier = Modifier.size(16.dp),
+        )
     }
 }
 
@@ -442,50 +649,6 @@ fun EnemyMatchupAnalyzerSection(
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CuratedRecommendationCard(
-    item: CuratedRecommendationItem,
-    onClick: () -> Unit,
-) {
-    val option = item.attackOption
-    val rec = item.recommendation
-    WikiSurfaceCard(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(
-            modifier = Modifier.padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "${option.ownerNameZh} · ${option.attackNameZh}",
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                StatusTag(text = "实测推荐", tint = Color(0xFF81C784))
-            }
-            Text(
-                text = rec.reasonZh,
-                color = Color.LightGray,
-                fontSize = 12.sp,
-            )
-            if (!rec.condition.isNullOrBlank()) {
-                Text(
-                    text = "条件：${rec.condition}",
-                    color = Color(0xFFFFB74D),
-                    fontSize = 11.sp,
-                )
             }
         }
     }

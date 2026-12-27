@@ -199,6 +199,7 @@ object WikiMatchupEngine {
                     recommendation = rec,
                     attackOption = catalogItem.option,
                     evidences = itemEvidences,
+                    evaluation = eval,
                 )
             }
 
