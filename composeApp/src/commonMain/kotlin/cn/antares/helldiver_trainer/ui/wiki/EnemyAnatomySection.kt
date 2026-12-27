@@ -6,7 +6,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,23 +18,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -47,8 +42,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -77,8 +70,8 @@ import cn.antares.helldiver_trainer.util.widget.SuperButton
 import kotlin.math.roundToInt
 
 /**
- * 敌人解剖图鉴展示器：根据所选角度与当前部位直出对应渲染图，
- * 并通过透明绿色区域映射层承接手势缩放、平移与点击部位识别（无任何 Canvas 多边形高亮覆盖）。
+ * 敌人解剖图鉴展示器：根据所选角度与当前部位直出对应渲染图（支持底图 + 透明高亮蒙版叠加），
+ * 并通过透明绿色区域映射层承接点击部位识别（无任何 Canvas 多边形高亮覆盖）。
  */
 @Composable
 fun EnemyAnatomyViewer(
@@ -117,9 +110,6 @@ fun EnemyAnatomyViewer(
     val targetAssetKey = currentView?.resolveAssetKey(selectedPartId)
     val targetOverlayAssetKey = currentView?.resolveOverlayAssetKey(selectedPartId)
 
-    var zoom by remember(currentView?.viewId) { mutableFloatStateOf(1f) }
-    var panX by remember(currentView?.viewId) { mutableFloatStateOf(0f) }
-    var panY by remember(currentView?.viewId) { mutableFloatStateOf(0f) }
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
     var imageReloadNonce by remember { mutableIntStateOf(0) }
 
@@ -210,33 +200,12 @@ fun EnemyAnatomyViewer(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "部位解剖图鉴",
-                    color = primary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                IconButton(
-                    onClick = {
-                        zoom = 1f
-                        panX = 0f
-                        panY = 0f
-                    },
-                    modifier = Modifier.size(32.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.ZoomOutMap,
-                        contentDescription = "重置缩放",
-                        tint = Color.LightGray,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-            }
+            Text(
+                text = "部位解剖图鉴",
+                color = primary,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+            )
 
             if (views.isNotEmpty()) {
                 FlowRow(
@@ -314,15 +283,7 @@ fun EnemyAnatomyViewer(
                             bitmap = bmp,
                             contentDescription = "${currentView.labelZh}解剖图",
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .graphicsLayer {
-                                    scaleX = zoom
-                                    scaleY = zoom
-                                    translationX = panX
-                                    translationY = panY
-                                    transformOrigin = TransformOrigin.Center
-                                },
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                     val overlayBmp = displayedOverlayBitmap
@@ -331,34 +292,14 @@ fun EnemyAnatomyViewer(
                             bitmap = overlayBmp,
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .graphicsLayer {
-                                    scaleX = zoom
-                                    scaleY = zoom
-                                    translationX = panX
-                                    translationY = panY
-                                    transformOrigin = TransformOrigin.Center
-                                },
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
 
-                    // 透明点击区域映射层：覆盖于图片容器之上，负责缩放、平移及绿色映射表查表切换部位
+                    // 透明点击区域映射层：覆盖于图片容器之上，负责按绿色映射表查表切换部位
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .pointerInput(currentView.viewId) {
-                                detectTransformGestures { _, pan, gestureZoom, _ ->
-                                    zoom = (zoom * gestureZoom).coerceIn(1f, 4f)
-                                    if (zoom > 1f) {
-                                        panX += pan.x
-                                        panY += pan.y
-                                    } else {
-                                        panX = 0f
-                                        panY = 0f
-                                    }
-                                }
-                            }
                             .pointerInput(
                                 currentView.viewId,
                                 decodedHitMap,
@@ -380,8 +321,8 @@ fun EnemyAnatomyViewer(
                                         fitRect = fitRect,
                                         containerWidth = width,
                                         containerHeight = height,
-                                        zoom = zoom,
-                                        pan = Vec2(panX, panY),
+                                        zoom = 1f,
+                                        pan = Vec2(0f, 0f),
                                     ) ?: return@detectTapGestures
 
                                     val hitPartId = AnatomyGeometry.hitTestGrid(

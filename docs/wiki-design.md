@@ -161,9 +161,9 @@ flowchart LR
   `解剖与对位`（带 `partId` 深链自动切入；无解剖图敌人降级为提示横幅 + 部位列表交互）。
   `DetailStackEntry` 完整保留 Tab、视角、部位、破甲预览、推荐目的与选中武器。
 - **零闪烁叠加解剖器（`EnemyAnatomyViewer`）**：共用单敌人 `bitmapCache` 分别解码底图
-  `resolveAssetKey(partId)` 与可选蒙版 `resolveOverlayAssetKey(partId)`，在同一缩放/平移
-  `graphicsLayer` 中叠加绘制，同视角切部位无需重解码大图；透明手势层经 `AnatomyGeometry` 做
-  `ContentScale.Fit` 逆变换查 `hitMap` RLE 切换部位。
+  `resolveAssetKey(partId)` 与可选蒙版 `resolveOverlayAssetKey(partId)`
+  并同尺寸叠加绘制，同视角切部位无需重解码大图；透明点击层经
+  `AnatomyGeometry` 做 `ContentScale.Fit` 逆变换查 `hitMap` RLE 切换部位。
 
 ### 4.3 对位推算与实测仲裁（`WikiMatchupEngine`）
 
