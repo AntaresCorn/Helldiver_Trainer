@@ -47,7 +47,7 @@ fun MainFragment() {
                     navController.navigate(NavRoute.RouteList.Trainer) {
                         launchSingleTop = true
                         restoreState = true
-                        popUpTo(NavRoute.RouteList.Main.MainContainer) {
+                        popUpTo(NavRoute.RouteList.Main.MainFragment) {
                             saveState = true
                         }
                     }
@@ -61,7 +61,7 @@ fun MainFragment() {
                     navController.navigate(NavRoute.RouteList.PipeGame) {
                         launchSingleTop = true
                         restoreState = true
-                        popUpTo(NavRoute.RouteList.Main.MainContainer) {
+                        popUpTo(NavRoute.RouteList.Main.MainFragment) {
                             saveState = true
                         }
                     }
@@ -74,20 +74,6 @@ fun MainFragment() {
                 onClick = { openWebPage(LinkStore.HELLDIVERS_COMPANION) },
             ) {
                 Text("银河战争地图", fontSize = 20.sp)
-            }
-            Spacer(modifier = Modifier.size(30.dp))
-            Button(
-                onClick = {
-                    navController.navigate(NavRoute.RouteList.LlamatikTestPage()) {
-                        launchSingleTop = true
-                        restoreState = true
-                        popUpTo(NavRoute.RouteList.Main.MainContainer) {
-                            saveState = true
-                        }
-                    }
-                },
-            ) {
-                Text("Llamatik 测试", fontSize = 20.sp)
             }
         }
     }

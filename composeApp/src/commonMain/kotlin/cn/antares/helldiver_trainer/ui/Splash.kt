@@ -23,7 +23,7 @@ fun Splash() {
     val navController = LocalNavController.current
     LaunchedEffect(Unit) {
         delay(500.milliseconds)
-        navController.navigate(NavRoute.RouteList.Main.MainContainer) {
+        navController.navigate(NavRoute.RouteList.Main.MainFragment) {
             popUpTo(NavRoute.RouteList.Splash) { inclusive = true }
         }
     }

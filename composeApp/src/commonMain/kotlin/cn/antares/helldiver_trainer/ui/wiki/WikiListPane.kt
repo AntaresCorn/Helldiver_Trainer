@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -60,6 +63,8 @@ fun WikiListPane(
     onSaveScroll: (Int, Int) -> Unit,
     onOpenItem: (String) -> Unit,
     modifier: Modifier = Modifier,
+    aiOverviewKey: Any? = null,
+    aiOverviewContent: (@Composable () -> Unit)? = null,
 ) {
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = query.firstVisibleItemIndex,
@@ -76,6 +81,12 @@ fun WikiListPane(
         query.enemySizeClass,
     ) {
         if (query.firstVisibleItemIndex == 0 && query.firstVisibleItemScrollOffset == 0) {
+            listState.scrollToItem(0, 0)
+        }
+    }
+
+    LaunchedEffect(aiOverviewKey) {
+        if (aiOverviewKey != null) {
             listState.scrollToItem(0, 0)
         }
     }
@@ -227,81 +238,188 @@ fun WikiListPane(
 
         Spacer(Modifier.height(10.dp))
 
-        when {
-            searchError != null -> {
-                WikiErrorBox(
-                    message = searchError,
-                    showRetry = false,
-                    onRetry = {},
-                )
-            }
-
-            isSearching && results.isEmpty() -> {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+        if (aiOverviewContent != null) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(bottom = 16.dp),
+            ) {
+                item(key = "wiki_ai_overview") {
+                    aiOverviewContent()
                 }
-            }
-
-            results.isEmpty() -> {
-                WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(
-                        modifier = Modifier.padding(20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = "没有找到匹配的条目",
-                            color = Color.White,
-                            fontSize = 15.sp,
-                        )
-                        if (query.hasActiveFacet) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                text = "当前筛选条件可能过窄，可清除筛选后重试",
-                                color = Color.LightGray,
-                                fontSize = 12.sp,
-                            )
-                            Spacer(Modifier.height(10.dp))
-                            SuperButton(
-                                text = "清除筛选",
-                                icon = Icons.Rounded.Clear,
-                                onClick = onClearFilters,
+                when {
+                    searchError != null -> {
+                        item(key = "wiki_search_error") {
+                            WikiErrorBox(
+                                message = searchError,
+                                showRetry = false,
+                                onRetry = {},
                             )
                         }
                     }
+
+                    isSearching && results.isEmpty() -> {
+                        item(key = "wiki_search_loading") {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 16.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CircularProgressIndicator(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(28.dp),
+                                    strokeWidth = 2.5.dp,
+                                )
+                            }
+                        }
+                    }
+
+                    results.isEmpty() -> {
+                        item(key = "wiki_search_empty_with_ai") {
+                            WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(16.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    Text(
+                                        text = "未直接匹配到离线条目",
+                                        color = Color.LightGray,
+                                        fontSize = 13.sp,
+                                    )
+                                    if (query.hasActiveFacet) {
+                                        Spacer(Modifier.height(6.dp))
+                                        Text(
+                                            text = "当前筛选条件可能过窄，可清除筛选后重试",
+                                            color = Color.LightGray,
+                                            fontSize = 12.sp,
+                                        )
+                                        Spacer(Modifier.height(10.dp))
+                                        SuperButton(
+                                            text = "清除筛选",
+                                            icon = Icons.Rounded.Clear,
+                                            onClick = onClearFilters,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    else -> {
+                        item(key = "wiki_result_count") {
+                            Text(
+                                text = "共 ${results.size} 条结果",
+                                color = Color.LightGray,
+                                fontSize = 12.sp,
+                            )
+                        }
+                        wikiResultItems(
+                            results = results,
+                            selectedDetailId = selectedDetailId,
+                            listState = listState,
+                            onSaveScroll = onSaveScroll,
+                            onOpenItem = onOpenItem,
+                        )
+                    }
                 }
             }
+        } else {
+            when {
+                searchError != null -> {
+                    WikiErrorBox(
+                        message = searchError,
+                        showRetry = false,
+                        onRetry = {},
+                    )
+                }
 
-            else -> {
-                Text(
-                    text = "共 ${results.size} 条结果",
-                    color = Color.LightGray,
-                    fontSize = 12.sp,
-                )
-                Spacer(Modifier.height(6.dp))
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(bottom = 16.dp),
-                ) {
-                    items(
-                        items = results,
-                        key = { it.item.entryId },
-                    ) { hit ->
-                        WikiIndexItemCard(
-                            item = hit.item,
-                            selected = hit.item.entryId == selectedDetailId,
-                            onClick = {
-                                onSaveScroll(
-                                    listState.firstVisibleItemIndex,
-                                    listState.firstVisibleItemScrollOffset,
+                isSearching && results.isEmpty() -> {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+
+                results.isEmpty() -> {
+                    WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(
+                                text = "没有找到匹配的条目",
+                                color = Color.White,
+                                fontSize = 15.sp,
+                            )
+                            if (query.hasActiveFacet) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = "当前筛选条件可能过窄，可清除筛选后重试",
+                                    color = Color.LightGray,
+                                    fontSize = 12.sp,
                                 )
-                                onOpenItem(hit.item.entryId)
-                            },
+                                Spacer(Modifier.height(10.dp))
+                                SuperButton(
+                                    text = "清除筛选",
+                                    icon = Icons.Rounded.Clear,
+                                    onClick = onClearFilters,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                else -> {
+                    Text(
+                        text = "共 ${results.size} 条结果",
+                        color = Color.LightGray,
+                        fontSize = 12.sp,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        contentPadding = PaddingValues(bottom = 16.dp),
+                    ) {
+                        wikiResultItems(
+                            results = results,
+                            selectedDetailId = selectedDetailId,
+                            listState = listState,
+                            onSaveScroll = onSaveScroll,
+                            onOpenItem = onOpenItem,
                         )
                     }
                 }
             }
         }
+    }
+}
+
+private fun LazyListScope.wikiResultItems(
+    results: List<WikiSearchHit>,
+    selectedDetailId: String?,
+    listState: LazyListState,
+    onSaveScroll: (Int, Int) -> Unit,
+    onOpenItem: (String) -> Unit,
+) {
+    items(
+        items = results,
+        key = { it.item.entryId },
+    ) { hit ->
+        WikiIndexItemCard(
+            item = hit.item,
+            selected = hit.item.entryId == selectedDetailId,
+            onClick = {
+                onSaveScroll(
+                    listState.firstVisibleItemIndex,
+                    listState.firstVisibleItemScrollOffset,
+                )
+                onOpenItem(hit.item.entryId)
+            },
+        )
     }
 }

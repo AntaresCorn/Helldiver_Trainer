@@ -34,13 +34,10 @@ import org.koin.dsl.KoinConfiguration
 
 val LocalNavController =
     staticCompositionLocalOf<NavHostController> { error("No NavController provided") }
-val LocalFragmentNavController =
-    staticCompositionLocalOf<NavHostController> { error("No FragmentNavController provided") }
 
 @Composable
 fun App(
     navController: NavHostController = rememberNavController(),
-    fragmentNavController: NavHostController = rememberNavController(),
 ) {
     KoinApplication(
         configuration = KoinConfiguration {
@@ -80,9 +77,8 @@ fun App(
                 ) {
                     CompositionLocalProvider(
                         LocalNavController provides navController,
-                        LocalFragmentNavController provides fragmentNavController,
                     ) {
-                        NavRoute.AppNavHost()
+                        MainContainer()
                     }
                 }
             }

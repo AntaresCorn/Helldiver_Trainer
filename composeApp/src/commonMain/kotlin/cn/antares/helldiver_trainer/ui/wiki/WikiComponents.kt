@@ -17,7 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.MilitaryTech
@@ -38,7 +41,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -196,15 +206,26 @@ fun WikiSearchBar(
     queryText: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onSubmitSearch: () -> Unit = {},
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val triggerSubmit = {
+        if (queryText.isNotBlank()) {
+            keyboardController?.hide()
+            onSubmitSearch()
+        }
+    }
+
     Column(modifier = modifier.fillMaxWidth()) {
         OutlinedTextField(
             value = queryText,
             onValueChange = onQueryChange,
             singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { triggerSubmit() }),
             placeholder = {
                 Text(
-                    "搜索名称、型号（AR-23）、俗称（500kg）或方向",
+                    "搜索名称、型号、俗称、方向，或回车提问",
                     color = Color.LightGray,
                     fontSize = 13.sp,
                 )
@@ -218,12 +239,21 @@ fun WikiSearchBar(
             },
             trailingIcon = {
                 if (queryText.isNotEmpty()) {
-                    IconButton(onClick = { onQueryChange("") }) {
-                        Icon(
-                            Icons.Rounded.Clear,
-                            contentDescription = "清空",
-                            tint = Color.LightGray,
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = { onQueryChange("") }) {
+                            Icon(
+                                Icons.Rounded.Clear,
+                                contentDescription = "清空",
+                                tint = Color.LightGray,
+                            )
+                        }
+                        IconButton(onClick = { triggerSubmit() }) {
+                            Icon(
+                                Icons.AutoMirrored.Rounded.Send,
+                                contentDescription = "确认搜索",
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                     }
                 }
             },
@@ -237,7 +267,19 @@ fun WikiSearchBar(
                 cursorColor = MaterialTheme.colorScheme.primary,
             ),
             shape = RoundedCornerShape(10.dp),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .onPreviewKeyEvent { event ->
+                    if (
+                        event.type == KeyEventType.KeyDown &&
+                        (event.key == Key.Enter || event.key == Key.NumPadEnter)
+                    ) {
+                        triggerSubmit()
+                        true
+                    } else {
+                        false
+                    }
+                },
         )
         Spacer(Modifier.height(6.dp))
         Row(

@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.QuestionAnswer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -29,15 +27,19 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import cn.antares.helldiver_trainer.NavRoute
+import cn.antares.helldiver_trainer.ai.WikiAssistantSessionManager
+import cn.antares.helldiver_trainer.ai.WikiAssistantSessionState
 import cn.antares.helldiver_trainer.bridge.PlatformBackHandler
+import cn.antares.helldiver_trainer.data.wiki.assistant.DisambiguationOption
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
 import cn.antares.helldiver_trainer.ui.LocalNavController
-import cn.antares.helldiver_trainer.util.widget.SuperCircleButton
+import cn.antares.helldiver_trainer.util.widget.SuperDialog
 import cn.antares.helldiver_trainer.util.widget.SuperScaffoldTopBar
 import cn.antares.helldiver_trainer.viewmodel.WikiLoadState
 import cn.antares.helldiver_trainer.viewmodel.WikiUiState
 import cn.antares.helldiver_trainer.viewmodel.WikiViewModel
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -50,17 +52,40 @@ fun WikiPage(
     initialEntryId: String? = null,
     initialPartId: String? = null,
     vm: WikiViewModel = koinViewModel(),
+    assistantSession: WikiAssistantSessionManager = koinInject(),
 ) {
     val navController = LocalNavController.current
     val uiState by vm.uiState.collectAsState()
+    val sessionState by assistantSession.state.collectAsState()
 
     LaunchedEffect(initialEntryId, initialPartId) {
         vm.openInitialTarget(initialEntryId, initialPartId)
     }
 
+    if (sessionState.showMountModelPrompt) {
+        SuperDialog(
+            onDismissRequest = assistantSession::dismissMountModelPrompt,
+            title = "本地模型尚未挂载",
+            message = "检测到本地模型文件已下载，请前往设置页开启“挂载本地模型”后再使用 AI 问答。",
+            confirmButtonText = "前往设置",
+            confirmButtonCallback = {
+                assistantSession.dismissMountModelPrompt()
+                NavRoute.navigateToSettings(navController)
+            },
+            dismissButtonText = "取消",
+            dismissButtonCallback = assistantSession::dismissMountModelPrompt,
+        )
+    }
+
     val handleBack: () -> Unit = {
         if (!vm.onBack()) {
             navController.navigateUp()
+        }
+    }
+
+    val onContinueAssistantQuery: () -> Unit = {
+        navController.navigate(NavRoute.RouteList.WikiAssistant) {
+            launchSingleTop = true
         }
     }
 
@@ -92,25 +117,6 @@ fun WikiPage(
                 SuperScaffoldTopBar(
                     title = topTitle,
                     onBack = handleBack,
-                    actions = {
-                        val activeDetail = uiState.currentDetailEntry
-                        if (activeDetail != null) {
-                            SuperCircleButton(
-                                icon = Icons.Rounded.QuestionAnswer,
-                                contentDescription = "带着当前条目问一问",
-                                onClick = {
-                                    navController.navigate(
-                                        NavRoute.RouteList.LlamatikTestPage(
-                                            entryId = activeDetail.entryId,
-                                            partId = activeDetail.selectedPartId,
-                                            partState = activeDetail.previewState.name,
-                                            goal = activeDetail.goal?.name,
-                                        ),
-                                    )
-                                },
-                            )
-                        }
-                    },
                 )
             },
         ) { innerPadding ->
@@ -144,9 +150,27 @@ fun WikiPage(
 
                     is WikiLoadState.Content -> {
                         if (isWideScreen) {
-                            WideWikiContent(vm = vm, uiState = uiState)
+                            WideWikiContent(
+                                vm = vm,
+                                uiState = uiState,
+                                sessionState = sessionState,
+                                onSubmitAiQuery = assistantSession::submitSearchOverview,
+                                onDismissAiOverview = assistantSession::dismissSearchOverview,
+                                onStopAiGenerating = assistantSession::cancelGeneration,
+                                onSelectDisambiguation = assistantSession::selectDisambiguationOption,
+                                onContinueAiQuery = onContinueAssistantQuery,
+                            )
                         } else {
-                            NarrowWikiContent(vm = vm, uiState = uiState)
+                            NarrowWikiContent(
+                                vm = vm,
+                                uiState = uiState,
+                                sessionState = sessionState,
+                                onSubmitAiQuery = assistantSession::submitSearchOverview,
+                                onDismissAiOverview = assistantSession::dismissSearchOverview,
+                                onStopAiGenerating = assistantSession::cancelGeneration,
+                                onSelectDisambiguation = assistantSession::selectDisambiguationOption,
+                                onContinueAiQuery = onContinueAssistantQuery,
+                            )
                         }
                     }
                 }
@@ -162,6 +186,12 @@ fun WikiPage(
 private fun NarrowWikiContent(
     vm: WikiViewModel,
     uiState: WikiUiState,
+    sessionState: WikiAssistantSessionState,
+    onSubmitAiQuery: (String) -> Unit,
+    onDismissAiOverview: () -> Unit,
+    onStopAiGenerating: () -> Unit,
+    onSelectDisambiguation: (Long, DisambiguationOption) -> Unit,
+    onContinueAiQuery: () -> Unit,
 ) {
     if (uiState.detailStack.isNotEmpty()) {
         val topEntry = uiState.currentDetailEntry
@@ -184,13 +214,21 @@ private fun NarrowWikiContent(
             onLoadAnatomyImageBytes = vm::loadAnatomyImageBytes,
         )
     } else {
+        val overviewMsg = sessionState.latestAssistantMessage
+        val showAiOverview = sessionState.showSearchOverview && overviewMsg != null
         Column(modifier = Modifier.fillMaxSize()) {
             WikiSearchBar(
                 queryText = uiState.query.queryText,
-                onQueryChange = { vm.updateQueryText(it, isWideScreen = false) },
+                onQueryChange = { text ->
+                    vm.updateQueryText(text, isWideScreen = false)
+                    if (text.isBlank()) {
+                        onDismissAiOverview()
+                    }
+                },
+                onSubmitSearch = { onSubmitAiQuery(uiState.query.queryText) },
             )
             Spacer(Modifier.height(12.dp))
-            if (uiState.query.isHomeMode) {
+            if (uiState.query.isHomeMode && !showAiOverview) {
                 WikiHomePane(
                     kindCounts = uiState.kindCounts,
                     onSelectKind = { vm.selectKind(it) },
@@ -211,6 +249,29 @@ private fun NarrowWikiContent(
                     onClearFilters = vm::clearFilters,
                     onSaveScroll = vm::saveListScroll,
                     onOpenItem = { vm.openResultItem(it, isWideScreen = false) },
+                    aiOverviewKey = if (showAiOverview) sessionState.overviewTriggerSeq else null,
+                    aiOverviewContent = if (showAiOverview) {
+                        {
+                            WikiSearchAiOverviewCard(
+                                query = sessionState.overviewQuery.orEmpty(),
+                                message = overviewMsg,
+                                isStreaming = sessionState.isGenerating,
+                                onSelectDisambiguation = { option ->
+                                    onSelectDisambiguation(overviewMsg.id, option)
+                                },
+                                onOpenWikiEntry = { entryId, partId ->
+                                    vm.openResultItem(
+                                        entryId = entryId,
+                                        isWideScreen = false,
+                                        partId = partId,
+                                    )
+                                },
+                                onStopGenerating = onStopAiGenerating,
+                                onDismiss = onDismissAiOverview,
+                                onContinueQuery = onContinueAiQuery,
+                            )
+                        }
+                    } else null,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -225,7 +286,15 @@ private fun NarrowWikiContent(
 private fun WideWikiContent(
     vm: WikiViewModel,
     uiState: WikiUiState,
+    sessionState: WikiAssistantSessionState,
+    onSubmitAiQuery: (String) -> Unit,
+    onDismissAiOverview: () -> Unit,
+    onStopAiGenerating: () -> Unit,
+    onSelectDisambiguation: (Long, DisambiguationOption) -> Unit,
+    onContinueAiQuery: () -> Unit,
 ) {
+    val overviewMsg = sessionState.latestAssistantMessage
+    val showAiOverview = sessionState.showSearchOverview && overviewMsg != null
     Row(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -234,10 +303,16 @@ private fun WideWikiContent(
         ) {
             WikiSearchBar(
                 queryText = uiState.query.queryText,
-                onQueryChange = { vm.updateQueryText(it, isWideScreen = true) },
+                onQueryChange = { text ->
+                    vm.updateQueryText(text, isWideScreen = true)
+                    if (text.isBlank()) {
+                        onDismissAiOverview()
+                    }
+                },
+                onSubmitSearch = { onSubmitAiQuery(uiState.query.queryText) },
             )
             Spacer(Modifier.height(12.dp))
-            if (uiState.query.isHomeMode) {
+            if (uiState.query.isHomeMode && !showAiOverview) {
                 WikiHomePane(
                     kindCounts = uiState.kindCounts,
                     onSelectKind = { vm.selectKind(it) },
@@ -258,6 +333,29 @@ private fun WideWikiContent(
                     onClearFilters = vm::clearFilters,
                     onSaveScroll = vm::saveListScroll,
                     onOpenItem = { vm.openResultItem(it, isWideScreen = true) },
+                    aiOverviewKey = if (showAiOverview) sessionState.overviewTriggerSeq else null,
+                    aiOverviewContent = if (showAiOverview) {
+                        {
+                            WikiSearchAiOverviewCard(
+                                query = sessionState.overviewQuery.orEmpty(),
+                                message = overviewMsg,
+                                isStreaming = sessionState.isGenerating,
+                                onSelectDisambiguation = { option ->
+                                    onSelectDisambiguation(overviewMsg.id, option)
+                                },
+                                onOpenWikiEntry = { entryId, partId ->
+                                    vm.openResultItem(
+                                        entryId = entryId,
+                                        isWideScreen = true,
+                                        partId = partId,
+                                    )
+                                },
+                                onStopGenerating = onStopAiGenerating,
+                                onDismiss = onDismissAiOverview,
+                                onContinueQuery = onContinueAiQuery,
+                            )
+                        }
+                    } else null,
                     modifier = Modifier.weight(1f),
                 )
             }

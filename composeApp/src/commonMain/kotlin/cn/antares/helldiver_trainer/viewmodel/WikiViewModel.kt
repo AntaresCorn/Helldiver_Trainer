@@ -434,16 +434,26 @@ class WikiViewModel(
     }
 
     /**
-     * 从检索结果打开条目详情：宽屏模式直接替换为单根详情栈，窄屏模式则压入当前详情栈。
+     * 从检索结果或 AI 概览卡片打开条目详情：宽屏模式直接替换为单根详情栈，窄屏模式则压入当前详情栈；
+     * 若携带 [partId] 则同步预选对应敌人部位。
      */
-    fun openResultItem(entryId: String, isWideScreen: Boolean) {
+    fun openResultItem(
+        entryId: String,
+        isWideScreen: Boolean,
+        partId: String? = null,
+    ) {
         val current = _uiState.value
-        if (current.currentDetailId == entryId) return
+        if (current.currentDetailId == entryId &&
+            (partId == null || current.currentDetailEntry?.selectedPartId == partId)
+        ) {
+            return
+        }
 
+        val entry = DetailStackEntry(entryId = entryId, selectedPartId = partId)
         val nextStack = if (isWideScreen) {
-            listOf(DetailStackEntry(entryId))
+            listOf(entry)
         } else {
-            current.detailStack + DetailStackEntry(entryId)
+            current.detailStack + entry
         }
         _uiState.update { it.copy(detailStack = nextStack) }
         loadDetail(entryId)

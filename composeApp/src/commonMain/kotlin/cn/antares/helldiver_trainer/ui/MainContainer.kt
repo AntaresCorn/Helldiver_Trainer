@@ -3,6 +3,8 @@ package cn.antares.helldiver_trainer.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,8 +32,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.toRoute
 import cn.antares.helldiver_trainer.MR
 import cn.antares.helldiver_trainer.NavRoute
 import cn.antares.helldiver_trainer.ic_launcher
@@ -53,7 +55,7 @@ private val navList = listOf(
     ),
     MainFragmentDestination(
         "设置",
-        NavRoute.RouteList.Main.SettingsFragment,
+        NavRoute.RouteList.Main.SettingsFragment(),
         Icons.Rounded.Settings,
     ),
 )
@@ -61,27 +63,57 @@ private val navList = listOf(
 @Composable
 fun MainContainer(windowInfoManager: WindowInfoManager = koinInject()) {
     val windowInfo by windowInfoManager.windowInfoFlow.collectAsState()
-    val fragmentNavController = LocalFragmentNavController.current
-    val navBackStackEntry by fragmentNavController.currentBackStackEntryAsState()
+    val navController = LocalNavController.current
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
     val destinationItems by remember { mutableStateOf(navList) }
 
+    val currentDestination = navBackStackEntry?.destination
+    val isMainRoute =
+        currentDestination?.hasRoute(NavRoute.RouteList.Main.MainFragment::class) == true
+    val isSettingsTabRoute =
+        currentDestination?.hasRoute(NavRoute.RouteList.Main.SettingsFragment::class) == true &&
+                navBackStackEntry?.toRoute<NavRoute.RouteList.Main.SettingsFragment>()?.showBackBar == false
+    val showMainNavigation = isMainRoute || isSettingsTabRoute
+
+    fun navSelected(destination: MainFragmentDestination): Boolean = when (destination.route) {
+        is NavRoute.RouteList.Main.MainFragment -> isMainRoute
+        is NavRoute.RouteList.Main.SettingsFragment -> isSettingsTabRoute
+        else -> false
+    }
+
     fun bottomNav(destination: MainFragmentDestination) {
-        fragmentNavController.navigate(destination.route) {
-            popUpTo(0) {
-                saveState = true
-                inclusive = true
+        if (navSelected(destination)) return
+        when (destination.route) {
+            is NavRoute.RouteList.Main.MainFragment -> {
+                val popped = navController.popBackStack(
+                    route = NavRoute.RouteList.Main.MainFragment,
+                    inclusive = false,
+                )
+                if (!popped) {
+                    navController.navigate(NavRoute.RouteList.Main.MainFragment) {
+                        launchSingleTop = true
+                    }
+                }
             }
-            launchSingleTop = true
-            restoreState = true
+
+            is NavRoute.RouteList.Main.SettingsFragment -> {
+                navController.navigate(NavRoute.RouteList.Main.SettingsFragment(showBackBar = false)) {
+                    launchSingleTop = true
+                }
+            }
+
+            else -> {
+                navController.navigate(destination.route) {
+                    launchSingleTop = true
+                }
+            }
         }
     }
 
-    fun navSelected(destination: MainFragmentDestination): Boolean =
-        navBackStackEntry?.destination?.hierarchy?.any { it.hasRoute(destination.route::class) } == true
-
     Scaffold(
+        contentWindowInsets = WindowInsets(0),
         bottomBar = {
-            if (windowInfo.isTwoPaneCandidate().not()) {
+            if (showMainNavigation && windowInfo.isTwoPaneCandidate().not()) {
                 NavigationBar {
                     destinationItems.forEach { destination ->
                         NavigationBarItem(
@@ -102,8 +134,8 @@ fun MainContainer(windowInfoManager: WindowInfoManager = koinInject()) {
             }
         },
     ) { innerPadding ->
-        Row {
-            if (windowInfo.isTwoPaneCandidate()) {
+        Row(modifier = Modifier.fillMaxSize()) {
+            if (showMainNavigation && windowInfo.isTwoPaneCandidate()) {
                 NavigationRail(
                     header = {
                         Box(modifier = Modifier.padding(top = 10.dp)) {
@@ -135,7 +167,12 @@ fun MainContainer(windowInfoManager: WindowInfoManager = koinInject()) {
                     }
                 }
             }
-            NavRoute.MainNavHost(Modifier.padding(bottom = innerPadding.calculateBottomPadding()))
+            NavRoute.AppNavHost(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxSize()
+                    .padding(bottom = innerPadding.calculateBottomPadding()),
+            )
         }
     }
 }

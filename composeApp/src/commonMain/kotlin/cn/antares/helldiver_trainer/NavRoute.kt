@@ -2,20 +2,19 @@ package cn.antares.helldiver_trainer
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import cn.antares.helldiver_trainer.ui.ButtonCustomPage
-import cn.antares.helldiver_trainer.ui.LlamatikTestPage
-import cn.antares.helldiver_trainer.ui.LocalFragmentNavController
 import cn.antares.helldiver_trainer.ui.LocalNavController
-import cn.antares.helldiver_trainer.ui.MainContainer
 import cn.antares.helldiver_trainer.ui.MainFragment
 import cn.antares.helldiver_trainer.ui.PipeGameContainer
 import cn.antares.helldiver_trainer.ui.SettingsFragment
 import cn.antares.helldiver_trainer.ui.Splash
 import cn.antares.helldiver_trainer.ui.StratagemSelectorPage
 import cn.antares.helldiver_trainer.ui.Trainer
+import cn.antares.helldiver_trainer.ui.wiki.WikiAssistantPage
 import cn.antares.helldiver_trainer.ui.wiki.WikiPage
 import kotlinx.serialization.Serializable
 
@@ -26,13 +25,12 @@ object NavRoute {
 
         object Main {
             @Serializable
-            object MainContainer : RouteList()
-
-            @Serializable
             object MainFragment : RouteList()
 
             @Serializable
-            object SettingsFragment : RouteList()
+            data class SettingsFragment(
+                val showBackBar: Boolean = false,
+            ) : RouteList()
         }
 
         @Serializable
@@ -48,18 +46,23 @@ object NavRoute {
         object PipeGame : RouteList()
 
         @Serializable
-        data class LlamatikTestPage(
-            val entryId: String? = null,
-            val partId: String? = null,
-            val partState: String? = null,
-            val goal: String? = null,
-        ) : RouteList()
-
-        @Serializable
         data class Wiki(
             val initialEntryId: String? = null,
             val initialPartId: String? = null,
         ) : RouteList()
+
+        @Serializable
+        object WikiAssistant : RouteList()
+    }
+
+    /**
+     * 从子页面压栈前往设置页（用于引导用户前往设置页挂载本地模型），
+     * 保留原页面导航栈并在设置页顶部显示返回栏，返回后直接回到触发跳转的页面。
+     */
+    fun navigateToSettings(navController: NavHostController) {
+        navController.navigate(RouteList.Main.SettingsFragment(showBackBar = true)) {
+            launchSingleTop = true
+        }
     }
 
     @Composable
@@ -73,8 +76,12 @@ object NavRoute {
             composable<RouteList.Splash> {
                 Splash()
             }
-            composable<RouteList.Main.MainContainer> {
-                MainContainer()
+            composable<RouteList.Main.MainFragment> {
+                MainFragment()
+            }
+            composable<RouteList.Main.SettingsFragment> { backStackEntry ->
+                val route = backStackEntry.toRoute<RouteList.Main.SettingsFragment>()
+                SettingsFragment(showBackBar = route.showBackBar)
             }
             composable<RouteList.Trainer> {
                 Trainer()
@@ -88,15 +95,6 @@ object NavRoute {
             composable<RouteList.PipeGame> {
                 PipeGameContainer()
             }
-            composable<RouteList.LlamatikTestPage> { backStackEntry ->
-                val route = backStackEntry.toRoute<RouteList.LlamatikTestPage>()
-                LlamatikTestPage(
-                    initialEntryId = route.entryId,
-                    initialPartId = route.partId,
-                    initialPartState = route.partState,
-                    initialGoal = route.goal,
-                )
-            }
             composable<RouteList.Wiki> { backStackEntry ->
                 val route = backStackEntry.toRoute<RouteList.Wiki>()
                 WikiPage(
@@ -104,22 +102,12 @@ object NavRoute {
                     initialPartId = route.initialPartId,
                 )
             }
-        }
-    }
-
-    @Composable
-    fun MainNavHost(modifier: Modifier = Modifier) {
-        val fragmentNavController = LocalFragmentNavController.current
-        NavHost(
-            navController = fragmentNavController,
-            startDestination = RouteList.Main.MainFragment,
-            modifier = modifier,
-        ) {
-            composable<RouteList.Main.MainFragment> {
-                MainFragment()
-            }
-            composable<RouteList.Main.SettingsFragment> {
-                SettingsFragment()
+            composable<RouteList.WikiAssistant> {
+                WikiAssistantPage(
+                    onNavigateToSettings = {
+                        navigateToSettings(navController)
+                    },
+                )
             }
         }
     }

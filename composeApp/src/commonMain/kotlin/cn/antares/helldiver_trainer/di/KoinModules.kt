@@ -3,6 +3,8 @@ package cn.antares.helldiver_trainer.di
 import ai.koog.prompt.executor.llms.MultiLLMPromptExecutor
 import ai.koog.prompt.executor.model.PromptExecutor
 import cn.antares.helldiver_trainer.ai.LlamatikLLMClient
+import cn.antares.helldiver_trainer.ai.LocalModelManager
+import cn.antares.helldiver_trainer.ai.WikiAssistantSessionManager
 import cn.antares.helldiver_trainer.data.github.datastore.GithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.datastore.createGithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.repository.GithubRepository
@@ -19,7 +21,6 @@ import cn.antares.helldiver_trainer.util.WindowInfoManagerImpl
 import cn.antares.helldiver_trainer.viewmodel.AppViewModel
 import cn.antares.helldiver_trainer.viewmodel.ArrowButtonViewModel
 import cn.antares.helldiver_trainer.viewmodel.GameViewModel
-import cn.antares.helldiver_trainer.viewmodel.LlamatikTestViewModel
 import cn.antares.helldiver_trainer.viewmodel.PipeGameViewModel
 import cn.antares.helldiver_trainer.viewmodel.WikiViewModel
 import de.jensklingenberg.ktorfit.Ktorfit
@@ -36,7 +37,6 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
-import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -55,7 +55,6 @@ val ViewModelModule = module {
     viewModelOf(::AppViewModel)
     viewModelOf(::ArrowButtonViewModel)
     viewModelOf(::PipeGameViewModel)
-    viewModel { LlamatikTestViewModel(get(), get(), get(), get(), get()) }
     viewModelOf(::WikiViewModel)
 }
 
@@ -91,9 +90,20 @@ val DataModule = module {
     single<GithubCloudDataStore> { get<Ktorfit>(named(KoinQualifier.GitHubKtorfit)).createGithubCloudDataStore() }
     singleOf(::GithubRepositoryImpl) { bind<GithubRepository>() }
     single { LlamatikLLMClient() }
+    single { LocalModelManager(get()) }
     single<PromptExecutor> { MultiLLMPromptExecutor(get<LlamatikLLMClient>()) }
     single<WikiPackDataSource> { ComposeResourceWikiDataSource() }
     single<WikiRepository> { WikiRepositoryImpl(get()) }
     single { WikiAssistantEngine(get()) }
     single { WikiReplyVerifier() }
+    single {
+        WikiAssistantSessionManager(
+            llamatikClient = get(),
+            localModelManager = get(),
+            promptExecutor = get(),
+            wikiRepository = get(),
+            assistantEngine = get(),
+            replyVerifier = get(),
+        )
+    }
 }
