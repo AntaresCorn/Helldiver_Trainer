@@ -20,6 +20,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import cn.antares.helldiver_trainer.NavRoute
+import cn.antares.helldiver_trainer.ai.LocalModelManager
 import cn.antares.helldiver_trainer.bridge.PlatformFullscreenEffect
 import cn.antares.helldiver_trainer.di.DataModule
 import cn.antares.helldiver_trainer.di.GlobalComponentModule
@@ -87,12 +88,16 @@ fun App(
 }
 
 @Composable
-private fun InitLocalData(kvManager: SharedKVManager = koinInject()) {
+private fun InitLocalData(
+    kvManager: SharedKVManager = koinInject(),
+    localModelManager: LocalModelManager = koinInject(),
+) {
     LaunchedEffect(Unit) {
         if (kvManager.getSelectedStratagemIDs().isEmpty()) {
             kvManager.setSelectedStratagemIDs(
                 StratagemStore.getAllStratagems().map { it.id }.toSet(),
             )
         }
+        localModelManager.autoMountIfReady()
     }
 }

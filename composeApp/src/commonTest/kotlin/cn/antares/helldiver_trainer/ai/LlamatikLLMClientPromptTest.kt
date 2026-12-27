@@ -1,6 +1,5 @@
 package cn.antares.helldiver_trainer.ai
 
-import cn.antares.helldiver_trainer.bridge.DEFAULT_LLAMATIK_MODEL_FILE
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -12,8 +11,9 @@ class LlamatikLLMClientPromptTest {
 
     @Test
     fun defaultModelAndSamplingConfigMatchMiniCpm5() {
-        assertEquals("MiniCPM5-2B-Q4_K_M.gguf", DEFAULT_LLAMATIK_MODEL_FILE)
-        assertEquals(DEFAULT_LLAMATIK_MODEL_FILE, LlamatikModels.MiniCPM5_2B.id)
+        assertEquals("MiniCPM5-2B-Q4_K_M.gguf", LocalModelRegistry.ACTIVE_MODEL.fileName)
+        assertEquals(LocalModelRegistry.ACTIVE_MODEL.fileName, LlamatikModels.MiniCPM5_2B.id)
+        assertEquals(LocalModelRegistry.ACTIVE_MODEL.toLLModel(), client.currentLLModel())
         val cfg = LocalModelConfig()
         assertEquals(0.7f, cfg.temperature)
         assertEquals(0.95f, cfg.topP)

@@ -852,7 +852,7 @@ class WikiAssistantSessionManager(
         try {
             promptExecutor.executeStreaming(
                 prompt = koogPrompt,
-                model = LlamatikModels.MiniCPM5_2B,
+                model = localModelManager.currentLLModel(),
                 tools = emptyList(),
             ).collect { frame ->
                 val delta = when (frame) {

@@ -15,9 +15,16 @@ import cn.antares.helldiver_trainer.ai.LlamatikLLMClient
 import cn.antares.helldiver_trainer.ai.LlamatikLLMProvider
 import cn.antares.helldiver_trainer.ai.LlamatikModels
 import cn.antares.helldiver_trainer.ai.LocalModelManager
+import cn.antares.helldiver_trainer.ai.LocalModelSpec
+import cn.antares.helldiver_trainer.ai.ModelDownloadEvent
+import cn.antares.helldiver_trainer.ai.ModelDownloadResult
+import cn.antares.helldiver_trainer.ai.ModelDownloader
 import cn.antares.helldiver_trainer.ai.ModelLoadStatus
 import cn.antares.helldiver_trainer.ai.WikiAssistantSessionManager
 import cn.antares.helldiver_trainer.bridge.ModelFileAccessState
+import cn.antares.helldiver_trainer.bridge.ModelPartFileWriter
+import cn.antares.helldiver_trainer.bridge.ModelStoragePlatform
+import cn.antares.helldiver_trainer.bridge.StoredModelFileInfo
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantCard
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiAssistantEngine
 import cn.antares.helldiver_trainer.data.wiki.assistant.WikiReplyVerificationStatus
@@ -269,6 +276,47 @@ class WikiAssistantSessionManagerTest {
         override fun close() = Unit
     }
 
+    private class SessionFakeModelStorage(
+        private val accessChecker: (String) -> ModelFileAccessState,
+    ) : ModelStoragePlatform {
+        override fun resolveModelDirPath(): String = "/downloads"
+
+        override fun resolveModelFilePath(fileName: String): String = "/downloads/$fileName"
+
+        override fun resolvePartFilePath(fileName: String): String = "/downloads/$fileName.part"
+
+        override fun checkModelFileAccess(path: String): ModelFileAccessState = accessChecker(path)
+
+        override fun getFileSizeBytes(path: String): Long? =
+            (accessChecker(path) as? ModelFileAccessState.Ready)?.sizeBytes
+
+        override fun getUsableSpaceBytes(): Long = 10L * 1024L * 1024L * 1024L
+
+        override fun listModelDirFiles(): List<StoredModelFileInfo> = emptyList()
+
+        override fun openPartFileWriter(path: String, append: Boolean): ModelPartFileWriter =
+            object : ModelPartFileWriter {
+                override fun write(buffer: ByteArray, offset: Int, length: Int) = Unit
+                override fun flush() = Unit
+                override fun close() = Unit
+            }
+
+        override fun deleteFile(path: String): Boolean = false
+
+        override fun renameAtomically(fromPath: String, toPath: String): Boolean = false
+
+        override fun computeSha256(path: String): String = ""
+
+        override fun isMeteredNetwork(): Boolean = false
+    }
+
+    private class NoOpModelDownloader : ModelDownloader {
+        override suspend fun download(
+            spec: LocalModelSpec,
+            onEvent: (ModelDownloadEvent) -> Unit,
+        ): ModelDownloadResult = ModelDownloadResult.Failed("not used in session manager tests")
+    }
+
     private fun createSessionManager(
         dispatcher: CoroutineDispatcher,
         sessionScope: CoroutineScope,
@@ -284,10 +332,10 @@ class WikiAssistantSessionManagerTest {
         val llamatikClient = LlamatikLLMClient()
         val localModelManager = LocalModelManager(
             llamatikClient = llamatikClient,
+            storage = SessionFakeModelStorage(accessChecker),
+            downloader = NoOpModelDownloader(),
             ioDispatcher = dispatcher,
-            pathResolver = { "/downloads/MiniCPM5-2B-Q4_K_M.gguf" },
-            accessChecker = accessChecker,
-            modelLoader = modelLoader,
+            modelLoader = { path, _ -> modelLoader(path) },
             modelUnloader = {},
             initialModelLoaded = initialModelLoaded,
             scope = modelScope,

@@ -1,5 +1,6 @@
 package cn.antares.helldiver_trainer
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import cn.antares.helldiver_trainer.ui.App
@@ -20,6 +21,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun initResource() {
+        appContext = applicationContext
         currentActivity = this
         AndroidSoundPlayer.instance.init(this)
     }
@@ -30,6 +32,10 @@ class MainActivity : BaseActivity() {
     }
 
     companion object {
+        @Volatile
+        var appContext: Context? = null
+            private set
+
         var currentActivity: MainActivity? = null
             private set
     }

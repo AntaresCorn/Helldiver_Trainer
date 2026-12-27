@@ -15,6 +15,7 @@ class SharedKVManager {
         private const val BUTTON_CONFIG_PORTRAIT = "button_config_portrait"
         private const val BUTTON_CONFIG_LANDSCAPE = "button_config_landscape"
         private const val SWIPE_MODE = "swipe_mode"
+        private const val ACTIVE_MODEL_ID = "active_local_model_id"
 
         /**
          * 解析逗号分隔的已选战备 ID 字符串。
@@ -68,4 +69,15 @@ class SharedKVManager {
     fun isSwipeMode(): Boolean = getSharedKVInstance().getBoolean(SWIPE_MODE, false)
 
     fun setSwipeMode(enabled: Boolean) = getSharedKVInstance().putBoolean(SWIPE_MODE, enabled)
+
+    fun getActiveModelId(): String? =
+        getSharedKVInstance().getStringOrNull(ACTIVE_MODEL_ID)?.takeIf { it.isNotBlank() }
+
+    fun setActiveModelId(modelId: String?) {
+        if (modelId.isNullOrBlank()) {
+            getSharedKVInstance().remove(ACTIVE_MODEL_ID)
+        } else {
+            getSharedKVInstance().putString(ACTIVE_MODEL_ID, modelId)
+        }
+    }
 }

@@ -4,14 +4,12 @@ import ai.koog.agents.core.tools.ToolDescriptor
 import ai.koog.prompt.Prompt
 import ai.koog.prompt.dsl.ModerationResult
 import ai.koog.prompt.executor.clients.LLMClient
-import ai.koog.prompt.llm.LLMCapability
 import ai.koog.prompt.llm.LLMProvider
 import ai.koog.prompt.llm.LLModel
 import ai.koog.prompt.message.Message
 import ai.koog.prompt.message.ResponseMetaInfo
 import ai.koog.prompt.params.LLMParams
 import ai.koog.prompt.streaming.StreamFrame
-import cn.antares.helldiver_trainer.bridge.DEFAULT_LLAMATIK_MODEL_FILE
 import com.llamatik.core.platform.GenStream
 import com.llamatik.core.platform.LlamaBridge
 import kotlinx.coroutines.Dispatchers
@@ -28,17 +26,7 @@ object LlamatikLLMProvider : LLMProvider(
 )
 
 object LlamatikModels {
-    val MiniCPM5_2B: LLModel = LLModel(
-        provider = LlamatikLLMProvider,
-        id = DEFAULT_LLAMATIK_MODEL_FILE,
-        capabilities = listOf(
-            LLMCapability.Completion,
-            LLMCapability.Temperature,
-            LLMCapability.Schema.JSON.Basic,
-        ),
-        contextLength = 4096L,
-        maxOutputTokens = 1024L,
-    )
+    val MiniCPM5_2B: LLModel = LocalModelRegistry.ACTIVE_MODEL.toLLModel()
 }
 
 data class LocalModelConfig(
@@ -64,16 +52,37 @@ class LlamatikLLMClient(
         private set
 
     @Volatile
+    var activeSpec: LocalModelSpec = LocalModelRegistry.ACTIVE_MODEL
+        private set
+
+    @Volatile
     private var activeConfig: LocalModelConfig = defaultConfig
+
+    fun currentLLModel(): LLModel = activeSpec.toLLModel()
 
     suspend fun loadModel(
         modelPath: String,
         config: LocalModelConfig = activeConfig,
+    ): Boolean = loadModel(
+        modelPath = modelPath,
+        spec = activeSpec,
+        config = config,
+    )
+
+    suspend fun loadModel(
+        modelPath: String,
+        spec: LocalModelSpec,
+        config: LocalModelConfig = spec.inferenceConfig,
     ): Boolean = withContext(Dispatchers.IO) {
         applyGenerateParams(config)
         val loaded = LlamaBridge.initGenerateModel(modelPath)
-        activeConfig = config
-        isModelLoaded = loaded
+        if (loaded) {
+            activeSpec = spec
+            activeConfig = config
+            isModelLoaded = true
+        } else {
+            isModelLoaded = false
+        }
         loaded
     }
 
@@ -93,7 +102,7 @@ class LlamatikLLMClient(
 
     override fun llmProvider(): LLMProvider = LlamatikLLMProvider
 
-    override suspend fun models(): List<LLModel> = listOf(LlamatikModels.MiniCPM5_2B)
+    override suspend fun models(): List<LLModel> = listOf(currentLLModel())
 
     override suspend fun execute(
         prompt: Prompt,
@@ -125,6 +134,7 @@ class LlamatikLLMClient(
             return@callbackFlow
         }
 
+        val profile = activeSpec.promptProfile
         val baseSystemPrompt = extractBaseSystemPrompt(prompt)
         val jsonSchema = (prompt.params.schema as? LLMParams.Schema.JSON)?.schema
         val conversationPairs = prompt.messages.mapNotNull { msg ->
@@ -181,7 +191,7 @@ class LlamatikLLMClient(
                 }
                 trySend(StreamFrame.TextDelta(text))
 
-                if (!thinkingClosed) {
+                if (profile == PromptProfile.MINICPM_NOTHINK_JSON && !thinkingClosed) {
                     pass1RawBuffer.append(text)
                     if (!inThinking) {
                         val openIdx = pass1RawBuffer.indexOf("<think>")
@@ -300,7 +310,10 @@ class LlamatikLLMClient(
                         messages = chatMessages,
                         addAssistantPrefix = true,
                     )
-                    val finalJsonPrompt = normalizeNoThinkJsonPrompt(rendered)
+                    val finalJsonPrompt = when (profile) {
+                        PromptProfile.MINICPM_NOTHINK_JSON -> normalizeNoThinkJsonPrompt(rendered)
+                        PromptProfile.CHATML_STANDARD -> rendered
+                    }
                     LlamaBridge.generateJsonStream(
                         prompt = finalJsonPrompt,
                         jsonSchema = jsonSchema.toString(),
@@ -312,11 +325,17 @@ class LlamatikLLMClient(
                         addAssistantPrefix = true,
                     )
                     if (rendered != null) {
-                        val (finalPrompt, promptOpensThinking) = normalizeThinkingPrompt(rendered)
+                        val (finalPrompt, promptOpensThinking) = when (profile) {
+                            PromptProfile.MINICPM_NOTHINK_JSON -> normalizeThinkingPrompt(rendered)
+                            PromptProfile.CHATML_STANDARD -> rendered to false
+                        }
                         streamState.promptOpensThinking = promptOpensThinking
                         LlamaBridge.generateStream(finalPrompt, genStream)
 
-                        if (streamState.loopDetected && !streamState.userCancelled) {
+                        if (profile == PromptProfile.MINICPM_NOTHINK_JSON &&
+                            streamState.loopDetected &&
+                            !streamState.userCancelled
+                        ) {
                             trySend(StreamFrame.TextDelta("\n（检测到重复思考，已自动收敛并输出结论）\n</think>\n"))
                             val cleanThinking = buildCleanThinkingPrefix(
                                 thinkingText = streamState.thinkingBufferText,

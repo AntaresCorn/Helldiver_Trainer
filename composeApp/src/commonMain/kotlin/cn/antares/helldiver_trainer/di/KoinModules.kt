@@ -2,9 +2,13 @@ package cn.antares.helldiver_trainer.di
 
 import ai.koog.prompt.executor.llms.MultiLLMPromptExecutor
 import ai.koog.prompt.executor.model.PromptExecutor
+import cn.antares.helldiver_trainer.ai.KtorModelDownloader
 import cn.antares.helldiver_trainer.ai.LlamatikLLMClient
 import cn.antares.helldiver_trainer.ai.LocalModelManager
+import cn.antares.helldiver_trainer.ai.ModelDownloader
 import cn.antares.helldiver_trainer.ai.WikiAssistantSessionManager
+import cn.antares.helldiver_trainer.bridge.ModelStoragePlatform
+import cn.antares.helldiver_trainer.bridge.createPlatformModelStorage
 import cn.antares.helldiver_trainer.data.github.datastore.GithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.datastore.createGithubCloudDataStore
 import cn.antares.helldiver_trainer.data.github.repository.GithubRepository
@@ -28,6 +32,8 @@ import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.HttpTimeoutConfig
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
@@ -42,7 +48,8 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 enum class KoinQualifier {
-    GitHubKtorfit
+    GitHubKtorfit,
+    ModelDownloadHttpClient,
 }
 
 val GlobalComponentModule = module {
@@ -81,6 +88,16 @@ val DataModule = module {
             }
         }.also { Napier.base(DebugAntilog()) }
     }
+    single<HttpClient>(named(KoinQualifier.ModelDownloadHttpClient)) {
+        HttpClient(CIO) {
+            followRedirects = true
+            install(HttpTimeout) {
+                connectTimeoutMillis = 15_000L
+                socketTimeoutMillis = 30_000L
+                requestTimeoutMillis = HttpTimeoutConfig.INFINITE_TIMEOUT_MS
+            }
+        }
+    }
     single<Ktorfit>(named(KoinQualifier.GitHubKtorfit)) {
         Ktorfit.Builder()
             .baseUrl("https://api.github.com/")
@@ -89,8 +106,24 @@ val DataModule = module {
     }
     single<GithubCloudDataStore> { get<Ktorfit>(named(KoinQualifier.GitHubKtorfit)).createGithubCloudDataStore() }
     singleOf(::GithubRepositoryImpl) { bind<GithubRepository>() }
+    single<ModelStoragePlatform> { createPlatformModelStorage() }
+    single<ModelDownloader> {
+        KtorModelDownloader(
+            httpClient = get(named(KoinQualifier.ModelDownloadHttpClient)),
+            storage = get(),
+        )
+    }
     single { LlamatikLLMClient() }
-    single { LocalModelManager(get()) }
+    single {
+        val kvManager = get<SharedKVManager>()
+        LocalModelManager(
+            llamatikClient = get(),
+            storage = get(),
+            downloader = get(),
+            activeModelIdGetter = kvManager::getActiveModelId,
+            activeModelIdSetter = kvManager::setActiveModelId,
+        )
+    }
     single<PromptExecutor> { MultiLLMPromptExecutor(get<LlamatikLLMClient>()) }
     single<WikiPackDataSource> { ComposeResourceWikiDataSource() }
     single<WikiRepository> { WikiRepositoryImpl(get()) }

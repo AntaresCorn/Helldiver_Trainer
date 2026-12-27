@@ -67,6 +67,8 @@ import cn.antares.helldiver_trainer.NavRoute
 import cn.antares.helldiver_trainer.ai.ChatMessage
 import cn.antares.helldiver_trainer.ai.ChatRole
 import cn.antares.helldiver_trainer.ai.LocalModelManager
+import cn.antares.helldiver_trainer.ai.LocalModelState
+import cn.antares.helldiver_trainer.ai.ModelDownloadStatus
 import cn.antares.helldiver_trainer.ai.ModelLoadStatus
 import cn.antares.helldiver_trainer.ai.WikiAssistantSessionManager
 import cn.antares.helldiver_trainer.bridge.PlatformBackHandler
@@ -196,8 +198,12 @@ fun WikiAssistantPage(
                     .padding(vertical = 12.dp),
             ) {
                 if (localModelState.status != ModelLoadStatus.LOADED) {
+                    val isModelDownloaded = remember(localModelState) {
+                        localModelManager.isModelDownloaded()
+                    }
                     ModelMountStatusBanner(
-                        status = localModelState.status,
+                        localModelState = localModelState,
+                        isModelDownloaded = isModelDownloaded,
                         onNavigateToSettings = onNavigateToSettings,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
@@ -359,46 +365,67 @@ fun WikiAssistantPage(
 
 @Composable
 private fun ModelMountStatusBanner(
-    status: ModelLoadStatus,
+    localModelState: LocalModelState,
+    isModelDownloaded: Boolean,
     onNavigateToSettings: () -> Unit,
 ) {
     val primary = MaterialTheme.colorScheme.primary
+    val (showProgress, message, actionText) = when {
+        localModelState.downloadStatus == ModelDownloadStatus.DOWNLOADING -> {
+            val totalBytes = localModelState.totalBytes.takeIf { it > 0L }
+                ?: localModelState.downloadingSpec?.sizeBytes
+                ?: localModelState.recommendedSpec.sizeBytes
+            val percent = if (totalBytes > 0L) {
+                ((localModelState.downloadedBytes.coerceIn(0L, totalBytes) * 100L) / totalBytes)
+                    .toInt()
+                    .coerceIn(0, 100)
+            } else {
+                0
+            }
+            Triple(true, "本地模型正在下载（$percent%）...", "查看进度")
+        }
+
+        localModelState.downloadStatus == ModelDownloadStatus.VERIFYING -> {
+            Triple(true, "本地模型正在校验完整性...", "查看进度")
+        }
+
+        !isModelDownloaded -> {
+            Triple(false, "尚未下载本地离线模型，请前往设置页下载后再使用 AI 问答", "前往设置")
+        }
+
+        localModelState.status == ModelLoadStatus.LOADING -> {
+            Triple(true, "本地模型正在挂载中，完成后即可继续提问...", null)
+        }
+
+        else -> {
+            Triple(false, "本地模型尚未挂载，请前往设置页开启“挂载本地模型”", "前往设置")
+        }
+    }
+
     WikiSurfaceCard(modifier = Modifier.fillMaxWidth()) {
-        if (status == ModelLoadStatus.LOADING) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            if (showProgress) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(16.dp),
                     strokeWidth = 2.dp,
                     color = primary,
                 )
-                Text(
-                    text = "本地模型正在挂载中，完成后即可继续提问...",
-                    color = Color.LightGray,
-                    fontSize = 13.sp,
-                )
             }
-        } else {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text(
-                    text = "本地模型尚未挂载，请前往设置页开启“挂载本地模型”",
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    modifier = Modifier.weight(1f),
-                )
+            Text(
+                text = message,
+                color = if (showProgress) Color.LightGray else Color.White,
+                fontSize = 13.sp,
+                modifier = Modifier.weight(1f),
+            )
+            if (actionText != null) {
                 SuperButton(
-                    text = "前往设置",
+                    text = actionText,
                     icon = Icons.Rounded.Settings,
                     onClick = onNavigateToSettings,
                 )
