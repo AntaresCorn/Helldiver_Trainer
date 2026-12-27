@@ -1,0 +1,290 @@
+name: Sync GitHub Release to CNB
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: '要同步的 GitHub Release Tag（留空则自动同步最新正式 Release）'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-release-to-cnb-${{ github.event.release.tag_name || inputs.tag_name || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  sync-release-to-cnb:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check CNB configuration
+        id: check_config
+        env:
+          RAW_CNB_REPO: ${{ vars.CNB_REPO }}
+          RAW_CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cnb_repo="$(printf '%s' "${RAW_CNB_REPO}" | sed -e 's/^[[:space:]\/]*//' -e 's/[[:space:]\/]*$//')"
+          if [ -z "${cnb_repo}" ] || [ -z "${RAW_CNB_TOKEN}" ]; then
+            echo "未配置完整的 CNB 同步参数（需在 GitHub Actions 中设置 Variable: CNB_REPO 与 Secret: CNB_TOKEN），本次跳过同步。"
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          {
+            echo "enabled=true"
+            echo "cnb_repo=${cnb_repo}"
+          } >> "${GITHUB_OUTPUT}"
+          echo "CNB 配置检查通过，目标仓库：${cnb_repo}"
+
+      - name: Checkout repository
+        if: steps.check_config.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Resolve GitHub Release metadata and download assets
+        id: gh_release
+        if: steps.check_config.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag_name }}
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "release" ]; then
+            TARGET_TAG="${EVENT_RELEASE_TAG}"
+          else
+            TRIMMED_INPUT="$(printf '%s' "${INPUT_TAG}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            if [ -n "${TRIMMED_INPUT}" ]; then
+              TARGET_TAG="${TRIMMED_INPUT}"
+            else
+              TARGET_TAG="$(gh release view --json tagName --jq '.tagName')"
+            fi
+          fi
+
+          if [ -z "${TARGET_TAG}" ]; then
+            echo "无法解析目标 GitHub Release Tag。" >&2
+            exit 1
+          fi
+
+          gh release view "${TARGET_TAG}" \
+            --json tagName,name,body,isPrerelease,isDraft,targetCommitish \
+            > release_meta.json
+
+          CANONICAL_TAG="$(jq -r '.tagName' release_meta.json)"
+          IS_DRAFT="$(jq -r '.isDraft' release_meta.json)"
+
+          if [ "${IS_DRAFT}" = "true" ]; then
+            echo "Release ${CANONICAL_TAG} 为 Draft 状态，跳过同步到 CNB。"
+            {
+              echo "tag_name=${CANONICAL_TAG}"
+              echo "skip=true"
+            } >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          mkdir -p gh_assets
+          ASSET_COUNT="$(gh release view "${CANONICAL_TAG}" --json assets --jq '.assets | length')"
+          if [ "${ASSET_COUNT}" -gt 0 ]; then
+            gh release download "${CANONICAL_TAG}" --dir gh_assets --clobber
+            echo "已下载附件列表："
+            ls -lh gh_assets
+          else
+            echo "Release ${CANONICAL_TAG} 不包含任何附件，跳过下载。"
+          fi
+
+          {
+            echo "tag_name=${CANONICAL_TAG}"
+            echo "skip=false"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Push tag to CNB mirror
+        if: steps.check_config.outputs.enabled == 'true' && steps.gh_release.outputs.skip != 'true'
+        env:
+          CNB_REPO: ${{ steps.check_config.outputs.cnb_repo }}
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          TAG: ${{ steps.gh_release.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "refs/tags/${TAG}:refs/tags/${TAG}" --force
+          git -c credential.helper= push --force \
+            "https://cnb:${CNB_TOKEN}@cnb.cool/${CNB_REPO}.git" \
+            "refs/tags/${TAG}:refs/tags/${TAG}"
+
+      - name: Create or update CNB Release
+        id: cnb_release
+        if: steps.check_config.outputs.enabled == 'true' && steps.gh_release.outputs.skip != 'true'
+        env:
+          CNB_REPO: ${{ steps.check_config.outputs.cnb_repo }}
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          TAG: ${{ steps.gh_release.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          ENCODED_TAG="$(jq -rn --arg v "${TAG}" '$v|@uri')"
+          GET_RESP="$(mktemp)"
+          WRITE_RESP="$(mktemp)"
+          PAYLOAD_FILE="$(mktemp)"
+          trap 'rm -f "${GET_RESP}" "${WRITE_RESP}" "${PAYLOAD_FILE}"' EXIT
+
+          GET_CODE="$(curl -sS -o "${GET_RESP}" -w '%{http_code}' \
+            -H "Authorization: Bearer ${CNB_TOKEN}" \
+            -H "Accept: application/json" \
+            "https://api.cnb.cool/${CNB_REPO}/-/releases/tags/${ENCODED_TAG}")"
+
+          if [ "${GET_CODE}" = "200" ]; then
+            RELEASE_ID="$(jq -r '.id // empty' "${GET_RESP}")"
+            if [ -z "${RELEASE_ID}" ]; then
+              echo "查询已有 CNB Release 成功但未返回 id：" >&2
+              cat "${GET_RESP}" >&2
+              exit 1
+            fi
+
+            jq -n --slurpfile m release_meta.json '
+              $m[0] | {
+                name: (if (.name // "") == "" then .tagName else .name end),
+                body: (.body // ""),
+                draft: false,
+                prerelease: (.isPrerelease == true),
+                make_latest: (if .isPrerelease == true then "false" else "true" end)
+              }' > "${PAYLOAD_FILE}"
+
+            PATCH_CODE="$(curl -sS -o "${WRITE_RESP}" -w '%{http_code}' \
+              -X PATCH \
+              -H "Authorization: Bearer ${CNB_TOKEN}" \
+              -H "Accept: application/json" \
+              -H "Content-Type: application/json" \
+              --data-binary @"${PAYLOAD_FILE}" \
+              "https://api.cnb.cool/${CNB_REPO}/-/releases/${RELEASE_ID}")"
+
+            if [ "${PATCH_CODE}" -lt 200 ] || [ "${PATCH_CODE}" -ge 300 ]; then
+              echo "更新 CNB Release 失败（HTTP ${PATCH_CODE}）：" >&2
+              cat "${WRITE_RESP}" >&2
+              exit 1
+            fi
+            echo "已更新 CNB Release（id=${RELEASE_ID}, tag=${TAG}）。"
+          elif [ "${GET_CODE}" = "404" ]; then
+            jq -n --slurpfile m release_meta.json '
+              $m[0] | {
+                tag_name: .tagName,
+                target_commitish: (.targetCommitish // ""),
+                name: (if (.name // "") == "" then .tagName else .name end),
+                body: (.body // ""),
+                draft: false,
+                prerelease: (.isPrerelease == true),
+                make_latest: (if .isPrerelease == true then "false" else "true" end)
+              }' > "${PAYLOAD_FILE}"
+
+            POST_CODE="$(curl -sS -o "${WRITE_RESP}" -w '%{http_code}' \
+              -X POST \
+              -H "Authorization: Bearer ${CNB_TOKEN}" \
+              -H "Accept: application/json" \
+              -H "Content-Type: application/json" \
+              --data-binary @"${PAYLOAD_FILE}" \
+              "https://api.cnb.cool/${CNB_REPO}/-/releases")"
+
+            if [ "${POST_CODE}" -lt 200 ] || [ "${POST_CODE}" -ge 300 ]; then
+              echo "创建 CNB Release 失败（HTTP ${POST_CODE}）：" >&2
+              cat "${WRITE_RESP}" >&2
+              exit 1
+            fi
+
+            RELEASE_ID="$(jq -r '.id // empty' "${WRITE_RESP}")"
+            echo "已创建 CNB Release（id=${RELEASE_ID}, tag=${TAG}）。"
+          else
+            echo "查询 CNB Release 返回非预期状态码（HTTP ${GET_CODE}）：" >&2
+            cat "${GET_RESP}" >&2
+            exit 1
+          fi
+
+          if [ -z "${RELEASE_ID}" ]; then
+            echo "CNB Release ID 为空，无法继续上传附件。" >&2
+            exit 1
+          fi
+
+          echo "release_id=${RELEASE_ID}" >> "${GITHUB_OUTPUT}"
+
+      - name: Upload release assets to CNB (ttl=0)
+        if: steps.check_config.outputs.enabled == 'true' && steps.gh_release.outputs.skip != 'true'
+        env:
+          CNB_REPO: ${{ steps.check_config.outputs.cnb_repo }}
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          RELEASE_ID: ${{ steps.cnb_release.outputs.release_id }}
+          TAG: ${{ steps.gh_release.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          UPLOAD_META_RESP="$(mktemp)"
+          trap 'rm -f "${UPLOAD_META_RESP}"' EXIT
+
+          uploaded_count=0
+          for file in gh_assets/*; do
+            [ -f "${file}" ] || continue
+
+            ASSET_NAME="$(basename "${file}")"
+            ASSET_SIZE="$(stat -c%s "${file}")"
+            echo "正在同步附件：${ASSET_NAME}（${ASSET_SIZE} 字节）"
+
+            REQ_PAYLOAD="$(jq -n \
+              --arg asset_name "${ASSET_NAME}" \
+              --argjson size "${ASSET_SIZE}" \
+              '{asset_name: $asset_name, size: $size, overwrite: true, ttl: 0}')"
+
+            META_CODE="$(curl -sS -o "${UPLOAD_META_RESP}" -w '%{http_code}' \
+              -X POST \
+              -H "Authorization: Bearer ${CNB_TOKEN}" \
+              -H "Accept: application/json" \
+              -H "Content-Type: application/json" \
+              -d "${REQ_PAYLOAD}" \
+              "https://api.cnb.cool/${CNB_REPO}/-/releases/${RELEASE_ID}/asset-upload-url")"
+
+            if [ "${META_CODE}" -lt 200 ] || [ "${META_CODE}" -ge 300 ]; then
+              echo "申请附件上传地址失败（${ASSET_NAME}, HTTP ${META_CODE}）：" >&2
+              cat "${UPLOAD_META_RESP}" >&2
+              exit 1
+            fi
+
+            UPLOAD_URL="$(jq -r '.upload_url // empty' "${UPLOAD_META_RESP}")"
+            VERIFY_URL="$(jq -r '.verify_url // empty' "${UPLOAD_META_RESP}")"
+
+            if [ -z "${UPLOAD_URL}" ] || [ -z "${VERIFY_URL}" ]; then
+              echo "CNB 返回的 upload_url 或 verify_url 为空（${ASSET_NAME}）：" >&2
+              cat "${UPLOAD_META_RESP}" >&2
+              exit 1
+            fi
+
+            curl --fail-with-body -sS -X PUT "${UPLOAD_URL}" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary "@${file}"
+
+            if [[ "${VERIFY_URL}" == /* ]]; then
+              VERIFY_URL_FULL="https://api.cnb.cool${VERIFY_URL}"
+            else
+              VERIFY_URL_FULL="${VERIFY_URL}"
+            fi
+
+            if [[ "${VERIFY_URL_FULL}" != *"ttl="* ]]; then
+              if [[ "${VERIFY_URL_FULL}" == *"?"* ]]; then
+                VERIFY_URL_FULL="${VERIFY_URL_FULL}&ttl=0"
+              else
+                VERIFY_URL_FULL="${VERIFY_URL_FULL}?ttl=0"
+              fi
+            fi
+
+            curl --fail-with-body -sS -X POST "${VERIFY_URL_FULL}" \
+              -H "Authorization: Bearer ${CNB_TOKEN}" \
+              -H "Accept: application/json" >/dev/null
+
+            uploaded_count=$((uploaded_count + 1))
+            echo "附件 ${ASSET_NAME} 上传并校验完成。"
+          done
+
+          echo "同步完成（共上传 ${uploaded_count} 个附件）：https://cnb.cool/${CNB_REPO}/-/releases/tag/${TAG}"
