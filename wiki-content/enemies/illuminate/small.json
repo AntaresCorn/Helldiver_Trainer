@@ -1,0 +1,847 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.enemy.voteless",
+      "kind": "enemy",
+      "nameZh": "无票者",
+      "nameEn": "Voteless",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Voteless"
+        }
+      ],
+      "summary": "光能者将超级地球公民改造而成的轻型步兵，分轻/中/重三种体型，成群冲锋并近身挥爪。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "voteless_portrait",
+      "quote": {
+        "textZh": "无票者曾是超级地球忠诚的公民，被光能者的实验扭曲成了供其专制政权驱使的无脑士兵。他们被剥夺的东西比人性更为根本：参与民主进程的能力。",
+        "attributionZh": "PlayStation《绝地潜兵2》官方页面"
+      },
+      "overviewZh": "无票者是光能者将超级地球公民改造而成的步兵。它们失去了自主意识，常成群冲到绝地潜兵身边，凭借数量优势将其包围。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.101",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：肩部流血值设为1,000，衰减速率为40/s；轻型无票者肩部生命值设为50；中型无票者肩部生命值设为65；重型无票者肩部生命值设为80。"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_voteless",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "small",
+        "familyKey": "voteless",
+        "mainPoolId": "light_main",
+        "pools": [
+          {
+            "poolId": "light_main",
+            "labelZh": "轻型-主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            },
+            "isMain": true,
+            "bleedHealth": 100,
+            "bleedRatePerSecond": 5.0
+          },
+          {
+            "poolId": "light_head_pool",
+            "labelZh": "轻型-头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 40
+            }
+          },
+          {
+            "poolId": "light_upper_arms_pool",
+            "labelZh": "轻型-上臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 50
+            },
+            "bleedHealth": 1000
+          },
+          {
+            "poolId": "light_forearms_pool",
+            "labelZh": "轻型-前臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 50
+            }
+          },
+          {
+            "poolId": "light_legs_pool",
+            "labelZh": "轻型-腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 80
+            }
+          },
+          {
+            "poolId": "medium_main",
+            "labelZh": "中型-主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 130
+            },
+            "bleedHealth": 100,
+            "bleedRatePerSecond": 5.0
+          },
+          {
+            "poolId": "medium_head_pool",
+            "labelZh": "中型-头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 50
+            }
+          },
+          {
+            "poolId": "medium_upper_arms_pool",
+            "labelZh": "中型-上臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 65
+            },
+            "bleedHealth": 1000
+          },
+          {
+            "poolId": "medium_forearms_pool",
+            "labelZh": "中型-前臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 50
+            }
+          },
+          {
+            "poolId": "medium_legs_pool",
+            "labelZh": "中型-腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 80
+            }
+          },
+          {
+            "poolId": "heavy_main",
+            "labelZh": "重型-主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 160
+            },
+            "bleedHealth": 100,
+            "bleedRatePerSecond": 5.0
+          },
+          {
+            "poolId": "heavy_head_pool",
+            "labelZh": "重型-头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            }
+          },
+          {
+            "poolId": "heavy_upper_arms_pool",
+            "labelZh": "重型-上臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 80
+            },
+            "bleedHealth": 1000
+          },
+          {
+            "poolId": "heavy_forearms_pool",
+            "labelZh": "重型-前臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 65
+            }
+          },
+          {
+            "poolId": "heavy_legs_pool",
+            "labelZh": "重型-腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 80
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "light_main",
+            "nameZh": "轻型-主体",
+            "healthPoolRef": "light_main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "轻型无票者主体（100 HP，破坏后进入 100 [-5/s] 流血死亡）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "轻型主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "light_head",
+            "nameZh": "轻型-头部",
+            "healthPoolRef": "light_head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV1 弱点，击破直接致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "light_upper_arms",
+            "nameZh": "轻型-上臂（2）",
+            "healthPoolRef": "light_upper_arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "破坏后附带 1,000 点副血池（不流血衰减 [-0/s]）。"
+          },
+          {
+            "partId": "light_forearms",
+            "nameZh": "轻型-前臂（2）",
+            "healthPoolRef": "light_forearms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "light_legs",
+            "nameZh": "轻型-腿部",
+            "healthPoolRef": "light_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "击断后不会立即致死，但会倒地并仅能缓慢爬行。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏导致倒地爬行"
+              }
+            ]
+          },
+          {
+            "partId": "medium_main",
+            "nameZh": "中型-主体",
+            "healthPoolRef": "medium_main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "中型无票者主体（130 HP，破坏后进入 100 [-5/s] 流血死亡）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "中型主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "medium_head",
+            "nameZh": "中型-头部",
+            "healthPoolRef": "medium_head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV1 弱点，击破直接致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "medium_upper_arms",
+            "nameZh": "中型-上臂（2）",
+            "healthPoolRef": "medium_upper_arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "破坏后附带 1,000 点副血池（不流血衰减 [-0/s]）。"
+          },
+          {
+            "partId": "medium_forearms",
+            "nameZh": "中型-前臂（2）",
+            "healthPoolRef": "medium_forearms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "medium_legs",
+            "nameZh": "中型-腿部",
+            "healthPoolRef": "medium_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "击断后不会立即致死，但会倒地并仅能缓慢爬行。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏导致倒地爬行"
+              }
+            ]
+          },
+          {
+            "partId": "heavy_main",
+            "nameZh": "重型-主体",
+            "healthPoolRef": "heavy_main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "重型无票者主体（160 HP，破坏后进入 100 [-5/s] 流血死亡）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "重型主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "heavy_head",
+            "nameZh": "重型-头部",
+            "healthPoolRef": "heavy_head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV1 弱点，击破直接致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "heavy_upper_arms",
+            "nameZh": "重型-上臂（2）",
+            "healthPoolRef": "heavy_upper_arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "破坏后附带 1,000 点副血池（不流血衰减 [-0/s]）。"
+          },
+          {
+            "partId": "heavy_forearms",
+            "nameZh": "重型-前臂（2）",
+            "healthPoolRef": "heavy_forearms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "heavy_legs",
+            "nameZh": "重型-腿部",
+            "healthPoolRef": "heavy_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "击断后不会立即致死，但会倒地并仅能缓慢爬行。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏导致倒地爬行"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "行动敏捷，常成群发动攻击。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 1
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "无票者是最常见的光能者单位。几乎每处聚居点、每支巡逻队和每批增援中都能见到它们。停泊的穿梭舰中也常有无票者成群涌出。",
+            "如果星球上只有占领者活动，便不会出现无票者。如果窃票者等其他分支也在该星球部署了无票者，潜兵仍会遇到它们。"
+          ],
+          "spawnTags": [
+            "全难度",
+            "聚居点",
+            "巡逻队",
+            "穿梭舰增援",
+            "停泊的穿梭舰"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 1,
+              "textZh": "从难度 1 起在几乎所有聚居点、巡逻队、停泊穿梭舰与增援中出现（仅占领者独立活动星球除外）。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "无票者会径直冲向绝地潜兵，近身后挥爪攻击。如果目标刚好在利爪够不到的地方，它们还会向前扑一小段距离。"
+          ],
+          "traits": [
+            "成群直线冲锋",
+            "近距离小幅飞扑挥爪"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.75
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 1.0,
+              "maxThreshold": 2.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "isExtra": true,
+              "labelZh": "火焰喷射减速",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "voteless_claw",
+            "nameZh": "横扫与利爪（所有变体）",
+            "imageAssetKey": "voteless_claw",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_hit",
+                "labelZh": "近战打击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 10
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ],
+            "descriptionZh": "无票者原本的双手已变异成坚硬的利爪。它们会扑向目标，用利爪猛击、撕扯对方。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "无票者凭借数量和速度压制绝地潜兵，吸引火力，掩护威胁更大的光能者单位。"
+          },
+          {
+            "textZh": "与食腐虫、装甲兵等常见的轻型单位相比，无票者能承受的伤害略高。",
+            "relatedEntryIds": [
+              "hd2.enemy.scavenger",
+              "hd2.enemy.trooper"
+            ]
+          },
+          {
+            "textZh": "射速高或杀伤范围大的武器能迅速消灭成群的无票者。",
+            "subTips": [
+              "这类武器包括CB-9 爆燃弩、FLAM-66 火炬手、AR-23A “解放者”卡宾枪和SG-8P 等离子“制裁者”。"
+            ]
+          },
+          {
+            "textZh": "毒气能使大群无票者陷入混乱。仅靠毒气的持续伤害，便可在4至7s内杀死一只无票者，具体耗时取决于其体型。"
+          },
+          {
+            "textZh": "火焰也能单靠持续伤害烧死无票者，但不会使其陷入混乱。",
+            "subTips": [
+              "LAS-5 长柄镰等光束武器和SG-451 野炊等燃烧霰弹枪可以从远处点燃无票者。只要距离足够远，无票者还没跑到潜兵跟前就会被烧死。"
+            ]
+          },
+          {
+            "textZh": "A/ARC-3 特斯拉塔和A/FLAM-40 火焰喷射哨戒炮能同时伤害多个目标，适合对付成群的无票者。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_tesla_tower",
+              "hd2.stratagem.ds_flame_sentry"
+            ]
+          },
+          {
+            "textZh": "部分无票者断腿后仍能爬行和攻击。",
+            "subTips": [
+              "断腿后仍存活的无票者会倒地，低头看几秒受伤的腿，随后缓慢地向前爬行。",
+              "大多数全自动武器一枪就能打断无票者的腿，使其移动速度大幅下降。"
+            ]
+          },
+          {
+            "textZh": "无票者的弱点是头部，命中头部可以迅速将其击杀。"
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}

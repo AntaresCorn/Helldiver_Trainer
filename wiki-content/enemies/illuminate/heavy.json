@@ -1,0 +1,5115 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.enemy.fleshmob",
+      "kind": "enemy",
+      "nameZh": "肉瘤体",
+      "nameEn": "Fleshmob",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Fleshmob"
+        }
+      ],
+      "summary": "由多具无票者尸体融合而成的无甲重型单位，拥有 5,000 HP 高血池，依距离切换拍击、暴走与冲锋。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "fleshmob_portrait",
+      "overviewZh": "肉瘤体是《绝地潜兵2》中的大型光能者单位，由多具无票者的尸体融合而成。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "提高了耐久伤害（挥击与钝击的耐久伤害提高了25点）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "fix",
+          "descriptionZh": "修复了肉瘤体冲锋时会穿过多种物体的问题；肉瘤体现在能够对载具造成伤害。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "击中面部现在会对主体造成额外伤害，面部也因此成为弱点（伤害传导率由100%提高至150%）；主体生命值由6,000降至5,000；略微提高了大多数部位的耐久值（主体耐久值由25%提高至40%；手臂耐久值由25%提高至40%；腿部耐久值由25%提高至40%；腹部与下背部肉块的耐久值由25%提高至40%）；为平衡生命值的下调，略微降低了肉瘤体受到的火焰伤害（火焰伤害倍率由200%降至180%）。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：现在更难点燃肉瘤体（最低点燃阈值由4提高至4.5）；电击伤害倍率由200%降至180%。"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_fleshmob",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "heavy",
+        "familyKey": "fleshmob",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_chunks_pool",
+            "labelZh": "头部肉块（6）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 400
+            }
+          },
+          {
+            "poolId": "stomach_chunk_pool",
+            "labelZh": "腹部肉块（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 400
+            }
+          },
+          {
+            "poolId": "arms_pool",
+            "labelZh": "手臂（4）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 400
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.4
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head_chunks",
+            "nameZh": "头部肉块（6）",
+            "healthPoolRef": "head_chunks_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "上半身 6 处头部肉块，向主体传导 150% 伤害且无单次溢出上限。"
+          },
+          {
+            "partId": "stomach_chunk",
+            "nameZh": "腹部肉块（2）",
+            "healthPoolRef": "stomach_chunk_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.4
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            }
+          },
+          {
+            "partId": "arms",
+            "nameZh": "手臂（4）",
+            "healthPoolRef": "arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.4
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.25
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "手臂打断后无法挥臂拍击，仅能发起冲锋"
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿部（2）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.4
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            }
+          }
+        ],
+        "infoboxDescriptionZh": "由多具无票者尸体融合而成的大型光能者单位，擅长近战，常向绝地潜兵发起冲锋。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 45
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "肉瘤体会在地图各处的特殊地点附近生成，也会随巡逻队或增援部队出现。难度越高，每批出现的肉瘤体就越多。",
+            "有占领者活动的星球上不会出现肉瘤体。"
+          ],
+          "spawnTags": [
+            "全难度",
+            "特殊地点",
+            "巡逻队",
+            "穿梭舰增援"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 1,
+              "textZh": "从难度 1 起即可出现，难度越高每批数量越多。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "肉瘤体常与无票者和监视者一起游荡，也会守卫特定区域或随增援部队出现。发现超级地球武装部队的单位或绝地潜兵后，肉瘤体会根据双方的距离采取不同的攻击方式。",
+            "距离不足15m时，肉瘤体会缓慢接近目标，进入攻击范围后挥臂拍击。",
+            "距离为15至30m时，肉瘤体会进入狂怒状态，加速冲向目标，沿途不停地挥舞手臂，击退绝地潜兵并破坏周围的物体。",
+            "距离在30m以上时，肉瘤体会张开手臂咆哮，短暂蓄势后像强袭虫一样高速冲锋。撞上绝地潜兵时，它会将潜兵掀翻，造成大量伤害。"
+          ],
+          "traits": [
+            "按距离切换拍击/狂怒挥击/高速冲锋",
+            "冲锋击飞潜兵并摧毁障碍物"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.8
+            },
+            {
+              "elementId": "arc",
+              "multiplier": 1.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 4.5,
+              "maxThreshold": 5.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 35.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "amalgam_melee",
+            "nameZh": "挥击与钝击",
+            "imageAssetKey": "amalgam_melee",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_hit",
+                "labelZh": "近战打击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                }
+              }
+            ],
+            "descriptionZh": "肉瘤体长有多条形似手臂的巨大附肢，能用它们捶打、撕扯或碾压目标。"
+          },
+          {
+            "attackId": "amalgam_rampage",
+            "nameZh": "暴走",
+            "imageAssetKey": "amalgam_rampage",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "rampage_initial_charge",
+                "labelZh": "初始冲锋",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 60
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 35
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "notes": "附带布娃娃效果"
+              },
+              {
+                "componentId": "rampage_followup_hits",
+                "labelZh": "后续命中",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 5
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 5
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                }
+              }
+            ],
+            "descriptionZh": "肉瘤体由大量骨骼和脂肪堆叠而成，常向最近的敌人发起冲锋。凭借庞大的身躯，它能踩死步兵，甚至撞飞载具。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "肉瘤体的主体生命值很高，也没有一经摧毁便能致死的部位。要将其击杀，必须耗尽主体生命值。"
+          },
+          {
+            "textZh": "肉瘤体上半身的头部肉块会将所受伤害的150%传导至主体，溢出伤害也会计入。用单次伤害高的武器命中这些肉块，可以对主体造成大量伤害。例如，VG-70 变数在TOTAL模式下只需一次齐射命中头部，就能击杀肉瘤体。",
+            "subTips": [
+              "按头部肉块25%的耐久值和150%的伤害传导率计算，变数在TOTAL模式下一次齐射可造成5,047点伤害。"
+            ]
+          },
+          {
+            "textZh": "肉瘤体中弹后不会畏缩。它的踉跄抗性也很高，所有可携带武器的踉跄力都不足以使其踉跄。"
+          },
+          {
+            "textZh": "摧毁肉瘤体的所有头部不会使其立即死亡，但会对主体造成额外伤害。",
+            "subTips": [
+              "肉瘤体的眩晕抗性很高，冲锋时还会进一步提高。此时，只有轨道电磁冲击波攻击和G-109 海胆能使其眩晕。",
+              "当肉瘤体没有冲锋，且周围15m内没有超级地球武装部队单位时，装填眩晕弹的SG-20 止息和ARC-3 电弧发射器也能使其眩晕。",
+              "G-109 海胆黏在肉瘤体身上后能打断冲锋，使它在手雷生效期间几乎一直处于眩晕状态。最后一次爆炸结束后，肉瘤体会继续冲锋。潜兵可向侧面飞扑，让它停止追击。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.orbital_ems_strike",
+              "hd2.stratagem.sw_arc_thrower"
+            ]
+          },
+          {
+            "textZh": "打断肉瘤体的手臂后，它无法再挥臂攻击，只能冲锋。",
+            "subTips": [
+              "打断腿部既不会使它减速，也不能阻止它冲锋。"
+            ]
+          },
+          {
+            "textZh": "高伤害武器、爆炸武器和破片武器都适合对付肉瘤体，例如RL-77 空爆火箭弹发射器、使用防空弹的AC-8 机炮和轨道空爆攻击。",
+            "subTips": [
+              "GL-21 榴弹发射器的威力稍低，4发可击杀一只肉瘤体。",
+              "StA-X3 W.A.S.P.发射器的爆炸伤害较高，4发可击杀一只肉瘤体。命中率足够高时，一个弹匣的弹药足以击杀一只并重创另一只。",
+              "主武器中，R-36 爆裂铳和CB-9 爆燃弩也能造成爆炸伤害。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_airburst_rocket_launcher",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.orbital_airburst_strike",
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.stratagem.sw_sta_x3_wasp_launcher"
+            ]
+          },
+          {
+            "textZh": "肉瘤体体型庞大，且没有护甲。MG-206 重机枪、MP-98 骑士、PLAS-1 焦土和AR-23A “解放者”卡宾枪等高射速武器能在短时间内对它造成大量伤害。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_heavy_machine_gun"
+            ]
+          },
+          {
+            "textZh": "即使肉瘤体正在冲锋，毒气也能分散它的注意力，使其转移攻击目标。"
+          },
+          {
+            "textZh": "肉瘤体受到的火焰伤害为正常值的1.80倍。"
+          },
+          {
+            "textZh": "与其他大型敌人一样，肉瘤体不会受到快速侦察载具的撞击伤害。撞上肉瘤体后，载具会立即停下，有时甚至会因碰撞受损而爆炸。",
+            "subTips": [
+              "快速侦察载具靠得过近时，肉瘤体会用专门的攻击动作将其掀翻。",
+              "肉瘤体向快速侦察载具冲锋时，即使潜兵中途下车，它也会继续追逐载具。潜兵可借此转移它的注意力。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.v_fast_recon_vehicle"
+            ]
+          },
+          {
+            "textZh": "向侧面飞扑通常能避开肉瘤体的冲锋，但偶尔仍会被撞到。"
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.harvester",
+      "kind": "enemy",
+      "nameZh": "猎杀器",
+      "nameEn": "Harvester",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Harvester"
+        }
+      ],
+      "summary": "光能者重型三足机械，配备可再生的 1,500 HP 能量护盾、高伤分解光束炮与近距离特斯拉电弧。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "harvester_portrait",
+      "quote": {
+        "textZh": "这些细长的机械在战场上潜行游荡，以独眼死亡光束收割爱国的无辜民众。它们只用一只眼睛视物，恰是光能者整个物种视野狭隘、思想闭塞的写照。",
+        "attributionZh": "PlayStation《绝地潜兵2》官方页面"
+      },
+      "overviewZh": "猎杀器是光能者制造的大型三足机械。护盾在被击破前能吸收多种武器和战略配备造成的伤害。猎杀器用独眼上的分解光束炮持续照射远处的目标，近战时则用特斯拉撕裂器释放电弧。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.003.101",
+          "changeType": "change",
+          "descriptionZh": "提高了以下部位向主体传导伤害的比例（甲壳、甲壳弱点、内部结构和腿部装甲）；髋关节；耐久值由50%提高至70%。"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_harvester",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "heavy",
+        "familyKey": "harvester",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "eye_pool",
+            "labelZh": "眼部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 350
+            }
+          },
+          {
+            "poolId": "shield_generators_pool",
+            "labelZh": "护盾发生器（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 350
+            }
+          },
+          {
+            "poolId": "chassis_pool",
+            "labelZh": "底盘血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2000
+            }
+          },
+          {
+            "poolId": "front_carapace_pool",
+            "labelZh": "前部甲壳血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "front_internals_pool",
+            "labelZh": "前部内部结构血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "carapace_pool",
+            "labelZh": "甲壳（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "carapace_weakspots_pool",
+            "labelZh": "甲壳弱点（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "left_hip_joint_pool",
+            "labelZh": "左髋关节血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "right_and_middle_hip_joints_pool",
+            "labelZh": "右侧与中间髋关节（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "left_upper_thigh_armor_pool",
+            "labelZh": "左上腿甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 600
+            }
+          },
+          {
+            "poolId": "right_and_middle_upper_thigh_armor_pool",
+            "labelZh": "右侧与中间上腿甲（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 900
+            }
+          },
+          {
+            "poolId": "lower_thigh_armor_pool",
+            "labelZh": "下腿甲（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 900
+            }
+          },
+          {
+            "poolId": "shin_armor_pool",
+            "labelZh": "胫甲（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 900
+            }
+          },
+          {
+            "poolId": "left_foot_armor_pool",
+            "labelZh": "左脚护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 900
+            }
+          },
+          {
+            "poolId": "right_and_middle_foot_armor_pool",
+            "labelZh": "右侧与中间脚部护甲（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 900
+            }
+          },
+          {
+            "poolId": "exposed_lower_leg_internals_pool",
+            "labelZh": "外露腿部内部结构血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "shield_pool",
+            "labelZh": "护盾血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "broken_damaged_chassis_pool",
+            "labelZh": "受损底盘血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2000
+            }
+          },
+          {
+            "poolId": "broken_internals_pool",
+            "labelZh": "内部结构（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "broken_right_and_left_leg_internals_pool",
+            "labelZh": "右侧与左侧大腿内部结构（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "broken_middle_upper_leg_internals_pool",
+            "labelZh": "中腿上部内部结构血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "broken_lower_leg_internals_pool",
+            "labelZh": "小腿内部结构（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "eye",
+            "nameZh": "眼部",
+            "healthPoolRef": "eye_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.2
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV2 核心弱点（120% 传导主体，无溢出上限）；独眼被毁后分解光束炮升至 1,800 DPS。"
+          },
+          {
+            "partId": "shield_generators",
+            "nameZh": "护盾发生器（3）",
+            "healthPoolRef": "shield_generators_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.1
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "独眼上下方的护盾发生器（AV3，350 HP），摧毁任意一根后无法再生成护盾。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾发生器被毁，护盾永久失效"
+              }
+            ]
+          },
+          {
+            "partId": "chassis",
+            "nameZh": "底盘",
+            "healthPoolRef": "chassis_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "底盘破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "front_carapace",
+            "nameZh": "前部甲壳",
+            "healthPoolRef": "front_carapace_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "front_internals",
+                "descriptionZh": "前部甲壳破损，暴露 AV3 前部内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "front_internals",
+            "nameZh": "前部内部结构",
+            "healthPoolRef": "front_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "前部内部结构破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "front_carapace"
+            ]
+          },
+          {
+            "partId": "carapace",
+            "nameZh": "甲壳（2）",
+            "healthPoolRef": "carapace_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "甲壳破损，暴露 AV2 内部结构"
+              },
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_damaged_chassis",
+                "descriptionZh": "甲壳剥离，暴露受损底盘"
+              }
+            ]
+          },
+          {
+            "partId": "carapace_weakspots",
+            "nameZh": "甲壳弱点（2）",
+            "healthPoolRef": "carapace_weakspots_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "left_hip_joint",
+            "nameZh": "左髋关节",
+            "healthPoolRef": "left_hip_joint_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.45
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "左髋关节破坏直接击杀"
+              }
+            ],
+            "notes": "AV3 髋关节致命弱点，摧毁任一关节即可击毁猎杀器。"
+          },
+          {
+            "partId": "right_and_middle_hip_joints",
+            "nameZh": "右侧与中间髋关节（2）",
+            "healthPoolRef": "right_and_middle_hip_joints_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "右侧与中间髋关节（2）破坏直接击杀"
+              }
+            ],
+            "notes": "AV3 髋关节致命弱点，摧毁任一关节即可击毁猎杀器。"
+          },
+          {
+            "partId": "left_upper_thigh_armor",
+            "nameZh": "左上腿甲",
+            "healthPoolRef": "left_upper_thigh_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_right_and_left_leg_internals",
+                "descriptionZh": "左上腿甲破损，暴露 AV3 腿部内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "right_and_middle_upper_thigh_armor",
+            "nameZh": "右侧与中间上腿甲（2）",
+            "healthPoolRef": "right_and_middle_upper_thigh_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_right_and_left_leg_internals",
+                "descriptionZh": "上腿甲破损，暴露右侧大腿内部结构"
+              },
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_middle_upper_leg_internals",
+                "descriptionZh": "上腿甲破损，暴露中腿上部内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "lower_thigh_armor",
+            "nameZh": "下腿甲（3）",
+            "healthPoolRef": "lower_thigh_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_lower_leg_internals",
+                "descriptionZh": "小腿或足部护甲破损，暴露 AV3 小腿内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "shin_armor",
+            "nameZh": "胫甲（3）",
+            "healthPoolRef": "shin_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_lower_leg_internals",
+                "descriptionZh": "小腿或足部护甲破损，暴露 AV3 小腿内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "left_foot_armor",
+            "nameZh": "左脚护甲",
+            "healthPoolRef": "left_foot_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_lower_leg_internals",
+                "descriptionZh": "小腿或足部护甲破损，暴露 AV3 小腿内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "right_and_middle_foot_armor",
+            "nameZh": "右侧与中间脚部护甲（2）",
+            "healthPoolRef": "right_and_middle_foot_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_lower_leg_internals",
+                "descriptionZh": "小腿或足部护甲破损，暴露 AV3 小腿内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "exposed_lower_leg_internals",
+            "nameZh": "外露腿部内部结构",
+            "healthPoolRef": "exposed_lower_leg_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "外露腿部内部结构破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "shield",
+            "nameZh": "护盾",
+            "healthPoolRef": "shield_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "可再生能量护盾（1,500 HP，AV0），护盾存在期间会吸收全部单次击破伤害及黏附弹药。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾击破，本体可承受直接伤害"
+              }
+            ]
+          },
+          {
+            "partId": "broken_damaged_chassis",
+            "nameZh": "受损底盘",
+            "healthPoolRef": "broken_damaged_chassis_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "受损底盘破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "carapace"
+            ]
+          },
+          {
+            "partId": "broken_internals",
+            "nameZh": "内部结构（2）",
+            "healthPoolRef": "broken_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "内部结构（2）破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "carapace"
+            ]
+          },
+          {
+            "partId": "broken_right_and_left_leg_internals",
+            "nameZh": "右侧与左侧大腿内部结构（2）",
+            "healthPoolRef": "broken_right_and_left_leg_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.45
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "右侧与左侧大腿内部结构（2）破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "left_upper_thigh_armor",
+              "right_and_middle_upper_thigh_armor"
+            ]
+          },
+          {
+            "partId": "broken_middle_upper_leg_internals",
+            "nameZh": "中腿上部内部结构",
+            "healthPoolRef": "broken_middle_upper_leg_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "中腿上部内部结构破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "right_and_middle_upper_thigh_armor"
+            ]
+          },
+          {
+            "partId": "broken_lower_leg_internals",
+            "nameZh": "小腿内部结构（3）",
+            "healthPoolRef": "broken_lower_leg_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "小腿内部结构（3）破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "lower_thigh_armor",
+              "shin_armor",
+              "left_foot_armor",
+              "right_and_middle_foot_armor"
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "配备能量护盾和大型激光武器的巨型三足机械，能自主作战，近距离还会使用电弧武器。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 3
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 40
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "猎杀器会随巡逻队或增援部队出现，也会守卫巨石。若星球上有窃票者活动，只有入侵舰队也在场时，才可能出现猎杀器。"
+          ],
+          "spawnTags": [
+            "巡逻队",
+            "穿梭舰增援",
+            "巨石守卫"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 3,
+              "textZh": "从难度 3 起随巡逻队、增援或巨石守卫出现。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "猎杀器在警觉后才会展开护盾。它的主要攻击方式是短暂蓄力后用分解光束横扫前方，几乎能瞬间击杀绝地潜兵。目标靠近时，它会改用独眼上的特斯拉撕裂器释放电弧，同样足以致命。"
+          ],
+          "traits": [
+            "警觉后展开能量护盾",
+            "独眼蓄力分解光束横扫",
+            "近距离释放特斯拉电弧"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            },
+            {
+              "elementId": "illuminate_plasma",
+              "multiplier": 0.0
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 9.0,
+              "maxThreshold": 13.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 2.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 20.0,
+              "maxThreshold": 25.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "disintegration_beamer",
+            "nameZh": "分解光束炮（标准）",
+            "imageAssetKey": "disintegration_beamer",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "laser_beam",
+                "labelZh": "分解光束",
+                "damageType": "energy",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  7,
+                  7,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "damageSummaryZh": "1400 DPS（耐久 700 DPS）",
+                "notes": "发射时序：1.1s（蓄力） 4s（光束持续时间） 2.5s（充能延迟）；散布：↔[10.00] ↕[10.00]"
+              },
+              {
+                "componentId": "status_effect",
+                "labelZh": "燃烧（Fire）状态效果",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  4,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "unknown"
+                },
+                "pushForce": {
+                  "status": "unknown"
+                },
+                "demolitionForce": {
+                  "status": "unknown"
+                },
+                "damageSummaryZh": "标准 100/s（持续3秒）；耐久 100/s（持续3秒）（火焰属性）",
+                "inflictedStatusEffects": [
+                  "燃烧（Fire）"
+                ]
+              }
+            ],
+            "descriptionZh": "分解光束炮从猎杀器的独眼中射出一道明亮的蓝色光束。光束扫过时能将步兵和坦克汽化，并在地面留下焦痕。"
+          },
+          {
+            "attackId": "disintegration_beamer_broken",
+            "nameZh": "分解光束炮（受损）",
+            "imageAssetKey": "disintegration_beamer_broken",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "laser_beam",
+                "labelZh": "分解光束",
+                "damageType": "energy",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  7,
+                  7,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "damageSummaryZh": "1800 DPS（耐久 900 DPS）",
+                "notes": "发射时序：1.1s（蓄力） 4s（光束持续时间） 2.5s（充能延迟）；散布：↔[10.00] ↕[10.00]"
+              },
+              {
+                "componentId": "status_effect",
+                "labelZh": "燃烧（Fire）状态效果",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  4,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "unknown"
+                },
+                "pushForce": {
+                  "status": "unknown"
+                },
+                "demolitionForce": {
+                  "status": "unknown"
+                },
+                "damageSummaryZh": "标准 100/s（持续3秒）；耐久 100/s（持续3秒）（火焰属性）",
+                "inflictedStatusEffects": [
+                  "燃烧（Fire）"
+                ]
+              }
+            ],
+            "descriptionZh": "分解光束炮与猎杀器的独眼相连。独眼被击碎后，光束会变得不稳定，威力却会增强。"
+          },
+          {
+            "attackId": "tesla_ripper",
+            "nameZh": "特斯拉撕裂器",
+            "imageAssetKey": "tesla_ripper",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "arc_discharge",
+                "labelZh": "电弧放电",
+                "damageType": "arc",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "damageSummaryZh": "标准 60（单道） / 180（三道）；耐久 60（单道） / 180（三道）",
+                "inflictedStatusEffects": [
+                  "眩晕I（Stun_Small）"
+                ],
+                "notes": "电击属性；发射时序：1s（蓄力） 4.2s（充能延迟）；散布：↔[10.00] ↕[10.00]"
+              }
+            ],
+            "descriptionZh": "特斯拉撕裂器从猎杀器的独眼中释放高温电弧。命中后，目标会陷入眩晕I状态，持续1.5秒。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "猎杀器的生命值接近巨兽级强袭虫，低于吐酸泰坦和移动工厂等巨型单位，但它能依靠可再生的能量护盾抵挡攻击。",
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan",
+              "hd2.enemy.factory_strider"
+            ]
+          },
+          {
+            "textZh": "即使一次攻击足以击破护盾，护盾也会吸收这次攻击的全部伤害。破盾后，潜兵可在护盾恢复前攻击猎杀器本体。",
+            "subTips": [
+              "猎杀器独眼上方和下方的尖刺是护盾发生器。摧毁其中任意一根，猎杀器就无法再生成护盾。",
+              "护盾尚未被击破时，P-34 爆破者的射弹、G-123 铝热弹和C4等黏性弹药无法附着在猎杀器身上。",
+              "眼部和髋关节都是猎杀器的弱点。耐久伤害高的武器适合攻击髋关节，耐久伤害低的武器则更适合攻击眼部。使用穿甲能力强、散布或后坐力较大的武器时，即使偏离眼部，射弹仍可能击穿甲壳或底盘，对主体造成伤害。",
+              "使用EAT-17或GR-8 无后坐力炮等反坦克武器时，头部比髋关节更容易命中。用突击兵攻击头部需要两发导弹才能击毁猎杀器，命中髋关节则只需一发。",
+              "猎杀器的独眼被摧毁后，分解光束炮的伤害会由1,400 DPS提高至1,800 DPS，每次射击即将结束时光束还会变细。",
+              "眼部受到的溢出伤害会传导至主体。GR-8 无后坐力炮命中眼部时，一发即可击毁猎杀器。VG-70 变数使用“全弹发射”模式时，一次齐射也能将其击毁。即使命中的是眼部周围的甲壳，也可能将其击毁。",
+              "R-36 爆裂铳的弹药和AC-8 机炮的防空弹爆炸时会产生破片，一两发便能击破护盾。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_c4_pack",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_commando",
+              "hd2.stratagem.autocannon"
+            ]
+          },
+          {
+            "textZh": "猎杀器的外部部位完全免疫爆炸伤害。甲壳破裂前，“飞鹰”500KG炸弹等战略配备很难对其造成重创，穿甲值低于AP4且只造成爆炸伤害的武器则完全无效。",
+            "relatedEntryIds": [
+              "hd2.stratagem.eagle_500kg_bomb"
+            ]
+          },
+          {
+            "textZh": "分解光束即使只是擦过绝地潜兵，也可能使其濒死。特斯拉撕裂器释放的电弧则能一次击杀多名潜兵。",
+            "subTips": [
+              "电弧比光束更容易命中目标，但射程较短，猎杀器也很难迅速拉近与目标的距离。",
+              "快速侦察载具以及爱国者和解放者外骨骼装甲体型较大，更容易被光束击中。不过，它们的生命值较高，通常能承受数秒的直接照射。",
+              "猎杀器被击毁后，坠落的残骸仍可能砸死潜兵，尤其是脱落的长腿。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.v_fast_recon_vehicle",
+              "hd2.stratagem.v_patriot_exosuit",
+              "hd2.stratagem.v_emancipator_exosuit"
+            ]
+          },
+          {
+            "textZh": "击破护盾后，用ARC-3 电弧发射器持续攻击可使猎杀器失去战斗能力。",
+            "subTips": [
+              "A/ARC-3 特斯拉塔无法达到同样的效果。遭到特斯拉塔攻击时，猎杀器仍能移动，还能在近距离发射激光。此现象是否符合设计预期，尚待官方确认。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_arc_thrower",
+              "hd2.stratagem.ds_tesla_tower"
+            ]
+          },
+          {
+            "textZh": "猎杀器的髋关节、大腿、小腿和脚部都只有AV3保护。摧毁其中任一部位即可击毁猎杀器。",
+            "subTips": [
+              "EAT-17 消耗性反坦克武器、MLS-4X 突击兵和GR-8 无后坐力炮等反坦克武器只需一发就能摧毁一个关节。",
+              "使用APW-1 反器材步枪或切换至APHET模式的AC-8 机炮时，命中同一关节四次即可将其摧毁。",
+              "使用MG-43 机枪、MG-206 重机枪或LAS-98 激光大炮等支援武器持续攻击同一关节，也能很快将其摧毁。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_commando",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_machine_gun",
+              "hd2.stratagem.sw_heavy_machine_gun",
+              "hd2.stratagem.sw_laser_cannon"
+            ]
+          },
+          {
+            "textZh": "带有电路导管被动效果的护甲能大幅减免电击伤害。穿戴这类护甲的潜兵即使靠近猎杀器，被特斯拉撕裂器击中时也只会受到少量伤害。",
+            "subTips": [
+              "该被动效果无法抵消电弧造成的减速。"
+            ]
+          },
+          {
+            "textZh": "踉跄力达到40的攻击命中猎杀器任一部位，都能使其踉跄。眼部和甲壳弱点的踉跄抗性则只有30。",
+            "subTips": [
+              "用AR-23C 震荡“解放者”、SG-8S 重炮手、R-6 鹰眼或P-69 否决者等武器击中这些弱点，可打断猎杀器的攻击。"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.stingray",
+      "kind": "enemy",
+      "nameZh": "刺魟",
+      "nameEn": "Stingray",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Stingray"
+        }
+      ],
+      "summary": "光能者对地近距空中支援战机，盘旋后投射蓝色光带并沿线高速俯冲扫射等离子毁灭者。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "stingray_portrait",
+      "overviewZh": "刺魟是《绝地潜兵2》中光能者用于近距空中支援的战机。它会在战场上空巡航，发现目标后用等离子毁灭者进行扫射。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "changeType": "change",
+          "descriptionZh": "调整了敌人数量较多时的生成冷却机制，使刺魟的出现频率更接近预期。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：等离子毁灭者炮舱小角度斜射时的穿甲值由AV3提高至AV4。"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：等离子毁灭者炮舱正面命中时的穿甲值由AV3提高至AV5。"
+        },
+        {
+          "patchVersion": "1.003.101",
+          "changeType": "fix",
+          "descriptionZh": "修复了刺魟被击落时看似突然停住或瞬移的两种情况。"
+        },
+        {
+          "patchVersion": "1.003.002",
+          "changeType": "fix",
+          "descriptionZh": "修复了刺魟扫射音效有时会持续播放的问题。"
+        },
+        {
+          "patchVersion": "1.003.002",
+          "changeType": "fix",
+          "descriptionZh": "未公布修复：刺魟被标记或击杀绝地潜兵时，不再显示为“入侵者”。"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_stingray",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "heavy",
+        "familyKey": "stingray",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            },
+            "isMain": true
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "stringray_gunports",
+            "nameZh": "炮口",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          }
+        ],
+        "infoboxDescriptionZh": "光能者的对地攻击机，能扫射大片区域，重创其中的绝地潜兵。",
+        "minDifficulty": {
+          "status": "unknown"
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "刺魟在任务开始时不会出现，也不属于巡逻队。任务期间，刺魟会不时从战区外飞入。",
+            "若星球上有占领者、无脑群氓或窃票者活动，只有入侵舰队也在场时，才可能出现刺魟。"
+          ],
+          "spawnTags": [
+            "战区外飞入",
+            "非开局生成",
+            "入侵舰队在场"
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "刺魟通常在距离绝地潜兵800m以外的空中高速盘旋，机后会短暂留下一道亮蓝色的等离子尾迹。它们一般会先绕战场飞行2至3圈再发动攻击。若周围高楼密集或地势起伏较大，刺魟可能继续盘旋，寻找适合扫射的位置。",
+            "发起攻击时，刺魟会减速、降低高度，贴近目标上空缓慢前移。它会先用一道亮蓝色的光带在地面标出扫射路线，再用等离子毁灭者沿光带扫射，方式类似“飞鹰”机枪扫射。扫射结束后，刺魟会恢复高速飞行，等敌人再次进入射程后再发起攻击。"
+          ],
+          "traits": [
+            "高空高速盘旋",
+            "俯冲前地面投射蓝色扫射光带",
+            "沿光带高速扫射"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "illuminate_plasma",
+              "multiplier": 0.0
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "plasma_destructors",
+            "nameZh": "等离子毁灭者炮舱",
+            "imageAssetKey": "plasma_destructors",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ballistic_projectile",
+                "labelZh": "射弹直击",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  4,
+                  3,
+                  3
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "光能等离子属性；射速：1000RPM（4.4s扫射）；散布：↔[125.00] ↕[50.00]"
+              },
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 125
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 125
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  4,
+                  5
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 3.5,
+                "shockwaveRadiusMeters": 5.0,
+                "notes": "光能等离子属性"
+              }
+            ],
+            "descriptionZh": "等离子毁灭者每秒能发射数十发等离子弹。每发都能在载具装甲上熔出人头大小的孔洞，防护较弱的目标甚至会直接汽化。射弹和爆炸对堡垒均造成3.0倍伤害。"
+          },
+          {
+            "attackId": "crash_and_burn",
+            "nameZh": "坠毁燃烧",
+            "imageAssetKey": "stingray_crash_and_burn",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetrationAngles": [],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 4.0,
+                "outerRadiusMeters": 8.0,
+                "shockwaveRadiusMeters": 16.0,
+                "notes": "基础 4（外圈与冲击波分档待核实）；附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "刺魟被击落后仍会高速坠向地面，解体前甚至能撞穿建筑物。"
+          },
+          {
+            "attackId": "crash_and_burn_local",
+            "nameZh": "坠毁重压（局部）",
+            "imageAssetKey": "stingray_crash_and_burn",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 100
+                },
+                "armorPenetrationAngles": [],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 4.0,
+                "shockwaveRadiusMeters": 8.0,
+                "notes": "基础 4（外圈与冲击波分档待核实）；附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "坠毁时还可能在局部引发爆炸，范围为2/4/8m。该爆炸与主要的坠毁伤害分开列出。目前无法确认二者是否会同时命中，也不能据此推算叠加次数。"
+          },
+          {
+            "attackId": "crash_explosion",
+            "nameZh": "坠毁爆炸",
+            "imageAssetKey": "death_explosion",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "innerRadiusMeters": 5.0,
+                "outerRadiusMeters": 12.0,
+                "shockwaveRadiusMeters": 18.0,
+                "notes": "附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "刺魟坠毁时会发生剧烈爆炸，高温气体和熔融破片会波及周围的目标。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "刺魟降低高度后，地面会亮起一道蓝色光带，标出它即将扫射的区域。刺魟开始俯冲后仍可能小幅调整扫射方向。",
+            "subTips": [
+              "部分地表可能不显示光带，例如爆炸形成的坑洼地带和倒塌的建筑废墟。"
+            ]
+          },
+          {
+            "textZh": "刺魟巡航时速度快，通常又在大多数武器的射程之外，很难命中。它减速扫射时则容易瞄准得多。",
+            "subTips": [
+              "FAF-14 飞矛和StA-X3 W.A.S.P.发射器发射的导弹能长时间追踪刺魟，但在刺魟高速巡航时难以追上，通常要等它减速扫射时才能命中。",
+              "LAS-98 激光大炮射程达1000m，光束瞬间命中，能击落巡航中的刺魟。潜兵可切换至第一人称视角，瞄准刺魟持续照射，无需瞄准目标前方。",
+              "刺魟扫射时，可用能造成爆炸伤害或具备AP4穿透能力的支援武器将其击落，例如AC-8 机炮、MLS-4X 突击兵和APW-1 反器材步枪。",
+              "MG-43 机枪和M-1000 重装机枪等具备AP3穿透能力的支援武器也能迅速击落刺魟。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.sw_sta_x3_wasp_launcher",
+              "hd2.stratagem.sw_laser_cannon",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_commando",
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.sw_machine_gun",
+              "hd2.stratagem.sw_maxigun"
+            ]
+          },
+          {
+            "textZh": "启动超级地球武装部队地对空导弹基地也能击落刺魟，但效果受射程和地形限制。",
+            "subTips": [
+              "地对空导弹的有效射程较短，发射器也无法瞄准高速巡航的刺魟。",
+              "高楼、山体等障碍物也可能挡住发射器的视线。"
+            ]
+          },
+          {
+            "textZh": "刺魟的扫射也会伤及己方单位。潜兵可将扫射引向成群的光能者，甚至能借此击伤或摧毁停泊的穿梭舰。不过，三种监视者都免疫刺魟的等离子弹。",
+            "relatedEntryIds": [
+              "hd2.enemy.overseer"
+            ]
+          },
+          {
+            "textZh": "LIFT-182 传送背包和LIFT-850 喷射背包能帮助绝地潜兵迅速脱离扫射区域。",
+            "subTips": [
+              "沿垂直于光带的方向跑动，能以最短的路线离开扫射区域。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_warp_pack",
+              "hd2.stratagem.bp_jump_pack"
+            ]
+          },
+          {
+            "textZh": "刺魟的扫射有很大一部分伤害来自爆炸。若来不及离开扫射区域，穿戴防爆护甲或及时卧倒都能提高生还几率。",
+            "subTips": [
+              "使用SH-32 防护罩生成包，或背着SH-20 防弹护盾背包卧倒，也有助于抵挡扫射。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_shield_generator_pack",
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.veracitor",
+      "kind": "enemy",
+      "nameZh": "证真者",
+      "nameEn": "Veracitor",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Veracitor"
+        }
+      ],
+      "summary": "占领者分支驾驶的近战机甲，双臂配有巨爪并搭载可再生驾驶舱护盾，擅长高速追击与重砸。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "veracitor_portrait",
+      "quote": {
+        "textZh": "由光能者驾驶的构造体，向来热衷于过度设计。拆解工作证实，证真者虽然外形威猛，实际上不过是一台过度复杂的叉车，因此任何进一步的逆向工程尝试都毫无必要。",
+        "attributionZh": "《绝地潜兵2》官方X账号（中文自译，原帖待复核）"
+      },
+      "overviewZh": "证真者是由光能者驾驶的机甲，擅长用巨爪近身攻击。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.000",
+          "changeType": "fix",
+          "descriptionZh": "修复了非主机端有时看不到证真者护盾的问题。"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "change",
+          "descriptionZh": "证真者现在会驻守哨站；近战攻击的冲击力由25提高至40；外骨骼机甲的近战攻击现已统一归类为反坦克攻击。"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "fix",
+          "descriptionZh": "修复了证真者的近战攻击穿过绝地潜兵手中SH-20 防弹护盾背包的问题；修复了证真者冲锋时会穿过建筑物和障碍物的问题。证真者现在会摧毁沿途的障碍物，撞上墙壁时则会停下。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "fix",
+          "descriptionZh": "修复了证真者的巡逻动画；证真者在狭窄通道内不再发起冲锋，穿过可破坏障碍物的情况也随之减少。"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_veracitor",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "heavy",
+        "familyKey": "veracitor",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "chassis_pool",
+            "labelZh": "底盘血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "carapace_pool",
+            "labelZh": "甲壳（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 400
+            }
+          },
+          {
+            "poolId": "internals_pool",
+            "labelZh": "内部结构（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 600
+            }
+          },
+          {
+            "poolId": "shield_pool",
+            "labelZh": "护盾血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1300
+            }
+          },
+          {
+            "poolId": "pilot_pool",
+            "labelZh": "驾驶员血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 700
+            }
+          },
+          {
+            "poolId": "cockpit_pool",
+            "labelZh": "驾驶舱血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "cockpit_weakspot_pool",
+            "labelZh": "驾驶舱弱点血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "shoulders_pool",
+            "labelZh": "肩部（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "upper_arms_pool",
+            "labelZh": "上臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "lower_arms_pool",
+            "labelZh": "前臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "arm_weakspots_pool",
+            "labelZh": "手臂弱点（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "hips_pool",
+            "labelZh": "髋部（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "hips_2_pool",
+            "labelZh": "后髋血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "upper_legs_pool",
+            "labelZh": "大腿（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "lower_legs_pool",
+            "labelZh": "小腿（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "rear_leg_pool",
+            "labelZh": "后腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "破坏头部（300 HP，AV3）后驾驶舱护盾将永久失效。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "头部破坏后驾驶舱护盾永久失效"
+              }
+            ]
+          },
+          {
+            "partId": "chassis",
+            "nameZh": "底盘",
+            "healthPoolRef": "chassis_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "底盘破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "carapace",
+            "nameZh": "甲壳（2）",
+            "healthPoolRef": "carapace_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "internals",
+                "descriptionZh": "甲壳破损，暴露 AV1 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "internals",
+            "nameZh": "内部结构（2）",
+            "healthPoolRef": "internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "内部结构（2）破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "carapace"
+            ]
+          },
+          {
+            "partId": "shield",
+            "nameZh": "护盾",
+            "healthPoolRef": "shield_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "可再充能能量护盾（1,300 HP，AV2），击破后可直接射击驾驶员。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾击破，暴露舱内驾驶员"
+              }
+            ]
+          },
+          {
+            "partId": "pilot",
+            "nameZh": "驾驶员",
+            "healthPoolRef": "pilot_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "驾驶员破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "shield"
+            ],
+            "notes": "AV2 驾驶员（700 HP），击杀驾驶员立即损毁整台机甲。"
+          },
+          {
+            "partId": "cockpit",
+            "nameZh": "驾驶舱",
+            "healthPoolRef": "cockpit_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "驾驶舱破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "cockpit_weakspot",
+            "nameZh": "驾驶舱弱点",
+            "healthPoolRef": "cockpit_weakspot_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "驾驶舱弱点破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "shoulders",
+            "nameZh": "肩部（2）",
+            "healthPoolRef": "shoulders_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "upper_arms",
+            "nameZh": "上臂（2）",
+            "healthPoolRef": "upper_arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "lower_arms",
+            "nameZh": "前臂（2）",
+            "healthPoolRef": "lower_arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "arm_weakspots",
+            "nameZh": "手臂弱点（2）",
+            "healthPoolRef": "arm_weakspots_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "hips",
+            "nameZh": "髋部（2）",
+            "healthPoolRef": "hips_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "髋部（2）破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "hips_2",
+            "nameZh": "后髋",
+            "healthPoolRef": "hips_2_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "后髋破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "upper_legs",
+            "nameZh": "大腿（2）",
+            "healthPoolRef": "upper_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "大腿（2）破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "lower_legs",
+            "nameZh": "小腿（2）",
+            "healthPoolRef": "lower_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "小腿（2）破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "rear_leg",
+            "nameZh": "后腿",
+            "healthPoolRef": "rear_leg_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "后腿破坏直接击杀"
+              }
+            ]
+          }
+        ],
+        "subFactionZh": "占领者",
+        "infoboxDescriptionZh": "光能者驾驶的近战机甲，两条机械臂末端各有一只巨爪。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 40
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "证真者隶属于光能者的占领者分支，只会出现在有占领者活动的星球上。从难度 4 起，证真者可随巡逻队出现，也可由穿梭舰投放。"
+          ],
+          "spawnTags": [
+            "占领者星球",
+            "巡逻队",
+            "穿梭舰投放"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从难度 4 起在占领者星球随巡逻队或穿梭舰出现。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "证真者会迈开长腿追赶绝地潜兵，追上后便挥爪攻击。距离较远时，证真者会将双臂交叉挡在驾驶舱前，保护舱内的监视者。\n如果与绝地潜兵相距较远，驾驶员有时还会操纵机甲发起冲锋。"
+          ],
+          "traits": [
+            "长腿高速追击",
+            "远距离双臂交叉护住驾驶舱",
+            "远距离发起重装冲锋"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 9.0,
+              "maxThreshold": 13.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 2.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 20.0,
+              "maxThreshold": 25.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "clawed_swipe",
+            "nameZh": "利爪横扫",
+            "imageAssetKey": "clawed_swipe",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_hit",
+                "labelZh": "近战打击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 75
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 25
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "notes": "附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "据称，证真者最初用于后勤作业。它的巨爪十分锋利，连轻型载具都能撕开。"
+          },
+          {
+            "attackId": "sundering_slam",
+            "nameZh": "裂地猛砸",
+            "imageAssetKey": "sundering_slam",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_hit",
+                "labelZh": "近战打击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 25
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "notes": "附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "证真者也会举起双拳向下猛砸。这一击足以将人形目标砸得血肉模糊，甚至能将装甲载具砸扁。"
+          },
+          {
+            "attackId": "shouldered_ram",
+            "nameZh": "肩撞",
+            "imageAssetKey": "shouldered_ram",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_hit",
+                "labelZh": "近战打击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 45
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "notes": "附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "证真者有时会凭借庞大的身躯撞开沿途的障碍物和载具。躲过撞击的目标仍有可能遭到踩踏。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "驾驶舱有可再充能的能量护盾保护。击破护盾后，潜兵就能直接射击驾驶员。驾驶员一旦死亡，整台机甲也会随之损毁。",
+            "subTips": [
+              "与普通监视者不同，驾驶员全身共用一个命中判定区，护甲值为AV2。命中任何部位的效果都相同。"
+            ]
+          },
+          {
+            "textZh": "和御门者一样，证真者的所有肢体都免疫爆炸伤害，单靠爆炸很难将其摧毁。",
+            "relatedEntryIds": [
+              "hd2.enemy.gatekeeper"
+            ]
+          },
+          {
+            "textZh": "证真者的手臂护甲值为AV3，M-1000 重装机枪、MG-43 机枪等能击穿中型护甲的武器都能对其造成伤害。RL-77 空爆火箭弹发射器的弹片穿甲值为AP3。瞄准驾驶舱开火时，弹片可同时击中机甲的多处肢体。",
+            "subTips": [
+              "摧毁证真者的头部后，驾驶舱的护盾将永久失效。",
+              "击破头部周围的护甲后，会露出一个护甲值为AV1的弱点。击毁该弱点就能使整台机甲报废。从高处射击更容易命中该弱点。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_maxigun",
+              "hd2.stratagem.sw_machine_gun",
+              "hd2.stratagem.sw_airburst_rocket_launcher"
+            ]
+          },
+          {
+            "textZh": "机身各处的蓝色通风口都是弱点，护甲值为AV1。击毁通风口也会摧毁其所在的部位。驾驶舱的通风口是致命弱点，一旦被击毁，整台机甲便会立即损毁。"
+          },
+          {
+            "textZh": "使用EAT-17、GR-8 无后坐力炮等反坦克武器时，瞄准驾驶舱未被护盾覆盖的部位更容易一击摧毁证真者。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_recoilless_rifle"
+            ]
+          },
+          {
+            "textZh": "巡逻中的证真者在距绝地潜兵100m时就能发现目标并发起攻击。"
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.gatekeeper",
+      "kind": "enemy",
+      "nameZh": "御门者",
+      "nameEn": "Gatekeeper",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Gatekeeper"
+        }
+      ],
+      "summary": "占领者分支驾驶的重甲火炮机甲，全身覆有 AV4 装甲与驾驶舱护盾，以双门等离子星辰炮提供压制火力。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "gatekeeper_portrait",
+      "quote": {
+        "textZh": "御门者构造体是光能者想让证真者具备战斗能力的一次自负尝试，就像给叉车绑上火炮一样。只有光能者中最偏执狭隘的成员才有资格驾驶御门者，而它们那带有歧视性的激光，一旦有自由思想的生灵靠近，便会将其切穿。",
+        "attributionZh": "《绝地潜兵2》官方X账号（中文自译，原帖待复核）"
+      },
+      "overviewZh": "御门者是由光能者驾驶的机甲，能用等离子炮攻击远处的目标。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.008.000",
+          "changeType": "fix",
+          "descriptionZh": "修复了非主机端有时看不到御门者护盾的问题。"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "change",
+          "descriptionZh": "提高了御门者的生成率。遭遇战中，御门者与证真者的出现频率现已相近。"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "fix",
+          "descriptionZh": "修复了目标过近时，御门者的两门炮会相互穿插的问题；修复了御门者原地转向时双腿偶尔不动的问题。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：提高了齐射时射弹在不同入射角下的穿甲值（正面命中时的穿甲值由AP4提高至AP5；小角度斜射时的穿甲值由AP3提高至AP4；大角度斜射时的穿甲值由AP3提高至AP4）；齐射时的爆炸穿甲值由AP3提高至AP4；蓄力射击时的爆炸穿甲值由AP3提高至AP4。"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_gatekeeper",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "heavy",
+        "familyKey": "gatekeeper",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2500
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "shield_generator_pool",
+            "labelZh": "护盾发生器血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 50
+            }
+          },
+          {
+            "poolId": "chassis_pool",
+            "labelZh": "底盘血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "carapace_pool",
+            "labelZh": "甲壳（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 400
+            }
+          },
+          {
+            "poolId": "rear_weakspot_pool",
+            "labelZh": "后部弱点血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "shield_pool",
+            "labelZh": "护盾血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1300
+            }
+          },
+          {
+            "poolId": "pilot_pool",
+            "labelZh": "驾驶员血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 700
+            }
+          },
+          {
+            "poolId": "cockpit_pool",
+            "labelZh": "驾驶舱血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            }
+          },
+          {
+            "poolId": "cockpit_weakspot_pool",
+            "labelZh": "驾驶舱弱点血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "shoulders_armor_pool",
+            "labelZh": "肩部护甲（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "arms_armor_pool",
+            "labelZh": "手臂护甲（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "arms_pool",
+            "labelZh": "手臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "guns_pool",
+            "labelZh": "机炮（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "gun_weakspots_pool",
+            "labelZh": "机炮弱点（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "leg_armor_pool",
+            "labelZh": "腿部护甲（6）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "hips_pool",
+            "labelZh": "髋部（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "broken_internals_pool",
+            "labelZh": "内部结构（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "broken_armor_broken_arms_pool",
+            "labelZh": "手臂 （护甲已破坏）（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1600
+            }
+          },
+          {
+            "poolId": "broken_armor_broken_legs_pool",
+            "labelZh": "腿部 （护甲已破坏）（3）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "shield_generator",
+            "nameZh": "护盾发生器",
+            "healthPoolRef": "shield_generator_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "额前角状护盾发生器（50 HP，AV4），摧毁后驾驶舱护盾永久失效。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾发生器破坏后驾驶舱护盾永久失效"
+              }
+            ]
+          },
+          {
+            "partId": "chassis",
+            "nameZh": "底盘",
+            "healthPoolRef": "chassis_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "底盘破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "carapace",
+            "nameZh": "甲壳（2）",
+            "healthPoolRef": "carapace_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "甲壳破损，暴露 AV2 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "rear_weakspot",
+            "nameZh": "后部弱点",
+            "healthPoolRef": "rear_weakspot_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "后部弱点破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "shield",
+            "nameZh": "护盾",
+            "healthPoolRef": "shield_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "可再充能能量护盾（1,300 HP，AV2），击破后可直接射击驾驶员。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾击破，暴露舱内驾驶员"
+              }
+            ]
+          },
+          {
+            "partId": "pilot",
+            "nameZh": "驾驶员",
+            "healthPoolRef": "pilot_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "驾驶员破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "shield"
+            ],
+            "notes": "AV2 驾驶员（700 HP，50% 耐久），击杀驾驶员立即损毁整台机甲。"
+          },
+          {
+            "partId": "cockpit",
+            "nameZh": "驾驶舱",
+            "healthPoolRef": "cockpit_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "驾驶舱破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "cockpit_weakspot",
+            "nameZh": "驾驶舱弱点",
+            "healthPoolRef": "cockpit_weakspot_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "驾驶舱弱点破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "shoulders_armor",
+            "nameZh": "肩部护甲（2）",
+            "healthPoolRef": "shoulders_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_armor_broken_arms",
+                "descriptionZh": "肩甲破损，暴露护甲已破坏手臂"
+              }
+            ]
+          },
+          {
+            "partId": "arms_armor",
+            "nameZh": "手臂护甲（2）",
+            "healthPoolRef": "arms_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_armor_broken_arms",
+                "descriptionZh": "臂甲破损，暴露护甲已破坏手臂"
+              }
+            ]
+          },
+          {
+            "partId": "arms",
+            "nameZh": "手臂（2）",
+            "healthPoolRef": "arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "guns",
+            "nameZh": "机炮（2）",
+            "healthPoolRef": "guns_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "gun_weakspots",
+            "nameZh": "机炮弱点（2）",
+            "healthPoolRef": "gun_weakspots_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "leg_armor",
+            "nameZh": "腿部护甲（6）",
+            "healthPoolRef": "leg_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_armor_broken_legs",
+                "descriptionZh": "腿甲破损，暴露护甲已破坏腿部"
+              }
+            ]
+          },
+          {
+            "partId": "hips",
+            "nameZh": "髋部（3）",
+            "healthPoolRef": "hips_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "髋部（3）破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿部（3）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部（3）破坏直接击杀"
+              }
+            ]
+          },
+          {
+            "partId": "broken_internals",
+            "nameZh": "内部结构（2）",
+            "healthPoolRef": "broken_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "内部结构（2）破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "carapace"
+            ]
+          },
+          {
+            "partId": "broken_armor_broken_arms",
+            "nameZh": "手臂 （护甲已破坏）（2）",
+            "healthPoolRef": "broken_armor_broken_arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "protectedByPartIds": [
+              "shoulders_armor",
+              "arms_armor"
+            ]
+          },
+          {
+            "partId": "broken_armor_broken_legs",
+            "nameZh": "腿部 （护甲已破坏）（3）",
+            "healthPoolRef": "broken_armor_broken_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部 （护甲已破坏）（3）破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "leg_armor"
+            ]
+          }
+        ],
+        "subFactionZh": "占领者",
+        "infoboxDescriptionZh": "光能者驾驶的机甲，配备等离子炮和强化装甲。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 40
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "御门者隶属于光能者的占领者分支，只会出现在有占领者活动的星球上。从难度 4 起即可遇到御门者。"
+          ],
+          "spawnTags": [
+            "占领者星球",
+            "罕见生成"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从难度 4 起在占领者星球出现，较为少见。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "御门者比较少见。在高难度任务中，它们对绝地潜兵的威胁通常小于更常见的猎杀器。御门者一般位于前排的证真者和后排的猎杀器之间，负责提供压制火力。",
+            "御门者会用蓝色激光瞄准目标，随后用两门等离子星辰炮发动以下两种攻击之一。",
+            "蓄力射击。御门者接连发射两发等离子弹，爆炸产生的冲击波甚至能掀翻掩体后的绝地潜兵。开火后，炮口会向外张开，准备下一次攻击时再合拢。",
+            "齐射。御门者会持续发射大量等离子弹，来不及躲避的潜兵很容易被击杀。齐射前，星辰炮会先前后抽动，炮管随即开始快速蓄能。"
+          ],
+          "traits": [
+            "中后排压制定位",
+            "蓝激光瞄准后蓄力双发/高速齐射"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 9.0,
+              "maxThreshold": 13.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 2.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 20.0,
+              "maxThreshold": 25.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "plasma_starcannon_charge",
+            "nameZh": "等离子星辰炮（蓄力）",
+            "imageAssetKey": "plasma_starcannon_charge",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ballistic_projectile",
+                "labelZh": "射弹直击",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 110
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 140
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "notes": "载具伤害属性；射速：2s（蓄力） 45RPM / 1.5s（实际） 50RPM（理论）；散布：↔[20.00] ↕[20.00]"
+              },
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 80
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "innerRadiusMeters": 1.0,
+                "outerRadiusMeters": 3.0,
+                "shockwaveRadiusMeters": 5.0
+              }
+            ],
+            "descriptionZh": "等离子星辰炮的威力高于光能者的手持武器。通常情况下，星辰炮每次蓄力后发射一枚明亮如星的等离子弹。精密的瞄准系统使其射击精准，只有最厚重的装甲才能抵挡。射弹对堡垒造成3.0倍伤害，爆炸伤害不受该倍率影响。"
+          },
+          {
+            "attackId": "plasma_starcannon_salvo",
+            "nameZh": "等离子星辰炮（齐射）",
+            "imageAssetKey": "plasma_starcannon_salvo",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "ballistic_projectile",
+                "labelZh": "射弹直击",
+                "damageType": "ballistic",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  4,
+                  4,
+                  3
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "载具伤害属性；射速：3.5s（蓄力） 400RPM / 3.5s（齐射） 11s（齐射后冷却）；散布：↔[200.00] ↕[200.00]"
+              },
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 20
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "innerRadiusMeters": 0.5,
+                "outerRadiusMeters": 1.5,
+                "shockwaveRadiusMeters": 2.5
+              }
+            ],
+            "descriptionZh": "星辰炮也能向远处的目标快速连射。齐射时单发伤害较低，但射速很高，足以消灭整支步兵小队。只有射弹本身带有载具伤害属性，随后的爆炸不受该属性影响。"
+          },
+          {
+            "attackId": "plasma_starcannon_bludgeon",
+            "nameZh": "等离子星辰炮（钝击）",
+            "imageAssetKey": "plasma_starcannon_bludgeon",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_hit",
+                "labelZh": "近战打击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 20
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ],
+            "descriptionZh": "敌人靠得太近时，驾驶员偶尔也会把星辰炮当作棍棒，将敌人击退。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "与证真者不同，御门者的护甲值为AV4，交战时多与目标保持距离。它有两种远程攻击方式。",
+            "subTips": [
+              "蓄力射击的伤害高、爆炸范围大，即便潜兵离爆心较远，也可能触发布娃娃效果，被冲击波掀翻。",
+              "齐射前有明显的蓄力动作。齐射时射速高，单发伤害中等。与凝视者类似，御门者会缓慢调整射击方向，追踪锁定的潜兵。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.veracitor"
+            ]
+          },
+          {
+            "textZh": "御门者驾驶舱的护甲值为AV4。驾驶舱有可再充能的能量护盾保护。击破护盾后，潜兵就能直接射击驾驶员。驾驶员一旦死亡，整台机甲也会随之损毁。",
+            "subTips": [
+              "御门者驾驶员的耐久值为50%。与证真者驾驶员相比，击杀御门者驾驶员可能要多用几发子弹。"
+            ]
+          },
+          {
+            "textZh": "和证真者一样，御门者的所有肢体都免疫爆炸伤害，单靠爆炸很难将其摧毁。"
+          },
+          {
+            "textZh": "和猎杀器一样，御门者额前的角就是护盾发生器，护甲值为AV4。摧毁护盾发生器后，驾驶舱的护盾将永久失效。",
+            "relatedEntryIds": [
+              "hd2.enemy.harvester"
+            ]
+          },
+          {
+            "textZh": "御门者很少发动近战攻击，这类攻击也容易躲避。"
+          },
+          {
+            "textZh": "使用EAT-17 消耗性反坦克武器或GR-8 无后坐力炮等高伤害武器命中驾驶舱下方的支柱，一发就能将驾驶舱连同整台机甲一起摧毁。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_recoilless_rifle"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.crusher",
+      "kind": "enemy",
+      "nameZh": "粉碎者",
+      "nameEn": "Crusher",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Crusher"
+        }
+      ],
+      "summary": "窃票者分支手持巨锤的重型血肉聚合体，拥有 6,000 HP 高耐久血肉，脱战后可迅速再生生命值。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "crusher_portrait",
+      "quote": {
+        "textZh": "粉碎者踏上无情的死亡行军，既能承受重创，也能施以重击。在它完成再生之前将其消磨殆尽。",
+        "attributionZh": "PlayStation.Blog《自由入寂》更新介绍"
+      },
+      "overviewZh": "粉碎者是光能者的重型近战单位，能迅速恢复生命值。它们与悲怜体同属光能者的窃票者分支。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.100",
+          "changeType": "fix",
+          "descriptionZh": "修复了悲怜体和粉碎者可能穿过某些建筑物地板的问题。"
+        },
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_crusher",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "heavy",
+        "familyKey": "crusher",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 6000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "helmet_pool",
+            "labelZh": "头盔血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "torso_pool",
+            "labelZh": "躯干血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 6000
+            }
+          },
+          {
+            "poolId": "arms_pool",
+            "labelZh": "手臂（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2000
+            }
+          },
+          {
+            "poolId": "pelvis_pool",
+            "labelZh": "骨盆血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 4000
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 4000
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "helmet",
+            "nameZh": "头盔",
+            "healthPoolRef": "helmet_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.3
+            },
+            "notes": "AV4 控制头盔（300 HP），击破后暴露 AV1 头部致命弱点。",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "head",
+                "descriptionZh": "头盔破损，暴露 AV1 头部致命弱点"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "helmet"
+            ]
+          },
+          {
+            "partId": "torso",
+            "nameZh": "躯干",
+            "healthPoolRef": "torso_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "arms",
+            "nameZh": "手臂（2）",
+            "healthPoolRef": "arms_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.2
+            },
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "打断持锤右臂后改用左臂拍击，双臂均断后仅能踩踏"
+              }
+            ]
+          },
+          {
+            "partId": "pelvis",
+            "nameZh": "骨盆",
+            "healthPoolRef": "pelvis_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿部（2）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.7
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部（2）破坏直接击杀"
+              }
+            ]
+          }
+        ],
+        "subFactionZh": "窃票者",
+        "infoboxDescriptionZh": "行动笨重的血肉聚合体，手持金属巨锤，受损的组织能够再生。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 40
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "窃票者占领的星球上没有守望者呼叫增援。通常只有巡逻队和驻守特殊地点的部队中会出现粉碎者。",
+            "这些部队中的粉碎者数量较多。",
+            "在有窃票者活动的星球上执行击退入侵舰队任务时，穿梭舰也会投放粉碎者和悲怜体。在击沉统御舰任务中，统御舰派出的穿梭舰同样会投放这两种单位。"
+          ],
+          "spawnTags": [
+            "窃票者星球",
+            "巡逻队",
+            "特殊地点守卫",
+            "穿梭舰投放"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从难度 4 起在窃票者星球随巡逻队、守备队或穿梭舰出现。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "粉碎者平时拖着巨锤行走。发现绝地潜兵后，它会将巨锤甩到肩上，径直走向目标，靠近后挥锤攻击。粉碎者进入战斗时会发出一声巨响，听起来像号角声或钟声。",
+            "粉碎者挥锤时会向前突进，站在巨锤原本够不到的地方也可能被砸中。"
+          ],
+          "traits": [
+            "战斗前鸣响巨响",
+            "挥锤前突猛砸地面",
+            "非战斗受击空隙持续再生生命值"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 9.0,
+              "maxThreshold": 13.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 45.0,
+              "maxThreshold": 60.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 11.0,
+              "maxThreshold": 14.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "submerged",
+              "isExtra": true,
+              "labelZh": "浸没",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [],
+        "tacticalTips": [
+          {
+            "textZh": "粉碎者的耐久值和生命值都很高，用常规武器击杀一只粉碎者往往需要耗费大量时间和弹药。",
+            "subTips": [
+              "粉碎者连续0.5s未受到伤害后，主体和各肢体就会以30HP/s的速度恢复生命值。头部和头盔不会恢复生命值。持续攻击可以阻止其再生。",
+              "即使被GR-8 无后坐力炮或40-K 热熔枪等反坦克武器直接命中，粉碎者也可能扛过第一击。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_meltagun"
+            ]
+          },
+          {
+            "textZh": "粉碎者的头盔生命值很低，但护甲值为AV4，能弹开大多数射弹。",
+            "subTips": [
+              "击破头盔后，粉碎者就会露出脆弱的头部。此时命中头部即可迅速将其击杀。",
+              "AC-8 机炮、P/40-K 爆弹手枪、RS-422 磁轨炮等穿甲值达到AP4的武器，只需一至两发即可击破头盔。",
+              "磁轨炮在安全模式下也能一枪击破头盔。随后可用磁轨炮或主武器射击头部。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_railgun"
+            ]
+          },
+          {
+            "textZh": "粉碎者主要用巨锤猛砸地面。被直接砸中的绝地潜兵会当场阵亡，落锤点附近小范围内的潜兵也会被掀翻。",
+            "subTips": [
+              "持锤的右臂被打断后，粉碎者会改用左臂拍击绝地潜兵。双臂都被打断后，它会改用踩踏攻击。"
+            ]
+          },
+          {
+            "textZh": "粉碎者的肢体有爆炸伤害抗性，但一枚G-123 铝热弹或B/MD C4背包中的一块炸药仍足以将其击杀。GL-21 榴弹发射器、RL-77 空爆火箭弹发射器和StA-X3 W.A.S.P.发射器也能对粉碎者造成大量伤害。",
+            "subTips": [
+              "AC-8 机炮能使粉碎者踉跄，打断锤击，为潜兵争取时间调整位置。使用防空弹时，五至六发即可击杀粉碎者。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_c4_pack",
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.stratagem.sw_airburst_rocket_launcher",
+              "hd2.stratagem.sw_sta_x3_wasp_launcher"
+            ]
+          },
+          {
+            "textZh": "眩晕、毒气和火焰直喷都能干扰粉碎者的行动，潜兵可趁机拉开距离再开火。"
+          },
+          {
+            "textZh": "SH-20 防弹护盾背包最多能挡下粉碎者的5次攻击。",
+            "subTips": [
+              "即便挡住锤击，潜兵仍会被掀翻，遭到围攻时容易被其他敌人击中。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ]
+          },
+          {
+            "textZh": "粉碎者挥锤的动作很慢，出手后也不会随目标移动而改变落锤位置。潜兵有时间在巨锤落地前跑出攻击范围，甚至可直接从它身旁跑过。",
+            "subTips": [
+              "潜兵若持续移动，粉碎者就很难追上。"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}

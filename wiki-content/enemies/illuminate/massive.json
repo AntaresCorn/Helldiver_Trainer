@@ -1,0 +1,1415 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.enemy.warp_ship",
+      "kind": "enemy",
+      "nameZh": "穿梭舰",
+      "nameEn": "Warp Ship",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Warp Ship"
+        }
+      ],
+      "summary": "光能者超重型运兵飞行器，全身覆有 AV5 装甲与 2,500 HP 能量护盾，通过牵引光束向战场投放部队。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "warp_ship_portrait",
+      "overviewZh": "穿梭舰是光能者的运输飞行器，停泊时也可用于部署地面部队。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.002.200",
+          "changeType": "change",
+          "descriptionZh": "飞行中的穿梭舰现在也配备了与停泊型相同的护盾。"
+        },
+        {
+          "patchVersion": "1.002.001",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_warp_ship",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "massive",
+        "familyKey": "warp_ship",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3500
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "airborne_warp_ship_beamer_pool",
+            "labelZh": "光束发射器血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            },
+            "bleedHealth": 1500
+          },
+          {
+            "poolId": "airborne_warp_ship_frontal_fuselage_pool",
+            "labelZh": "前部机身（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "airborne_warp_ship_rear_fuselage_pool",
+            "labelZh": "后部机身（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "airborne_warp_ship_stern_pool",
+            "labelZh": "船尾（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "airborne_warp_ship_bow_pool",
+            "labelZh": "船首血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "shield_pool",
+            "labelZh": "护盾血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2500
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "airborne_warp_ship_beamer",
+            "nameZh": "光束发射器",
+            "healthPoolRef": "airborne_warp_ship_beamer_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "光束发射器破坏直接击杀"
+              }
+            ],
+            "notes": "光束发射器（1,000 HP，AV5），附带 1,500 副血池（不流血衰减 [-0/s]），破坏直接击落。"
+          },
+          {
+            "partId": "airborne_warp_ship_frontal_fuselage",
+            "nameZh": "前部机身（2）",
+            "healthPoolRef": "airborne_warp_ship_frontal_fuselage_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "airborne_warp_ship_rear_fuselage",
+            "nameZh": "后部机身（2）",
+            "healthPoolRef": "airborne_warp_ship_rear_fuselage_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "airborne_warp_ship_engine",
+            "nameZh": "引擎",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "airborne_warp_ship_stern",
+            "nameZh": "船尾（2）",
+            "healthPoolRef": "airborne_warp_ship_stern_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "airborne_warp_ship_bow",
+            "nameZh": "船首",
+            "healthPoolRef": "airborne_warp_ship_bow_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "shield",
+            "nameZh": "护盾",
+            "healthPoolRef": "shield_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "2,500 HP 能量护盾（AV0），击破后方可伤害本体；反重力环（机身）对外部爆炸免疫但对内部爆炸易伤。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾击破，可伤害舰体结构"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "光能者用于运送增援部队的飞行器。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "attacks": [],
+        "tacticalTips": [
+          {
+            "textZh": "穿梭舰分为停泊型、空中型和着陆型。",
+            "subTips": [
+              "停泊型用于在地面部署部队，详见停泊的穿梭舰。",
+              "空中型穿梭舰的作用与机器人的运输舰相似。守望者呼叫增援后，穿梭舰会飞到现场，从圆形舰底投下牵引光束，将光能者部队直接传送到地面。",
+              "着陆型穿梭舰只出现在击退入侵舰队任务中。它在空中时与空中型相似，着陆后则会像停泊的穿梭舰一样露出舱门，攻击舱门即可命中弱点。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.dropship",
+              "hd2.enemy.watcher"
+            ]
+          },
+          {
+            "textZh": "负责增援的穿梭舰防护较弱，击落方法与机器人运输舰相似。",
+            "subTips": [
+              "空中型穿梭舰的护盾失效后，一发FAF-14 飞矛或GR-8 无后坐力炮即可将其击落。使用后者时，炮弹必须直接命中机身。",
+              "穿梭舰两侧的装甲能抵挡一定伤害，受到足够伤害后才会脱落。攻击飞行中的穿梭舰时，正面命中机身更容易将其击落。",
+              "空中型穿梭舰与停泊型使用相同的护盾。击破护盾后，攻击才能伤及主体。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.sw_recoilless_rifle"
+            ]
+          },
+          {
+            "textZh": "启动超级地球武装部队地对空导弹基地也能击落穿梭舰。",
+            "subTips": [
+              "在1.002.200更新之前，一枚地对空导弹命中穿梭舰的任意部位都能将其击落。更新后，飞行中的穿梭舰也有了护盾，通常需要两枚导弹。第一枚击破护盾，第二枚摧毁舰体。",
+              "在当前版本中，满足以下条件时，仍有可能用一枚导弹击落穿梭舰。",
+              "导弹命中护盾与反重力环重叠的位置。部位分析表中将反重力环标为机身。",
+              "导弹直接命中时的伤害先击破护盾。穿梭舰不会因破盾而眩晕，仍会继续前进。",
+              "穿梭舰向前移动后，导弹的爆炸点便落在舰体模型内部。反重力环的爆炸伤害抗性为100%，外部爆炸对它无效，但这次内部爆炸能直接摧毁反重力环，击落穿梭舰。",
+              "地对空导弹基地距离太远时，导弹很难准确命中反重力环。潜兵可趁导弹击破护盾，用便携式反坦克武器补射，击落穿梭舰。"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.leviathan",
+      "kind": "enemy",
+      "nameZh": "利维坦",
+      "nameEn": "Leviathan",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Leviathan"
+        }
+      ],
+      "summary": "仅现身于高难城市战场的超巨型飞行战舰，拥有 15,000 HP 重甲舰体、四门分解长炮与十台等离子炸弹发生器。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "leviathan_portrait",
+      "overviewZh": "利维坦是《绝地潜兵2》中光能者的巨型战舰，火力强大，装甲厚重。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "利维坦改用光束武器；利维坦不再出现在城市以外的任务中。"
+        },
+        {
+          "patchVersion": "1.003.104",
+          "changeType": "change",
+          "descriptionZh": "利维坦的攻击不再触发布娃娃效果，对载具造成的冲击伤害也有所降低；降低了生成频率，每次任务中出现的利维坦数量有所减少；两次射击之间锁定目标所需的时间延长了1s；利维坦的长炮现已可被摧毁。"
+        },
+        {
+          "patchVersion": "1.003.101",
+          "changeType": "change",
+          "descriptionZh": "射弹伤害由1,500降至350；炮塔射击的爆炸伤害与爆炸范围提高。"
+        },
+        {
+          "patchVersion": "1.003.003",
+          "changeType": "change",
+          "descriptionZh": "利维坦不再以防御任务中的发电机为目标。"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_leviathan",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "massive",
+        "familyKey": "leviathan",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 15000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "turrets_pool",
+            "labelZh": "炮塔（4）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "front_vertebrae_pool",
+            "labelZh": "前段脊椎血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 7000
+            }
+          },
+          {
+            "poolId": "front_fins_pool",
+            "labelZh": "前鳍（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5500
+            }
+          },
+          {
+            "poolId": "warp_disc_pool",
+            "labelZh": "传送圆盘血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3000
+            }
+          },
+          {
+            "poolId": "forward_middle_vertebrae_pool",
+            "labelZh": "前中段脊椎血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5500
+            }
+          },
+          {
+            "poolId": "forward_middle_fins_pool",
+            "labelZh": "前中鳍（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5000
+            }
+          },
+          {
+            "poolId": "rearward_middle_vertebrae_pool",
+            "labelZh": "后中段脊椎血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5500
+            }
+          },
+          {
+            "poolId": "rearward_middle_fins_pool",
+            "labelZh": "后中鳍（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3900
+            }
+          },
+          {
+            "poolId": "rear_vertebrae_pool",
+            "labelZh": "后段脊椎血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5000
+            }
+          },
+          {
+            "poolId": "rear_fins_pool",
+            "labelZh": "后鳍（2）血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3000
+            }
+          },
+          {
+            "poolId": "tail_pool",
+            "labelZh": "尾部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 3900
+            }
+          },
+          {
+            "poolId": "broken_internals_pool",
+            "labelZh": "内部结构血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 15000
+            }
+          },
+          {
+            "poolId": "broken_damaged_rear_middle_vertebra_pool",
+            "labelZh": "受损的后中段脊椎血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 5500
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "turrets",
+            "nameZh": "炮塔（4）",
+            "healthPoolRef": "turrets_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.85
+            },
+            "toMainRatio": {
+              "status": "not_applicable"
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "4 门分解长炮炮塔（1,500 HP，AV4，85% 耐久），可单独摧毁以大幅削弱对地火力。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "摧毁该门分解长炮炮塔"
+              }
+            ]
+          },
+          {
+            "partId": "front_vertebrae",
+            "nameZh": "前段脊椎",
+            "healthPoolRef": "front_vertebrae_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            }
+          },
+          {
+            "partId": "front_fins",
+            "nameZh": "前鳍（2）",
+            "healthPoolRef": "front_fins_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "鳍部或尾部破坏后暴露 AV4 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "warp_disc",
+            "nameZh": "传送圆盘",
+            "healthPoolRef": "warp_disc_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "forward_middle_vertebrae",
+            "nameZh": "前中段脊椎",
+            "healthPoolRef": "forward_middle_vertebrae_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            }
+          },
+          {
+            "partId": "forward_middle_fins",
+            "nameZh": "前中鳍（2）",
+            "healthPoolRef": "forward_middle_fins_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "鳍部或尾部破坏后暴露 AV4 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "rearward_middle_vertebrae",
+            "nameZh": "后中段脊椎",
+            "healthPoolRef": "rearward_middle_vertebrae_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_damaged_rear_middle_vertebra",
+                "descriptionZh": "后中段脊椎破损，转为受损形态"
+              }
+            ]
+          },
+          {
+            "partId": "rearward_middle_fins",
+            "nameZh": "后中鳍（2）",
+            "healthPoolRef": "rearward_middle_fins_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "鳍部或尾部破坏后暴露 AV4 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "rear_vertebrae",
+            "nameZh": "后段脊椎",
+            "healthPoolRef": "rear_vertebrae_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            }
+          },
+          {
+            "partId": "rear_fins",
+            "nameZh": "后鳍（2）",
+            "healthPoolRef": "rear_fins_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "鳍部或尾部破坏后暴露 AV4 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "tail",
+            "nameZh": "尾部",
+            "healthPoolRef": "tail_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "targetPartId": "broken_internals",
+                "descriptionZh": "鳍部或尾部破坏后暴露 AV4 内部结构"
+              }
+            ]
+          },
+          {
+            "partId": "broken_internals",
+            "nameZh": "内部结构",
+            "healthPoolRef": "broken_internals_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "内部结构破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "front_fins",
+              "forward_middle_fins",
+              "rearward_middle_fins",
+              "rear_fins",
+              "tail"
+            ]
+          },
+          {
+            "partId": "broken_damaged_rear_middle_vertebra",
+            "nameZh": "受损的后中段脊椎",
+            "healthPoolRef": "broken_damaged_rear_middle_vertebra_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.35
+            },
+            "protectedByPartIds": [
+              "rearward_middle_vertebrae"
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "配备大型光束炮和炸弹舱的光能者飞行单位，装甲防护相当于坦克。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 8
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "与刺魟一样，利维坦会从任务区域外飞入。难度 8 及以上难度下，最多可同时出现5艘利维坦。",
+            "利维坦只出现在城市中，且所在星球须有利维坦封锁屏障这一行动限制条件。"
+          ],
+          "spawnTags": [
+            "战区外飞入",
+            "城市任务",
+            "利维坦封锁屏障",
+            "最多同时 5 艘"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 8,
+              "textZh": "从难度 8 起在具备利维坦封锁屏障的城市任务中从战区外飞入，最多同时存在 5 艘。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "利维坦在战场上空悬停，飞行高度不定。它用舰腹的四门分解长炮和十台等离子炸弹发生器攻击绝地潜兵、超级地球武装部队战士和平民。只有目标位于舰体正下方或其附近时，发生器才会投弹。"
+          ],
+          "traits": [
+            "战场上空悬停",
+            "四门分解长炮高伤光束扫射",
+            "十台发生器对正下方投掷等离子炸弹"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "disintegrator_culverin",
+            "nameZh": "分解长炮",
+            "imageAssetKey": "disintegrator_culverin",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "laser_beam",
+                "labelZh": "分解光束",
+                "damageType": "energy",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  7,
+                  7,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "damageSummaryZh": "400 DPS（耐久 90 DPS）",
+                "notes": "发射时序：2s（蓄力） 5s（光束持续时间） 约9.5s（充能延迟）；散布：↔[100.00] ↕[100.00]"
+              },
+              {
+                "componentId": "status_effect",
+                "labelZh": "燃烧（Fire）状态效果",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  4,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "unknown"
+                },
+                "pushForce": {
+                  "status": "unknown"
+                },
+                "demolitionForce": {
+                  "status": "unknown"
+                },
+                "damageSummaryZh": "标准 100/s（持续3秒）；耐久 100/s（持续3秒）（火焰属性）",
+                "inflictedStatusEffects": [
+                  "燃烧（Fire）"
+                ]
+              }
+            ],
+            "descriptionZh": "舰腹的每门分解长炮都配有一盏强光探照灯。发现目标后，长炮会射出亮蓝色的光束，扫过街道，迅速烧毁载具并杀伤步兵。"
+          },
+          {
+            "attackId": "plasma_bomb_generator",
+            "nameZh": "等离子炸弹发生器",
+            "imageAssetKey": "plasma_bomb_generator",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "爆炸伤害",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 250
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 80
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "innerRadiusMeters": 3.0,
+                "outerRadiusMeters": 5.0,
+                "shockwaveRadiusMeters": 7.0,
+                "notes": "频率：4.7s（投弹间隔）；附带布娃娃效果"
+              }
+            ],
+            "descriptionZh": "利维坦的舰体各处共装有十台发生器。它们能向下方目标投放大型等离子炸弹，足以摧毁加固建筑。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "穿甲值达到AV4的支援武器都能摧毁利维坦的分解长炮炮塔，大幅削弱其火力。",
+            "subTips": [
+              "LAS-99 类星体加农炮和EAT-17 消耗性反坦克武器只需一发就能摧毁一座炮塔。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_quasar_cannon",
+              "hd2.stratagem.sw_expendable_anti_tank"
+            ]
+          },
+          {
+            "textZh": "利维坦装甲厚、生命值高，GR-8 无后坐力炮、FAF-14 飞矛和E/AT-12 反坦克炮台等反坦克武器能有效打击舰体。",
+            "subTips": [
+              "摧毁利维坦的鳍或尾部后，破口会喷出蓝色火焰，露出护甲值为AV4的内部结构。此时可用APW-1 反器材步枪或LAS-98 激光大炮等能穿透重甲的武器攻击破口。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.ds_anti_tank_emplacement",
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.sw_laser_cannon"
+            ]
+          },
+          {
+            "textZh": "利维坦的每门分解长炮每秒可造成400点伤害，半秒内就能击杀一名绝地潜兵。多门炮还会同时瞄准同一目标，持续移动有助于避开集火。"
+          },
+          {
+            "textZh": "如果攻击位置和时机恰当，一次“飞鹰”机枪扫射或轨道加特林火力网就有可能摧毁一艘利维坦。",
+            "relatedEntryIds": [
+              "hd2.stratagem.eagle_strafing_run",
+              "hd2.stratagem.orbital_gatling_barrage"
+            ]
+          },
+          {
+            "textZh": "“飞鹰”烟雾攻击和轨道烟雾攻击等战略配备能遮挡利维坦的视线，阻止它锁定绝地潜兵。",
+            "subTips": [
+              "若长炮已经锁定目标，即使烟雾随后遮住视线，光束仍会追踪该目标。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.eagle_smoke_strike",
+              "hd2.stratagem.orbital_smoke_strike"
+            ]
+          },
+          {
+            "textZh": "与吐酸泰坦等大型敌人一样，利维坦坠落时可能砸伤甚至砸死下方的绝地潜兵。攻击头顶的利维坦时，潜兵需留意残骸的下落方向，及时避开。",
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan"
+            ]
+          },
+          {
+            "textZh": "利维坦很容易摧毁外骨骼装甲、快速侦察载具和通过战略配备部署的防御工事，操作这些装备的绝地潜兵也可能随之阵亡。",
+            "relatedEntryIds": [
+              "hd2.stratagem.v_fast_recon_vehicle"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.illuminate_overship",
+      "kind": "enemy",
+      "nameZh": "光能者统御舰",
+      "nameEn": "Illuminate Overship",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Illuminate Overship"
+        }
+      ],
+      "summary": "悬停于城市上空的巨型旗舰，护盾高达 10,000 HP 且舰体为 AV10 装甲，受击会召来穿梭舰增援，需由行星防御加农炮击毁。",
+      "iconKey": "ic_illuminate",
+      "portraitAssetKey": "illuminate_overship_portrait",
+      "overviewZh": "光能者统御舰是光能者的大型旗舰，在遭入侵的星球上空可以看到它的身影。部分任务中，绝地潜兵可以将其击毁。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.100",
+          "changeType": "change",
+          "descriptionZh": "光能者统御舰现在只能被行星防御加农炮摧毁（主体护甲值由AV8提高至AV10；舷孔护甲值由AV8提高至AV10）。"
+        },
+        {
+          "patchVersion": "1.003.101",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：主体生命值由6,001提高至18,001；舷孔生命值由500提高至1,500。"
+        },
+        {
+          "patchVersion": "1.003.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_illuminate_overship",
+      "enemy": {
+        "faction": "illuminate",
+        "sizeClass": "massive",
+        "familyKey": "illuminate_overship",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 18001
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "overship_port_pool",
+            "labelZh": "舷孔血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1500
+            }
+          },
+          {
+            "poolId": "overship_shield_pool",
+            "labelZh": "护盾血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 10000
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 10
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "overship_port",
+            "nameZh": "舷孔",
+            "healthPoolRef": "overship_port_pool",
+            "armor": {
+              "status": "known",
+              "value": 10
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "舷孔破坏直接击杀"
+              }
+            ],
+            "protectedByPartIds": [
+              "overship_shield"
+            ],
+            "notes": "AV10 致命弱点，破盾后行星防御加农炮命中一发即可摧毁统御舰。"
+          },
+          {
+            "partId": "overship_shield",
+            "nameZh": "护盾",
+            "healthPoolRef": "overship_shield_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "10,000 HP 能量护盾（AV0）；未破盾时连续 20s 未受伤则以 500 HP/s 回复，被击破 60s 后重新出现。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "护盾击破，可使用行星防御加农炮直击舷孔"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "未配备武器的母舰，负责指挥光能者地面部队。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "光能者统御舰会在击沉统御舰任务中出现。在寂域源星上或执行潜入光能者巢穴任务时，也能在远处的天空中看到统御舰，但它们只作为背景出现。"
+          ],
+          "spawnTags": [
+            "击沉统御舰任务",
+            "背景天体（寂域源星/潜入光能者巢穴）"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 1,
+              "textZh": "在击沉统御舰任务中作为可摧毁目标出现。"
+            }
+          ]
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "attacks": [],
+        "tacticalTips": [
+          {
+            "textZh": "光能者统御舰受到攻击时，会召来穿梭舰增援，袭击开火的绝地潜兵。除此之外，它目前不会干涉地面战斗。",
+            "relatedEntryIds": [
+              "hd2.enemy.warp_ship"
+            ]
+          },
+          {
+            "textZh": "击破护盾后，用行星防御加农炮瞄准离炮位最近的舷孔，一炮就能击毁统御舰。"
+          },
+          {
+            "textZh": "若行星防御加农炮两次开火的间隔过长，统御舰的护盾就会开始恢复，潜兵需要额外消耗炮弹才能再次破盾。",
+            "subTips": [
+              "护盾尚未被击破时，若连续20s未受到伤害，便会开始恢复，每秒回复500点生命值。",
+              "护盾被击破后，若统御舰仍未被摧毁，护盾会在60s后重新出现并开始恢复。"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    }
+  ]
+}
