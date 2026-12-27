@@ -13,10 +13,13 @@
 wiki-content/
 ├── sources.json                # 资料来源登记表（新增出处先来这里登记，wiki_gg 须填 url 与 license）
 ├── rules/
-│   └── damage_rules.json       # 按游戏补丁维护穿甲阶梯系数
-├── anatomy/                    # 敌人多视角底图声明与归一化多边形热区（<enemyId>.json）
+│   ├── damage_rules.json       # 按游戏补丁维护穿甲阶梯系数
+│   └── enemy_defaults.json     # 敌人通用元素默认倍率、小型异常状态基线及部位表附注
+├── anatomy/                    # 敌人多视角部位图映射与 RLE 像素命中表（<enemyId>.json）
 ├── assets/
-│   └── anatomy/                # 敌人各视角 WebP 底图（<= 1200x900，<= 350 KB，严禁 SVG）
+│   ├── anatomy/                # 敌人各视角各部位 WebP 图片（<= 1200x900，<= 350 KB，严禁 SVG）
+│   ├── portraits/              # 敌人“身份证”立绘 WebP（<= 640x640，<= 150 KB，严禁 SVG）
+│   └── enemy_weapons/          # 敌人武器配置插图 WebP（<= 640x640，<= 150 KB，严禁 SVG）
 ├── matchups/
 │   ├── evidence.json           # 实测事实表 MatchEvidence
 │   └── recommendations.json    # 按部位状态与玩家目的分组推荐表 PartRecommendation
@@ -44,8 +47,8 @@ wiki-content/
 ### 绝对不要手改的目录和文件
 
 - `composeApp/src/commonMain/composeResources/files/wiki/`（`manifest.json`、`index.json`、
-  `details/*.json`、`rules.json`、`anatomy/*.json`、`anatomy_assets/*.webp`、`matchups/*.json`
-  ）：构建时全量覆盖生成，且已加入 `.gitignore`。
+  `details/*.json`、`rules.json`、`enemy_defaults.json`、`anatomy/*.json`、`anatomy_assets/*.webp`、
+  `media_assets/`、`matchups/*.json`）：构建时全量覆盖生成，且已加入 `.gitignore`。
 - `composeApp/build/generated/wiki/kotlin/`（`GeneratedStratagemCatalog.kt`、`WikiIconRegistry.kt`
   ）：构建时自动生成。
 - `composeApp/src/commonMain/kotlin/cn/antares/helldiver_trainer/util/StratagemStore.kt`：只负责读取生成的清单，
@@ -64,7 +67,7 @@ wiki-content/
 | `kind`                       | `stratagem`、`weapon`、`enemy`                                                                                                                                                                                                                                                                                           | 条目大类                                                                                                                                         |
 | `components[].componentKind` | `direct`、`explosive`、`fire`、`status`                                                                                                                                                                                                                                                                                  | 武器攻击分量类型（用于多分量穿甲与爆炸抗性拆解）                                                                                                 |
 | `onBreak[].effectType`       | `expose_part`、`disable_ability`、`bleed_out`、`fatal`                                                                                                                                                                                                                                                                   | 部位破坏效果；`expose_part` 必须填写 `targetPartId`                                                                                              |
-| `partState`                  | `intact`（完好）、`broken`（破甲后）                                                                                                                                                                                                                                                                                     | 部位状态（用于 `visibleWhen`、实测记录与推荐分组）                                                                                               |
+| `partState`                  | `intact`（完好）、`broken`（破甲后）                                                                                                                                                                                                                                                                                     | 部位状态（用于实测记录与推荐分组；解剖图鉴通过 `hitMap.intactRle` / `brokenRle` 区分点击区）                                                     |
 | `goal`                       | `strip_armor`（破除外甲）、`kill`（直接击杀）、`disable_ability`（限制能力）、`attack_exposed`（攻击暴露肉体）                                                                                                                                                                                                           | 推荐目标分组                                                                                                                                     |
 | `verdict`                    | `penetrates`、`reduced`、`ricochet`、`strips_armor`、`kills`、`blocked`、`unknown`                                                                                                                                                                                                                                       | 实测/推算结论枚举                                                                                                                                |
 | `stratagem.category`         | `eagle`、`orbital`、`support_weapon`、`backpack`、`vehicle`、`defensive`、`mission`                                                                                                                                                                                                                                      | **必须与所在 `.json` 文件名完全一致**                                                                                                            |
@@ -74,6 +77,13 @@ wiki-content/
 | `enemy.faction`              | `terminid`、`automaton`、`illuminate`                                                                                                                                                                                                                                                                                    | 终结族 / 机器人 / 光能者；**必须与所在子目录名一致**                                                                                             |
 | `enemy.sizeClass`            | `small`（小型）、`medium`（中型）、`heavy`（重型）、`massive`（巨型）                                                                                                                                                                                                                                                    | **必须与所在 `.json` 文件名一致**                                                                                                                |
 | `relations[].type`           | `calls_in`（仅 `stratagem -> weapon`）、`variant_of`（同类 `weapon -> weapon` 或 `enemy -> enemy`）                                                                                                                                                                                                                      | 禁止自指与成环；**单向录入即可，构建时自动生成反向链接**                                                                                         |
+| `changeHistory[].changeType` | `change`、`fix`、`buff`、`nerf`、`added`                                                                                                                                                                                                                                                                                 | 条目历史版本改动类型枚举                                                                                                                         |
+| `enemy.attacks[].components[].damageType` | `melee`、`ballistic`、`energy`、`explosive`、`acid`、`fire`、`arc`、`gas`、`status`、`special`                                                                                                                                                                                                       | 敌人攻击分量伤害类型枚举                                                                                                                         |
+| `enemy.minDifficulty` / `spawning.difficultyRules[].minDifficulty` | `1..10` 整数                                                                                                                                                                                                                                                                             | `enemy.minDifficulty` 为四态 `WikiFact<Int>`（`known` 时须在 `1..10`）；`difficultyRules[].minDifficulty` 为可空整数（`1..10`）                  |
+| `armorPenetrationAngles`     | 为空数组 `[]` 或长度 `3..4` 的整数数组（每项 `0..10`）                                                                                                                                                                                                                                   | 敌人攻击分量多角度入射穿甲等级（爆炸常见 3 档如 `[6,5,6]`，近战/直击常见 4 档如 `[2,0,0,0]`）                                                    |
+| `enemy.attacks[].components[]` 扩展字段 | `damageSummaryZh`（可选文本）、`shockwaveRadiusMeters`（非负浮点）、`inflictedStatusEffects`（字符串数组）                                                                                                                                                                       | 用于表达每秒持续伤害（如 `"标准 3/s、耐久 0/s（持续 4 秒）"`）、爆炸冲击波半径及附加异常状态说明                                                 |
+| `portraitAssetKey` / `attacks[].imageAssetKey` | 不含 `.webp` 的资产文件名                                                                                                                                                                                                                                                          | `portraitAssetKey` 对应 `assets/portraits/*.webp`；`attacks[].imageAssetKey` 对应 `assets/enemy_weapons/*.webp`（均 `<= 640×640`、`<= 150 KB`）  |
+| `statusEffectProfile.overrides[]` | `isExtra`（默认 `false`）、`immune`（默认 `false`）、`labelZh`、`minThreshold`、`maxThreshold`、`damageMultiplier`、`durationMultiplier`                                                                                                                                          | `isExtra=true` 表示基线外额外异常状态行，`statusId` 不得与基线重复且**必须提供**非空 `labelZh`、`minThreshold`、`maxThreshold`；`immune=true` 在 UI 渲染为“免疫” |
 | 数值四态 `status`            | `known`、`unknown`、`not_applicable`、`unlimited`                                                                                                                                                                                                                                                                        | `known` 必须填非负 `value`；其他三态 **不能写 `value`**（或必须为 `null`）；`unlimited` 仅允许用于 `stratagem.uses` 与 `weapon.magazineCapacity` |
 
 ### 数值字段常用写法
@@ -102,7 +112,7 @@ wiki-content/
 
 ---
 
-## 3. 五类常见更新操作步骤（SOP）
+## 3. 九类常见更新操作步骤（SOP）
 
 ### 场景 1：新增一个战备
 
@@ -211,97 +221,244 @@ wiki-content/
 
 ### 场景 3：新增敌人或敌人变种
 
-#### A. 新增基础型敌人
+#### A. 新增基础型敌人（`schemaVersion = 3` 完整模板）
 
-打开对应 `wiki-content/enemies/<faction>/<sizeClass>.json`（例如终结族巨型：
-`enemies/terminid/massive.json`），在 `"entries"` 数组内追加一条：
-
-- 阵营图标可以直接复用现有 `moko-resources` 里的 `"ic_terminid"`、`"ic_automaton"` 或
-  `"ic_illuminate"`。
+打开对应 `wiki-content/enemies/<faction>/<sizeClass>.json`（例如终结族小型：
+`enemies/terminid/small.json`），在 `"entries"` 数组内追加一条。若包含立绘与武器插图，先按场景 9 准备好 WebP 资源；阵营图标可直接复用 `moko-resources` 里的 `"ic_terminid"`、`"ic_automaton"` 或 `"ic_illuminate"`。
 
 ```json
 {
-  "entries": [
-    {
-      "entryId": "hd2.enemy.bile_titan",
-      "kind": "enemy",
-      "nameZh": "胆汁泰坦",
-      "nameEn": "Bile Titan",
-      "aliases": [
-        { "locale": "zh-CN", "text": "泰坦" }
-      ],
-      "summary": "终结族超重型单位，头部覆盖重甲，腹部毒囊可破坏。",
-      "iconKey": "ic_terminid",
-      "sourceId": "wikigg_bile_titan",
-      "verifiedPatch": "01.002.000",
-      "enemy": {
-        "faction": "terminid",
-        "sizeClass": "massive",
-        "familyKey": "bile_titan",
-        "parts": [
-          {
-            "partId": "head",
-            "nameZh": "头部甲壳",
-            "armor": { "status": "known", "value": 4 },
-            "notes": "重穿反坦克武器直击头部可快速击杀。"
-          },
-          {
-            "partId": "bile_sac",
-            "nameZh": "腹部毒囊",
-            "armor": { "status": "known", "value": 0 },
-            "notes": "破坏后失去远程喷吐能力。"
-          }
-        ]
-      },
-      "relations": []
-    }
-  ]
-}
-```
-
-#### B. 新增变种敌人（推荐用继承 + 局部覆写）
-
-如果变种大部分部位和基础型一样，只需在对应 `enemies/<faction>/<sizeClass>.json` 的 `"entries"` 内写
-`extends` + `partOverrides`（构建时会自动展开成独立完整部位表）：
-
-```json
-{
-  "entryId": "hd2.enemy.charger_spore",
+  "entryId": "hd2.enemy.example_bug",
   "kind": "enemy",
-  "nameZh": "孢子强袭虫",
-  "nameEn": "Spore Charger",
-  "aliases": [{ "locale": "zh-CN", "text": "迷雾牛" }],
-  "summary": "周身散发孢子迷雾的强袭虫变种。",
+  "nameZh": "示例终结族",
+  "nameEn": "Example Terminid",
+  "aliases": [
+    { "locale": "zh-CN", "text": "示例虫" }
+  ],
+  "summary": "一句话列表摘要。",
   "iconKey": "ic_terminid",
-  "sourceId": "wikigg_charger_spore",
-  "verifiedPatch": "01.002.000",
+  "portraitAssetKey": "example_bug_portrait",
+  "quote": {
+    "textZh": "来自官方资料的背景引语。",
+    "attributionZh": "《绝地潜兵2》官方资料"
+  },
+  "overviewZh": "详情页百科档案顶部的完整简介。",
+  "changeHistory": [
+    {
+      "patchVersion": "1.001.100",
+      "date": "2024-09-17",
+      "changeType": "change",
+      "descriptionZh": "生命值调整示例。"
+    }
+  ],
+  "sourceId": "wikigg_example_bug",
+  "verifiedPatch": "01.001.200",
   "enemy": {
     "faction": "terminid",
-    "sizeClass": "heavy",
-    "familyKey": "charger",
-    "extends": "hd2.enemy.charger",
-    "partOverrides": [
+    "sizeClass": "small",
+    "familyKey": "example_bug",
+    "mainPoolId": "main",
+    "pools": [
       {
-        "partId": "abdomen",
-        "notes": "尾部受击或击杀时会产生孢子爆炸伤害。"
+        "poolId": "main",
+        "labelZh": "主体血池",
+        "maxHealth": { "status": "known", "value": 60 },
+        "isMain": true
       },
       {
-        "partId": "spore_sac",
-        "nameZh": "背部孢子囊",
-        "armor": { "status": "known", "value": 2 },
-        "notes": "变种新增部位。",
-        "isNewPart": true
+        "poolId": "head_pool",
+        "labelZh": "头部血池",
+        "maxHealth": { "status": "known", "value": 20 }
+      }
+    ],
+    "parts": [
+      {
+        "partId": "main",
+        "nameZh": "主体躯干",
+        "healthPoolRef": "main",
+        "armor": { "status": "known", "value": 0 },
+        "durability": { "status": "known", "value": 0.0 },
+        "toMainRatio": { "status": "known", "value": 1.0 },
+        "explosionResistance": { "status": "known", "value": 0.0 },
+        "onBreak": [
+          { "effectType": "fatal", "descriptionZh": "主体血池归零立即击杀" }
+        ]
+      },
+      {
+        "partId": "head",
+        "nameZh": "头部",
+        "healthPoolRef": "head_pool",
+        "armor": { "status": "known", "value": 0 },
+        "durability": { "status": "known", "value": 0.0 },
+        "toMainRatio": { "status": "known", "value": 1.0 },
+        "damageCapToMain": true,
+        "explosionResistance": { "status": "known", "value": 1.0 },
+        "onBreak": [
+          { "effectType": "fatal", "descriptionZh": "头部破坏立即击杀" }
+        ]
+      }
+    ],
+    "subFactionZh": "常规终结族",
+    "infoboxDescriptionZh": "信息卡简要战术定位。",
+    "minDifficulty": { "status": "known", "value": 1 },
+    "staggerThreshold": { "status": "known", "value": 1 },
+    "spawning": {
+      "summaryParagraphs": ["全难度下在虫族入侵与巡逻队中生成。"],
+      "spawnTags": ["全难度", "虫族入侵", "巡逻队"],
+      "difficultyRules": [
+        { "minDifficulty": 4, "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。" }
+      ]
+    },
+    "behavior": {
+      "paragraphs": ["靠近潜兵进行近战攻击，必要时可呼叫增援。"],
+      "traits": ["翻越障碍", "呼叫增援"],
+      "canCallReinforcements": true
+    },
+    "elementalProfile": {
+      "useDefaultBaseline": true,
+      "overrides": [
+        { "elementId": "fire", "multiplier": 0.5 }
+      ]
+    },
+    "statusEffectProfile": {
+      "baselineId": "standard_small",
+      "overrides": []
+    },
+    "attacks": [
+      {
+        "attackId": "claw_swipe",
+        "nameZh": "抓挠",
+        "imageAssetKey": "scavenger_tearing_pincers",
+        "descriptionZh": "近距离挥爪攻击。",
+        "isPrimary": true,
+        "components": [
+          {
+            "componentId": "melee_claw",
+            "labelZh": "近战抓挠",
+            "damageType": "melee",
+            "standardDamage": { "status": "known", "value": 40 },
+            "durableDamage": { "status": "known", "value": 30 },
+            "armorPenetrationAngles": [2, 0, 0, 0],
+            "staggerForce": { "status": "known", "value": 10 },
+            "pushForce": { "status": "known", "value": 5 },
+            "demolitionForce": { "status": "known", "value": 10 }
+          }
+        ]
+      }
+    ],
+    "tacticalTips": [
+      {
+        "textZh": "可使用漫游车或爆炸武器高效清理。",
+        "subTips": ["优先击杀可呼叫增援的个体。"],
+        "relatedEntryIds": ["hd2.stratagem.bp_guard_dog_rover"]
       }
     ]
   },
+  "relations": []
+}
+```
+
+#### B. 新增变种敌人（`extends` 继承与局部覆写边界）
+
+以 `wiki-content/enemies/terminid/small.json` 中已落地的 `孢裂食腐虫`（`hd2.enemy.scavenger_spore_burst`）和 `毒瘴食腐虫`（`hd2.enemy.scavenger_noxious`）为例，变种通过 `enemy.extends` 继承基础型后按需覆写：
+
+```json
+{
+  "entryId": "hd2.enemy.scavenger_spore_burst",
+  "kind": "enemy",
+  "nameZh": "孢裂食腐虫",
+  "nameEn": "Spore Burst Scavenger",
+  "summary": "孢裂变种中的食腐虫变体，死亡时会爆炸并释放酸液孢子云。",
+  "iconKey": "ic_terminid",
+  "portraitAssetKey": "scavenger_spore_burst_portrait",
+  "overviewZh": "孢裂食腐虫是食腐虫在孢裂变种中的变体，属于小型终结族。",
+  "changeHistory": [
+    {
+      "patchVersion": "1.003.000",
+      "date": "2025-05-13",
+      "changeType": "fix",
+      "descriptionZh": "孢裂食腐虫现在可以正常攻击了。"
+    }
+  ],
+  "sourceId": "wikigg_scavenger_spore_burst",
+  "verifiedPatch": "01.003.000",
+  "enemy": {
+    "faction": "terminid",
+    "sizeClass": "small",
+    "familyKey": "scavenger",
+    "extends": "hd2.enemy.scavenger",
+    "subFactionZh": "孢裂变种",
+    "minDifficulty": { "status": "known", "value": 2 },
+    "statusEffectProfile": {
+      "baselineId": "standard_small",
+      "overrides": [
+        {
+          "statusId": "gloom_haze",
+          "isExtra": true,
+          "labelZh": "阴霾",
+          "minThreshold": 0.0,
+          "maxThreshold": 1.0,
+          "damageMultiplier": 1.0,
+          "durationMultiplier": 1.0
+        }
+      ]
+    },
+    "attacks": [
+      {
+        "attackId": "mycotic_explosion",
+        "nameZh": "死亡时爆炸",
+        "imageAssetKey": "mycotic_explosion",
+        "isPrimary": false,
+        "components": [
+          {
+            "componentId": "explosion",
+            "labelZh": "孢子爆炸",
+            "damageType": "explosive",
+            "standardDamage": { "status": "known", "value": 25 },
+            "durableDamage": { "status": "unknown" },
+            "armorPenetrationAngles": [6, 5, 6],
+            "innerRadiusMeters": 1.0,
+            "outerRadiusMeters": 2.0,
+            "shockwaveRadiusMeters": 2.5
+          },
+          {
+            "componentId": "acid_splash",
+            "labelZh": "酸液飞溅",
+            "damageType": "status",
+            "standardDamage": { "status": "unknown" },
+            "durableDamage": { "status": "unknown" },
+            "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+            "armorPenetrationAngles": [1, 1, 1, 0],
+            "inflictedStatusEffects": ["酸液飞溅（Acid Splash）"]
+          }
+        ]
+      }
+    ],
+    "replaceAttacks": false,
+    "tacticalTips": [
+      {
+        "textZh": "处于燃烧状态下死亡的孢裂变种不会释放孢子。",
+        "relatedEntryIds": ["hd2.stratagem.sw_flamethrower"]
+      }
+    ],
+    "replaceTacticalTips": true
+  },
   "relations": [
-    { "type": "variant_of", "targetId": "hd2.enemy.charger" }
+    { "type": "variant_of", "targetId": "hd2.enemy.scavenger" }
   ]
 }
 ```
 
-- 覆写基础型已有部位：`partId` 必须存在于基础型，`isNewPart` 默认为 `false`（可省略），未写的字段自动继承基础型。
-- 为变种新增全新部位：必须设置 `"isNewPart": true` 且提供 `"nameZh"`。
+**继承 / 不继承规则与避坑提醒：**
+
+1. **绝不继承的顶层字段**：`portraitAssetKey`、`quote`、`overviewZh`、`changeHistory` **不会**从父级继承；变体若需展示立绘、引语、简介或更新历史，必须自行填写。
+2. **血池与部位覆写**：`poolOverrides` / `partOverrides` 仅覆写基础型中已有 `poolId` / `partId` 的非空字段；新增全新血池/部位须设 `"isNewPool": true`（配 `labelZh`）或 `"isNewPart": true`（配 `nameZh`）。
+3. **百科字段与列表合并**：
+   - `subFactionZh`、`infoboxDescriptionZh`、`minDifficulty`、`staggerThreshold`、`pushThreshold`、`spawning`、`behavior`：子项填写即覆盖，省略则继承基础型。
+   - `elementalProfile` / `statusEffectProfile`：省略则继承；若声明相同 `baselineId` 则按 `statusId`/`elementId` 合并 `overrides`，`isExtra = true` 可追加基线外状态（如孢裂食腐虫的 `gloom_haze`）。
+   - `attacks`：`replaceAttacks = false`（默认）时按 `attackId` 追加或覆写父级招式（如孢裂食腐虫保留基础“抓挠”并追加“死亡时爆炸”）；`replaceAttacks = true` 时完全替换为自身列表（如 `毒瘴食腐虫` 替换为全新三招）。
+   - `tacticalTips`：`replaceTacticalTips = true` 或自身 `tacticalTips` 非空时替换为自身列表，否则继承父级。
+4. **未核验字段必须显式标 `unknown`（严禁脑补抄父级）**：例如 `毒瘴食腐虫` 在资料站尚缺精确最低难度与踉跄阈值时，必须显式写 `"minDifficulty": { "status": "unknown" }`、`"staggerThreshold": { "status": "unknown" }`，否则会错误继承基础型普通食腐虫的 `1` 而误导玩家。同时建议在 `relations` 中补充 `variant_of` 以便图鉴页展示变体画廊。
 
 ---
 
@@ -383,15 +540,14 @@ wiki-content/
 
 ### 场景 7：新增敌人多视角部位 WebP 与绿色区域映射
 
-1. **准备图片**：将每个角度每个部位的图片压缩为 **`.webp`** 放入
+1. **准备图片**：将视角底图、高亮蒙版与独立部位图压缩为 **`.webp`** 放入
    `wiki-content/assets/anatomy/<enemySlug>_<viewId>_<partId>.webp`（ **严禁 `.svg`**，分辨率
-   `<= 1200×900`，单张体积 `<= 350 KB`）。
+   `<= 1200×900`，单张体积 `<= 350 KB`）。同视角部位推荐采用 `900×600` 共享底图配合 `VP8L` 无损透明高亮蒙版（`*_mask.webp`）；剥甲后或独立机位部位则直接提供完整整图。
 2. **编写解剖描述**：新建 `wiki-content/anatomy/<enemyId>.json`（文件名必须等于 `enemyId`）：
-    - `defaultAssetKey`：默认展示的 WebP `assetKey`；
-    - `partAssets`：`<partId> -> <assetKey>` 映射表（切换或点选该部位时直接切换为对应图片；若当前视角无该部位，列表点击会自动切到包含该部位的视角）；
-    - `hitMap`（可选）：由离线脚本识别原图亮绿色区域生成的 `width x height` 调色板与 `intactRle`/
-      `brokenRle` 透明点击映射层；若主体图仅含 `MAIN` 文字而无具体绿色高亮区域，则不写入 `hitMap`，仅保留
-      `partAssets["main"]` 供列表点击切换。
+    - `defaultAssetKey`：默认展示的 WebP `assetKey`，其宽高比须与 `views[].width` / `height` 一致；
+    - `partAssets`：`<partId> -> <assetKey>` 非空映射表（须与视角声明宽高比一致；同视角共用底图时可指向共享底图 `assetKey`，独立整图则指向对应整图）；
+    - `partOverlayAssets`（可选）：`<partId> -> <overlayAssetKey>` 高亮蒙版映射表；凡在 `partOverlayAssets` 中声明的 `partId` 必须同时存在于 `partAssets` 中，且蒙版 WebP 宽高比须与视角声明一致（剥甲等独立整图无需配置此项）；
+    - `hitMap`（可选）：由离线脚本识别原图亮绿色区域生成的 `width x height`（`1..600`，常用 `150x100`）调色板 `partPalette` 与 `intactRle`/`brokenRle` 透明点击映射层（`0` 为空白，`1..N` 对应 `partPalette`，偶数长度 `[值, 连续像素数, ...]` 且总和等于 `width * height`）；若主体图仅含 `MAIN` 文字而无具体绿色高亮区域，则不写入 `hitMap`，仅保留 `partAssets["main"]` 供列表点击切换。
 
 ---
 
@@ -404,6 +560,23 @@ wiki-content/
 3. **分组推荐**：在 `wiki-content/matchups/recommendations.json` 按
    `(enemyId, partId, partState, goal)` 登记编辑实证推荐与 `priorityOrder`
    （若同补丁同条件下实测与规则推算冲突，对位引擎会自动标记“待复核”并从推荐列表中剔除）。
+
+---
+
+### 场景 9：维护敌人立绘、武器插图 WebP 与通用元素/异常状态基线（`enemy_defaults.json`）
+
+1. **转换与放置立绘 / 敌人武器插图**：
+   - **立绘**：放入 `wiki-content/assets/portraits/<portraitAssetKey>.webp`，在条目顶层写 `"portraitAssetKey"`。录入后将自动用于**敌人列表卡片、详情顶部档案卡、独立变体画廊及「解剖与对位」/「说明与关联」关联卡片**（未录入时自动回退阵营 `iconKey`）。
+   - **敌人武器插图**：放入 `wiki-content/assets/enemy_weapons/<imageAssetKey>.webp`，在 `enemy.attacks[].imageAssetKey` 引用。
+   - **硬性规格**：**严禁 `.svg`**，仅允许 `.webp`，硬上限分辨率 **`<= 640×640`**（推荐 **`320×320`**）、单张体积 **`<= 150 KB`**。可使用 `ffmpeg` 保持透明通道等比缩放导出：
+     ```powershell
+     ffmpeg -i input.png -vf "scale='min(320,iw)':'min(320,ih)':force_original_aspect_ratio=decrease" -c:v libwebp -quality 85 -compression_level 6 output.webp
+     ```
+2. **维护 `wiki-content/rules/enemy_defaults.json`**：
+   - `elementalDefaults[]`：定义通用元素伤害默认倍率（`elementId`、`labelZh`、`defaultMultiplier`）。
+   - `statusBaselines[]`：按 `baselineId`（当前为 `standard_small`）定义通用异常状态阈值与倍率（`statusId`、`labelZh`、`minThreshold`、`maxThreshold`、`damageMultiplier`、`durationMultiplier`）。
+   - `statusFormulaNoteZh` 与 `partTableFootnotesZh[]`：分别控制异常状态触发概率说明与部位数据表底部 6 条通用附注；顶层须填写已在 `sources.json` 登记的 `sourceId`。
+   - **基线 vs 差异覆写原则**：仅将全阵营/全体型档位共用的默认值放入 `enemy_defaults.json`；单个敌人的特殊抗性（如 `fire` `0.5`）或专属状态（如 `gloom_haze` + `"isExtra": true`）一律写在各自条目 `elementalProfile.overrides` / `statusEffectProfile.overrides` 中。
 
 ---
 
@@ -436,7 +609,14 @@ wiki-content/
 | `training.order 必须从 1 连续编号至 N`                                 | 删除或插入可训练战备后序号断号或重复                                                                        | 检查所有带 `training` 的战备，确保 `order` 为连续的 `1..N`                        |
 | `status=known 时 value 不能为空` / `非 known 状态时 value 必须为 null` | `known` 忘了填 `value`，或 `unknown` 多写了 `value`                                                         | 检查 `WikiFact` 四态结构                                                          |
 | `覆写目标部位在基础型中不存在`                                         | `partOverrides` 写错了 `partId`，或新增部位漏了 `"isNewPart": true`                                         | 核对基础型 `parts[].partId` 或补充 `"isNewPart": true`                            |
-| `严禁使用 SVG 作为解剖底图` / `WebP 分辨率 ... 超出上限`               | `assets/anatomy/` 放入了 `.svg` 或分辨率/体积超过 `1200×900` / `350 KB`                                     | 转换为 `<= 1200×800` 的 `.webp` 并压缩体积                                        |
-| `检测到非相邻边 ... 自交或重叠` / `坐标超出归一化区间`                 | 多边形顶点自交或未归一化到 `[0.0, 1.0]`                                                                     | 检查多边形顶点顺序并将坐标除以底图宽高归一化                                      |
+| `严禁使用 SVG 作为图片资产` / `WebP 分辨率 ... 超出上限`               | `assets/anatomy/`、`assets/portraits/` 或 `assets/enemy_weapons/` 放入了 `.svg`、非 `.webp` 或分辨率/体积超出对应目录上限（解剖 `1200×900` / `350 KB`；立绘与武器 `640×640` / `150 KB`） | 按场景 7 / 场景 9 的 `ffmpeg` 命令转为合规 `.webp` 并压缩体积                     |
+| `部位图片 WebP 不存在或未通过校验` / `部位蒙版图片 WebP 不存在或未通过校验` / `partAssets 引用的部位不存在` / `partOverlayAssets 引用的部位不存在` / `partOverlayAssets 引用的部位必须在 partAssets 中声明底图` / `声明宽高比 ... 不一致` | `anatomy/<enemyId>.json` 引用的底图或蒙版 WebP 缺失、部位 ID 拼错、`partOverlayAssets` 未在 `partAssets` 声明底图或图片宽高比与视角声明不一致 | 核对 `assets/anatomy/` 文件名、展开后的 `parts[].partId`、`partAssets` 与 `partOverlayAssets` 对应关系及 `width`/`height` 比例 |
+| `RLE 像素总数 (...) 与 hitMap 尺寸 (...) 不一致` / `RLE 部位索引越界` / `hitMap 尺寸 ... 必须在 1..600 范围内` | `hitMap` 的 `intactRle`/`brokenRle` 游程总和、调色板索引或尺寸不合法                                        | 检查 `partPalette`（`0` 为空白，`1..N` 对应部位）及各段游程之和是否等于 `width * height`                          |
 | `wiki_gg 来源必须填写协议 license`                                     | `sources.json` 中 `wiki_gg` 条目缺少 `license` 或 `url`                                                     | 补齐 `url` 与 `license`（如 `CC BY-SA 4.0`）                                      |
 | `patchVersion 未在 damage_rules.json 中定义`                           | `evidence.json` 或 `recommendations.json` 使用了未登记的补丁号                                              | 先在 `wiki-content/rules/damage_rules.json` 增加对应 `patchVersion`               |
+| `assets/portraits 中不存在立绘 WebP` / `assets/enemy_weapons 中不存在武器 WebP` | 拼错了 `portraitAssetKey` 或 `attacks[].imageAssetKey`，或忘记把 `.webp` 放进对应目录                      | 核对 `wiki-content/assets/portraits/` 或 `enemy_weapons/` 下的文件名（不含 `.webp`） |
+| `armorPenetrationAngles 为空或长度必须为 3..4` / `每项必须在 0..10 范围内` | 敌人攻击分量的多角度穿甲数组长度不是 3 或 4，或数值越界                                                     | 保持空数组 `[]`（未知）或填写 3~4 个 `0..10` 整数                                 |
+| `minDifficulty 必须在 1..10 范围内`                                    | `enemy.minDifficulty` 或 `spawning.difficultyRules[].minDifficulty` 超出绝地潜兵难度范围 `1..10`            | 修改为 `1..10` 整数，未知请用 `{"status": "unknown"}`                             |
+| `tacticalTips.relatedEntryIds` 目标不存在                              | 战术建议引用的 `entryId` 拼写错误或尚未收录                                                                 | 核对目标条目的 `entryId` 或先录入该关联条目                                       |
+| `声明 ... 时必须存在 rules/enemy_defaults.json` / `elementId 在 enemy_defaults.json 中不存在` / `baselineId 在 enemy_defaults.json 中不存在` / `statusId (...) 在基线 ... 中不存在` | 缺失 `enemy_defaults.json`，或条目中引用了未在通用基线中定义的 `elementId` / `baselineId` / `statusId`       | 核对 `enemy_defaults.json` 中的 ID；基线外专属状态须加 `"isExtra": true`          |
+| `isExtra=true 时必须提供非空 labelZh` / `必须提供 minThreshold` / `必须提供 maxThreshold` / `不得与基线 ... 已有项重复` | 额外异常状态行缺少必填字段，或 `statusId` 与基线重复 / `minThreshold > maxThreshold`                          | 补全 `labelZh`、`minThreshold`、`maxThreshold` 并保证 `minThreshold <= maxThreshold` |

@@ -17,6 +17,7 @@ data class AnatomyView(
     val labelZh: String,
     val defaultAssetKey: String,
     val partAssets: Map<String, String> = emptyMap(),
+    val partOverlayAssets: Map<String, String> = emptyMap(),
     val assetRevision: String,
     val width: Int,
     val height: Int,
@@ -26,6 +27,10 @@ data class AnatomyView(
     /** 根据当前选中部位解析应显示的图片 `assetKey`；当前视角无该部位图时回退为 [defaultAssetKey]。 */
     fun resolveAssetKey(selectedPartId: String?): String =
         selectedPartId?.let { partAssets[it] } ?: defaultAssetKey
+
+    /** 根据当前选中部位解析叠加高亮蒙版的 `assetKey`；独立整图或未配置蒙版时返回 null。 */
+    fun resolveOverlayAssetKey(selectedPartId: String?): String? =
+        selectedPartId?.let { partOverlayAssets[it] }
 }
 
 @Serializable

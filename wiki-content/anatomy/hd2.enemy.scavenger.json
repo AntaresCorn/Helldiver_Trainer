@@ -11,9 +11,9 @@
         "limbs": "scavenger_front_limbs",
         "main": "scavenger_front_main"
       },
-      "assetRevision": "zh_v2",
-      "width": 1200,
-      "height": 800,
+      "assetRevision": "zh_v3_opt1a",
+      "width": 900,
+      "height": 600,
       "sourceId": "wikigg_scavenger",
       "hitMap": {
         "width": 150,
@@ -901,15 +901,20 @@
     {
       "viewId": "side",
       "labelZh": "侧面视角",
-      "defaultAssetKey": "scavenger_side_head",
+      "defaultAssetKey": "scavenger_side_base",
       "partAssets": {
-        "head": "scavenger_side_head",
-        "limbs": "scavenger_side_limbs",
-        "main": "scavenger_side_main"
+        "head": "scavenger_side_base",
+        "limbs": "scavenger_side_base",
+        "main": "scavenger_side_base"
       },
-      "assetRevision": "zh_v2",
-      "width": 1200,
-      "height": 800,
+      "partOverlayAssets": {
+        "head": "scavenger_side_head_mask",
+        "limbs": "scavenger_side_limbs_mask",
+        "main": "scavenger_side_main_mask"
+      },
+      "assetRevision": "zh_v3_opt1a",
+      "width": 900,
+      "height": 600,
       "sourceId": "wikigg_scavenger",
       "hitMap": {
         "width": 150,

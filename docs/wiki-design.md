@@ -1,419 +1,275 @@
-# Helldiver Trainer 游戏资料库（Wiki）设计方案
+# Helldiver Trainer 游戏资料库（Wiki）设计与实施总结
 
-本文档面向 Android 与 Desktop（JVM）双端，规划如何在现有训练器中接入《Helldivers
-2》离线游戏资料库，并为后续的敌人交互图鉴、本地 AI 问答和独立资料包更新留出统一底座。
-
----
-
-## 1. 目标与分期路线图
-
-核心原则： **一次录入，多处复用**。所有战备、武器、敌人的数据由同一份版本库 JSON 维护，构建期分别生成训练器清单和
-Wiki 离线数据包；后续的交互图鉴与本地 AI 问答直接调用同一套共享仓库接口，不重复造轮子。
-
-| 阶段                               | 核心交付                                                                                                                                                              | 明确边界（本期不做）                                                                                                                 | 验收标志                                                                                                                                                                                                              |
-|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **第一期：离线基础 Wiki**          | 战备库迁入单一 JSON 源；补齐 3 件武器 + 3 个敌人样本；资料库入口、搜索、分类筛选、详情页与返回状态管理                                                                | 不做敌人图片热区点击；不做武器/部位伤害推算与自动推荐；不接本地 AI；不支持热更新数据包                                               | 离线可搜可看三类条目；点击战备卡只进详情；训练器原有勾选与出题逻辑完全不受影响                                                                                                                                        |
-| **第二期：敌人图鉴与对位分析**     | 多视角可点击部位图、破甲前后预览、武器多分量伤害/穿甲规则推算、实测冲突仲裁、按目的分组的配装推荐                                                                     | 不做在线同步与本地 AI 自由对话                                                                                                       | 点图片部位或列表项联动高亮；切“破甲后”自动切换到暴露组织并刷新推荐；不同补丁或冲突记录不误出确定结论                                                                                                                  |
-| **第三期：本地 Agent 问答**        | 接入现有 `Llamatik` 本地模型，应用侧先查共享仓库生成卡片与结构化证据，再由模型做轻量解释并核验引用编号；在现有 `LlamatikTestPage` 联调演进、复用二期图鉴/对位分析能力 | 不依赖 2B 小模型自行发起多轮 Tool Calling；暂不新建独立正式问答页；未加载本地模型时不提供问答功能；沿用现有 `Downloads` 模型文件路径 | 同一战备手查与问答返回同一组方向键；问“机炮”能分别查出呼叫指令与内置 `weaponProfile` 属性；问“解放者”/“强袭虫”可区分同名变种并触发消歧胶囊；运行中引用编号失效、JSON 解析失败或模型异常时自动降级为候选卡片与原始字段 |
-| **第四期（按需）：独立数据包更新** | 资料包与高清图鉴按需下载、版本兼容校验、原子切换与损坏回退                                                                                                            | —                                                                                                                                    | 游戏大补丁后无需发版即可更新资料；更新失败自动回退到上一可用版本                                                                                                                                                      |
+本文档汇总并精简了原总设计及一至三期分期方案，面向 Android 与 Desktop（JVM）双端，记录《Helldivers 2》离线游戏资料库的**架构设计、一至三期实际落地成果与四期按需规划**。日常人工增改条目的操作步骤见 [wiki-update-guide.md](./wiki-update-guide.md)。
 
 ---
 
-## 2. 玩家体验与页面规则
+## 1. 目标、技术栈与分期进展
 
-### 2.1 典型使用场景
+### 1.1 核心原则
 
-| 玩家操作                                       | 首屏应该给出的结果                                                                                                               | 下一步动作                                               |
-|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
-| 搜索 `500kg`                                   | 命中“飞鹰”500KG 炸弹，卡片直接显示图标、分类与完整方向键 `↑ → ↓ ↓ ↓`                                                             | 点击卡片进入详情，查看解锁条件、冷却时间与出处           |
-| 搜索 `机炮`                                    | 命中“机炮（`hd2.stratagem.autocannon`）”及“自动哨戒炮”等近似条目，二期方案 A 已将机炮武器属性以 `weaponProfile` 内置于战备条目中 | 点开“机炮”同步查看呼叫指令与 APHET/FLAK 弹药配置         |
-| 选“敌人”并按阵营筛选，点开某只敌人             | 展示识别信息、已收录部位与护甲/机制摘要、以及所属家族与变种                                                                      | 点击查看某部位（如外甲 vs 内部暴露组织），或跳到相关变种 |
-| 问“飞鹰空袭怎么按”（三期）                     | 应用直接查出 ↑ → ↓ → 并渲染可点击战备卡片                                                                                        | 点击卡片打开战备详情                                     |
-| 问“两把解放者的弹匣差多少”（三期）             | 识别同名多型号后按相同配置与单位列出数值对比（`unknown` 标待核验不做差值）                                                       | 查看两侧原始字段值与核验补丁版本                         |
-| 在强袭虫前腿详情页问“用什么打这个部位”（三期） | 应用直接带入 `entryId + partId + previewState + goal` 调用二期 `recommendForPart` 出卡，再由模型做短解释                         | 点击推荐武器卡片跳转对应武器或战备详情                   |
+- **一次录入，多处复用**：战备、武器、敌人、解剖图与对位数据统一在版本库 `wiki-content/` 下以 JSON 维护；构建期由 `build-logic` 校验并同时产出**训练器静态清单**与 **Wiki 离线数据包**；基础检索、交互图鉴与本地 AI 问答全部复用同一套 `WikiRepository` 接口。
+- **平台隔离**：所有业务逻辑、数据模型、检索引擎、对位推算与问答编排均位于 `:composeApp` 的 `commonMain`，平台能力（系统返回、本地模型存储等）通过 `bridge/` 的 `expect`/`actual` 隔离。
 
-### 2.2 入口与页面布局
+### 1.2 当前技术栈基线（`gradle/libs.versions.toml`）
 
-- **入口位置**：在现有主页增加“资料库”入口。注意当前 `MainFragment.kt` 把 4 个按钮放在无滚动的
-  `Column` 中，新增按钮时需改用可垂直滚动容器以防手机横屏时内容被裁切（后续也可评估直接放入
-  `MainContainer.kt` 的底部栏 / 侧边栏）。
-- **资料库首页**：顶部搜索框 + 武器、敌人、战备三个分类入口。
-- **详情页阅读顺序**：识别信息（中英文名、图标、类型/阵营） → 常查字段（如呼叫指令、冷却、基础属性） →
-  说明与关联条目（如“呼叫的装备”“已收录变种”） → 资料来源与已核验补丁。关键字段未录入时统一显示
-  **“待核验”**，绝不填 0。
-- **战备卡片动作唯一**：在 Wiki 中点击战备卡片 **只打开详情页**，不触发训练器跳转或加入训练勾选，防止玩家误改训练池。
-- **宽窄屏布局断点**：
-    - **窄屏（宽度 `< 840dp`）**：采用“列表页 → 详情页”逐级跳转。
-    - **宽屏（宽度 `≥ 840dp`，即 `ScreenAdapter.kt` 的 `WindowType.Expanded`）**：左侧显示搜索与列表，右侧并排显示当前详情。
-    - **注意 Desktop 默认窗口**：当前 `main.kt` 的默认窗口为 `750.dp × 530.dp`（处于 `Medium` 档，
-      `isTwoPaneCandidate()` 为 `true`）。750dp 宽同时塞下左侧列表、右侧详情（以及二期图鉴热区与部位面板）会过于拥挤，因此
-      **Wiki 双栏模式只在宽度 `≥ 840dp` 时启用**（或同步调大 Desktop 默认窗口宽度）。
+- 应用版本：`1.8.0`（`versionCode = 11`）
+- 核心框架：Kotlin `2.5.0`、AGP `9.5.3`（`androidKotlinMultiplatformLibrary`）、Compose Multiplatform `1.13.0`、Navigation Compose `2.10.0`、Koin `4.2.2`
+- 数据与资源：`kotlinx-serialization` `1.13.0`、`kotlinx-coroutines` `1.11.0`、`moko-resources` `0.27.1`
+- 本地 AI：Koog `1.5.0`、Llamatik `2.7.0`（默认推荐模型由随 App 发版绑定的 `LocalModelRegistry` 声明，当前为 `MiniCPM5-2B-Q4_K_M.gguf`，存放于应用私有目录并实现 Android 零外部存储权限，通过 `ModelScope` 主源 / `HF-Mirror` 备源流式断点续传下载与 SHA-256 校验管理）
 
-### 2.3 状态保留与跨平台返回链路
+### 1.3 分期路线图与落地状态
 
-页面把 **查询状态**和 **详情浏览历史**分开保存，不因宽窄屏切换而丢失上下文：
-
-1. **查询状态**：当前关键词、选中的大类（武器/敌人/战备）、附加筛选项（分类/槽位/阵营）、列表当前首个可见条目
-   ID 与滚动像素偏移。
-    - 修改关键词、切换大类或清除筛选后，列表回到顶部。
-    - 切换大类时保留关键词，自动去掉不适用于新大类的筛选项；零命中时保留当前筛选条件并提供“清除筛选”按钮；主动清空关键词则显示当前分类全部目录。
-2. **详情浏览历史（内部历史栈）**：保存按打开顺序排列的 `entryId` 列表，以及每条详情各自的滚动位置。
-    - 在窄屏点击结果卡、或在宽屏右侧点击关联条目时，将新 `entryId` 压入历史栈。
-    - 在宽屏点击左侧另一张搜索结果卡时，直接替换为新的起点栈；若点击关联条目正好回到历史栈中已打开过的某条，则直接退回到那一层，避免套娃死循环。
-    - 在宽屏且右侧已打开详情时主动修改搜索词，清空旧详情历史，展示新搜索结果。
-3. **统一的返回顺序（顶部返回按钮与系统返回键一致）**：
-    - 先弹出详情历史栈的栈顶（例如：从“机炮武器详情”退回“机炮战备详情”，再退回“搜索结果列表”且恢复原滚动位置）。
-    - 详情栈已空且当前处于分类列表或搜索结果页时，退回资料库首页。
-    - 已在资料库首页时，退出资料库返回应用主页。
-4. **跨平台实现约束与会话生命周期**：
-    - `commonMain` 严禁直接引入 `androidx.activity.compose.BackHandler`。需采用 Compose Multiplatform
-      自带的跨平台返回拦截 API（或通过 `bridge/` 下 `expect`/`actual` 封装），Desktop 端支持按 `Esc`
-      触发同款返回逻辑。
-    - 扩展 `SuperScaffoldTopBar.kt` 增加可选 `onBack: (() -> Unit)?` 回调，不再写死
-      `navController.navigateUp()`。
-    - **进入与退出生命周期**：`MainFragment.kt` 跳转其他页面时带有
-      `popUpTo(MainContainer) { saveState = true }` 和 `restoreState = true`。Wiki **不**
-      沿用该状态持久化——每次从主页点击“资料库”进入时创建全新的 `WikiViewModel`
-      ，资料库内部跳转和返回全程保留状态，退出回主页后释放。
+| 阶段 | 状态 | 核心交付 | 明确边界（当期不做） | 当前落地基线 |
+| --- | --- | --- | --- | --- |
+| **第一期：离线基础 Wiki** | ✅ 已落地 | 战备库迁入单一 JSON 源并兼容老存档；补齐武器/敌人首批样本；离线检索、分类筛选、详情页与双端返回栈 | 敌人交互图鉴、伤害推算/推荐、本地 AI、热更新 | `114` 条可训练战备 + `4` 武器 + `4` 敌人（共 `122` 条）；`StratagemStore` 保持同步门面 |
+| **第二期：敌人图鉴与对位分析** | ✅ 已落地 | 每部位独立 WebP + RLE 点击映射、多视角与破甲前后预览；多分量伤害/穿甲推算、实测冲突仲裁、按目的分组推荐 | 在线热更新、本地 AI 问答、改动训练器同步清单签名 | `schemaVersion = 2`（`packVersion = 2.0.0`）；`4` 敌人 / `9` 视角 / `41` 张 WebP；`2` 补丁规则集、`6` 实测、`8` 推荐 |
+| **第三期：本地 Agent 问答与模型管理** | ✅ 已落地 | 问答能力迁入资料库搜索框（回车/确认在结果上方插入 AI 概览 + 点击“继续查询”无缝进入独立多轮问答页 `WikiAssistantPage`）；模型下载/挂载/切换收拢至设置页（`LocalModelRegistry` + `ModelDownloader` + `LocalModelManager`，应用私有目录零外部存储权限，`ModelScope` 主/`HF-Mirror` 备断点续传）；确定性多实体抽取、消歧、7 类意图直出权威卡片；短编号证据注入、客户端验真与分级降级 | 未下载模型时搜索栏静默不弹窗；不依赖小模型多轮 Tool Calling；不改 `schemaVersion = 2`；不自建配置服务器（随 App 发版切换模型） | `data/wiki/assistant/` 5 个核心模块 + `ai/` 5 个核心模块 + `5` 种权威卡片；`MiniCPM5-2B` JSON 流式防复读与双源断点续传下载 |
+| **敌人百科档案升级（三期深化）** | ✅ 已落地 | 补齐透明 3D 立绘与武器插图 WebP 通道、通用元素/状态基线 + 差异覆写、完整百科字段与 `extends` 全字段展平边界、对位主伤封顶/流血推算、AI 按需注入新字段证据，以及「身份证档案卡 + 2-Tab」详情页 | 仅先完成食腐虫家族变体样本扩充，其余重/巨型敌人待后续按同规范逐批录入 | `schemaVersion = 3`（`packVersion = 3.0.0`）；新增 `孢裂食腐虫`、`毒瘴食腐虫` 变体（6 敌人、共 `124` 条）；`3` 立绘 + `2` 武器 WebP；`9` 元素 + `17` 状态基线 + `6` 部位附注 |
+| **第四期：独立数据包更新** | ⏳ 按需规划 | 资料包与高清图鉴按需下载、版本兼容与哈希校验、原子切换与损坏回退 | 仅在包体增长或高频脱离发版更新时启动 | 收藏与训练勾选已在 `SharedKVManager` 解耦，仓库已具 `schemaVersion` 门禁 |
 
 ---
 
-## 3. 内容模型与数据契约
-
-### 3.1 核心实体
-
-| 对象                  | 必填字段                                                                                                                                                                 | 可选字段与约束                                                                                                                                                                                                              |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **公共条目**          | `entryId`（全局稳定，如 `hd2.weapon.autocannon`）、`kind`（`weapon` / `enemy` / `stratagem`）、`nameZh`、`sourceId`、对应类型子对象                                      | `nameEn`、`summary`、`iconKey`、`aliases[]`（每项带 `locale` 与 `text`）、`verifiedPatch`。条目改名、换图时 `entryId` 永远不变                                                                                              |
-| **战备子对象**        | `category`（7 类枚举：`eagle` / `orbital` / `support_weapon` / `backpack` / `vehicle` / `defensive` / `mission`）、`directions`（`UP` / `RIGHT` / `DOWN` / `LEFT` 序列） | `callInSeconds`、`cooldownSeconds`、`uses`、`unlockRequirement`、`training{legacyId, order}`。仅可训练战备携带 `training`，`order` 从 1 起按原全表顺序递增                                                                  |
-| **武器子对象**        | `slot`（`primary` / `secondary` / `throwable`）、`weaponClass`（按槽位约束的二级子类）、`configurations[]`                                                               | 每套配置有唯一 `configId`（基础配置固定为 `base`），记录型号/弹种/配件、弹匣容量、射速、射击模式与 `attacks[]`（每个攻击模式有唯一 `attackId`、游戏内伤害与穿甲）。列表索引只收基础配置与已录入型号；支援武器仍归属战备目录 |
-| **敌人子对象**        | `faction`、`sizeClass`（`small` / `medium` / `heavy` / `massive`）、`familyKey`、`parts[]`                                                                               | 每个部位有条目内唯一 `partId`、`nameZh`、护甲值与机制说明；`familyKey` 用于家族聚合；具体变种独立建条，通过 `variant_of` 指向基础型                                                                                         |
-| **条目关系**          | `type`、`targetId`（起点为当前条目）                                                                                                                                     | 一期支持 `calls_in`（战备 → 武器）和 `variant_of`（敌人/武器变种 → 基础型）。禁止自指与成环；可覆盖 `sourceId` 与适用条件；反向链接由构建期自动生成                                                                         |
-| **来源表（Sources）** | 唯一 `sourceId`、`title`、`sourceType`                                                                                                                                   | 迁移来源记录原代码位置与旧 ID；网页来源记录 URL、修订号或核验日期。游戏补丁版本单独记录，不拿代码迁移日期冒充游戏补丁                                                                                                       |
-
-### 3.2 关键建模规则
-
-1. **四态数值表达（区分“0”“无限”和“未知”）**：
-    - 数值字段必须明确标注状态：`known`（必须带具体数值与显式单位，如 `cooldownSeconds`、`fireRateRpm`）、
-      `unknown`（待核验，未填字段默认等价于此状态）、`not_applicable`（不适用，如无弹匣武器）；仅使用次数上限等字段允许
-      `unlimited`（无限制）。
-    - **筛选、排序与后续对比计算只采用 `known` 数据**，基础数值与舰船模块升级后的数值分开展示。
-    - 同一条目内若个别字段来源不同或更新滞后，允许在字段级覆盖 `sourceId`、`verifiedPatch` 与
-      `condition`；详情优先展示字段级来源，没有则继承条目默认来源。
-2. **同名装备与战备拆条**：
-    - 以“机炮”为例：`hd2.stratagem.autocannon` 保存呼叫指令与 `training.legacyId = "sw_4"`，并通过
-      `calls_in` 指向 `hd2.weapon.autocannon`
-      ；武器条目保存弹药、穿甲与伤害。详情页自动互链（“呼叫的装备” ↔ “对应战备”）。
-3. **敌人变种的维护与隔离**：
-    - 编辑源码中允许变种显式声明继承基础型并局部覆写（`extends` + `partOverrides`
-      ），避免几十个变种把相同部位复制粘贴多遍；
-    - **构建期会自动将继承关系展开为独立完整的部位列表**，确保运行时每个变种只展示自己已确认的数据，互不串台。
-
-### 3.3 最小战备 JSON 示例
-
-```json
-{
-  "entryId": "hd2.stratagem.eagle_airstrike",
-  "kind": "stratagem",
-  "nameZh": "“飞鹰”空袭",
-  "nameEn": "Eagle Airstrike",
-  "aliases": [{ "locale": "zh-CN", "text": "飞鹰空袭" }],
-  "iconKey": "eagle_airstrike",
-  "sourceId": "project_catalog_v1_8_0",
-  "stratagem": {
-    "category": "eagle",
-    "directions": ["UP", "RIGHT", "DOWN", "RIGHT"],
-    "cooldownSeconds": { "status": "unknown" },
-    "training": { "legacyId": "eagle_3", "order": 3 }
-  }
-}
-```
-
----
-
-## 4. 现有战备库迁移方案
-
-现有代码中有三处直接依赖 `StratagemStore.getAllStratagems()` 的同步返回值，迁移期间
-**必须保持该同步入口签名与行为稳定**，不能让训练器和冷启动等待 Wiki JSON 异步读取：
-
-| 现有调用点                               | 原有依赖逻辑                                                             | 迁移后的处理                                                                               |
-|------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| `App.kt`（`InitLocalData`）              | 当本地已选战备集合为空时，读取全部战备 ID 作为默认全选                   | 继续同步读取由构建期生成的 Kotlin 只读清单；纯 Wiki 条目（无 `training` 对象）不进入该集合 |
-| `StratagemSelectorPage.kt`               | 按全表顺序渲染勾选列表，以旧 `id` 作为列表键和持久化键                   | 保留原有 `legacyId`、顺序、图标和中文名；用户勾选结果继续按原键值对存盘                    |
-| `GameViewModel.kt`（`initStratagems()`） | 普通模式取全量；自选模式按已选 ID 过滤，不足 10 项时循环补齐至至少 10 项 | 返回既有 `StratagemItem` 与 `StratagemInput` 类型；另需补充空集合兜底（见下）              |
-
-### 现有战备数据核查与脏数据清理
-
-对现有 `StratagemStore.kt` 逐条核对后的实际基线如下：
-
-- 原代码共启用 **115** 条战备（飞鹰 8、轨道 12、支援武器 34、背包 14、载具 9、防守 19、任务
-  19；“轨道照明曳光弹”已注释跳过）。
-- **发现 1 组完全重复的脏数据**：`sw_1`（L258-263）与 `sw_6`（L288-293）名称均为 `“空爆火箭弹发射器”`
-  ，图标均为 `MR.images.sw_airburst_rocket_launcher`，指令均为 `[DOWN, UP, UP, LEFT, RIGHT]`。
-- **发现 1 组合法共用**：`ms_13`（上传数据）与 `ms_18`（将绝地喷射舱连接至驱逐舰）共用同一图标
-  `ms_upload_data` 和同一指令 `[LEFT, RIGHT, UP, UP, UP]`，属于正常现象。
-
-**拍板处理规则**：
-
-1. **合并去重为 114 条有效战备**（支援武器由 34 条减为 33 条）：迁移时保留 `sw_1`，移除重复的 `sw_6`。
-2. **老用户存档兼容与防崩溃保护**：
-    - 在 `SharedKVManager.kt` 的 `getSelectedStratagemIDs()` 读取逻辑中增加一次轻量化映射：若旧存档包含
-      `sw_6`，自动替换为 `sw_1` 并去重，防止老玩家只勾选了 `sw_6` 时更新后丢失选择。
-    - 顺手修复 `GameViewModel.initStratagems()` 的潜在除零隐患：若过滤后 `storedStratagems.isEmpty()`
-      ，自动回退为全部战备列表，避免 `ceil(10.0 / storedStratagems.size)` 抛出异常或崩溃。
-3. **构建校验规则区分**：`entryId`、`training.legacyId`、`training.order` 必须全库唯一； **`iconKey` 与
-   `directions` 允许跨条目复用**（保障 `ms_13` 与 `ms_18` 等正常共用情况能通过构建校验）。
-
----
-
-## 5. 存储、构建与检索设计
-
-### 5.1 单一数据源与双端产物
-
-首期采用 **“仓库内 JSON 内容源（战备按 7 个分类文件、武器/敌人按条目文件维护） → 构建期校验生成 →
-随包分发 + 内存索引”** 方案。先用真实条目实测加载耗时和内存，暂不引入 SQLite。
+## 2. 整体架构与模块清单
 
 ```mermaid
-flowchart TD
-    Src["内容源: 分类/条目 JSON 与来源表"] --> Gen["build-logic 构建校验与生成任务"]
-    Gen -->|" 1. 生成到 composeResources/files/ "| Pack["Wiki 离线包: 清单 / 摘要索引 / 分片详情 JSON"]
-    Gen -->|" 2. 生成到 commonMain 构建目录 "| Catalog["训练只读清单与 WikiIconRegistry"]
-    Pack --> Repo["WikiRepository (commonMain 单例)"]
-    Catalog --> Store["StratagemStore.getAllStratagems()"]
-    Store --> Trainer["App 启动 / 勾选页 / GameViewModel"]
-    Repo --> VM["WikiViewModel"]
-    VM --> UI["Wiki 列表与详情页"]
-    Repo -.->|" 二期 / 三期复用 "| Ext["交互图鉴分析 & 本地 Agent"]
+flowchart LR
+    Src["wiki-content/ (JSON + WebP)"] --> BL["build-logic (WikiValidator + WikiGenerator)"]
+    BL --> GenKt["GeneratedStratagemCatalog & WikiIconRegistry"]
+    BL --> Pack["composeResources/files/wiki/ (schemaVersion=3)"]
+    GenKt --> Trainer["StratagemStore / 训练器"]
+    Pack --> DS["ComposeResourceWikiDataSource"]
+    DS --> Repo["WikiRepositoryImpl (Single-flight 缓存)"]
+    Repo --> Search["WikiSearchEngine"]
+    Repo --> Matchup["WikiMatchupEngine"]
+    Repo --> Assist["WikiAssistantEngine + Parser + Verifier"]
+    Search --> WikiVM["WikiViewModel → WikiPage"]
+    Matchup --> WikiVM
+    Assist --> Session["WikiAssistantSessionManager (Koin 单例)"]
+    Reg["LocalModelRegistry (发版模型规格)"] --> ModelMgr["LocalModelManager (设置页下载/切换/挂载)"]
+    DL["KtorModelDownloader (ModelScope / HF-Mirror)"] --> ModelMgr
+    ModelMgr --> LLM["LlamatikLLMClient (按 PromptProfile 动态加载)"]
+    ModelMgr --> Session
+    LLM --> Session
+    Session --> WikiSearchAI["WikiPage 搜索框 AI 概览"]
+    Session --> ChatUI["WikiAssistantPage (继续多轮问答)"]
 ```
 
-### 5.2 KMP 工程落地关键点
+### 核心落地模块清单
 
-1. **资源读取与图标注册表**：
-    - Wiki JSON 产物输出到 `composeApp` 的 `composeResources/files/` 目录下，在 `commonMain` 通过
-      Compose Resources 的 `Res.readBytes(...)` + `kotlinx.serialization` 跨平台异步读取。
-    - 战备图标继续复用现有的 `moko-resources`（`MR.images.*`）。构建生成任务同时输出一份 Kotlin 映射表
-      `WikiIconRegistry`（`fun resolve(iconKey: String): ImageResource?`），直接引用 `MR.images` 常量。任何
-      JSON 里拼错了 `iconKey`，会在校验阶段直接打断构建，彻底杜绝运行时找不到图标。
-    - 后续武器或敌人大尺寸图鉴（如 1200×900） **禁止走 SVG**，统一使用 WebP 并约束单图分辨率与体积上限。
-2. **构建插件与测试基础设施**：
-    - 项目当前没有 `commonTest` 目录，也未在 `gradle/libs.versions.toml` 引入测试库。实施第一步前需补齐
-      `commonTest` 与 `kotlin-test` / `kotlinx-coroutines-test`。
-    - 校验逻辑（字段类型、关系防环、多边形合法性、来源引用）与代码生成逻辑体量较大，不适合堆在
-      `composeApp/build.gradle.kts` 中。应在根工程抽离独立的 `build-logic`（或复合构建插件），显式声明输入/输出目录以兼容
-      Gradle Configuration Cache 及当前 AGP 9.x（`androidKotlinMultiplatformLibrary`）任务图。
-3. **何时才升级为 SQLite**：
-    - 当内容扩充到数百个敌人及上千条交互/部位记录，在目标设备实测冷启动加载索引或搜索出现明显卡顿、峰值内存超预期时，再把
-      `WikiRepository` 底层替换为预构建 SQLite，上层界面与 Agent 调用方无需改接口。
-
-### 5.3 检索规范化与排序规则
-
-- **文本规范化**：检索前统一做大小写折合、全角转半角、去多余空格、去掉连字符 `-`，并 **剥离中英文引号（
-  `“”""`）与点号（`.`）**。这样搜 `AR23` 能命中 `AR-23`，搜 `飞鹰空袭` 能命中 `“飞鹰”空袭`，搜 `wasp` 或
-  `sos` 也能直接命中 `StA-X3 W.A.S.P.发射器` 与 `S.O.S.求救信标`。
-- **方向输入检索**：支持识别 `↑↓←→`、方向按键文字（`上下左右`）及 `WASD`（如 `wdsd`）。为避免玩家搜 `wasp`
-  或 `sw` 时误判为方向序列，约定： **仅当查询词去除空格后全部由合法方向字符组成且长度 ≥ 3 时**
-  才按方向序列检索（或直接在搜索栏旁提供方向小键盘快捷录入）。完全相同的方向序列允许返回多条结果（例如
-  `ms_13` 与 `ms_18`）。
-- **命中排序优先级**：
-    1. 完整正式名或完整型号精确命中（基础型号排在同家族改型前面）；
-    2. 经过核验的常用别名 / 俗称精确命中；
-    3. 名称或型号前缀命中；
-    4. 中文子串或方向连续子序列命中；
-       同优先级按显示名与 `entryId` 稳定排序。
-
-### 5.4 一期 `WikiRepository` 接口与并发保护
-
-一期 `WikiRepository` 作为 Koin 单例注册在 `DataModule`，对外只提供 3 个只读操作：
-
-| 接口                | 输入                                               | 返回与行为约定                                                                                             |
-|---------------------|----------------------------------------------------|------------------------------------------------------------------------------------------------------------|
-| `search(request)`   | 关键词 `text`、可选 `kind`、对应分类/槽位/阵营筛选 | 返回有序命中列表（含摘要、方向序列、图标键及命中原因），先过滤再打分排序；空关键词返回当前条件下的全部目录 |
-| `getEntry(entryId)` | 稳定 `entryId`                                     | 按需加载对应类型的详情分片并缓存；索引不存在返回 `Missing`，索引有但详情缺失视为数据包损坏                 |
-| `related(entryId)`  | 稳定 `entryId`                                     | 直接从内存索引读取正向与反向关系，返回关系类型、方向、目标摘要与适用条件                                   |
-
-**并发与错误恢复**：
-
-- 读取清单与分片失败区分 `ReadError`（I/O 或解析错误，界面保留列表并提供原位重试）与
-  `UnsupportedVersion`（包格式过新/不兼容，给出明确提示）。
-- 同一类型详情分片若同时被多个请求触发加载，只发起一次实际读取；读取失败的结果绝不写入成功缓存，确保下次重试能重新读取。
-- `WikiViewModel` 内的搜索请求使用可取消的最新流（如 `flatMapLatest`
-  ）或递增请求序号，快速改词或快速连点列表卡片时丢弃过期响应，只展示最后一次操作的结果。
+| 模块层级 | 实际路径 | 职责摘要 |
+| --- | --- | --- |
+| **构建插件** | `build-logic/src/main/kotlin/.../buildlogic/`（7 文件） | `WikiGeneratePlugin`、`WikiGenerateTask`、`WikiValidator`、`WikiAnatomyValidation`、`WikiGenerator`、`WikiBuildModels`、`WikiTextNormalizerBuild` |
+| **内容源** | `wiki-content/` | `sources.json`（14）、`stratagems/`（7 类 114 条）、`weapons/`（3 文件 4 条）、`enemies/`（3 文件 6 条）、`anatomy/`（4 JSON / 9 视角）、`assets/anatomy/`（41 WebP）、`assets/portraits/`（3 WebP）、`assets/enemy_weapons/`（2 WebP）、`rules/damage_rules.json`（2 补丁）、`rules/enemy_defaults.json`（9 元素 + 17 状态 + 6 附注）、`matchups/`（6 实测 + 8 推荐） |
+| **离线数据层** | `composeApp/.../data/wiki/`（20 文件） | `model/`（6 文件）、`datasource/`（2）、`repository/`（2，含 `schemaVersion = 3` 与 `enemy_defaults`/媒体读取）、`search/`（3）、`anatomy/AnatomyGeometry.kt`、`matchup/WikiMatchupEngine.kt`、`assistant/`（5，含独立纯 Kotlin `WikiOutputParser`） |
+| **Wiki UI 与状态** | `composeApp/.../ui/wiki/`（10 文件）、`viewmodel/WikiViewModel.kt` | `WikiPage`、`WikiHomePane`、`WikiListPane`、`WikiDetailPane`、`WikiComponents`（含 `WikiWebpImage` 内存解码缓存）、`EnemyEncyclopediaSection`、`EnemyAnatomySection`、`EnemyMatchupSection`、`WikiAssistantComponents`、`WikiAssistantPage` |
+| **本地 AI 与会话编排** | `ai/LlamatikLLMClient.kt`、`ai/LocalModelRegistry.kt`、`ai/ModelDownloader.kt`、`ai/LocalModelManager.kt`、`ai/WikiAssistantSessionManager.kt`、`ui/SettingsFragment.kt` | 本地模型注册表、流式断点续传与 SHA-256 校验下载、应用私有目录模型管理与 `isModelDownloaded()` 门禁、JSON 流式防复读、跨页共享会话与 40ms 流式节流 |
+| **平台与宿主集成** | `bridge/BackHandler.kt`、`bridge/Fullscreen.kt`、`bridge/ModelStorage.kt`、`MainActivity.kt`、`AndroidManifest.xml`、`NavRoute.kt`、`ui/App.kt`、`ui/MainFragment.kt`、`di/KoinModules.kt`、`util/StratagemStore.kt` | 跨平台返回、按路由全屏控制、应用私有模型存储与 SHA-256/计费网络桥接（Android 零外部存储权限）、Wiki 与问答页路由、Koin 注入、训练器兼容门面 |
 
 ---
 
-## 6. 第一期实施步骤与验收标准
+## 3. 第一期实施总结：离线基础 Wiki 与战备迁移
 
-按以下 4 步顺序推进，每步验收通过后再进入下一步：
+### 3.1 战备库迁移与老存档兼容
 
-1. **补齐测试与构建底座**：
-    - 配置 `commonTest` 与测试依赖；搭建 `build-logic` 插件骨架。
-2. **切换战备数据源与兼容层**：
-    - 按 7 个战备分类文件导入并生成 114 条战备源 JSON 与来源记录，接入构建校验（唯一性、`iconKey`
-      合法性、方向合法性、所属分类文件一致性）。
-    - 生成只读训练清单替换 `StratagemStore.kt` 手写列表；生成 `WikiIconRegistry`；在
-      `SharedKVManager.kt` 补上 `sw_6 -> sw_1` 归一化，在 `GameViewModel.kt` 补上空列表兜底。
-   - **验收**：覆盖“首次安装全选”“仅选 `sw_6` 的旧存档迁移”“勾选不足 10 项循环补齐”测试路径。
-3. **完成离线 Wiki 仓库与样本数据**：
-    - 录入 3 件武器样本（含 `hd2.weapon.autocannon` 机炮，以及同家族两把如解放者基础型与变种）和 3
-      个敌人样本（含一组基础型与变种 + 1 个其他阵营敌人），验证跨类关联与变种继承展开。
-    - 实现 `WikiRepository` 并通过单测验证：`500kg` 命中飞鹰炸弹；`机炮` 同时返回战备与武器；`wasp`/
-      `sos` 无引号点号能正常检索；未录入字段返回 `unknown` 而非 `0`；损坏分片重试可恢复。
-4. **接入 UI 页面与双端验收**：
-    - 实现资料库首页、分类/搜索列表页、详情页及 `NavRoute` 路由；对接 Android 窄屏（`< 840dp`）与 Desktop
-      宽屏（`≥ 840dp`）双形态布局及跨平台系统返回。
-    - **验收**：运行 Android 与 Desktop 编译及全部 `commonTest`
-      ；人工走查三条核心链路——飞鹰详情与训练器箭头一致、机炮双向跳转与两次返回恢复列表原位、敌人阵营筛选与横竖屏/窗口缩放切换；全程断网且未加载
-      AI 模型可顺畅完成。
+- **数据清理与基线固化**：原 `StratagemStore.kt` 共 115 条战备，其中 `sw_1` 与 `sw_6` 完全重复（均为空爆火箭弹发射器）。迁移后移除 `sw_6`，固化 **114 条**可训练战备（飞鹰 8、轨道 12、支援武器 33、背包 14、载具 9、防守 19、任务 19），`training.order` 严格 `1..114` 连续。
+- **合法共用放行**：`ms_13`（上传数据）与 `ms_18`（将绝地喷射舱连接至驱逐舰）共用 `iconKey` 与方向序列 `[LEFT, RIGHT, UP, UP, UP]`，校验器显式允许跨条目复用。
+- **零破坏兼容**：
+  - `StratagemStore.getAllStratagems()` 维持同步签名，作为薄门面委托给构建期生成的 `GeneratedStratagemCatalog.items`。
+  - `SharedKVManager.getSelectedStratagemIDs()` 读取老存档时自动将历史 `sw_6` 归一化映射为 `sw_1` 并去重。
+  - `GameViewModel.initStratagems()` 在已选战备集合为空或全部失效时自动回退至全量列表，避免除零崩溃。
 
----
+### 3.2 内容模型与构建校验
 
-## 7. 第二期：敌人交互图鉴与武器对位分析
+- **统一实体与四态数值**：
+  - 所有条目具全局稳定 `entryId`、`kind`（`stratagem`/`weapon`/`enemy`）、中英文名、别名、来源 `sourceId` 与 `verifiedPatch`。
+  - 数值统一使用四态 `WikiFact<T>`：`known`（必带 `value` 与单位）、`unknown`（待核验，UI 标“待核验”，严禁填 `0`）、`not_applicable`（不适用）、`unlimited`（无限制）。
+  - 关系支持 `calls_in`（`stratagem -> weapon`）与 `variant_of`（同 `kind`），构建期防环并自动展开反向链接；敌人变种通过 `extends` + `partOverrides` / `poolOverrides` 在构建期展平为完全自包含的血池与部位清单。
+- **`build-logic` 三类产物与校验**：
+  - `WikiGenerateTask` 采用 `@CacheableTask` 与属性声明（任务内不访问 `Project`），完全兼容 Gradle Configuration Cache，并挂载到 `compileKotlin*`、`ksp*` 与 Compose 资源准备任务之前。
+  - 产出 `GeneratedStratagemCatalog.kt`、`WikiIconRegistry.kt`（直连 `MR.images.*`）以及受 `.gitignore` 忽略的 `composeResources/files/wiki/`（不覆盖 `composeResources` 默认源集）。
+  - 校验器采用严格 JSON 解析（`ignoreUnknownKeys = false`），卡死字段拼写、目录/分类一致性、`moko-resources/images/*.svg` 图标存在性、引用完整性、关系与继承无环、`training.order` 连续性及 `WikiFact` 四态约束。
 
-本阶段在一期基础上，把敌人图鉴从“静态图文卡片”升级为“可点选部位、可预览破甲、可算武器效果与配装推荐”的交互工具。
+### 3.3 离线检索、并发仓库与双端 UI
 
-### 7.1 统一部位主键与血池模型
-
-二期以具体敌人变种的 **`entryId + partId`** 作为部位唯一主键（如强袭虫左前腿外甲
-`left_front_leg_plate` 与甲下暴露组织 `left_front_leg_flesh`），一期已在敌人数据中预留好该稳定键。
-
-| 模型位置                           | 核心字段                                                                                                                      | 说明                                                                                                  |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| `EnemyAnatomy`（敌人详情扩展）     | `mainPool`、`parts[]`、`views[]`、`defaultViewId`                                                                             | 每个变种独立持有自己的解剖结构，图片资源可跨变种复用                                                  |
-| `EnemyPart`（部位扩展）            | `partId`、`healthPoolRef`、`armor`、`durability`（0～1）、`toMainRatio`（可 > 1）、`explosionResistance`（0～1）、`onBreak[]` | 左右肢各自独立掉血时分配独立 `healthPoolRef`；未录 `onBreak` 时 UI 显示“破坏效果待核验”               |
-| `onBreak`（破坏后果）              | `effectType`、目标 `partId` 或受限能力、`condition`、`sourceId`                                                               | 可表达“剥落外甲暴露内部部位”“失去某攻击能力”“进入流血延迟死亡”或“立即致死”                            |
-| `WeaponAttack`（武器详情扩展）     | `weaponId`、`configId`、`attackId`、`components[]`                                                                            | 同一攻击模式可拆为多个伤害分量（如“直击弹头 + 范围爆炸”），分别记录普通伤害、耐久伤害、穿甲等级与来源 |
-| `MatchEvidence`（独立事实表）      | 敌人部位键、武器攻击键、部位状态、命中条件、实测结论、来源与补丁                                                              | 专门收录爆炸重叠、主血池溢出、持续伤害等特殊实测例外，按双向索引挂接，避免两边重复维护                |
-| `PartRecommendation`（独立推荐表） | 部位键、目的（如“破除外甲”“击杀”“限制能力”）、武器攻击键、适用条件、推荐理由与证据引用                                        | 先匹配目标部位、状态、配置与补丁，再按同组编辑序展示，不搞笼统的总评分                                |
-
-### 7.2 归一化热区与点选交互
-
-编辑者在底图上勾勒多边形热区，坐标按底图宽高归一化到 `0～1` 区间（左上角为原点），确保 Android 与 Desktop
-共用同一份热区数据。
-
-```json
-{
-  "viewId": "front",
-  "assetKey": "charger_front",
-  "assetRevision": "layout_1",
-  "width": 1200,
-  "height": 900,
-  "regions": [
-    {
-      "regionId": "front_left_plate",
-      "partId": "left_front_leg_plate",
-      "polygon": [[0.62, 0.45], [0.73, 0.48], [0.69, 0.76], [0.60, 0.69]],
-      "priority": 20,
-      "visibleWhen": { "partId": "left_front_leg_plate", "state": "intact" }
-    }
-  ]
-}
-```
-
-- **坐标逆变换与裁决**：计算触点时先扣除图片等比缩放的留白偏移，支持手势缩放/平移时同步逆变换触点，保证描边高亮与点击命中完全重合。多区域重叠时按
-  `priority` 从高到低 → 多边形面积从小到大 → `regionId` 稳定裁决；点中空白保持当前选中不变。
-- **跨视角与破甲预览**
-  ：图片旁/下方提供可键盘聚焦与无障碍访问的部位列表（即使图片加载失败仍可点文字查看）。切换视角（如正面 →
-  侧面）保留选中部位；点击“查看破甲后”时，根据 `onBreak` 隐藏外甲热区并激活内部组织热区与属性。
-
-### 7.3 武器对位计算、冲突处理与推荐
-
-1. **分分量规则推算**：输入 `敌人部位 + 部位状态 + 武器配置/攻击 + 游戏规则版本 + 命中条件`：
-    - 保护层（外甲）未破时，直击内部组织直接提示“当前状态无法直接命中此部位”。
-    - 对已知普通直击分量，根据当前补丁的穿甲/护甲阶梯判定“可穿透 / 等甲折减 / 跳弹无法穿透 /
-      未知”；输入完备时按 `(1 - durability) × 普通伤害 + durability × 耐久伤害` 乘以护甲系数估算单发部位伤害，并显式标出
-      **“规则推算”** 及所需前置条件（如未考虑距离衰减时明示缺项）。
-    - 多分量攻击（如直击 + 爆炸）分别出结果（如“直击可破甲 / 爆炸效果待核验”），部分分量未知时不强行汇总“击杀发数”。
-2. **实测与推算冲突处理**：同版本同条件下若实测记录与规则推算矛盾，双方标签并存展示差异，自动标记“待复核”，并从当前版本的自动推荐列表中剔除，防止误导玩家。
-3. **推荐分组**：部位面板按玩家目的分组展示（如“破除外甲” vs
-   “攻击暴露肉体”），严禁把外甲推荐套用到暴露组织上；有编辑实证的排在前面，其余按规则可造成伤害的武器归入“其他可用武器”。
-
-### 7.4 二期扩展接口与构建校验
-
-- **仓库扩展方法**（追加到 `WikiRepository`）：
-    - `getAnatomy(enemyId)`：按需加载部位、视角、热区与血池数据（轻量搜索索引不加载几何与图片）。
-    - `evaluateMatchup(context)`：返回各攻击分量判定、破坏后果、数据缺项及证据来源。
-    - `recommendForPart(partRef, state, goal, patch)`：返回分组推荐列表与关联武器摘要。
-- **页面状态扩展**：在原有详情历史节点上追加 `viewId`、`selectedPartId`、`previewState`、`goal` 与可选
-  `attackRef`，从推荐卡点进武器详情再返回时原样恢复现场。
-- **构建期补充校验**：检查所有热区多边形至少 3 个不重复顶点、面积大于 0、无自交、坐标均在 `[0, 1]` 内，且
-  `assetRevision` 与所有部位/血池/证据引用有效。
+- **规范化与方向反查**：`WikiTextNormalizer` 处理全半角、大小写、引号/点号/连字符并产出紧凑串（支持 `AR23`/`wasp`/`500kg` 等）；`WikiDirectionParser` 支持 `↑↓←→`、`上下左右`、`WASD` 混合输入，且强制**全部为方向字符且长度 ≥ 3**，防止 `wasp`/`sw`/`up` 误判。
+- **5 档排序打分（`WikiSearchEngine`）**：正式名/型号精确（100）> 方向精确（90）> 别名精确（80）> 前缀含基础型号加权（60，确保 `AR-23` 排在 `AR-23P` 前）> 子串/方向子序列（40）；同分按名称与 `entryId` 稳定排序。
+- **Single-flight 并发安全（`WikiRepositoryImpl`）**：`manifest.json` 先行校验 `schemaVersion`；索引与各分片加载均以 `Mutex + Deferred` 合并并发 IO，**失败状态绝不缓存**以支持重试恢复。
+- **双端交互与返回链路**：
+  - `WikiPage` 以 `BoxWithConstraints` 显式按 `maxWidth >= 840.dp` 切换单栏/左右分栏（避免 Desktop 默认 `750×530` 窗口被 `ScreenAdapter.isTwoPaneCandidate()` 误判为双栏）。
+  - 适配 `ColorAndTheme.kt` 的 `Color.DarkGray` 全局背景，卡片/输入框/Chip 显式采用 `0xFF2B2B2B`/`0xFF323232` 底色加 `1.dp` 浅描边，维持层次对比度。
+  - `bridge/BackHandler.kt` 封装 Android `BackHandler`，Desktop 由根容器拦截 `Key.Escape`，统一驱动 `WikiViewModel` 分层返回（弹详情栈 → 清查询回首页 → 退出资料库）。
 
 ---
 
-## 8. 第三期：本地 Agent 问答接入
+## 4. 第二期实施总结：敌人交互图鉴与武器对位分析
 
-当前仓库已集成 `LlamatikLLMClient.kt`（默认模型 `LlamatikModels.Qwen35_2B`，`contextLength = 4096`，
-`maxOutputTokens = 1024`；传入 `LLMParams.Schema.JSON` 时已调用底层原生 JSON 约束接口
-`LlamaBridge.generateJsonStreamWithContext(...)`，无 Schema 分支则走
-`applyChatTemplate + generateStream`
-与思考防死循环收敛）以及 `LlamatikTestViewModel.kt`（目前发送 `tools = emptyList()`，Schema 为
-`answer / keywords / found`，且已具备流式 JSON 增量解析与单测 `LlamatikOutputParserTest.kt`）。
+### 4.1 关键落地决策
 
-三期已拍板边界：
+1. **支援武器建模采用方案 A（单条目内置 `weaponProfile`）**：支援武器继续保留在 `wiki-content/stratagems/support_weapon.json`，通过可选 `weaponProfile` 挂载多配置/多分量攻击（已落地 `hd2.stratagem.autocannon` 与 `hd2.stratagem.sw_expendable_anti_tank`），不拆分为独立武器条目；`AttackRef(entryId, configId, attackId)` 统一索引 `weapon` 与带 `weaponProfile` 的 `stratagem`。
+2. **敌人图鉴采用“每部位独立 WebP + 可选共享底图叠加无损蒙版 + RLE 像素命中表”**：弃用早期的多边形与 Canvas 高亮方案，落地为每个视角维护 `defaultAssetKey`、`partAssets`（可选 `900×600` 共享视角底图或剥甲/独立角度整图，单张 `<= 1200×900`、`<= 350 KB`，严禁 `.svg`）、可选 `partOverlayAssets`（同视角部位的 `VP8L` 无损透明高亮蒙版，在共享底图之上叠加渲染以兼顾包体与零闪烁切换）与紧凑的 `AnatomyHitMap(width, height, partPalette, intactRle, brokenRle)`；点击透明交互层经 `AnatomyGeometry` 做 `ContentScale.Fit` 留白与缩放/平移逆变换后 O(1) 查表切换对应部位与蒙版，无 Canvas 绘制偏移风险，点击空白保留当前选中态。
 
-- **载体与门禁**：保留并演进现有 `LlamatikTestPage` 作为调试与联调载体，暂不另建独立正式页；未加载本地模型时
-  **不提供问答功能**（输入框与发送按钮保持禁用，仅在模型加载完成后开放提问）。
-- **模型存储**：沿用现有 `ModelStorage` 路径方案（`Downloads/Qwen3.5-2B-UD-Q4_K_XL.gguf`）。
-- **与二期数据对齐**：支援武器已按二期方案 A 在 `StratagemDetail.weaponProfile` 内置武器配置（未拆分为独立
-  `hd2.weapon.autocannon`）；三期详设见 [wiki-phase3-design.md](./wiki-phase3-design.md)。
+### 4.2 数据契约升级（`schemaVersion = 2`）
 
-受限于端侧 2B 模型的推理稳定性与 4K 上下文上限，三期采用 **“应用侧先检索出卡 +
-模型仅负责基于证据做短解释”** 的架构，不依赖模型自主发起 Tool Calling：
+- **离线包拓扑**：`manifest.json` 升级至 `schemaVersion = 2`（`packVersion = 2.0.0`），新增 `rulesPath`、`anatomyPaths`、`anatomyAssetPaths`、`evidencePath`、`recommendationsPath`；`index.json` 保持轻量，解剖数据、WebP、规则与对位表均按需懒加载并复用 Single-flight 缓存。
+- **敌人血池与破甲模型**：`enemies/` 扩展 `mainPoolId`、`pools[]`（血量、流血）、部位 `healthPoolRef`、`durability`、`toMainRatio`、`damageCapToMain`、`explosionResistance`、`protectedByPartIds` 及 `onBreak[]`（`expose_part` / `disable_ability` / `bleed_out` / `fatal`）。`WikiAnatomyValidation` 校验 WebP 魔数头（`VP8`/`VP8L`/`VP8X`）、尺寸体积与 RLE 游程总像素数；`WikiValidator` 校验保护链与 `onBreak` 无环及 `wiki_gg` 来源必填 `url` 与 `license`。
 
-1. **应用侧确定性解析、实体消歧与二期引擎复用**：
-    - 基于内存 `WikiIndexPack` 的规范化中英文名、别名、型号做最长匹配多实体抽取（避免把完整自然语言问句直接喂给
-      `WikiSearchEngine` 导致 0 命中），结合当前详情上下文做代词消解。
-    - 识别查指令、查属性、同配置数值对比、部位对位与推荐、综合解释等意图，并复用二期
-      `WikiRepository.evaluateMatchup` / `recommendForPart`
-      ；命中多个同名或同族变种（如“解放者”“强袭虫”）时直接弹出实体选择胶囊让玩家点选。
-2. **严格控制 4K Context 预算与 JSON 分支保护**：
-    - 从 `WikiRepository` 检索 **Top 3～5 条精简字段证据**，每条带上短编号（`[E1]`..`[E5]`）、条目
-      ID、字段值或四态状态（`unknown` 显式标为“待核验”）、条件与 `verifiedPatch`。
-    - 多轮对话仅保留最近 2～3 轮压缩指代摘要（不回传旧轮证据块与 `<think>`），为系统提示、本轮证据和 1024
-      输出预留充足安全余量；同时补齐 `LlamatikLLMClient` JSON 分支的尾部精确重复保护与异常收尾。
-3. **轻量化 Schema 与客户端严格验真（防幻觉）**：
-    - 将 `LlamatikTestViewModel.kt` 中的 `WIKI_JSON_SCHEMA` 升级为 `answer`、`found` 与
-      `evidenceRefs: List<String>`（可选保留 `keywords` 供测试页调试观察）； **不要求 2B 模型手写长
-      `entryId`**，由客户端根据合法 `evidenceRefs` 反查 `entryIds` 与待渲染卡片。
-    - 客户端流结束后逐一核验 `evidenceRefs` 是否真实存在于本次注入证据集合中；方向键与数值对比渲染一律以仓库原始字段为准，绝不信任模型手打的箭头或数字。
-    - 一旦发生 JSON 解析失败、引用编号越界或运行中生成异常，立刻
-      **安全降级为展示应用侧检索到的候选条目卡片与原始字段**。
-4. **双向导航与详情上下文透传**：
-    - 将 `NavRoute.kt` 中无参的 `LlamatikTestPage` 扩展为支持可选参数
-      `entryId / partId / partState / goal`，同时将 `Wiki` 扩展为支持
-      `initialEntryId / initialPartId`，实现“详情页点击问一问带入当前条目与部位现场 → 问答卡片点击跳回
-      Wiki 对应条目”的双向闭环。
+### 4.3 对位推算、冲突仲裁与状态恢复
+
+- **多分量规则推算（`WikiMatchupEngine.evaluateMatchup`）**：
+  - `INTACT` 状态下存在 `protectedByPartIds` 时直接返回 `BLOCKED` 并提示阻挡外甲。
+  - 遍历 `components[]`（`DIRECT`/`EXPLOSIVE`/`FIRE`/`STATUS`，兼容单层旧字段），按 `rules/damage_rules.json`（已内置 `01.001.200` 与 `01.000.400`）判定穿甲阶梯（`AP > AV` → `1.0`、`AP == AV` → `0.65`、`AP < AV` → `0.0`），并计算单发部位伤害：
+    $$\text{PartDamage} = \bigl((1 - d) \cdot D_{\text{normal}} + d \cdot D_{\text{durable}}\bigr) \cdot m_{\text{armor}} \cdot m_{\text{explosive}}$$
+    其中 $d$ 为部位耐久度，仅 `EXPLOSIVE` 分量乘以 $m_{\text{explosive}} = 1 - \text{explosionResistance}$。
+  - **缺项保护**：任一有效分量关键数值非 `KNOWN` 时记录缺项，**严禁强行汇总破甲/击杀发数**。
+- **实测仲裁与分组推荐（`recommendForPart`）**：
+  - 仅采信同补丁、同条件的 `MatchEvidence`；当同补丁实测与规则推算存在方向性矛盾时标记 `ConflictStatus.NEEDS_REVIEW`（并存展示差异，同时从推荐列表自动剔除）；跨补丁记录归入历史参考不参与仲裁。
+  - 推荐严格按 `(partState, goal)`（`STRIP_ARMOR`/`KILL`/`DISABLE_ABILITY`/`ATTACK_EXPOSED`）隔离，两段式输出：编辑实证推荐（`curatedRecommendations`）+ 扫描全量武器与支援武器筛选出的其他可用方案（`otherViableWeapons`）。
+- **详情现场保留**：`WikiViewModel` 的 `DetailStackEntry` 完整记录 `viewId`、`selectedPartId`、`previewState`、`goal`、`selectedAttackRef` 与 `targetPatch`；切至 `BROKEN` 时按 `onBreak` 自动切换至暴露部位；从推荐卡跳入武器详情再返回时原样恢复图鉴现场。
 
 ---
 
-## 9. 内容维护、版权与第四期独立更新
+## 5. 第三期实施总结：本地 Agent 问答接入
 
-1. **首批数据策略与版权合规**：
-    - 战备先从本地 114 条完整迁出（中文名、图标、方向、分类立即齐备，英文名、冷却和解锁条件标为已知源待补录）。
-    - 参考 [helldivers.wiki.gg](https://helldivers.wiki.gg/) 整理字段结构与数值，逐项登记来源 URL
-      与核验日期/游戏补丁号。
-    - **版权注意**：游戏文字描述尽量自行编写；若引用或搬运 wiki.gg 的文本或图片资源，必须在来源表及应用“关于/致谢”页按其要求（如
-      CC BY-SA）逐项标注作者、原始链接与许可协议。
-2. **补丁更新与发布门槛**：
-    - 资料包版本号独立于游戏补丁号。每次游戏更新后，编辑者只修改受影响的条目并推进这些条目的
-      `verifiedPatch`，未重新核验的条目保留原补丁标记。
-    - CI / 本地构建必须卡死：ID 唯一、关系无环且目标存在、`iconKey` 在 `WikiIconRegistry`
-      中存在、方向枚举合法、所有数值单位与状态合法、`training.order` 连续性校验通过。
-3. **第四期独立资料包与热更新**：
-    - 后续接入增量/全量资料包下载（以及高清敌人图鉴资源按需下载）时，先下载到临时目录，校验
-      `schemaVersion` 兼容性、文件哈希完整性及内部引用一致性后，再原子替换生效包；任何一步失败均保留上一版有效资料包。玩家本地的收藏与训练勾选保存在
-      `SharedKVManager`，与资料包版本完全解耦。
+### 5.1 定位与架构原则
+
+- 采用 **“应用侧确定性检索直出权威卡片 + 2B 本地模型仅基于短证据做轻量解释 + 客户端严格验真降级”** 模式，不依赖小模型多轮 Tool Calling。
+- 原联调页 `LlamatikTestPage` / `LlamatikTestViewModel` 已退役并重构拆分为正式功能模块：
+  - **模型下载与挂载收拢至设置页（`LocalModelRegistry` + `ModelDownloader` + `LocalModelManager` + `SettingsFragment`）**：模型已迁入应用私有目录（Android 零外部存储权限），通过随 App 发版绑定的 `LocalModelRegistry` 管理推荐模型（默认 `MiniCPM5-2B-Q4_K_M.gguf`，`contextLength = 4096`、`maxOutputTokens = 1024`）及版本迁移清理，并借助 `ModelScope`（主）/`HF-Mirror`（备）流式断点续传下载与 SHA-256 校验在设置页统一完成下载、挂载/卸载、删除与 `isModelDownloaded()` 检测，不改动 `schemaVersion = 2` 数据包。
+  - **类 Google Search 交互（`WikiSearchBar` + `WikiListPane` + `WikiSearchAiOverviewCard`）**：输入时下方继续实时弹出离线检索条目；按回车（Android IME Search / Desktop `Enter`）或点击确认按钮后，根据模型状态处理——未下载模型时静默保留检索卡片，已下载未挂载时弹出前往设置页挂载的提示，挂载中则先展示离线权威卡片并在挂载完成后自动续跑，已挂载则在搜索结果列表上方插入暗色系“AI 概览”卡片。
+  - **无缝衔接独立问答页（`WikiAssistantSessionManager` + `WikiAssistantPage`）**：点击 AI 概览底部的“继续查询”按钮进入 `NavRoute.RouteList.WikiAssistant`，直接共享同一会话状态流与上下文继续多轮追问，无需重复推理。
+  - **精简正式 UI 呈现**：移除原测试页折叠调试区、隐藏流式阶段的未核验中间态（如“待核验”，生成期间统一显示“正在生成回答...”及权威卡片，核验完成后一次性呈现正文）、移除回答下方灰色状态框与“未命中知识库”灰色标签。
+
+### 5.2 确定性解析与 7 类意图路由（`data/wiki/assistant/`）
+
+- **词典最长匹配与多实体抽取（`WikiQuestionParser`）**：不将自然语言整句丢给 `WikiSearchEngine`，而是基于内存 `WikiIndexPack` 构建按长度与权重排序的词典做最长非重叠扫描，并兼顾纯方向反查与单字/短 ASCII 降噪。
+- **上下文消解（`WikiQuestionContext`）**：按“问句显式实体 → 详情页带入的 `activeContext` → 会话近期已确认实体”优先级绑定目标，同时识别部位名、“破甲后”（`BROKEN`）与推荐目的词。
+- **7 类意图（`WikiQuestionIntent`）与消歧规则**：
+  - `DIRECTIONS`（查呼叫指令）、`ATTRIBUTE`（查条目属性，支援武器自动读 `weaponProfile`）、`COMPARE`（同配置对比）、`MATCHUP`（调二期 `evaluateMatchup`）、`RECOMMEND`（调二期 `recommendForPart`）、`CATALOG_LIST`（分类目录枚举）、`EXPLAIN`（综合解释）。
+  - 命中多个同名/同族变种（如“解放者”“强袭虫”）时默认直接弹出消歧胶囊而不调用 LLM；若问句含明确对比词，则不弹消歧，直接将同族成员送入 `COMPARE`。
+  - **四态对比红线**：仅当双方均 `KNOWN` 且单位一致时计算差值；含 `unknown`/`not_applicable`/`unlimited` 时明示无法计算，严禁按 `0` 做减法，并显式标出双方 `verifiedPatch` 差异。
+
+### 5.3 短编号证据、4K 预算、JSON 加固与验真降级
+
+- **短编号证据协议与预算**：`WikiAssistantEngine` 产出 5 类权威卡片（`StratagemDirectionCard`、`EntryAttributeCard`、`ComparisonCard`、`MatchupRecommendationCard`、`CandidateEntryCard`）及 Top 3–5 条短编号证据 `[E1..En]`（`unknown` 显式注明“待核验（严禁猜测）”）。对话历史由 `WikiReplyVerifier` 裁剪为最近 2–3 轮极简摘要（严禁回传旧证据与 `<think>`），保证在 4096 上下文内为输出预留 1024 tokens。
+- **`WIKI_JSON_SCHEMA` 与 `LlamatikLLMClient` 加固**：
+  - Schema 要求输出 `answer`、`evidenceRefs`（短编号数组，不让 2B 模型手写长 `entryId`）、`found` 及可选 `keywords`，并支持流式增量解析避免原始 JSON 闪烁。
+  - 针对 `MiniCPM5-2B` 默认开启 Thinking 而 GBNF JSON Schema 要求首 token 为 `{` 的特性，`LlamatikLLMClient` 先通过 `LlamaBridge.applyChatTemplate`（或 `renderChatMlPrompt`）渲染多轮对话并用 `normalizeNoThinkJsonPrompt` 闭合空思考块，再调用 `LlamaBridge.generateJsonStream`；同时以独立 `jsonRepetitionStopped` 标志实现句尾复读截断与流安全闭合。
+- **客户端五级验真（`WikiReplyVerifier`）**：`VERIFIED`（全合法） / `PARTIAL_DEGRADED`（过滤越界编号或未标编号） / `DEGRADED_TO_CARDS`（全越界或无证据伪造命中，屏蔽正文） / `NOT_FOUND_VERIFIED`（合法未命中并收束防域外长文） / `FALLBACK_ON_ERROR`（JSON 损坏或运行异常降级）。**渲染铁律**：战备箭头、对比数值与穿甲徽章一律直绑权威卡片渲染，绝不解析模型自由文本。
+
+### 5.4 双向导航闭环与模型生命周期
+
+- `WikiPage`（搜索框 AI 概览）与 `NavRoute.RouteList.WikiAssistant`（独立多轮问答页）共用 Koin 单例 `WikiAssistantSessionManager` 与 `LocalModelManager`：
+  - 在 `WikiSearchAiOverviewCard` 内点击权威卡片直接调用 `WikiViewModel.openResultItem(entryId, isWideScreen, partId)` 落位详情与敌人部位；点击底部“继续查询”进入 `WikiAssistantPage` 承接当前会话继续追问。
+  - 在 `WikiAssistantPage` 内点击权威卡片通过 `NavRoute.RouteList.Wiki(initialEntryId, initialPartId)` 跳回资料库并由 `WikiViewModel.openInitialTarget` 自动落位条目与敌人部位。
+  - 当检测到已下载模型但未挂载时，通过 `NavRoute.navigateToSettings` 压栈跳转至独立设置页（`SettingsFragment(showBackBar = true)`）挂载，返回后直接回到原资料库/问答页；模型由单例 `LlamatikLLMClient` / `LocalModelManager` 持有，页面切换不会误卸载模型。
+
+### 5.5 发版驱动的半动态模型下载、私有存储与跨版本迁移
+
+- **声明式模型注册表（`LocalModelRegistry`）**：随 App 发版绑定 `ACTIVE_MODEL`（当前为 `minicpm5-2b-q4km-v1` / `MiniCPM5-2B-Q4_K_M.gguf`，实测精确大小 `1561318368` 字节、SHA-256 `ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd`）与 `LEGACY_MODELS`，免自建配置服务器且保证模型规格与 `LlamatikLLMClient` 的 `PromptProfile`（`MINICPM_NOTHINK_JSON` / `CHATML_STANDARD`）、`LocalModelConfig` 强一致；`WikiAssistantSessionManager` 通过 `localModelManager.currentLLModel()` 动态获取模型定义。
+- **应用私有目录与 Android 零外部存储权限（`ModelStoragePlatform`）**：彻底移除旧 `Downloads/` 公共目录兼容以及 Android 清单中的 `MANAGE_EXTERNAL_STORAGE`、`READ_EXTERNAL_STORAGE`、`requestLegacyExternalStorage`（仅增补安装期自动授予的普通权限 `ACCESS_NETWORK_STATE` 用于计费网络提醒）。模型统一落盘至应用私有目录：Android 存 `getExternalFilesDir("models")`（回退 `filesDir/models`，依赖 `MainActivity.appContext` 避免重建空指针），Desktop 存 `%LOCALAPPDATA%/Helldiver_Trainer/models`（回退 `~/.helldiver_trainer/models`）。
+- **大陆双源流式断点续传下载器（`KtorModelDownloader`）**：
+  - 绑定独立无 `Logging` 插件的 `KoinQualifier.ModelDownloadHttpClient`（`followRedirects = true`、无限请求总超时），杜绝大文件响应体进日志引发 OOM。
+  - 按 `ModelScope`（主）→ `HF-Mirror`（备）顺序自动切源；下载前校验可用空间（`所需增量 + 200 MB` 余量）；支持 `.part` + HTTP `Range`（`206` 追加 / `200` 重写 / `416` 校验或重下）、拒绝 `text/html`/`application/json` 错页伪装、取消/暂停保留 `.part`、64 KB 流式 SHA-256 校验通过后再原子重命名落盘。
+- **跨版本升级迁移与设置页交互**：
+  - `SharedKVManager` 持久化 `active_local_model_id`；`LocalModelManager.refreshLocalFiles()` 按 4 级解析：推荐模型已就绪 → 兼容旧模型保留挂载并提示“发现新推荐模型” → 不兼容旧模型拦截挂载并引导“先清理再下载” → 存在 `.part` 则回填断点进度供续传。
+  - `SettingsFragment` 集成下载/暂停/续传/取消/删除/旧缓存一键清理、移动端或计费网络下载二次确认与挂载开关；`WikiAssistantPage` 横幅精准区分“下载中（进度%）/ 校验中 / 未下载 / 挂载中 / 已下载未挂载”。
+- **后续发版换模型流程**：核实新量化文件在 ModelScope / HF-Mirror 的精确 `sizeBytes` 与 `sha256` → 在 `LocalModelRegistry` 更新 `ACTIVE_MODEL` 并将旧规格移入 `LEGACY_MODELS`（标明 `compatibleWithCurrentApp`）→ 按需在 `LlamatikLLMClient` 补齐对应 `PromptProfile` 并通过单测后随新版发布。
+
+### 5.6 安装包国内备源（CNB + GitHub 双源容灾与自动同步）
+
+- **客户端双源链路**：由 `LinkStore.CNB_REPO_SLUG` 集中配置镜像仓库路径（留空时零开销跳过）→ `AppUpdateRepositoryImpl` 优先请求 CNB 主站公开接口 `https://cnb.cool/{repo}/-/releases/latest`（携带 `Accept: application/json`，免 Token），失败或超时（共享 `HttpClient` 配置 5s 连接 / 8s 读写 / 10s 请求超时）自动降级回 GitHub Releases API。
+- **平台直链匹配**：`selectPlatformInstallerAsset` 依据 `DevicePlatform` 自动挑选 Android `.apk` 或 Windows `-win-portable.zip`/`.zip` 直链，无匹配附件时回退对应源的 Release 页面，界面不暴露内部源名。
+- **CI 自动同步**：`.github/workflows/syncReleaseToCnb.yml` 监听 `release: [published]` 及 `workflow_dispatch`，通过 `api.cnb.cool` 幂等创建/更新 Release 并三步预签名永久上传双端安装包（`ttl=0`）。
+- **一次性启用步骤**：
+  1. 在 `cnb.cool` 建公开仓并创建具备 `repo-code:rw` + `repo-release:rw` 权限的令牌；
+  2. 在 GitHub Actions 配置 Variable `CNB_REPO` 与 Secret `CNB_TOKEN`；
+  3. 在 `LinkStore.kt` 填写 `CNB_REPO_SLUG` 随版本发布（历史版本可用该工作流 `workflow_dispatch` 手动补推）。
 
 ---
 
-## 10. 参考页面
+## 6. 敌人百科档案升级（`schemaVersion = 3`）
 
-- [Helldivers Wiki 首页与分类](https://helldivers.wiki.gg/)
-- [Stratagems 分类列表](https://helldivers.wiki.gg/wiki/Stratagems)
-- [Eagle Airstrike 条目](https://helldivers.wiki.gg/wiki/Eagle_Airstrike)
-- [AR-23 Liberator 条目](https://helldivers.wiki.gg/wiki/Liberator)
-- [Charger 条目](https://helldivers.wiki.gg/wiki/Charger)
-- [Damage 的可破坏护甲说明](https://helldivers.wiki.gg/wiki/Damage#Breakable_Armor_Plating)
-- [Caustic Charger 敌人部位表](https://helldivers.wiki.gg/wiki/Caustic_Charger)
-- [游戏伤害机制（Damage）](https://helldivers.wiki.gg/wiki/Damage)
-- [穿甲提示说明（Getting Started）](https://helldivers.wiki.gg/wiki/Getting_Started)
+在三期既有能力基础上，围绕敌人资料页信息完整性与条目可读性落地 `schemaVersion = 3`（`packVersion = 3.0.0`），并新增 `孢裂食腐虫`（`hd2.enemy.scavenger_spore_burst`）与 `毒瘴食腐虫`（`hd2.enemy.scavenger_noxious`）变体（全库扩充至 **6 敌人 / 共 124 条**）。
+
+### 6.1 媒体 WebP 通道与双端缓存
+
+- **构建期校验与打包**：`WikiAnatomyValidation` 对 `wiki-content/assets/portraits/`（立绘）与 `wiki-content/assets/enemy_weapons/`（敌人武器插图）执行 RIFF/WEBP 头解析（`VP8`/`VP8L`/`VP8X`），严格限制分辨率 **`<= 640×640`**、单张体积 **`<= 150 KB`**、**严禁 `.svg`**。`WikiGenerator` 将其输出至 `composeResources/files/wiki/media_assets/{portraits,enemy_weapons}/*.webp`，并在 `manifest.json` 中登记 `portraitAssetPaths` 与 `enemyWeaponAssetPaths`。
+- **运行时加载与呈现**：`WikiRepository` 新增 `readPortraitImageBytes` 与 `readEnemyWeaponImageBytes`（Single-flight 缓存）；UI 层通过 `WikiComponents.kt` 中的 `WikiBitmapCache`（容量上限 `64`）与 `WikiWebpImage` 后台解码缓存避免滚动与切换重绘重复解码。**敌人列表卡片（`WikiIndexItemCard`）、详情顶部“身份证”档案卡（`EnemyProfileHeaderCard`）、变体画廊（`EnemyVariantsGalleryCard`）以及全部关联条目卡片（`RelatedItemCard`，含“解剖与对位”页签下的“说明与关联”与“其他关联条目”）**均优先渲染透明 3D 立绘（`portraitAssetKey`），缺失或加载失败时平滑回退阵营 `iconKey`。
+
+### 6.2 通用基线 + 差异覆写（`rules/enemy_defaults.json`）
+
+- 构建期校验并输出 `enemy_defaults.json`（登记于 `manifest.json` 的 `enemyDefaultsPath`），内置 **9 项元素默认倍率**（`elementalDefaults`）、**17 项小型异常状态基线**（`statusBaselines` 下的 `standard_small`）、阈值概率公式说明（`statusFormulaNoteZh`）及 **6 条部位表附注**（`partTableFootnotesZh`）。
+- 运行时 `EnemyDefaultsPack` 提供 `resolveElementalMultipliers` 与 `resolveStatusEffects` 展开基线与 `overrides`（支持 `isExtra = true` 追加基线外额外异常状态行）；**未声明对应 `profile` 的条目返回空列表，保持待核验而不臆造默认值**。
+
+### 6.3 完整百科字段与 `extends` 全字段展平边界
+
+- **模型扩展**：条目顶层新增 `portraitAssetKey`、`quote`、`overviewZh`、`changeHistory`（`changeType` 枚举 `change`/`fix`/`buff`/`nerf`/`added`）；`enemy` 扩展 `subFactionZh`、`infoboxDescriptionZh`、`minDifficulty`（`1..10`）、`staggerThreshold`、`pushThreshold`、`spawning`（含 `difficultyRules` 难度 `1..10`）、`behavior`、`elementalProfile`、`statusEffectProfile`、`attacks`（含 `imageAssetKey`、为空或 `3..4` 档入射角穿甲 `armorPenetrationAngles` `0..10`、`shockwaveRadiusMeters` 与 10 种 `damageType`）、`tacticalTips`（含站内存在性校验跳转的 `relatedEntryIds`）。
+- **`extends` 递归展平边界（`WikiValidator.expandEnemyDetails`）**：
+  - **绝不继承的顶层叙事/媒体字段**：`portraitAssetKey`、`quote`、`overviewZh`、`changeHistory` 仅读取条目自身声明。
+  - **递归合并字段**：`pools`/`poolOverrides` 与 `parts`/`partOverrides` 按 ID 覆写或追加；`subFactionZh`、`infoboxDescriptionZh`、`minDifficulty`、`staggerThreshold`、`pushThreshold`、`spawning`、`behavior` 子项非空即覆盖否则继承；`elementalProfile` 按 `elementId` 合并；`statusEffectProfile` 在 `baselineId` 一致时按 `statusId` 合并（否则整块替换）；`attacks` 默认按 `attackId` 追加/覆写，设为 `replaceAttacks = true` 时全量替换；`tacticalTips` 在 `replaceTacticalTips = true` 或子项非空时替换，否则继承。
+
+### 6.4 对位引擎、AI 助手与详情页 2-Tab 升级
+
+- **对位引擎补齐（`WikiMatchupEngine`）**：支持 `damageCapToMain = true` 的单发主伤封顶（若传导主伤超过 `pool.maxHealth * part.toMainRatio` 则截断并写入 `assumptions`）与 `PartBreakEffectType.BLEED_OUT` 流血致死时长推算（`ceil(bleedHealth / bleedRatePerSecond)` 秒并写入 `assumptions`）。
+- **AI 助手按需注入（`WikiAssistantEngine`）**：`injectOnDemandEnemyEvidences` 按问句关键词（生成/难度、行为/增援、元素/异常、攻击/失衡、战术、历史）按需注入敌人新字段证据，严守 `MAX_EVIDENCE_COUNT = 5`、`MAX_EVIDENCE_CHARS = 1400` 与 `4096` 上下文预算。
+- **双端 2-Tab 详情页与状态恢复**：
+  - `WikiViewModel` 新增 `EnemyDetailTab`（`ENCYCLOPEDIA("百科档案")` / `ANATOMY_MATCHUP("解剖与对位")`）并写入 `DetailStackEntry`：普通进入默认落在 `百科档案`，携带 `partId` 深链进入自动切换至 `解剖与对位`，跳转关联条目后返回原样恢复 Tab 与部位现场；`WikiDetailBundle` 同步装载 `enemyDefaults` 与 `resolvedRelatedEntryNames`（由初始化索引缓存解析，零额外 IO）。
+  - `WikiDetailPane` 顶部固定渲染 `EnemyProfileHeaderCard`（立绘、名称/别名、亚阵营/菌株、最低难度、主生命值、主要攻击、非 `100%` 元素倍率、踉跄阈值与增援特性），下方按 2-Tab 组织：`百科档案` 由 `EnemyEncyclopediaSection.kt` 承接引用语、完整简介、生成、行为模式、部位速览与切解剖入口、3×3 元素倍率、**默认折叠**的异常状态阈值表、武器配置（含插图、3/4 档穿甲与冲击波半径）、带站内跳转胶囊的战术信息、独立变体画廊及**默认折叠**的更改历史；`解剖与对位` 保留宽屏左图 46% / 右栏 54% 与窄屏吸顶解剖交互，无解剖图变体（如 `孢裂食腐虫`、`毒瘴食腐虫`）自动降级为提示横幅 + 直接点选部位完成推荐与对位推算。
+  - `EnemyAnatomySection` 的 `EnemyPartRow` 新增 `poolsById` 展示部位血池 HP、致死/非致死徽章、传导上限、体质值（流血血量与速率）与百分比格式，并在部位列表下方补充默认折叠的 `EnemyPartTableFootnotesCard`（6 条部位机制附注）。
+
+---
+
+## 7. 第四期规划（按需）与内容治理
+
+- **第四期独立资料包与热更新（尚未启动，按需落地）**：
+  - 资料包与高清图鉴按需下载至临时目录 → 依次校验 `schemaVersion` 兼容性、文件哈希完整性及包内引用一致性 → 原子替换生效目录；任一步骤失败回退上一版可用离线包。
+  - 玩家收藏与训练器战备勾选保存在 `SharedKVManager`，与资料包版本解耦。
+- **版本与版权维护**：
+  - 资料包版本号独立于游戏补丁号；游戏更新后仅修改受影响条目并推进其 `verifiedPatch`，未核验条目保留旧标记（切勿用代码日期冒充游戏补丁号）。
+  - 条目描述尽量自写；引用或衍生 `helldivers.wiki.gg` 文本与图片时必须在 `sources.json` 登记 `url`、`license`（如 CC BY-SA / CC BY-NC-SA）与署名（仓库本身已切换为 `MITNC-1.1` 协议，资源版权与出处声明维护在 `README.md` 与 `sources.json`）。
+
+---
+
+## 8. 测试基线与高风险避坑清单
+
+### 8.1 已落地单元测试与验证命令
+
+- **`build-logic` 单测（3 套件 / 21 用例）**：`WikiValidatorAndGeneratorTest`、`WikiPhase2ValidatorAndGeneratorTest`、`WikiPhase3EnemyValidatorAndGeneratorTest`（校验规则、变种展平、WebP/RLE 校验、媒体通道、`enemy_defaults.json` 与 `schemaVersion = 3` 生成）。
+- **`composeApp/src/commonTest`（21 套件 / 133 用例，Desktop 与 Android Host 双端全通过）**：
+  - 一期：`SharedKVAndGameFallbackTest`、`WikiNormalizerAndParserTest`、`WikiSearchEngineTest`、`WikiRepositoryTest`、`WikiViewModelTest`
+  - 二期：`AnatomyGeometryTest`、`WikiMatchupEngineTest`、`WikiRepositoryPhase2Test`、`WikiViewModelPhase2Test`
+  - 三期与模型管理：`WikiQuestionParserTest`、`WikiAssistantEngineTest`、`WikiReplyVerifierTest`、`WikiOutputParserTest`、`WikiAssistantSessionManagerTest`、`LocalModelManagerTest`、`LocalModelRegistryTest`、`ModelDownloaderTest`、`LlamatikLLMClientPromptTest`
+  - 三期敌人档案升级：`WikiRepositoryPhase3Test`
+  - 安装包更新与双源容灾：`AppUpdateRepositoryTest`、`AppViewModelTest`
+- **推荐验证命令**（遵循编译与单测优先、不自动实机安装原则）：
+  ```powershell
+  .\gradlew.bat :build-logic:test :composeApp:desktopTest :composeApp:testAndroidHostTest :desktopApp:jar :androidApp:processDebugMainManifest
+  ```
+
+### 8.2 高风险避坑清单
+
+| 风险点 | 核心约束与规避措施 |
+| --- | --- |
+| 覆盖默认 Compose Resources | 严禁使用 `compose.resources.customDirectory`；生成产物写入受 `.gitignore` 忽略的 `composeResources/files/wiki/` |
+| Configuration Cache 失效 | `WikiGenerateTask` 严格使用 `@CacheableTask` 与属性注解，任务内不访问 `Project` |
+| Desktop 750dp 误触双栏 | Wiki 布局显式判断 `maxWidth >= 840.dp`，不调用 `ScreenAdapter.isTwoPaneCandidate()` |
+| 深色主题卡片扁平化 | 显式设置 `0xFF2B2B2B`/`0xFF323232` 底色与浅描边，不依赖 `DarkGray` 下的 M3 tonal elevation |
+| 图鉴体积与格式失控 | 严禁 `.svg` 底图或媒体插图；解剖 WebP 限制 `<= 1200×900`、`<= 350 KB/张`（推荐 `900×600` 共享视角底图 + `partOverlayAssets` 无损透明蒙版），立绘与敌人武器 WebP（`assets/portraits/`、`assets/enemy_weapons/`）限制 `<= 640×640`、`<= 150 KB/张`（推荐 `320×320`） |
+| `unknown` 误算与推荐串台 | 对比与发数推算严禁将 `unknown` 当 `0`；严格隔离 `(partState, goal)` 与 `protectedByPartIds`，冲突项自动踢出推荐 |
+| 变体静默继承未核验值 / 关联卡片漏显立绘 | 变体通过 `extends` 继承时，资料站未列的 `minDifficulty`/`staggerThreshold` 必须显式写 `{"status": "unknown"}` 覆盖，防止误继承基础型数值；所有关联卡片（`SummaryAndRelationsSection`/`EnemyOtherRelationsCard`/`RelatedItemCard`）均须透传 `onLoadPortraitBytes` 渲染 `portraitAssetKey` |
+| 整句检索与长 ID 幻觉 | 问答严禁直接调用 `WikiSearchEngine.search(整句)`；模型仅输出短编号 `[E1..En]`，战备方向与数值由权威卡片直绑渲染 |
+| 导航状态吞参 / 重载模型 | 跳往 `WikiAssistantPage` 仅使用 `launchSingleTop = true`；模型生命周期由 Koin 单例 `LocalModelManager` 持有，页面销毁绝不误触发 `unloadModel()` |
+| 概览卡片视觉割裂与中间态闪屏 | 统一使用 `WikiCardBg`/`WikiPanelBg` 暗色系与主题黄色；流式阶段隐藏未核验正文并移除灰色状态框，核验通过后一次性展示 |
+| 大文件下载复用带日志 `HttpClient` 导致 OOM | 严禁复用带 `LogLevel.BODY` 的共享 `HttpClient`；模型下载必须绑定独立无 `Logging` 插件的 `KoinQualifier.ModelDownloadHttpClient` 并通过 `prepareGet().execute` 流式写入 |
+| 错页/损坏包误交原生引擎加载 | 下载器拦截 `text/html`/`application/json` 伪装响应，落盘前严格校验 `sizeBytes` 与 `SHA-256` 再原子重命名，防止坏文件传入 `LlamaBridge.initGenerateModel` |
+| CNB 备源免密接口与预签名上传鉴权 | 客户端免 Token 检查更新必须走 `https://cnb.cool/{repo}/-/releases/latest`（`Accept: application/json`），切勿调需认证的 `api.cnb.cool`；CI 预签名 `PUT upload_url` 不可附带 `Authorization` 头且上传申请与确认均须 `ttl=0` |
+
+---
+
+## 9. 参考资料
+
+- [Helldivers Wiki 首页](https://helldivers.wiki.gg/) | [Stratagems](https://helldivers.wiki.gg/wiki/Stratagems) | [Eagle Airstrike](https://helldivers.wiki.gg/wiki/Eagle_Airstrike)
+- [AR-23 Liberator](https://helldivers.wiki.gg/wiki/Liberator) | [Charger](https://helldivers.wiki.gg/wiki/Charger) | [Caustic Charger](https://helldivers.wiki.gg/wiki/Caustic_Charger)
+- 中文敌人百科范本：[食腐虫](https://helldivers.wiki.gg/zh/wiki/%E9%A3%9F%E8%85%90%E8%99%AB) | [孢裂食腐虫](https://helldivers.wiki.gg/zh/wiki/%E5%AD%A2%E8%A3%82%E9%A3%9F%E8%85%90%E8%99%AB) | [毒瘴食腐虫](https://helldivers.wiki.gg/zh/wiki/%E6%AF%92%E7%98%B4%E9%A3%9F%E8%85%90%E8%99%AB)
+- [Damage 伤害机制](https://helldivers.wiki.gg/wiki/Damage) | [Breakable Armor Plating](https://helldivers.wiki.gg/wiki/Damage#Breakable_Armor_Plating) | [Getting Started（穿甲提示）](https://helldivers.wiki.gg/wiki/Getting_Started)

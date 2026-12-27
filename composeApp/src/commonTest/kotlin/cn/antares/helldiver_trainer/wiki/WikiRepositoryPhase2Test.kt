@@ -17,6 +17,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -411,5 +412,52 @@ class WikiRepositoryPhase2Test {
                 rec.otherViableWeapons.first().attackOption.ref.entryId,
             )
             assertTrue("src_rec" in rec.sources)
+        }
+
+    @Test
+    fun `anatomy view deserializes partOverlayAssets and resolves overlay keys cleanly`() =
+        runTest {
+            val files = phase2Files()
+            files["files/wiki/anatomy/charger.json"] = """
+                {
+                  "enemyId": "hd2.enemy.charger",
+                  "defaultViewId": "side",
+                  "views": [
+                    {
+                      "viewId": "side",
+                      "labelZh": "侧面图",
+                      "defaultAssetKey": "charger_side_base",
+                      "partAssets": {
+                        "head": "charger_side_base",
+                        "leg_flesh": "charger_side_leg_flesh"
+                      },
+                      "partOverlayAssets": {
+                        "head": "charger_side_head_mask"
+                      },
+                      "assetRevision": "r2",
+                      "width": 900,
+                      "height": 600,
+                      "sourceId": "src_anat"
+                    }
+                  ],
+                  "sources": {
+                    "src_anat": { "sourceId": "src_anat", "title": "Anatomy", "sourceType": "community" }
+                  }
+                }
+            """.trimIndent().encodeToByteArray()
+
+            val repo = WikiRepositoryImpl(FakePackDataSource(files))
+            val res = assertIs<WikiResult.Success<*>>(repo.getAnatomy("hd2.enemy.charger"))
+            val bundle =
+                res.data as cn.antares.helldiver_trainer.data.wiki.model.EnemyAnatomyBundle
+            val view = bundle.views.single()
+
+            assertEquals(mapOf("head" to "charger_side_head_mask"), view.partOverlayAssets)
+            assertEquals("charger_side_base", view.resolveAssetKey("head"))
+            assertEquals("charger_side_head_mask", view.resolveOverlayAssetKey("head"))
+            assertEquals("charger_side_leg_flesh", view.resolveAssetKey("leg_flesh"))
+            assertNull(view.resolveOverlayAssetKey("leg_flesh"))
+            assertEquals("charger_side_base", view.resolveAssetKey(null))
+            assertNull(view.resolveOverlayAssetKey(null))
         }
 }

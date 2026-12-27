@@ -5,16 +5,22 @@
     {
       "viewId": "front",
       "labelZh": "正面视角",
-      "defaultAssetKey": "hulk_bruiser_front_eye_visor",
+      "defaultAssetKey": "hulk_bruiser_front_base",
       "partAssets": {
-        "eye_visor": "hulk_bruiser_front_eye_visor",
-        "arms": "hulk_bruiser_front_arms",
-        "legs": "hulk_bruiser_front_legs",
-        "main": "hulk_bruiser_front_main"
+        "eye_visor": "hulk_bruiser_front_base",
+        "arms": "hulk_bruiser_front_base",
+        "legs": "hulk_bruiser_front_base",
+        "main": "hulk_bruiser_front_base"
       },
-      "assetRevision": "zh_v2",
-      "width": 1200,
-      "height": 800,
+      "partOverlayAssets": {
+        "eye_visor": "hulk_bruiser_front_eye_visor_mask",
+        "arms": "hulk_bruiser_front_arms_mask",
+        "legs": "hulk_bruiser_front_legs_mask",
+        "main": "hulk_bruiser_front_main_mask"
+      },
+      "assetRevision": "zh_v3_opt1a",
+      "width": 900,
+      "height": 600,
       "sourceId": "wikigg_hulk_bruiser",
       "hitMap": {
         "width": 150,
@@ -1021,16 +1027,21 @@
     {
       "viewId": "rear",
       "labelZh": "背面视角",
-      "defaultAssetKey": "hulk_bruiser_rear_rear_vent",
+      "defaultAssetKey": "hulk_bruiser_rear_base",
       "partAssets": {
         "rear_vent": "hulk_bruiser_rear_rear_vent",
-        "arms": "hulk_bruiser_rear_arms",
-        "legs": "hulk_bruiser_rear_legs",
-        "main": "hulk_bruiser_rear_main"
+        "arms": "hulk_bruiser_rear_base",
+        "legs": "hulk_bruiser_rear_base",
+        "main": "hulk_bruiser_rear_base"
       },
-      "assetRevision": "zh_v2",
-      "width": 1200,
-      "height": 800,
+      "partOverlayAssets": {
+        "arms": "hulk_bruiser_rear_arms_mask",
+        "legs": "hulk_bruiser_rear_legs_mask",
+        "main": "hulk_bruiser_rear_main_mask"
+      },
+      "assetRevision": "zh_v3_opt1a",
+      "width": 900,
+      "height": 600,
       "sourceId": "wikigg_hulk_bruiser",
       "hitMap": {
         "width": 150,
@@ -2127,17 +2138,24 @@
     {
       "viewId": "side",
       "labelZh": "侧面视角",
-      "defaultAssetKey": "hulk_bruiser_side_eye_visor",
+      "defaultAssetKey": "hulk_bruiser_side_base",
       "partAssets": {
-        "eye_visor": "hulk_bruiser_side_eye_visor",
-        "rear_vent": "hulk_bruiser_side_rear_vent",
-        "arms": "hulk_bruiser_side_arms",
-        "legs": "hulk_bruiser_side_legs",
-        "main": "hulk_bruiser_side_main"
+        "eye_visor": "hulk_bruiser_side_base",
+        "rear_vent": "hulk_bruiser_side_base",
+        "arms": "hulk_bruiser_side_base",
+        "legs": "hulk_bruiser_side_base",
+        "main": "hulk_bruiser_side_base"
       },
-      "assetRevision": "zh_v2",
-      "width": 1200,
-      "height": 800,
+      "partOverlayAssets": {
+        "eye_visor": "hulk_bruiser_side_eye_visor_mask",
+        "rear_vent": "hulk_bruiser_side_rear_vent_mask",
+        "arms": "hulk_bruiser_side_arms_mask",
+        "legs": "hulk_bruiser_side_legs_mask",
+        "main": "hulk_bruiser_side_main_mask"
+      },
+      "assetRevision": "zh_v3_opt1a",
+      "width": 900,
+      "height": 600,
       "sourceId": "wikigg_hulk_bruiser",
       "hitMap": {
         "width": 150,

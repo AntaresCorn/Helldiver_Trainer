@@ -2304,6 +2304,41 @@ object WikiValidator {
                     }
                 }
 
+                for ((partId, overlayAssetKey) in view.partOverlayAssets) {
+                    if (partId !in partIds) {
+                        fail(
+                            rel,
+                            anatomy.enemyId,
+                            "views.partOverlayAssets",
+                            "partOverlayAssets 引用的部位不存在: $partId",
+                        )
+                    }
+                    if (partId !in view.partAssets) {
+                        fail(
+                            rel,
+                            anatomy.enemyId,
+                            "views.partOverlayAssets",
+                            "partOverlayAssets 引用的部位必须在 partAssets 中声明底图: $partId",
+                        )
+                    }
+                    val overlayAsset = validatedAssets[overlayAssetKey]
+                        ?: fail(
+                            rel,
+                            anatomy.enemyId,
+                            "views.partOverlayAssets",
+                            "部位蒙版图片 WebP 不存在或未通过校验: $overlayAssetKey",
+                        )
+                    val overlayRatio = overlayAsset.width.toDouble() / overlayAsset.height.toDouble()
+                    if (abs(expectedRatio - overlayRatio) > 1e-3) {
+                        fail(
+                            rel,
+                            anatomy.enemyId,
+                            "views.partOverlayAssets",
+                            "部位蒙版图片 $overlayAssetKey 宽高比 (${overlayAsset.width}x${overlayAsset.height}) 与视角声明不一致",
+                        )
+                    }
+                }
+
                 view.hitMap?.let { hitMap ->
                     WikiAnatomyValidation.validateHitMap(
                         rel = rel,

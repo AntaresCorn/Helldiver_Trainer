@@ -115,6 +115,7 @@ fun EnemyAnatomyViewer(
     }
 
     val targetAssetKey = currentView?.resolveAssetKey(selectedPartId)
+    val targetOverlayAssetKey = currentView?.resolveOverlayAssetKey(selectedPartId)
 
     var zoom by remember(currentView?.viewId) { mutableFloatStateOf(1f) }
     var panX by remember(currentView?.viewId) { mutableFloatStateOf(0f) }
@@ -122,9 +123,10 @@ fun EnemyAnatomyViewer(
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
     var imageReloadNonce by remember { mutableIntStateOf(0) }
 
-    // 按当前敌人缓存已解码的部位图，实现同敌人内点击切换零闪烁秒切
+    // 按当前敌人缓存已解码的部位图与高亮蒙版，实现同敌人内点击切换零闪烁秒切
     val bitmapCache = remember(anatomy?.enemyId) { mutableStateMapOf<String, ImageBitmap>() }
     var displayedBitmap by remember(anatomy?.enemyId) { mutableStateOf<ImageBitmap?>(null) }
+    var displayedOverlayBitmap by remember(anatomy?.enemyId) { mutableStateOf<ImageBitmap?>(null) }
     var isLoadingImage by remember(targetAssetKey, imageReloadNonce) {
         mutableStateOf(targetAssetKey != null && bitmapCache[targetAssetKey] == null)
     }
@@ -175,6 +177,30 @@ fun EnemyAnatomyViewer(
             }
         }
         isLoadingImage = false
+    }
+
+    LaunchedEffect(targetOverlayAssetKey, currentView?.assetRevision, imageReloadNonce) {
+        val key = targetOverlayAssetKey
+        if (key == null) {
+            displayedOverlayBitmap = null
+            return@LaunchedEffect
+        }
+        val cached = bitmapCache[key]
+        if (cached != null) {
+            displayedOverlayBitmap = cached
+            return@LaunchedEffect
+        }
+
+        // 先清空旧蒙版，防止解码新蒙版期间上一部位的高亮残留
+        displayedOverlayBitmap = null
+        val res = onLoadImageBytes(key)
+        if (res is WikiResult.Success) {
+            val decoded = decodeImageBitmap(res.data)
+            if (decoded != null) {
+                bitmapCache[key] = decoded
+                displayedOverlayBitmap = decoded
+            }
+        }
     }
 
     val primary = MaterialTheme.colorScheme.primary
@@ -287,6 +313,23 @@ fun EnemyAnatomyViewer(
                         Image(
                             bitmap = bmp,
                             contentDescription = "${currentView.labelZh}解剖图",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    scaleX = zoom
+                                    scaleY = zoom
+                                    translationX = panX
+                                    translationY = panY
+                                    transformOrigin = TransformOrigin.Center
+                                },
+                        )
+                    }
+                    val overlayBmp = displayedOverlayBitmap
+                    if (bmp != null && overlayBmp != null) {
+                        Image(
+                            bitmap = overlayBmp,
+                            contentDescription = null,
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
                                 .fillMaxSize()

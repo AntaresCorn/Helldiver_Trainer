@@ -691,4 +691,141 @@ class WikiPhase2ValidatorAndGeneratorTest {
             }
         }
     }
+
+    @Test
+    fun `valid partOverlayAssets passes validation and preserves overlays in generated anatomy and manifest`() {
+        val (contentDir, mokoImages) = createPhase2Workspace(includeSampleMatchups = false)
+        File(contentDir, "assets/anatomy/charger_front_base.webp").writeBytes(
+            createValidVp8lWebp(900, 600),
+        )
+        File(contentDir, "assets/anatomy/charger_front_leg_plate_mask.webp").writeBytes(
+            createValidVp8lWebp(900, 600),
+        )
+        File(contentDir, "assets/anatomy/charger_front_leg_flesh.webp").writeBytes(
+            createValidVp8lWebp(900, 600),
+        )
+        File(contentDir, "anatomy/hd2.enemy.charger.json").writeText(
+            """
+            {
+              "enemyId": "hd2.enemy.charger",
+              "defaultViewId": "front",
+              "views": [
+                {
+                  "viewId": "front",
+                  "labelZh": "正面视角",
+                  "defaultAssetKey": "charger_front_base",
+                  "partAssets": {
+                    "leg_plate": "charger_front_base",
+                    "leg_flesh": "charger_front_leg_flesh"
+                  },
+                  "partOverlayAssets": {
+                    "leg_plate": "charger_front_leg_plate_mask"
+                  },
+                  "assetRevision": "v3",
+                  "width": 900,
+                  "height": 600,
+                  "sourceId": "src_wiki"
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+
+        val root = contentDir.parentFile
+        val validated = WikiValidator.loadAndValidate(contentDir, mokoImages)
+        val outKt = File(root, "out-kt")
+        val outRes = File(root, "out-res")
+        WikiGenerator.generate(validated, "1.8.0", "3.0.0", outKt, outRes)
+
+        val manifest =
+            json.decodeFromString<WikiManifestOutput>(File(outRes, "manifest.json").readText())
+        assertEquals(
+            "files/wiki/anatomy_assets/charger_front_leg_plate_mask.webp",
+            manifest.anatomyAssetPaths["charger_front_leg_plate_mask"],
+        )
+        assertTrue(File(outRes, "anatomy_assets/charger_front_leg_plate_mask.webp").isFile)
+
+        val anatomyOut = json.decodeFromString<EnemyAnatomyOutput>(
+            File(outRes, "anatomy/hd2.enemy.charger.json").readText(),
+        )
+        assertEquals(
+            mapOf("leg_plate" to "charger_front_leg_plate_mask"),
+            anatomyOut.views.single().partOverlayAssets,
+        )
+    }
+
+    @Test
+    fun `rejects invalid partOverlayAssets - unknown partId, missing partAssets entry, missing webp, aspect mismatch`() {
+        val baseAnatomy: (String) -> String = { overlayEntry ->
+            """
+            {
+              "enemyId": "hd2.enemy.charger",
+              "defaultViewId": "front",
+              "views": [
+                {
+                  "viewId": "front",
+                  "labelZh": "正面视角",
+                  "defaultAssetKey": "charger_front_leg_plate",
+                  "partAssets": {
+                    "leg_plate": "charger_front_leg_plate"
+                  },
+                  "partOverlayAssets": {
+                    $overlayEntry
+                  },
+                  "assetRevision": "v3",
+                  "width": 1200,
+                  "height": 800,
+                  "sourceId": "src_wiki"
+                }
+              ]
+            }
+            """.trimIndent()
+        }
+
+        // 1. unknown partId
+        run {
+            val (contentDir, mokoImages) = createPhase2Workspace(includeSampleMatchups = false)
+            File(contentDir, "anatomy/hd2.enemy.charger.json")
+                .writeText(baseAnatomy("\"ghost_part\": \"charger_front_leg_flesh\""))
+            val ex = assertFailsWith<GradleException> {
+                WikiValidator.loadAndValidate(contentDir, mokoImages)
+            }
+            assertTrue(ex.message!!.contains("partOverlayAssets 引用的部位不存在"))
+        }
+
+        // 2. partId not in partAssets
+        run {
+            val (contentDir, mokoImages) = createPhase2Workspace(includeSampleMatchups = false)
+            File(contentDir, "anatomy/hd2.enemy.charger.json")
+                .writeText(baseAnatomy("\"leg_flesh\": \"charger_front_leg_flesh\""))
+            val ex = assertFailsWith<GradleException> {
+                WikiValidator.loadAndValidate(contentDir, mokoImages)
+            }
+            assertTrue(ex.message!!.contains("partOverlayAssets 引用的部位必须在 partAssets 中声明底图"))
+        }
+
+        // 3. missing WebP file
+        run {
+            val (contentDir, mokoImages) = createPhase2Workspace(includeSampleMatchups = false)
+            File(contentDir, "anatomy/hd2.enemy.charger.json")
+                .writeText(baseAnatomy("\"leg_plate\": \"missing_mask_webp\""))
+            val ex = assertFailsWith<GradleException> {
+                WikiValidator.loadAndValidate(contentDir, mokoImages)
+            }
+            assertTrue(ex.message!!.contains("部位蒙版图片 WebP 不存在或未通过校验"))
+        }
+
+        // 4. aspect ratio mismatch
+        run {
+            val (contentDir, mokoImages) = createPhase2Workspace(includeSampleMatchups = false)
+            File(contentDir, "assets/anatomy/charger_square_mask.webp")
+                .writeBytes(createValidVp8lWebp(600, 600))
+            File(contentDir, "anatomy/hd2.enemy.charger.json")
+                .writeText(baseAnatomy("\"leg_plate\": \"charger_square_mask\""))
+            val ex = assertFailsWith<GradleException> {
+                WikiValidator.loadAndValidate(contentDir, mokoImages)
+            }
+            assertTrue(ex.message!!.contains("部位蒙版图片 charger_square_mask 宽高比"))
+        }
+    }
 }

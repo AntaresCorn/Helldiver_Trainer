@@ -461,6 +461,7 @@ data class AnatomyViewRecord(
     val labelZh: String,
     val defaultAssetKey: String,
     val partAssets: Map<String, String> = emptyMap(),
+    val partOverlayAssets: Map<String, String> = emptyMap(),
     val assetRevision: String,
     val width: Int,
     val height: Int,
