@@ -188,6 +188,11 @@
           "durationMultiplier": 1.0
         }
       ]
+    },
+    {
+      "baselineId": "explicit_only",
+      "labelZh": "按条目精确声明",
+      "entries": []
     }
   ],
   "statusFormulaNoteZh": "同行的状态共用阈值与倍率、各自累积强度；低于最低阈值不触发，达到后触发概率约 累积强度 ÷ 最高阈值（最高 100%）。",

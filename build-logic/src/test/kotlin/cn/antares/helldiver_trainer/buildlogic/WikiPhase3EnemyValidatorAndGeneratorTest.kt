@@ -862,9 +862,11 @@ class WikiPhase3EnemyValidatorAndGeneratorTest {
         val validated = WikiValidator.loadAndValidate(tempContent, tempImages)
         val defaults = validated.enemyDefaults!!
         assertEquals(9, defaults.elementalDefaults.size)
-        assertEquals(1, defaults.statusBaselines.size)
-        assertEquals("standard_small", defaults.statusBaselines.first().baselineId)
-        assertEquals(17, defaults.statusBaselines.first().entries.size)
+        assertEquals(2, defaults.statusBaselines.size)
+        val standardSmall = defaults.statusBaselines.first { it.baselineId == "standard_small" }
+        assertEquals(17, standardSmall.entries.size)
+        val explicitOnly = defaults.statusBaselines.first { it.baselineId == "explicit_only" }
+        assertTrue(explicitOnly.entries.isEmpty())
         assertEquals(6, defaults.partTableFootnotesZh.size)
         assertEquals("wikigg_scavenger", defaults.sourceId)
     }

@@ -700,6 +700,2543 @@
           "targetId": "hd2.enemy.scavenger"
         }
       ]
+    },
+    {
+      "entryId": "hd2.enemy.pouncer",
+      "kind": "enemy",
+      "nameZh": "猛扑虫",
+      "nameEn": "Pouncer",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Pouncer"
+        }
+      ],
+      "summary": "借助翅膀从远处跃起扑击的小型终结族，行动敏捷，会呼叫虫潮增援。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "pouncer_portrait",
+      "overviewZh": "猛扑虫是一种小型终结族，能借助翅膀迅速接近绝地潜兵。",
+      "changeHistory": [],
+      "sourceId": "wikigg_pouncer",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "pouncer",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 20
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "足部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 30
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "全身无甲（AV0），主血池 60 HP。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "仅 20 HP，击破立即致死（100% 爆炸抗性）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿 (6)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "单腿 30 HP（30% 传导主体，100% 爆炸抗性），破坏即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部破坏立即击杀"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "行动敏捷的终结族，能从远处跃起，扑向绝地潜兵。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 1
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "猛扑虫从 难度 2（一般） 起出现。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。",
+            "在部分刷怪模板中，猛扑虫会取代食腐虫和腐蚀吐沫虫，反之亦然。"
+          ],
+          "spawnTags": [
+            "难度 2 起",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与任务目标守卫",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "猛扑虫会张开翅膀，从远处跃起，直接扑向绝地潜兵。它们偶尔会提前落地或跃过目标。沿地面追击时，它们会翻越障碍物，沿最短路线接近潜兵，再用利爪攻击。",
+            "猛扑虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "张翼远距扑击",
+            "翻越障碍近战",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "pouncer_serrated_claws",
+            "descriptionZh": "猛扑虫的几丁质利爪边缘呈锯齿状。它们体型虽小，扑击时却能用利爪撕开很深的伤口。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 5
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                }
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "猛扑虫的生命值很低，任何武器都能将其击杀。",
+            "subTips": [
+              "一次近战攻击就能击杀一只猛扑虫，还能节省弹药。",
+              "AX/LAS-5 漫游车和爆炸武器都能有效清理成群的猛扑虫及其他小型终结族。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_rover"
+            ]
+          },
+          {
+            "textZh": "猛扑虫能迅速扑到潜兵身边。在一群小型终结族中优先击杀它们，可减少遭到近身攻击的风险。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": []
+        }
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.hunter",
+      "kind": "enemy",
+      "nameZh": "追猎虫",
+      "nameEn": "Hunter",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Hunter"
+        }
+      ],
+      "summary": "高机动侧翼包抄型小型终结族，能从 15~20 米外飞扑并挥舞带毒长舌抽击减速。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "hunter_portrait",
+      "overviewZh": "追猎虫是一种小型终结族，会从侧翼包抄，借助翅膀扑向绝地潜兵。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "fix",
+          "descriptionZh": "修复了追猎虫对快速侦察载具（FRV）发动近战攻击时，其中一次攻击无法正常触发的问题。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "抓挠耐久伤害从 50 降至 40；舌舔耐久伤害从 45 降至 30；飞扑耐久伤害从 50 降至 35（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "舌舔耐久伤害从 30 提高至 45；抓挠耐久伤害从 35 提高至 50（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "changeType": "change",
+          "descriptionZh": "同一区域内的追猎虫现在共用一段短暂的飞扑冷却时间；受到足够的伤害后身体会爆裂。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "难度 4 及以上的追猎虫生命值从 175 降至 160。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "change",
+          "descriptionZh": "潜兵受到酸液影响时仍可冲刺；酸液减速幅度从 50% 降至 30%，持续时间从 3 秒延长至 4 秒。"
+        }
+      ],
+      "sourceId": "wikigg_hunter",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "hunter",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 130,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 160"
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 40
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 45,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 60"
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "胸足血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 45,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 60"
+            }
+          },
+          {
+            "poolId": "wings_pool",
+            "labelZh": "翅膀血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 20
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "全身无甲（AV0）。难度 1-3 为 130 HP，难度 4 及以上提升至 160 HP。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "40 HP，击破立即致死（100% 爆炸抗性）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "难度 1-3 为 45 HP，难度 4 及以上为 60 HP；40% 传导主体，无伤害上限。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "胸足 (4)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "难度 1-3 为 45 HP，难度 4 及以上为 60 HP；50% 传导主体，破坏可大幅降低移动速度。"
+          },
+          {
+            "partId": "wings",
+            "nameZh": "翅膀 (2)",
+            "healthPoolRef": "wings_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "20 HP（30% 传导主体），破坏后可降低移速并阻止其飞扑。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "翅膀破坏后无法飞扑并降低移速"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "善于隐蔽和伏击的终结族，能从远处扑向绝地潜兵，用长舌抽击目标，使其减速。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 15
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "追猎虫从 难度 2（一般） 起出现。它们会在虫族入侵时出现，也会从特定的虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "难度 2 起",
+            "虫族入侵",
+            "特定虫穴",
+            "巡逻队",
+            "巢穴与任务目标守卫",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "追猎虫比其他终结族移动得更快，常从侧翼包抄，试图围住绝地潜兵。它们会突然横移或短距离跳跃，干扰潜兵瞄准。距潜兵约 15 至 20m 时，它们便会跃起扑向目标，造成伤害后还可能立即用利爪或长舌追击。",
+            "追猎虫在中近距离会用长舌抽击潜兵。舌头上的酸液能灼伤潜兵，使其移动速度降低。贴身后，它们还会用利爪攻击。",
+            "追猎虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "高速侧翼包抄与横跳",
+            "15~20m 远距飞扑",
+            "酸液长舌减速",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "hunter_serrated_slash",
+            "descriptionZh": "追猎虫的前肢形似螳螂的捕捉足，比猛扑虫的前肢更粗壮，末端如猛禽的利爪，能撕开护甲。爪缘的锯齿能撕裂皮肉，甚至击碎骨骼。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "leap",
+            "nameZh": "飞扑",
+            "imageAssetKey": "hunter_leap",
+            "descriptionZh": "追猎虫和猛扑虫一样，能凭借发达的后腿从远处跃起，突袭毫无防备的目标。落下时，它们借自身重量将利爪刺入猎物体内。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_leap",
+                "labelZh": "近战飞扑",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 15
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "acidic_lash",
+            "nameZh": "舌舔",
+            "imageAssetKey": "hunter_acidic_lash",
+            "descriptionZh": "追猎虫的长舌平时紧紧盘在口中，表面覆有腐蚀性毒液。攻击时，长舌会像鞭子一样弹出，抽打并灼伤目标。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "acid_melee_lash",
+                "labelZh": "酸液近战舌舔",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                }
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "追猎虫不如武斗虫等中型终结族耐打，集中射击头部即可迅速将其击杀。"
+          },
+          {
+            "textZh": "追猎虫的生命值很低，一旦着火，几秒内就会死亡。LAS-5 长柄镰、LAS-7 匕首和 LAS-98 激光大炮都能从远处点燃追猎虫。用激光束来回扫过虫群，便有机会消灭整支追猎虫巡逻队。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_laser_cannon"
+            ]
+          },
+          {
+            "textZh": "射击追猎虫的腿部或打掉它们的翅膀，既能大幅降低其移动速度，又能使其无法飞扑。"
+          },
+          {
+            "textZh": "落单的追猎虫威胁较小。遭遇虫群时，它们能迅速逼近并扑向潜兵，优先击杀它们可减少遭到突袭的风险。"
+          },
+          {
+            "textZh": "近战攻击能击退追猎虫并使其短暂眩晕。潜兵也可以在追猎虫扑来的瞬间用近战攻击打断飞扑，但时机较难把握。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.7
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 1.0,
+              "maxThreshold": 2.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.hunter_spore_burst",
+      "kind": "enemy",
+      "nameZh": "孢裂追猎虫",
+      "nameEn": "Spore Burst Hunter",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Spore Burst Hunter"
+        }
+      ],
+      "summary": "孢裂变种中的追猎虫变体，主体与腿部带有一定耐久度，死亡时会爆裂释放酸液孢子云。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "hunter_spore_burst_portrait",
+      "overviewZh": "孢裂追猎虫是追猎虫在孢裂变种中的变体，属于小型终结族。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.002.105",
+          "changeType": "added",
+          "descriptionZh": "加入游戏（未记录的新增）。"
+        }
+      ],
+      "sourceId": "wikigg_hunter_spore_burst",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "hunter",
+        "subFactionZh": "孢裂变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 160
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 40
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            }
+          },
+          {
+            "poolId": "wings_pool",
+            "labelZh": "翅膀血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 20
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.35
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "160 HP，无甲（AV0）但具有 35% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "40 HP，击破立即致死（100% 爆炸抗性）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子（2）",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "60 HP（40% 传导主体），无伤害上限。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿（4）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "60 HP（25% 耐久度，50% 传导主体），破坏可大幅降低移速。"
+          },
+          {
+            "partId": "wings",
+            "nameZh": "翅膀（2）",
+            "healthPoolRef": "wings_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "20 HP（30% 传导主体），破坏后无法飞扑。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "翅膀破坏后无法飞扑"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "追猎虫的变体，死亡时会爆炸，释放一团具有杀伤力的孢子云。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 15
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 2（一般） 起，孢裂追猎虫会在有孢裂变种出没的星球上取代普通追猎虫。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "孢裂变种星球",
+            "难度 2 起",
+            "取代普通追猎虫",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "孢裂追猎虫的行为与普通追猎虫相同，但死亡时会爆炸，对附近的绝地潜兵造成伤害。"
+          ],
+          "traits": [
+            "行为同普通追猎虫",
+            "死亡孢子爆裂",
+            "加速附近终结族",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "sporehunter_slash",
+            "descriptionZh": "阴霾中的孢子并未削弱孢裂追猎虫的前肢。这对形似螳螂前肢的利爪能撕开护甲，锯齿状的边缘能撕裂皮肉、击碎骨骼。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "leap",
+            "nameZh": "飞扑",
+            "imageAssetKey": "sporehunter_leap",
+            "descriptionZh": "孢裂追猎虫仍能从侧翼包抄，远距离跃向目标，用受孢子污染的利爪和牙齿撕咬敌人。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_leap",
+                "labelZh": "近战飞扑",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 15
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "acidic_lash",
+            "nameZh": "舌舔",
+            "imageAssetKey": "sporehunter_lash",
+            "descriptionZh": "孢裂追猎虫的舌头沾有毒液和腐蚀性孢子。舌头抽中目标后，这些物质会渗入伤口，持续灼伤周围组织。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "acid_melee_lash",
+                "labelZh": "酸液近战舌舔",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                }
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "mycotic_explosion",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "mycotic_explosion",
+            "descriptionZh": "孢裂追猎虫的身体遭刺穿或死亡时会爆裂，释放出大量橙色孢子。这些孢子带有轻微的腐蚀性，能侵蚀血肉和护甲。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "真菌死亡爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 1.5,
+                "outerRadiusMeters": 3.0,
+                "shockwaveRadiusMeters": 6.0
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ],
+                "notes": "孢子云会遮挡视线并大幅提升附近孢裂变种的移动速度。"
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "孢裂变种的终结族死亡时会释放孢子云，遮挡视线、伤害附近潜兵并大幅提高同类移动速度（包括孢裂吐酸泰坦喷出的孢子云）。",
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan_spore_burst"
+            ]
+          },
+          {
+            "textZh": "使用毒气或火焰武器阻缓虫群攻势并点燃目标：处于燃烧状态下死亡的孢裂变种不会释放孢子。",
+            "subTips": [
+              "AX/TX-13 腐息、FLAM-40 火焰喷射器和 B/FLAM-80 焚燃者可有效阻缓虫群。",
+              "LAS-5 长柄镰等持续照射激光武器或火焰武器点燃目标后，可避免周围虫群因孢子而加速。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_breath",
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.stratagem.sw_cremator"
+            ]
+          },
+          {
+            "textZh": "使用 MD-8 毒气地雷、A/M-23 电磁冲击波迫击哨戒炮、轨道电磁冲击波攻击和 A/ARC-3 特斯拉塔等控场战略配备，可拦住加速冲来的孢裂变种。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_gas_mine",
+              "hd2.stratagem.ds_ems_mortar_sentry",
+              "hd2.stratagem.orbital_ems_strike",
+              "hd2.stratagem.ds_tesla_tower"
+            ]
+          },
+          {
+            "textZh": "避免近战硬拼：容易被接连爆开的孢子击得踉跄甚至阵亡；孢子爆炸伤害较低，对应减伤盔甲被动收益有限。"
+          },
+          {
+            "textZh": "追猎虫不如中型终结族耐打，集中射击头部、腿部或打掉翅膀可迅速击杀或阻止其飞扑；遇群优先清杀并用近战打断扑击。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.7
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 1.0,
+              "maxThreshold": 2.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            },
+            {
+              "statusId": "gloom_haze",
+              "isExtra": true,
+              "labelZh": "阴霾",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.hunter"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.hunter_predator",
+      "kind": "enemy",
+      "nameZh": "掠食追猎虫",
+      "nameEn": "Predator Hunter",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Predator Hunter"
+        }
+      ],
+      "summary": "掠食变种中的追猎虫强化变体，攻击性更强，能够隐身绕侧并喷吐腐蚀性胆汁。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "hunter_predator_portrait",
+      "overviewZh": "掠食追猎虫是追猎虫在掠食变种中的强化变体，属于小型终结族。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "buff",
+          "descriptionZh": "提高了胆汁喷吐在斜射时的穿甲能力，小角度与大角度穿甲值均从 AP4 提升至 AP5（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.002.104",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_hunter_predator",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "hunter",
+        "subFactionZh": "掠食变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 175
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 40
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            }
+          },
+          {
+            "poolId": "wings_pool",
+            "labelZh": "翅膀血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 20
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "175 HP，全身无甲（AV0）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "40 HP，击破立即致死（100% 爆炸抗性）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子（2）",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "60 HP（40% 传导主体），无伤害上限。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿（4）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "60 HP（50% 传导主体），破坏可大幅降低移动速度。"
+          },
+          {
+            "partId": "wings",
+            "nameZh": "翅膀（2）",
+            "healthPoolRef": "wings_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "20 HP（30% 传导主体），破坏后无法飞扑。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "翅膀破坏后无法飞扑"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "追猎虫的变体，攻击性更强，能隐身并喷吐胆汁。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 15
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 2（一般） 起，掠食追猎虫会在有掠食变种出没的星球上取代普通追猎虫。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "掠食变种星球",
+            "难度 2 起",
+            "取代普通追猎虫",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "掠食追猎虫比普通追猎虫更具攻击性。它们会尝试隐身，绕到绝地潜兵侧面再飞扑而上，并能喷吐胆汁。",
+            "掠食追猎虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "隐身潜行绕侧",
+            "远距飞扑",
+            "喷吐腐蚀性胆汁",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "predhunter_slash",
+            "descriptionZh": "掠食追猎虫和普通追猎虫一样，长有一对形似螳螂前肢的利爪。爪上的倒刺能撕开护甲，留下很难愈合的伤口。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "leap",
+            "nameZh": "飞扑",
+            "imageAssetKey": "predhunter_leap",
+            "descriptionZh": "掠食追猎虫能在开阔地带隐身，伺机扑向目标。其飞扑的速度和力道与普通追猎虫相同。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_leap",
+                "labelZh": "近战飞扑",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 15
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "acidic_lash",
+            "nameZh": "舌舔",
+            "imageAssetKey": "hunter_acidic_lash",
+            "descriptionZh": "掠食追猎虫的舌头柔韧有力，能像鞭子一样抽打目标。舌头上的强腐蚀性毒素会侵蚀伤口，减缓目标的移动速度。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "acid_melee_lash",
+                "labelZh": "酸液近战舌舔",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 30
+                },
+                "armorPenetrationAngles": [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                }
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "bile_reflux",
+            "nameZh": "胆汁喷吐",
+            "imageAssetKey": "predhunter_reflux",
+            "descriptionZh": "掠食追猎虫除了舌头带毒，还比普通追猎虫多了储存胆汁的囊袋。它能像腐蚀喷涌虫一样喷吐胆汁，腐蚀伤口，甚至溶解骨骼和钢铁。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "acid_spit",
+                "labelZh": "酸液射弹喷吐",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  5,
+                  5,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "notes": "散布：↔[350.00] ↕[50.00]"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "掠食追猎虫能像追踪虫一样隐身，普通追猎虫则没有这项能力。",
+            "relatedEntryIds": [
+              "hd2.enemy.stalker",
+              "hd2.enemy.hunter"
+            ]
+          },
+          {
+            "textZh": "掠食追猎虫能像腐蚀吐沫虫一样喷吐胆汁，但一次喷吐造成的总伤害更高。及时闪避可减少受到的伤害。",
+            "relatedEntryIds": [
+              "hd2.enemy.caustic_spitter"
+            ]
+          },
+          {
+            "textZh": "AX/TX-13 腐息能减缓掠食追猎虫的移动速度，让潜兵有更多时间应对它们的突袭。",
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_breath"
+            ]
+          },
+          {
+            "textZh": "集中射击头部即可迅速击杀；打断腿部或翅膀可大幅减速并阻止飞扑，危急时可用近战攻击打断飞扑。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.7
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 1.0,
+              "maxThreshold": 2.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.hunter"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.shrieker",
+      "kind": "enemy",
+      "nameZh": "尖啸虫",
+      "nameEn": "Shrieker",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Shrieker"
+        }
+      ],
+      "summary": "小型飞行终结族，盘旋后高速俯冲利爪掠击并迅速拉升，击破翅膀可立即击落致死。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "shrieker_portrait",
+      "overviewZh": "尖啸虫是一种小型飞行终结族，会俯冲攻击绝地潜兵，随后迅速拉升。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "修复了炮舰和尖啸虫在对应行动限制条件生效时无法正常生成的问题；耐久伤害提高。"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "changeType": "fix",
+          "descriptionZh": "调整了尖啸虫在狭窄空间内的寻路逻辑，遇到高大障碍物时会优先绕行。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "added",
+          "descriptionZh": "新增“漫游尖啸虫”行动限制条件，生效时地图上会出现尖啸虫巡逻队（未公布新增）。"
+        },
+        {
+          "patchVersion": "1.000.302",
+          "changeType": "change",
+          "descriptionZh": "尖啸虫的视野和听觉范围略有扩大。"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "changeType": "change",
+          "descriptionZh": "尖啸虫不再引发虫族入侵；尸体撞上潜兵时造成的伤害大幅降低。"
+        },
+        {
+          "patchVersion": "1.000.103",
+          "changeType": "change",
+          "descriptionZh": "尖啸虫巢穴的生成率提高（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.000.102",
+          "date": "2024-03-12",
+          "changeType": "added",
+          "descriptionZh": "加入游戏，初期生成率极低（未公布新增）。"
+        }
+      ],
+      "sourceId": "wikigg_shrieker",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "shrieker",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 80
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 30
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "胸足血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 30
+            }
+          },
+          {
+            "poolId": "wings_pool",
+            "labelZh": "翅膀血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 20
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "全身无甲（AV0），主血池 80 HP。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "30 HP，击破立即致死（100% 爆炸抗性）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "nameZh": "胸足",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "30 HP（40% 传导主体），非致命部位。"
+          },
+          {
+            "partId": "wings",
+            "nameZh": "翅膀 (2)",
+            "healthPoolRef": "wings_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "20 HP（100% 耐久度，30% 传导主体），破坏立即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "翅膀破坏立即坠亡"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "擅长俯冲突袭、攻击后迅速拉升的飞行终结族。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "unknown"
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 4（充满挑战） 起，地图上可能出现尖啸虫巢穴。潜兵与巢穴的距离缩短至约 150m 时，巢穴就会开始生成尖啸虫。"
+          ],
+          "spawnTags": [
+            "难度 4 起",
+            "尖啸虫巢穴（150m 内生成）",
+            "漫游尖啸虫限制条件"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 5,
+              "textZh": "从 5 - 困难 起，行动中可能出现“漫游尖啸虫”限制条件，成群尖啸虫会在地图各处巡逻。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "尖啸虫选定目标后，会先在空中盘旋，再俯冲而下，掠过潜兵时用利爪划伤目标。它们通常击中潜兵的手臂和躯干，有时也会将潜兵斩首。",
+            "尖啸虫死后，坠落的尸体仍会对砸中的目标造成伤害（信息框标注约 40 布娃娃效果）。"
+          ],
+          "traits": [
+            "空中盘旋与高速俯冲",
+            "坠落尸体具冲击伤害",
+            "不会引发虫族入侵"
+          ],
+          "canCallReinforcements": false
+        },
+        "attacks": [
+          {
+            "attackId": "swoop",
+            "nameZh": "俯冲",
+            "imageAssetKey": "shrieker_swoop",
+            "descriptionZh": "尖啸虫像鹞鹰一样从高空急速俯冲，用利爪和锋利的翼尖划过猎物，有时甚至能将其斩首。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_swoop",
+                "labelZh": "俯冲掠击",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "notes": "死亡坠落尸体撞击潜兵也可造成布娃娃冲击伤害（信息框标注 40）。"
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "尖啸虫没有护甲，大多数武器都能将其击落。",
+            "subTips": [
+              "LAS-5 长柄镰和 LAS-98 激光大炮等激光武器射程远，光束照到目标便会造成伤害，便于跟踪射击飞行中的尖啸虫。",
+              "无论目标远近，AC-8 机炮的高射弹药都能同时击落多只尖啸虫。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_laser_cannon",
+              "hd2.stratagem.autocannon"
+            ]
+          },
+          {
+            "textZh": "A/MG-43 哨戒机枪、A/G-16 加特林哨戒炮和 ARC-3 电弧发射器都能有效对付成群的尖啸虫。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_machine_gun_sentry",
+              "hd2.stratagem.ds_gatling_sentry",
+              "hd2.stratagem.sw_arc_thrower"
+            ]
+          },
+          {
+            "textZh": "岩石等障碍物能遮挡尖啸虫的视线，使它们难以从该方向发动攻击；潜兵趴下后，尖啸虫也更难击中目标。"
+          },
+          {
+            "textZh": "尖啸虫在俯冲途中被击杀后，尸体仍会砸向潜兵。潜兵可以侧移或飞扑躲避。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 1.0,
+              "maxThreshold": 2.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        }
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.caustic_spitter",
+      "kind": "enemy",
+      "nameZh": "腐蚀吐沫虫",
+      "nameEn": "Caustic Spitter",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Caustic Spitter"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "胆汁吐沫虫"
+        }
+      ],
+      "summary": "腐蚀变种中的小型远程吐酸单位，在 15 米内喷吐高穿甲酸液，死亡时还会爆炸波及周围目标。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "caustic_spitter_portrait",
+      "overviewZh": "腐蚀吐沫虫是一种小型终结族，会向绝地潜兵喷出小团酸性胆汁。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "changeType": "change",
+          "descriptionZh": "简体中文翻译由“胆汁吐沫虫”更改为“腐蚀吐沫虫”；与腐蚀武斗虫、腐蚀喷涌虫一并归入独立变种。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "buff",
+          "descriptionZh": "胆汁吐沫直射与斜射穿甲值均从 AP3 提升至 AP4（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "change",
+          "descriptionZh": "潜兵受酸液影响时仍可冲刺；减速幅度从 50% 降至 30%，持续时间从 3 秒延长至 4 秒。"
+        }
+      ],
+      "sourceId": "wikigg_caustic_spitter",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "small",
+        "familyKey": "spitter",
+        "subFactionZh": "腐蚀变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 60
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 20
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "胸足血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 30
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "全身无甲（AV0），主血池 60 HP。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "仅 20 HP，击破立即致死（100% 爆炸抗性）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "nameZh": "胸足 (6)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "单足 30 HP（30% 传导主体，100% 爆炸抗性），破坏即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "胸足破坏立即击杀"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "体型较小的终结族，能从远处喷吐腐蚀性胆汁。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 1
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "在遭腐蚀变种入侵的星球上，所有难度下都能遇到腐蚀吐沫虫。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。",
+            "部分刷怪模板中，腐蚀吐沫虫与食腐虫、猛扑虫会相互替代。"
+          ],
+          "spawnTags": [
+            "腐蚀变种星球",
+            "全难度",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与任务目标守卫",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "腐蚀吐沫虫会翻越障碍物接近绝地潜兵。潜兵一旦进入 15m 内，它们便会每隔 3 秒喷吐一次胆汁。胆汁会减缓潜兵的移动速度，并持续造成少量伤害。",
+            "腐蚀吐沫虫死亡时，体内的胆汁会爆开，伤及附近的终结族和潜兵。",
+            "腐蚀吐沫虫会释放含有信息素的黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "15m 内周期喷吐酸液",
+            "死亡胆汁爆炸",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "acidic_spit",
+            "nameZh": "腐蚀吐沫",
+            "imageAssetKey": "spitter_acidic_spit",
+            "descriptionZh": "接触有毒化学物质后，腐蚀吐沫虫的口器发生变异，能像弩一样射出一团团胆汁。胆汁的腐蚀性很强，甚至能蚀穿钢制护甲。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "acid_spit_projectile",
+                "labelZh": "酸液吐沫射弹",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  4,
+                  4,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "notes": "射速：30 RPM / 2.0s（实际），600 RPM（理论）；散布：↔[10.00] ↕[10.00]"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "death_explosion",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "spitter_death_explosion",
+            "descriptionZh": "腐蚀吐沫虫的胃部专门产生胆汁。它的体型与幼犬相仿，身体一旦被刺破，积聚的腐蚀性胆汁就会向四周飞溅。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "acid_death_explosion",
+                "labelZh": "死亡胆汁爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 85
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 85
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 1.0,
+                "outerRadiusMeters": 2.0,
+                "shockwaveRadiusMeters": 2.5,
+                "notes": "酸液属性爆炸。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "腐蚀吐沫虫的生命值很低，任何武器都能将其击杀；AX/LAS-5 漫游车和爆炸武器都能有效清理成群的腐蚀吐沫虫及其他小型终结族。",
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_rover"
+            ]
+          },
+          {
+            "textZh": "一只腐蚀吐沫虫死亡时的爆炸可能引发连锁反应，波及整群同类。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": []
+        }
+      },
+      "relations": []
     }
   ]
 }

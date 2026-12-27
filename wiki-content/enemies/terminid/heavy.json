@@ -17,6 +17,55 @@
       ],
       "summary": "终结族重装突击单位，正面与前腿覆盖重甲（AV4），击破前腿外甲后可暴露 AV2 内部血肉快速收割。",
       "iconKey": "ic_terminid",
+      "portraitAssetKey": "charger_portrait",
+      "overviewZh": "强袭虫是一种大型终结族。它会向绝地潜兵发起冲锋，试图将其踩在脚下，英文名“Charger”源自动词“charge”（冲锋）。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "调整冲锋时的转弯幅度使其更易躲避；冲锋后恢复时间延长 1 秒，冲锋速度由 8 m/s 提高至 9 m/s。"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "changeType": "fix",
+          "descriptionZh": "修复强袭虫结束冲锋时不再加速。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：最低点燃阈值由 7 提高至 8.5。"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "changeType": "fix",
+          "descriptionZh": "修复了强袭虫的尸体会将潜兵抛到空中的问题。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "护甲从 AV5 降至 AV4；臀部生命值降至 950、耐久降至 80%；底部护甲降至 AV2；新增内部血肉 300% 主体传导；主体生命值升至 2,400，腿部血肉升至 AV2、70% 耐久；冲锋与侧击伤害提高 50%。"
+        },
+        {
+          "patchVersion": "1.000.403",
+          "changeType": "fix",
+          "descriptionZh": "未公布修复：修复了强袭虫的臀部不会受到爆炸伤害的问题。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "change",
+          "descriptionZh": "现在只有在进入失血状态后，躯干才会出现流血特效。"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "changeType": "change",
+          "descriptionZh": "降低了普通近战攻击对外骨骼装甲造成的伤害。"
+        },
+        {
+          "patchVersion": "1.000.102",
+          "changeType": "change",
+          "descriptionZh": "降低了难度 7 及以上生成率，头部生命值从 800 降至 600。"
+        }
+      ],
       "sourceId": "wikigg_charger",
       "verifiedPatch": "01.001.200",
       "enemy": {
@@ -53,8 +102,40 @@
             }
           },
           {
+            "poolId": "rear_armor_plates_pool",
+            "labelZh": "后部护甲板血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 950
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
             "poolId": "left_front_leg_plate_pool",
             "labelZh": "前腿外甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "rear_leg_plate_pool",
+            "labelZh": "后腿外甲血池",
             "maxHealth": {
               "status": "known",
               "value": 800
@@ -66,14 +147,6 @@
             "maxHealth": {
               "status": "known",
               "value": 800
-            }
-          },
-          {
-            "poolId": "abdomen_pool",
-            "labelZh": "臀部血池",
-            "maxHealth": {
-              "status": "known",
-              "value": 950
             }
           }
         ],
@@ -109,7 +182,7 @@
           },
           {
             "partId": "torso_armor",
-            "nameZh": "躯干护甲",
+            "nameZh": "躯干护甲 (2)",
             "healthPoolRef": "torso_armor_pool",
             "armor": {
               "status": "known",
@@ -132,8 +205,8 @@
             "onBreak": [
               {
                 "effectType": "expose_part",
-                "targetPartId": "inner_flesh",
-                "descriptionZh": "躯干甲壳剥落，暴露 AV1 内部血肉"
+                "descriptionZh": "躯干甲壳剥落，暴露 AV1 内部血肉",
+                "targetPartId": "inner_flesh"
               }
             ]
           },
@@ -170,8 +243,66 @@
             ]
           },
           {
+            "partId": "underside",
+            "nameZh": "底盘",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "直连主体血池（AV2，100% 耐久与 100% 爆抗）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "rear_armor_plates",
+            "nameZh": "后部护甲板",
+            "healthPoolRef": "rear_armor_plates_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "2200 HP 重甲板（AV4，100% 爆抗），破坏直接致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "后部护甲板破坏立即击杀"
+              }
+            ]
+          },
+          {
             "partId": "left_front_leg_plate",
-            "nameZh": "前腿外甲",
+            "nameZh": "前腿甲 (2)",
             "healthPoolRef": "left_front_leg_plate_pool",
             "armor": {
               "status": "known",
@@ -194,14 +325,44 @@
             "onBreak": [
               {
                 "effectType": "expose_part",
-                "targetPartId": "left_front_leg_flesh",
-                "descriptionZh": "外甲剥落，暴露 AV2 腿部血肉"
+                "descriptionZh": "外甲剥落，暴露 AV2 腿部血肉",
+                "targetPartId": "left_front_leg_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "rear_leg_plate",
+            "nameZh": "后腿甲 (2)",
+            "healthPoolRef": "rear_leg_plate_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "后腿外甲（AV4，800 HP），剥离后暴露 AV2 腿部血肉。",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "后腿外甲剥落，暴露 AV2 腿部血肉",
+                "targetPartId": "left_front_leg_flesh"
               }
             ]
           },
           {
             "partId": "left_front_leg_flesh",
-            "nameZh": "腿部血肉",
+            "nameZh": "腿部血肉 (4)",
             "healthPoolRef": "left_front_leg_flesh_pool",
             "armor": {
               "status": "known",
@@ -261,6 +422,29 @@
             ]
           },
           {
+            "partId": "claws",
+            "nameZh": "爪 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "前爪（AV4，500 HP，100% 爆抗），非致命部位。"
+          },
+          {
             "partId": "main",
             "nameZh": "主体",
             "healthPoolRef": "main",
@@ -281,12 +465,366 @@
               "status": "known",
               "value": 0.25
             },
-            "notes": "整体主体血池（2400 HP，流血阈值 750）。",
+            "notes": "整体主体血池（2400 HP，流血阈值 750 [-100/s]）。",
             "onBreak": [
               {
                 "effectType": "fatal",
                 "descriptionZh": "主体血池归零立即击杀"
               }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "行动迅速、擅长冲锋的终结族，从头到爪都覆盖着重甲。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 38
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 4 - 充满挑战 起，强袭虫会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫任务目标和次要特殊地点（有时潜伏在地下）。难度越高，出现得越频繁。",
+            "在有蟑龙出没的任务中，原本会生成吐酸泰坦的地方（如吐酸泰坦虫穴）会改为生成普通强袭虫，因此 10 难度下也可能出现普通强袭虫。"
+          ],
+          "spawnTags": [
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "重型与超巨巢穴",
+            "任务目标与次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起开始在虫族入侵、虫穴、巡逻队、任务目标及次要特殊地点出现。"
+            },
+            {
+              "minDifficulty": 7,
+              "textZh": "从 7 - 玩命任务 起守卫重型巢穴，并开始逐渐被腐蚀强袭虫或巨兽级强袭虫取代。"
+            },
+            {
+              "minDifficulty": 10,
+              "textZh": "在 10 - 绝地难度 下守卫超巨巢穴；常规情况下仅在蟑龙任务替换吐酸泰坦时出现普通强袭虫。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "除虫族入侵期间外，强袭虫通常会停在原地，发现潜兵或听见动静时会转向声源。攻击前先发出吼声，随后立即发起直线冲锋；虫族入侵时则会主动搜寻附近潜兵撞倒并踩踏。",
+            "撞上潜兵、冲过目标或撞击坚固障碍物及另一只强袭虫时会中断冲锋。被撞中的潜兵会被击倒或击飞并伴有脑震荡；潜兵靠得太近时，它会用前腿踩踏。",
+            "摧毁强袭虫的臀部或击碎躯干护甲后，其移速会降低，并最终因失血而死。"
+          ],
+          "traits": [
+            "吼叫前摇后直线冲锋",
+            "撞墙可触发短暂眩晕",
+            "近距离前肢碾压踩踏",
+            "破臀或破甲后减速失血"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 8.5,
+              "maxThreshold": 10.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 45.0,
+              "maxThreshold": 60.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "superheavy_ram",
+            "nameZh": "冲锋",
+            "imageAssetKey": "charger_superheavy_ram",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ram_impact",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 135
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "冲锋撞击",
+                "notes": "信息框另记录冲锋结束阶段为 30 点近战伤害。"
+              },
+              {
+                "componentId": "ram_shockwave",
+                "damageType": "special",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "冲锋震荡波",
+                "damageSummaryZh": "无直接伤害（仅拆毁强度 40 的震荡波）"
+              }
+            ],
+            "descriptionZh": "强袭虫重达数吨，冲锋时能撞倒敌人并踩踏，也可使载具失去平衡或被顶开。冲撞还会产生震荡波。"
+          },
+          {
+            "attackId": "superheavy_crush",
+            "nameZh": "碾压",
+            "imageAssetKey": "charger_superheavy_crush",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "crush_stomp",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 400
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "前肢碾压",
+                "damageSummaryZh": "载具伤害属性（VehicleDamage）"
+              }
+            ],
+            "descriptionZh": "强袭虫将全身重量压在前肢上，碾压身前的目标，即使是载具也可能被压扁。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "冲到近处时向侧面移动、飞扑或斜向迎着来向闪避；过早闪避时强袭虫仍会转向追击。也可引诱其撞向墙壁或巨石触发短暂眩晕。"
+          },
+          {
+            "textZh": "反坦克武器（如 EAT-17、GR-8 无后坐力炮、LAS-99 类星体加农炮）直击头部即可一击必杀；FAF-14 飞矛和无后坐力炮命中躯干也能破甲致死。",
+            "subTips": [
+              "破甲后任意武器都能伤害外露血肉；内部血肉向主体传导 300% 伤害，可从背后用高穿武器穿臀直击内部血肉。",
+              "使用 AC-8 机炮、APW-1 反器材步枪或 LAS-98 激光大炮等 AP4 武器时，先剥离前腿外甲再打暴露腿肉通常比硬打头部更快。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_quasar_cannon",
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.sw_laser_cannon"
+            ]
+          },
+          {
+            "textZh": "尾部臀部无护甲（AV0）但血量 950 且耐久 80%，爆炸武器最为高效；冲锋结束未转身时是集火臀部的良机。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_grenade_launcher"
+            ]
+          },
+          {
+            "textZh": "强袭虫承受 1.5 倍火焰伤害；FLAM-40 火焰喷射器可持续烧灼并触发恐慌；G-23 眩晕弹或机炮 APHET 弹也可控场打断冲锋，配合进攻型战略配备收割。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.stratagem.eagle_airstrike",
+              "hd2.stratagem.orbital_precision_strike",
+              "hd2.stratagem.eagle_500kg_bomb",
+              "hd2.stratagem.v_patriot_exosuit"
             ]
           }
         ]
@@ -314,6 +852,40 @@
       ],
       "summary": "重装化强袭虫变种，头部、躯干护甲与前腿外甲拥有更高的结构生命值与耐久度。",
       "iconKey": "ic_terminid",
+      "portraitAssetKey": "charger_behemoth_portrait",
+      "overviewZh": "巨兽级强袭虫是强袭虫的变体，同属大型终结族，护甲与头部耐久度比普通强袭虫更高。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：最低点燃阈值由 7 提高至 8.5。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "护甲从 AV5 降至 AV4；臀部生命值由 1,200 降至 950；底部护甲降至 AV2；新增内部血肉 300% 传导；主体生命值升至 3,000，腿部血肉升至 AV2、70% 耐久。"
+        },
+        {
+          "patchVersion": "1.000.403",
+          "changeType": "fix",
+          "descriptionZh": "修复了臀部不会受到爆炸伤害的问题。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "change",
+          "descriptionZh": "开始在高难度任务中自然生成；承受伤害能力提高；进入失血状态后躯干才出现流血特效。"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "changeType": "change",
+          "descriptionZh": "降低了普通近战攻击对外骨骼装甲的伤害。"
+        },
+        {
+          "patchVersion": "1.000.102",
+          "changeType": "change",
+          "descriptionZh": "降低了难度 7 及以上的生成率，降低了头部生命值。"
+        }
+      ],
       "sourceId": "wikigg_charger_behemoth",
       "verifiedPatch": "01.001.200",
       "enemy": {
@@ -351,9 +923,21 @@
               "status": "known",
               "value": 1000
             }
+          },
+          {
+            "poolId": "rear_leg_plate_pool",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
           }
         ],
         "partOverrides": [
+          {
+            "partId": "main",
+            "damageCapToMain": true,
+            "notes": "整体主体血池（3000 HP，流血阈值 1000 [-100/s]）。"
+          },
           {
             "partId": "head",
             "durability": {
@@ -378,6 +962,14 @@
             "notes": "外甲 1000 HP、80% 耐久，反坦克直击仍可单发剥离暴露内部组织。"
           },
           {
+            "partId": "rear_leg_plate",
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "notes": "后腿外甲 1000 HP、80% 耐久，剥离后暴露 AV2 腿部血肉。"
+          },
+          {
             "partId": "abdomen",
             "durability": {
               "status": "known",
@@ -387,7 +979,355 @@
               "status": "known",
               "value": 0.5
             },
-            "notes": "100% 耐久且对主体仅传导 50%，击破后致残流血。"
+            "notes": "100% 耐久且对主体仅传导 50%，击破后进入流血倒地状态。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "破坏后进入流血倒地状态"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "臀部破坏致死"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "护甲更坚固的强袭虫变体。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 3
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 38
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 3 - 普通 起，巨兽级强袭虫会作为“消灭强袭虫”任务的目标出现。",
+            "从 7 - 玩命任务 起，巨兽级强袭虫和腐蚀强袭虫开始取代普通强袭虫，难度越高取代概率越大；它们会在虫族入侵、巡逻队以及重型巢穴、任务目标、次要特殊地点与 10 难度超巨巢穴中出现，守卫巢穴或次要地点时有时潜伏地下。"
+          ],
+          "spawnTags": [
+            "消灭任务目标",
+            "虫族入侵",
+            "巡逻队",
+            "重型与超巨巢穴",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 3,
+              "textZh": "从 3 - 普通 起作为“消灭强袭虫”任务目标出现。"
+            },
+            {
+              "minDifficulty": 7,
+              "textZh": "从 7 - 玩命任务 起开始在自然刷怪中取代普通强袭虫，守卫重型巢穴及次要特殊地点。"
+            },
+            {
+              "minDifficulty": 10,
+              "textZh": "在 10 - 绝地难度 下守卫超巨巢穴。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "巨兽级强袭虫的行为与普通强袭虫相似，会发出吼声后冲锋并在近身时踩踏，但其生命值与关键部位耐久度更高。"
+          ],
+          "traits": [
+            "行为同强袭虫",
+            "更高主体与部位血量",
+            "100% 耐久头甲与臀部"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 8.5,
+              "maxThreshold": 10.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 45.0,
+              "maxThreshold": 60.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "replaceAttacks": true,
+        "attacks": [
+          {
+            "attackId": "superheavy_ram",
+            "nameZh": "冲锋",
+            "imageAssetKey": "charger_superheavy_ram",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ram_impact",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 135
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "冲锋撞击",
+                "notes": "信息框另记录冲锋结束阶段为 30 点近战伤害。"
+              },
+              {
+                "componentId": "ram_shockwave",
+                "damageType": "special",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "冲锋震荡波",
+                "damageSummaryZh": "无直接伤害（仅拆毁强度 40 的震荡波）"
+              }
+            ],
+            "descriptionZh": "巨兽级强袭虫会用形似船首的头部撞向目标，撞倒或踩踏潜兵，甚至能将外骨骼装甲撞到一旁。冲撞还会产生震荡波。"
+          },
+          {
+            "attackId": "superheavy_crush",
+            "nameZh": "碾压",
+            "imageAssetKey": "charger_superheavy_crush",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "crush_stomp",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 400
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "前肢碾压",
+                "damageSummaryZh": "载具伤害属性（VehicleDamage）"
+              }
+            ],
+            "descriptionZh": "巨兽级强袭虫将全身重量压在镰刀状的前肢上碾压身前目标，前肢能切开重型载具装甲。"
+          }
+        ],
+        "replaceTacticalTips": true,
+        "tacticalTips": [
+          {
+            "textZh": "对付普通强袭虫的大部分战术同样适用，但巨兽级强袭虫的头部（1600 HP、100% 耐久）和前腿外甲（1000 HP、80% 耐久）更耐打。"
+          },
+          {
+            "textZh": "FAF-14 飞矛直接命中躯干或头部即可一发击杀，其他反坦克武器则需精准命中头部或先用反坦克武器剥离前腿外甲再补枪收割。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_spear",
+              "hd2.stratagem.sw_expendable_anti_tank",
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.sw_quasar_cannon"
+            ]
+          },
+          {
+            "textZh": "使用 AP4 穿透武器（如 AC-8 机炮、APW-1 反器材步枪、LAS-98 激光大炮）持续攻击其大部分部位时伤害会折减，加上血量和耐久更高，击杀耗时明显长于普通强袭虫。",
+            "relatedEntryIds": [
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.sw_anti_materiel_rifle",
+              "hd2.stratagem.sw_laser_cannon"
+            ]
           }
         ]
       },
@@ -395,6 +1335,4643 @@
         {
           "type": "variant_of",
           "targetId": "hd2.enemy.charger"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.charger_caustic",
+      "kind": "enemy",
+      "nameZh": "腐蚀强袭虫",
+      "nameEn": "Caustic Charger",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Caustic Charger"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "孢子强袭虫"
+        }
+      ],
+      "summary": "腐蚀变种中的强袭虫变体，能释放遮蔽视线的绿色孢子浓雾，死亡时会发生酸液孢子爆炸。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "charger_caustic_portrait",
+      "overviewZh": "腐蚀强袭虫是一种大型终结族，会在周围释放浓密的孢子云遮挡视线，死亡时可能引发剧烈的腐蚀性孢子爆炸。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "changeType": "change",
+          "descriptionZh": "由孢子强袭虫更名为腐蚀强袭虫，并入独立刷新的腐蚀变种阵营，启用时具备专属视觉提示。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：最小点燃阈值从 7 提高至 8.5。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "护甲从 AV5 降至 AV4；臀部降至 950 HP；底部降至 AV2；新增内部血肉 300% 传导；主体升至 2,400 HP；冲锋与侧击伤害提高 50%。"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "changeType": "added",
+          "descriptionZh": "新增强袭虫变体（原名孢子强袭虫）。"
+        }
+      ],
+      "sourceId": "wikigg_charger_caustic",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "charger",
+        "subFactionZh": "腐蚀变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2400
+            },
+            "bleedHealth": 750,
+            "bleedRatePerSecond": 100.0,
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            }
+          },
+          {
+            "poolId": "torso_armor_pool",
+            "labelZh": "躯干护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "rear_armor_plates_pool",
+            "labelZh": "后部护甲板血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 950
+            }
+          },
+          {
+            "poolId": "spore_clusters_pool",
+            "labelZh": "孢子团血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "left_front_leg_plate_pool",
+            "labelZh": "前腿甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "rear_leg_plate_pool",
+            "labelZh": "后腿甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "left_front_leg_flesh_pool",
+            "labelZh": "腿部血肉血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "主体血池 2400 HP，流血阈值 750 [-100/s]。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "torso_armor",
+            "nameZh": "躯干护甲 (2)",
+            "healthPoolRef": "torso_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.85
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "躯干护甲剥落，暴露内部血肉",
+                "targetPartId": "inner_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "inner_flesh",
+            "nameZh": "内部血肉",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 3.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "protectedByPartIds": [
+              "torso_armor"
+            ],
+            "notes": "100% 耐久、300% 主体传导，直连主体血池。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "underside",
+            "nameZh": "底盘",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "rear_armor_plates",
+            "nameZh": "后部护甲板",
+            "healthPoolRef": "rear_armor_plates_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "后部护甲板破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "abdomen",
+            "nameZh": "臀部",
+            "healthPoolRef": "abdomen_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "100% 耐久的无甲臀部，击破后进入流血倒地状态。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "破坏后进入流血倒地状态"
+              }
+            ]
+          },
+          {
+            "partId": "spore_clusters",
+            "nameZh": "孢子团 (6)",
+            "healthPoolRef": "spore_clusters_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV1 膨胀孢子团，任意武器均可击伤，但对主体仅传导 20%。"
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "非致命部位。"
+          },
+          {
+            "partId": "left_front_leg_plate",
+            "nameZh": "前腿甲 (2)",
+            "healthPoolRef": "left_front_leg_plate_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "前腿外甲剥落，暴露腿部血肉",
+                "targetPartId": "left_front_leg_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "rear_leg_plate",
+            "nameZh": "后腿甲 (2)",
+            "healthPoolRef": "rear_leg_plate_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "后腿外甲剥落，暴露腿部血肉",
+                "targetPartId": "left_front_leg_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "left_front_leg_flesh",
+            "nameZh": "腿部血肉 (4)",
+            "healthPoolRef": "left_front_leg_flesh_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "protectedByPartIds": [
+              "left_front_leg_plate"
+            ],
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部血肉破坏直接击杀"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "能释放浓雾的强袭虫变体，死亡时可能引发剧烈爆炸。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 7
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 38
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 7 - 玩命任务 起，普通强袭虫有可能被腐蚀强袭虫或巨兽级强袭虫取代，难度越高取代概率越大。",
+            "会在虫族入侵、巡逻队中出现，或守卫重型巢穴、任务目标和次要特殊地点，在 10 难度下还会守卫超巨巢穴，部分巢穴与次要地点中会潜伏地下。"
+          ],
+          "spawnTags": [
+            "腐蚀变种",
+            "取代普通强袭虫",
+            "虫族入侵",
+            "巡逻队",
+            "重型与超巨巢穴",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 7,
+              "textZh": "从 7 - 玩命任务 起出现并可能取代普通强袭虫。"
+            },
+            {
+              "minDifficulty": 10,
+              "textZh": "在 10 - 绝地难度 下守卫超巨巢穴。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "行为与普通强袭虫相似，但周围会弥漫绿色孢子浓雾以遮蔽视野。",
+            "死亡时体表膨胀的孢子团可能同时爆裂，产生大范围酸液爆炸并施加酸液飞溅效果。"
+          ],
+          "traits": [
+            "释放绿色孢子浓雾",
+            "死亡引发大范围酸液爆炸",
+            "行为同强袭虫"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 8.5,
+              "maxThreshold": 10.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 45.0,
+              "maxThreshold": 60.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "superheavy_ram",
+            "nameZh": "冲锋",
+            "imageAssetKey": "charger_superheavy_ram",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ram_impact",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 135
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "冲锋撞击",
+                "notes": "信息框另记录冲锋结束阶段为 30 点近战伤害。"
+              },
+              {
+                "componentId": "ram_shockwave",
+                "damageType": "special",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "冲锋震荡波",
+                "damageSummaryZh": "无直接伤害（仅拆毁强度 40 的震荡波）"
+              }
+            ],
+            "descriptionZh": "重达数吨的冲锋撞击，可撞倒并踩踏敌人，对载具造成失衡并产生震荡波。"
+          },
+          {
+            "attackId": "superheavy_crush",
+            "nameZh": "碾压",
+            "imageAssetKey": "charger_superheavy_crush",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "crush_stomp",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 400
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "前肢碾压",
+                "damageSummaryZh": "载具伤害属性（VehicleDamage）"
+              }
+            ],
+            "descriptionZh": "将全身重量压在前肢上碾压身前目标，可压扁载具。"
+          },
+          {
+            "attackId": "death_explosion",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "spitter_death_explosion",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "spore_blast",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "labelZh": "孢子爆炸",
+                "innerRadiusMeters": 5.0,
+                "outerRadiusMeters": 15.0,
+                "shockwaveRadiusMeters": 20.0,
+                "damageSummaryZh": "300 爆炸伤害（酸液属性）"
+              },
+              {
+                "componentId": "acid_splash",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "unknown"
+                },
+                "pushForce": {
+                  "status": "unknown"
+                },
+                "demolitionForce": {
+                  "status": "unknown"
+                },
+                "labelZh": "酸液飞溅",
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ],
+            "descriptionZh": "全身膨胀的孢子团在死亡时可能同时爆裂，向四周喷出腐蚀性孢子。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "对付强袭虫的战术大多同样适用，但击杀前务必拉开 15 至 20 米外距离，避免被死亡时的酸液孢子爆炸波及。"
+          },
+          {
+            "textZh": "绿色孢子雾会暴露附近腐蚀强袭虫的存在，但也遮挡视野；即使隔着浓雾也可使用标记（Ping）追踪其位置。"
+          },
+          {
+            "textZh": "附近没有更大目标时，轨道炮攻击与“飞鹰”110MM 火箭巢等自动锁定类战略配备在浓雾中也能准确命中它。",
+            "relatedEntryIds": [
+              "hd2.stratagem.orbital_railcannon_strike",
+              "hd2.stratagem.eagle_110mm_rocket_pods"
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.charger"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.charger_rupture",
+      "kind": "enemy",
+      "nameZh": "爆裂强袭虫",
+      "nameEn": "Rupture Charger",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Rupture Charger"
+        }
+      ],
+      "summary": "爆裂变种中的钻地强袭虫，头部与前足跗节强化至 AV5 重甲，擅长潜行地底并破土突袭。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "charger_rupture_portrait",
+      "quote": {
+        "textZh": "当这头披甲猛兽察觉到自由的存在，便会遁入地下以躲避它的光芒。强袭虫的本能驱使它高速穿行于地底，唯有现身攻击那些代表自由之人——那正是令它目眩的自由。",
+        "attributionZh": "《绝地潜兵2》PlayStation 商店页面"
+      },
+      "overviewZh": "爆裂强袭虫是强袭虫在爆裂变种中的变体，属于大型终结族，具备钻地潜行与破土冲击能力。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：最小点燃阈值从 8 提高至 8.5。"
+        },
+        {
+          "patchVersion": "1.004.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_charger_rupture",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "charger",
+        "subFactionZh": "爆裂变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2400
+            },
+            "bleedHealth": 750,
+            "bleedRatePerSecond": 100.0,
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1200
+            }
+          },
+          {
+            "poolId": "torso_armor_pool",
+            "labelZh": "躯干护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "rear_armor_plates_pool",
+            "labelZh": "后部护甲板血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 2200
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 950
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "foreleg_tarsal_armor_pool",
+            "labelZh": "前足跗节护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "front_legs_pool",
+            "labelZh": "前腿护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "hind_legs_pool",
+            "labelZh": "后腿护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          },
+          {
+            "poolId": "leg_flesh_pool",
+            "labelZh": "腿部血肉血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "主体血池 2400 HP，流血阈值 750 [-100/s]。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "头部装甲强化至 AV5（高于普通强袭虫的 AV4）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "torso_armor",
+            "nameZh": "躯干护甲 (2)",
+            "healthPoolRef": "torso_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.85
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "躯干护甲剥落，暴露内部血肉",
+                "targetPartId": "inner_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "inner_flesh",
+            "nameZh": "内部血肉",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.3
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 3.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "protectedByPartIds": [
+              "torso_armor"
+            ],
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "rear_armor_plates",
+            "nameZh": "后部护甲板",
+            "healthPoolRef": "rear_armor_plates_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "后部护甲板破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "abdomen",
+            "nameZh": "臀部",
+            "healthPoolRef": "abdomen_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "破坏后进入流血倒地状态。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "破坏后进入流血倒地状态"
+              }
+            ]
+          },
+          {
+            "partId": "abdomen_belly",
+            "nameZh": "腹部",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "foreleg_tarsal_armor",
+            "nameZh": "前足跗节护甲 (2)",
+            "healthPoolRef": "foreleg_tarsal_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 5
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "notes": "强化至 AV5 的前足跗节甲片。"
+          },
+          {
+            "partId": "front_legs",
+            "nameZh": "前腿护甲 (2)",
+            "healthPoolRef": "front_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "前腿外甲剥落，暴露腿部血肉",
+                "targetPartId": "leg_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "hind_legs",
+            "nameZh": "后腿护甲 (2)",
+            "healthPoolRef": "hind_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "后腿外甲剥落，暴露腿部血肉",
+                "targetPartId": "leg_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "leg_flesh",
+            "nameZh": "腿部血肉 (4)",
+            "healthPoolRef": "leg_flesh_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.25
+            },
+            "protectedByPartIds": [
+              "front_legs",
+              "hind_legs"
+            ],
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部血肉破坏直接击杀"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "强袭虫的钻地变体。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 6
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 38
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "爆裂强袭虫只在有爆裂变种出没的星球上出现。"
+          ],
+          "spawnTags": [
+            "爆裂变种星球"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 6,
+              "textZh": "从 6 - 极端 起在爆裂变种星球出现。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "爆裂强袭虫的行为与普通强袭虫相似，但还能钻入地下高速潜行靠近绝地潜兵，通常在距目标 3 米以内破土而出并立即发起攻击。"
+          ],
+          "traits": [
+            "钻地高速接近",
+            "3 米内破土爆破突袭",
+            "头部与前足跗节达 AV5"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.5
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 8.5,
+              "maxThreshold": 12.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 45.0,
+              "maxThreshold": 60.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "rupcharger_ram",
+            "nameZh": "冲锋",
+            "imageAssetKey": "rupcharger_ram",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "ram_impact",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 90
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 135
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "冲锋撞击",
+                "notes": "信息框另记录冲锋结束阶段为 30 点近战伤害；震荡波拆毁强度 40。"
+              }
+            ],
+            "descriptionZh": "爆裂强袭虫能用盾状头部撞开加固过的拓殖地围墙并撞倒守军，冲撞还会产生震荡波（拆毁强度 40，踉跄与击退 0）。"
+          },
+          {
+            "attackId": "rupcharger_crush",
+            "nameZh": "碾压",
+            "imageAssetKey": "rupcharger_crush",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "crush_stomp",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 400
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "前肢碾压",
+                "damageSummaryZh": "载具伤害属性，对 TD-220 堡垒造成 3.0 倍伤害"
+              }
+            ],
+            "descriptionZh": "前肢覆有厚重甲壳，借助体重压碎目标。对 TD-220 堡垒造成 3.0 倍载具伤害。"
+          },
+          {
+            "attackId": "rupcharger_emerge",
+            "nameZh": "破土而出",
+            "imageAssetKey": "rupcharger_emerge",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "emerge_blast",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 400
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "破土爆破",
+                "innerRadiusMeters": 1.0,
+                "outerRadiusMeters": 8.0,
+                "shockwaveRadiusMeters": 8.0,
+                "damageSummaryZh": "载具伤害属性，对 TD-220 堡垒造成 3.0 倍伤害"
+              }
+            ],
+            "descriptionZh": "破土时将周围碎石、瓦砾与人员一并掀飞。对 TD-220 堡垒造成 3.0 倍载具伤害。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "对付普通强袭虫的战术同样适用，但爆裂强袭虫的头部和前足跗节具备 AV5 防护（高于其他强袭虫的 AV4），AP4 武器无法正面击穿其头部。"
+          },
+          {
+            "textZh": "钻地时会掀起明显更多的土石便于辨认位置；近距离时可迎着掘进方向冲刺或从上方跑过，诱使其出土偏离目标。"
+          },
+          {
+            "textZh": "爆炸类武器与多数榴弹可将钻地终结族逼出地面；此外在地下时仍会受到榴弹与毒气伤害，火焰有时也能伤到它。",
+            "relatedEntryIds": [
+              "hd2.weapon.g12_high_explosive",
+              "hd2.stratagem.sw_grenade_launcher",
+              "hd2.stratagem.orbital_gas_strike"
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.charger"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.impaler",
+      "kind": "enemy",
+      "nameZh": "穿刺虫",
+      "nameEn": "Impaler",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Impaler"
+        }
+      ],
+      "summary": "重甲远程伏击单位，将触手埋入地下从远处破土穿刺潜兵，触手展开时会暴露 AV1 脆弱头部。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "impaler_portrait",
+      "overviewZh": "穿刺虫是一种大型终结族，会把由三条利刃状触手组成的“头部”埋入地下，随后从绝地潜兵身边破土而出进行远程拦截与穿刺。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.000",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：臀部护甲从 AV3 降至 AV1；修复护甲脱落画面与实际破甲不符的问题；近战攻击现在产生能造成伤害的冲击波。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：最低点燃阈值从 8 提高至 8.5。"
+        },
+        {
+          "patchVersion": "1.001.201",
+          "changeType": "fix",
+          "descriptionZh": "毒气混乱不再影响触手行为；修复触手有时无法命中目标的问题。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "change",
+          "descriptionZh": "护甲降至 AV4；受威胁可多次收回触手；缩短触手追击距离并提高伤害；主体生命值升至 4,000，头部降至 1,250；修复外露弱点不受爆炸伤害及抛飞问题。"
+        },
+        {
+          "patchVersion": "1.001.005",
+          "changeType": "fix",
+          "descriptionZh": "修复在要塞内击杀穿刺虫导致游戏崩溃的问题。"
+        },
+        {
+          "patchVersion": "1.001.004",
+          "changeType": "change",
+          "descriptionZh": "缩小触手穿刺爆炸范围，修复触手无限追击问题。"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_impaler",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "impaler",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 4000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1250
+            }
+          },
+          {
+            "poolId": "tentacle_flesh_pool",
+            "labelZh": "触手血肉血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "head_crest_pool",
+            "labelZh": "头冠装甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "torso_armor_pool",
+            "labelZh": "躯体装甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "rear_armor_plates_pool",
+            "labelZh": "后部装甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1100
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部装甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          },
+          {
+            "poolId": "leg_flesh_pool",
+            "labelZh": "腿部血肉血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "埋入触手时暴露的 AV1 核心弱点（1250 HP，150% 主体传导，无爆抗）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "tentacles",
+            "nameZh": "触手装甲（3）",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "触手外甲（AV4，共用主体血池）。",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "触手装甲破坏，暴露触手血肉",
+                "targetPartId": "tentacle_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "tentacle_flesh",
+            "nameZh": "触手血肉（3）",
+            "healthPoolRef": "tentacle_flesh_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "protectedByPartIds": [
+              "tentacles"
+            ],
+            "notes": "伸出地面的触手受足够伤害后会自动缩回。"
+          },
+          {
+            "partId": "head_crest",
+            "nameZh": "头冠装甲",
+            "healthPoolRef": "head_crest_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "摧毁头冠装甲时，躯干右侧护甲也会一同破裂露出内部血肉。",
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "头冠装甲破裂，连带暴露内部血肉",
+                "targetPartId": "inner_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "torso_armor",
+            "nameZh": "躯体装甲（2）",
+            "healthPoolRef": "torso_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "躯体装甲破坏，暴露内部血肉",
+                "targetPartId": "inner_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "inner_flesh",
+            "nameZh": "内部血肉",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.9
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.5
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "protectedByPartIds": [
+              "torso_armor",
+              "head_crest"
+            ],
+            "notes": "AV0 内部弱点（150% 主体传导，100% 爆抗）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "underside",
+            "nameZh": "底部",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.5
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "rear_armor_plates",
+            "nameZh": "后部装甲",
+            "healthPoolRef": "rear_armor_plates_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.75
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            }
+          },
+          {
+            "partId": "abdomen",
+            "nameZh": "臀部",
+            "healthPoolRef": "abdomen_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.85
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "AV1 臀部弱点（1100 HP，140% 主体传导）。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿部装甲（4）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 4
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "expose_part",
+                "descriptionZh": "腿甲破坏，暴露 AV0 腿部血肉",
+                "targetPartId": "leg_flesh"
+              }
+            ]
+          },
+          {
+            "partId": "leg_flesh",
+            "nameZh": "腿部血肉（4）",
+            "healthPoolRef": "leg_flesh_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "protectedByPartIds": [
+              "legs"
+            ],
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "腿部血肉破坏直接击杀"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "身披重甲的终结族，能用巨大而锋利的触手阻挡绝地潜兵的去路。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 5
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 50
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 5 - 困难 起，穿刺虫会作为“消灭穿刺虫”任务的目标出现。",
+            "从 6 - 极端 起，穿刺虫会在虫族入侵时出现，也会独自在地图上巡逻；在 10 - 绝地难度 下还会守卫超巨巢穴。"
+          ],
+          "spawnTags": [
+            "消灭任务目标",
+            "虫族入侵",
+            "独自巡逻",
+            "超巨巢穴"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 5,
+              "textZh": "从 5 - 困难 起作为“消灭穿刺虫”任务目标出现。"
+            },
+            {
+              "minDifficulty": 6,
+              "textZh": "从 6 - 极端 起加入虫族入侵与地图巡逻。"
+            },
+            {
+              "minDifficulty": 10,
+              "textZh": "在 10 - 绝地难度 下守卫超巨巢穴。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "战斗外通常停在原地，察觉潜兵或声响后会转向目标。进入战斗后往往立即将触手埋入地下，在视野内潜兵附近伸出三条触手进行攻击。",
+            "触手受到足够伤害、攻击一段时间、潜兵脱离视野或本体死亡时都会缩回地下。目标靠得太近时，穿刺虫会抬起沉重的前半身向下猛砸碾压。"
+          ],
+          "traits": [
+            "埋首地下远程操控三条触手",
+            "触手受创后可缩回",
+            "近距离重躯踩踏碾压",
+            "1.7 倍火焰易伤"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.7
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 8.5,
+              "maxThreshold": 13.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 3.0,
+              "maxThreshold": 3.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "tentacle_slam",
+            "nameZh": "触手穿刺",
+            "imageAssetKey": "impaler_tentacle_slam",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "tentacle_melee",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 40
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "labelZh": "触手近战穿刺"
+              },
+              {
+                "componentId": "tentacle_explosion",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 150
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 150
+                },
+                "armorPenetrationAngles": [
+                  10,
+                  9,
+                  10
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "触手砸地冲击",
+                "innerRadiusMeters": 1.3,
+                "outerRadiusMeters": 1.8,
+                "shockwaveRadiusMeters": 1.8
+              }
+            ],
+            "descriptionZh": "坚硬几丁质触手精准下砸穿刺目标，具备极高穿甲爆炸冲击，足以刺穿坦克装甲。"
+          },
+          {
+            "attackId": "tentacle_emerge",
+            "nameZh": "触手伸出地面",
+            "imageAssetKey": "impaler_tentacle_slam",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "emerge_explosion",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 150
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 150
+                },
+                "armorPenetrationAngles": [
+                  10,
+                  9,
+                  10
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "触手破土爆炸",
+                "innerRadiusMeters": 1.8,
+                "outerRadiusMeters": 2.8,
+                "shockwaveRadiusMeters": 2.8
+              }
+            ],
+            "descriptionZh": "穿刺虫的触手破土而出时，会对周围目标造成范围爆炸伤害。"
+          },
+          {
+            "attackId": "earthshaking_slam",
+            "nameZh": "跺脚",
+            "imageAssetKey": "impaler_earthshaking_slam",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "slam_hit",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 350
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 400
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "labelZh": "前躯重砸",
+                "damageSummaryZh": "载具伤害属性（VehicleDamage）"
+              }
+            ],
+            "descriptionZh": "目标靠得太近时，穿刺虫会抬起沉重的前半身向下猛砸。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "触手埋入地下时，穿刺虫无护甲（AV1）的头部弱点会完全暴露；用 GR-8 无后坐力炮、AC-8 机炮等高耐久伤害武器或进攻型战略配备可快速秒杀。",
+            "subTips": [
+              "破掉一条腿的外甲后，用 M-105 盟友或 MG-43 机枪等高 DPS 武器射击 AV0 腿肉也能快速击杀。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_recoilless_rifle",
+              "hd2.stratagem.autocannon",
+              "hd2.stratagem.eagle_500kg_bomb",
+              "hd2.stratagem.eagle_strafing_run",
+              "hd2.stratagem.orbital_railcannon_strike",
+              "hd2.stratagem.orbital_precision_strike",
+              "hd2.stratagem.sw_stalwart",
+              "hd2.stratagem.sw_machine_gun"
+            ]
+          },
+          {
+            "textZh": "可直接攻击伸出地面的触手迫使其缩回；火焰武器和哨戒炮均能有效逼退触手并持续耗血。触手的踉跄门槛低于本体，高踉跄武器可打断其攻击。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower"
+            ]
+          },
+          {
+            "textZh": "M-102 侦察载具与外骨骼装甲（EXO-45/EXO-49）体积较大难躲触手，且外骨骼四肢极易被触手打断。",
+            "relatedEntryIds": [
+              "hd2.stratagem.v_fast_recon_vehicle",
+              "hd2.stratagem.v_patriot_exosuit",
+              "hd2.stratagem.v_emancipator_exosuit"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.brood_commander",
+      "kind": "enemy",
+      "nameZh": "虫族指挥官",
+      "nameEn": "Brood Commander",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Brood Commander"
+        }
+      ],
+      "summary": "虫群指挥官型重型单位，能召唤武斗虫增援并释放黄烟触发虫族入侵，断头后会进入狂暴状态追击。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "brood_commander_portrait",
+      "overviewZh": "虫族指挥官是一种身披轻甲的大型终结族，每次可召唤三只武斗虫或虫窝护卫协助作战。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：抓挠穿甲从 AP3 提高至 AP4，耐久伤害从 80 降至 65。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：抓挠耐久伤害从 55 提高至 80。"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "changeType": "fix",
+          "descriptionZh": "修复了发现非房主操控的潜兵时不呼叫增援的问题。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "最小点燃阈值从 3 提高至 4.1，最高点燃阈值从 5 提高至 5.5。"
+        }
+      ],
+      "sourceId": "wikigg_brood_commander",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "commander",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            },
+            "bleedHealth": 300,
+            "bleedRatePerSecond": 75.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪子血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 170
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.6
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "破坏后触发 300 体质血池（-75/s 流血），期间进入狂暴加速追击。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏进入狂暴状态并持续失血（300 体质，-75/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血耗尽致死"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿 (4)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.4
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV1 低护甲，每打断一条腿都会降低移动与冲锋速度。"
+          }
+        ],
+        "infoboxDescriptionZh": "能指挥其他终结族进攻并呼叫增援的大型终结族。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 25
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 1 - 易如反掌 起即作为“消灭虫族指挥官”任务的目标出现。",
+            "从 3 - 普通 起在虫族入侵、虫穴、巡逻队及巢穴/目标守卫中出现；从 4 起守卫次要特殊地点；从 8 起被阿尔法指挥官取代。"
+          ],
+          "spawnTags": [
+            "消灭任务目标",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与次要地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 1,
+              "textZh": "从 1 - 易如反掌 起作为消灭任务目标出现。"
+            },
+            {
+              "minDifficulty": 3,
+              "textZh": "从 3 - 普通 起加入虫族入侵、虫穴与巡逻队。"
+            },
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起守卫次要特殊地点。"
+            },
+            {
+              "minDifficulty": 8,
+              "textZh": "从 8 - 不可能的任务 起被阿尔法指挥官取代。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "会翻越障碍靠近潜兵并用利爪攻击，潜兵绕侧时会横移拦截。失去头部后会进入狂暴状态加快移速并持续失血。偶尔召唤三只武斗虫参战。",
+            "通常在距离潜兵 15 至 20 米时发起冲锋，撞上障碍物或强袭虫等大型敌人时停下。可释放黄色烟雾引发虫族入侵。"
+          ],
+          "traits": [
+            "断头狂暴流血追击",
+            "召唤三只武斗虫或虫窝护卫",
+            "15-20 米野蛮冲撞",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 4.1,
+              "maxThreshold": 5.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 12.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 6.0,
+              "maxThreshold": 8.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain_slot16",
+              "isExtra": true,
+              "labelZh": "酸雨（接收槽 16）",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "impaling_claws",
+            "nameZh": "抓挠",
+            "imageAssetKey": "brood_commander_impaling_claws",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "claws_melee",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "利爪劈砍"
+              }
+            ],
+            "descriptionZh": "虫族指挥官能用利爪将人劈成两半，甚至能从装甲载具上撕下大块装甲。"
+          },
+          {
+            "attackId": "bull_rush",
+            "nameZh": "野蛮冲撞",
+            "imageAssetKey": "brood_commander_bull_rush",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "rush_impact",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "冲撞冲击",
+                "inflictedStatusEffects": [
+                  "布娃娃效果"
+                ],
+                "notes": "冲击波拆毁强度 10，踉跄力 0，击退力 0。"
+              }
+            ],
+            "descriptionZh": "虫族指挥官冲向目标，撞倒并踩踏未能避开的敌人，并产生震荡波（拆毁强度 10，踉跄与击退 0）。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "即使失去头部，虫族指挥官仍能引发虫族入侵，且狂暴流血存活时间比武斗虫更长，断头后切勿掉以轻心。"
+          },
+          {
+            "textZh": "使用 AP3 穿透武器（如 AR-23P 穿甲解放者）或爆炸武器（如 G-12 高爆手雷）可避开 AV2 部位的等甲伤害折减。",
+            "subTips": [
+              "腿部仅 AV1，AP2 武器即可断腿大幅降低其移动与冲锋速度（断腿后仍可冲锋但动作不明显）。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator",
+              "hd2.weapon.g12_high_explosive"
+            ]
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.alpha_commander",
+      "kind": "enemy",
+      "nameZh": "阿尔法指挥官",
+      "nameEn": "Alpha Commander",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Alpha Commander"
+        }
+      ],
+      "summary": "虫族指挥官的高阶强化变种，从难度 8 起完全取代前者，可召唤移动更快的阿尔法武斗虫增援。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "alpha_commander_portrait",
+      "overviewZh": "阿尔法指挥官是虫族指挥官的变体，承受伤害的能力更强，每次可召唤三只高速追击的阿尔法武斗虫。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "移除了主动退避行为使其更积极进攻；未公布改动：抓挠穿甲升至 AP4，耐久伤害降至 65。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：抓挠耐久伤害从 55 提高至 80。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "最小点燃阈值从 3 提高至 4.1，最高点燃阈值从 5 提高至 5.5。"
+        },
+        {
+          "patchVersion": "1.001.002",
+          "changeType": "added",
+          "descriptionZh": "新增虫族指挥官变体阿尔法指挥官。"
+        }
+      ],
+      "sourceId": "wikigg_alpha_commander",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "commander",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 1000
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            },
+            "bleedHealth": 300,
+            "bleedRatePerSecond": 100.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪子血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.7
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "破坏后进入狂暴状态，拥有 300 体质血池且以 -100/s 更快速度失血。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏进入狂暴状态并持续失血（300 体质，-100/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血耗尽致死"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿部 (4)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV1 弱点，打断可显著减速。"
+          }
+        ],
+        "infoboxDescriptionZh": "生命值和耐久值较高的虫族指挥官变体，能召唤阿尔法武斗虫。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 8
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 25
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 8 - 不可能的任务 起完全取代虫族指挥官，在虫族入侵、虫穴、巡逻队、巢穴、任务目标与次要特殊地点中出现。"
+          ],
+          "spawnTags": [
+            "高难取代虫族指挥官",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与次要地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 8,
+              "textZh": "从 8 - 不可能的任务 起完全取代虫族指挥官。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "行为与虫族指挥官相似，但生命值与耐久值更高；每次可召唤三只移速更快的阿尔法武斗虫持续追击潜兵（部分刷怪模板下也会召唤虫窝护卫）。",
+            "同样会释放黄色烟雾引发虫族入侵。"
+          ],
+          "traits": [
+            "召唤三只阿尔法武斗虫",
+            "断头狂暴高速流血",
+            "主动进攻不退避",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 4.1,
+              "maxThreshold": 5.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 12.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 6.0,
+              "maxThreshold": 8.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "concealed",
+              "isExtra": true,
+              "labelZh": "隐蔽",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 0.5,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain_slot16",
+              "isExtra": true,
+              "labelZh": "酸雨（接收槽 16）",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "impaling_claws",
+            "nameZh": "抓挠",
+            "imageAssetKey": "brood_commander_impaling_claws",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "claws_melee",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "锯齿利爪"
+              }
+            ],
+            "descriptionZh": "受阴霾影响演化出锯齿状利爪，能撕裂猎物肢体甚至刺穿装甲载具。"
+          },
+          {
+            "attackId": "bull_rush",
+            "nameZh": "野蛮冲撞",
+            "imageAssetKey": "brood_commander_bull_rush",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "rush_impact",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 70
+                },
+                "armorPenetrationAngles": [
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "冲撞冲击",
+                "inflictedStatusEffects": [
+                  "布娃娃效果"
+                ],
+                "notes": "冲击波拆毁强度 10，踉跄力 0，击退力 0。"
+              }
+            ],
+            "descriptionZh": "冲向目标撞倒并踩踏敌人，产生拆毁强度 10 的震荡波。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "即使失去头部，阿尔法指挥官仍能引发虫族入侵并继续召唤阿尔法武斗虫和虫窝护卫；击杀时应彻底清血池。",
+            "relatedEntryIds": [
+              "hd2.enemy.warrior_alpha",
+              "hd2.enemy.hive_guard"
+            ]
+          },
+          {
+            "textZh": "头部护甲为 AV2，具备 AP3 穿透的武器（如 AR-23P 穿甲解放者）可全额贯穿头甲；爆炸武器适合对付其高耐久部位；摧毁两只利爪也可将其击杀。",
+            "subTips": [
+              "腿部为 AV1，AP2 武器即可断腿以降低移速与冲锋威胁。"
+            ],
+            "relatedEntryIds": [
+              "hd2.weapon.liberator_penetrator",
+              "hd2.weapon.g12_high_explosive"
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.brood_commander"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.stalker",
+      "kind": "enemy",
+      "nameZh": "追踪虫",
+      "nameEn": "Stalker",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Stalker"
+        }
+      ],
+      "summary": "具备光学隐身伏击能力的特化猎手，仅从追踪虫巢穴刷出，长舌可将潜兵击飞后利爪连斩。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "stalker_portrait",
+      "overviewZh": "追踪虫是一种能隐身的大型终结族，长舌一击就能将绝地潜兵击倒，只会从专属的追踪虫巢穴中出现。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "未公布改动：疯狂乱抓穿甲从 AP3 提高至 AP4；舌舔耐久伤害从 50 降至 35。"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "changeType": "change",
+          "descriptionZh": "舌舔命中潜兵时的踉跄力从 40 降至 35。"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "changeType": "fix",
+          "descriptionZh": "修复在雾中过于显眼的问题，改善隐身伪装效果。"
+        }
+      ],
+      "sourceId": "wikigg_stalker",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "stalker",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 800
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 175
+            }
+          },
+          {
+            "poolId": "wings_pool",
+            "labelZh": "翅膀血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 125
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "仅 175 HP 且 0% 耐久的 AV1 致命弱点。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "body",
+            "nameZh": "身体护甲",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "AV2 身体甲壳，共用主体血池。"
+          },
+          {
+            "partId": "abdomen_belly",
+            "nameZh": "腹部",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿部 (4)",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "wings",
+            "nameZh": "翅膀",
+            "healthPoolRef": "wings_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          }
+        ],
+        "infoboxDescriptionZh": "能隐身伏击潜兵的特化型终结族，只会从追踪虫巢穴中出现。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 30
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "只会从追踪虫巢穴中出现；该巢穴是从 4 - 充满挑战 起出现的可选任务目标，每座巢穴最多有两个虫穴，被摧毁前会定期生成追踪虫。"
+          ],
+          "spawnTags": [
+            "追踪虫巢穴",
+            "可选次要目标"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起随追踪虫巢穴生成。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "潜兵距追踪虫巢穴约 150 米以内时，追踪虫会隐身直奔潜兵而来（途中发出独特的吱吱声），并伺机绕至侧后方偷袭。",
+            "距离潜兵约 20 米或受到足够伤害时显形，先用长舌将潜兵击飞再近身连抓。损失至少 50% 生命值后会向后跃起重新隐身，隐身期间以约 50/s 的速度回复生命值。"
+          ],
+          "traits": [
+            "150 米感知隐身潜近",
+            "20 米显形舌击击飞",
+            "残血后跳隐身并 50/s 回血",
+            "1.25 倍火焰易伤"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.25
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "isExtra": true,
+              "labelZh": "火焰喷射减速",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 7.0,
+              "maxThreshold": 9.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "impaling_claws",
+            "nameZh": "疯狂乱抓",
+            "imageAssetKey": "stalker_impaling_claws",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "claws_melee",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "利爪连抓",
+                "notes": "信息框另标示 50 点基础伤害。"
+              }
+            ],
+            "descriptionZh": "接近猎物后快速挥动螳螂般的利爪，有时能将人劈成两半。"
+          },
+          {
+            "attackId": "barbed_laceration",
+            "nameZh": "舌舔",
+            "imageAssetKey": "stalker_barbed_laceration",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "tongue_lash",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  3,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 35
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 45
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "labelZh": "倒刺长舌"
+              }
+            ],
+            "descriptionZh": "带有倒刺的长舌如鱼叉般猛地弹出，将猎物击倒在地以便上前抓挠。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "长舌可将潜兵击飞且利爪伤害与攻速都很高，发现后应尽早击杀，并尽快追根溯源摧毁追踪虫巢穴。"
+          },
+          {
+            "textZh": "几乎全身仅 AV1-AV2 护甲，但耐久度（50%）较高；头部仅 175 HP 且耐久 0%，瞄头射击可快速击杀。"
+          },
+          {
+            "textZh": "着火、中毒气或沾染血液/胆汁时即使隐身也会暴露轮廓；受到 1.25 倍火焰伤害，持续燃烧可有效抵消其隐身回血。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.stratagem.orbital_gas_strike"
+            ]
+          },
+          {
+            "textZh": "高踉跄力或带眩晕效果的武器能打断其突袭并阻止隐身撤退。"
+          }
+        ]
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.stalker_predator",
+      "kind": "enemy",
+      "nameZh": "掠食追踪虫",
+      "nameEn": "Predator Stalker",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Predator Stalker"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "潜掠虫"
+        },
+        {
+          "locale": "en",
+          "text": "Prowler"
+        }
+      ],
+      "summary": "掠食变种中的追踪虫变体，失去隐身与舌舔能力但攻击性极强，可成群随巡逻队和虫潮出现。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "stalker_predator_portrait",
+      "overviewZh": "掠食追踪虫（开发代号“潜掠虫 / Prowler”）是追踪虫在掠食变种中的变体。它们无法隐身且不撤退，但比普通追踪虫更加常见且极具攻击性。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "提升了疯狂乱抓的耐久伤害。"
+        },
+        {
+          "patchVersion": "1.002.104",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_stalker_predator",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "heavy",
+        "familyKey": "stalker",
+        "subFactionZh": "掠食变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 650
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 175
+            }
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪子血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "left_legs_pool",
+            "labelZh": "左侧腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "right_legs_pool",
+            "labelZh": "右侧腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "wings_pool",
+            "labelZh": "翅膀血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 125
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "仅 175 HP 且 0% 耐久，瞄头可快速击杀。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "body",
+            "nameZh": "身体护甲",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "abdomen_belly",
+            "nameZh": "腹部",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子（2）",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "left_legs",
+            "nameZh": "左侧腿部（2）",
+            "healthPoolRef": "left_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "right_legs",
+            "nameZh": "右侧腿部（2）",
+            "healthPoolRef": "right_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.7
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          },
+          {
+            "partId": "wings",
+            "nameZh": "翅膀",
+            "healthPoolRef": "wings_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.3
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            }
+          }
+        ],
+        "infoboxDescriptionZh": "追踪虫的变体，攻击性更强，无法隐身，常随巡逻队出现。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 30
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 4 - 充满挑战 起，在遭掠食变种入侵的星球上即使附近没有追踪虫巢穴也会出现；会在虫族入侵、巡逻队以及巢穴、任务目标和次要特殊地点刷出。"
+          ],
+          "spawnTags": [
+            "掠食变种星球",
+            "不依赖追踪虫巢穴",
+            "虫族入侵",
+            "巡逻队",
+            "巢穴与次要地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起在掠食变种星球普遍出现。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "掠食追踪虫无法隐身，也不会使用长舌攻击，只会凭借高机动冲向潜兵并用利爪连续撕抓。",
+            "即使身受重伤也不会像普通追踪虫那样后跃隐身撤退，而是死战到底直至一方倒下。"
+          ],
+          "traits": [
+            "无法隐身但常成群出现",
+            "仅利爪连抓不伸舌",
+            "重伤不撤退死战到底",
+            "1.25 倍火焰易伤"
+          ],
+          "canCallReinforcements": false
+        },
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 1.25
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "explicit_only",
+          "overrides": [
+            {
+              "statusId": "blind",
+              "isExtra": true,
+              "labelZh": "致盲",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "deaf",
+              "isExtra": true,
+              "labelZh": "失聪",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire",
+              "isExtra": true,
+              "labelZh": "燃烧",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "fire_panic",
+              "isExtra": true,
+              "labelZh": "火焰恐慌",
+              "minThreshold": 10.0,
+              "maxThreshold": 15.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "isExtra": true,
+              "labelZh": "火焰喷射减速",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "lava",
+              "isExtra": true,
+              "labelZh": "熔岩",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "mud",
+              "isExtra": true,
+              "labelZh": "泥地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "sand",
+              "isExtra": true,
+              "labelZh": "沙地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "snow",
+              "isExtra": true,
+              "labelZh": "雪地",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "thermite",
+              "isExtra": true,
+              "labelZh": "铝热剂",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "isExtra": true,
+              "labelZh": "眩晕 I（小型） / 眩晕 II（中型） / 眩晕 III（大型） / 眩晕 IV（巨型）",
+              "minThreshold": 7.0,
+              "maxThreshold": 9.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "isExtra": true,
+              "labelZh": "重度辐射",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "radiation_light",
+              "isExtra": true,
+              "labelZh": "轻度辐射",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "isExtra": true,
+              "labelZh": "毒气（类型1） / 毒气（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "isExtra": true,
+              "labelZh": "毒气混乱（类型1） / 毒气混乱（类型2）",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            },
+            {
+              "statusId": "acid_rain",
+              "isExtra": true,
+              "labelZh": "酸雨",
+              "minThreshold": 0.5,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "impaling_claws",
+            "nameZh": "疯狂乱抓",
+            "imageAssetKey": "stalker_impaling_claws",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "claws_melee",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 60
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 15
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "labelZh": "利爪连抓"
+              }
+            ],
+            "descriptionZh": "擅长近身伏击，接近猎物后快速挥动螳螂般的利爪连续劈砍。"
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "单只威胁不及普通追踪虫，但会与掠食追猎虫一同混入巡逻队与虫潮成群冲锋，近身后极易被连续挥爪秒杀。",
+            "relatedEntryIds": [
+              "hd2.enemy.hunter_predator"
+            ]
+          },
+          {
+            "textZh": "高踉跄武器可打断攻击；爆炸武器虽能打踉跄但近距离自伤风险高；建议在高处部署哨戒炮或携带“护卫犬”腐息（AX/TX-13）控场混淆冲来的虫群。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_machine_gun_sentry",
+              "hd2.stratagem.ds_gatling_sentry",
+              "hd2.stratagem.ds_flame_sentry",
+              "hd2.stratagem.bp_guard_dog_breath"
+            ]
+          }
+        ]
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.stalker"
         }
       ]
     }

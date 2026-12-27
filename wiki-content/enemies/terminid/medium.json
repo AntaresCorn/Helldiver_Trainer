@@ -1,0 +1,4986 @@
+{
+  "entries": [
+    {
+      "entryId": "hd2.enemy.warrior",
+      "kind": "enemy",
+      "nameZh": "武斗虫",
+      "nameEn": "Warrior",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Warrior"
+        }
+      ],
+      "summary": "终结族主力中型近战单位，全身覆有 AV1 轻甲，断头后进入狂暴冲锋并持续流血。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "warrior_portrait",
+      "overviewZh": "武斗虫是一种中型终结族，比小型终结族更能承受伤害，擅长近战。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "抓挠穿甲值从 AP3 提高至 AP4；抓挠耐久伤害从 80 降至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "buff",
+          "descriptionZh": "抓挠耐久伤害从 55 提高至 80。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "最低/最高点燃阈值从 2/3 提高至 2.1/3.3；头部与躯干耐久度从 0% 提高至 20%；腿部与利爪传导至主体的比例从 50% 降至 40%。"
+        },
+        {
+          "patchVersion": "1.003.200",
+          "changeType": "change",
+          "descriptionZh": "使武斗虫身体爆裂所需的伤害从 500 提高至 750。"
+        }
+      ],
+      "sourceId": "wikigg_warrior",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "warrior",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 325"
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 110,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 150"
+            },
+            "bleedHealth": 200,
+            "bleedRatePerSecond": 70.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 75,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 100"
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 75,
+              "condition": "难度 1-3 默认值；难度 4 及以上提升至 100"
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "AV1 护甲、20% 耐久度。难度 1-3 为 250 HP，难度 4 及以上提升至 325 HP。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "难度 1-3 为 110 HP，难度 4 及以上为 150 HP；AV1、20% 耐久度。击破后进入狂暴并触发流血（200 体质，70/s）。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏后进入狂暴状态并持续失血（200 体质，70/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血池耗尽后死亡"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "难度 1-3 为 75 HP，难度 4 及以上为 100 HP；AV1，40% 传导主体。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿 (4)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "难度 1-3 为 75 HP，难度 4 及以上为 100 HP；AV1，40% 传导主体；打断任意一条腿可阻止狂暴加速。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏可阻止断头狂暴后的移动加速"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "擅长近战的中型终结族。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 1
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 20
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "武斗虫在所有难度下都会出现。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。虫族指挥官也能召唤武斗虫，每次三只。"
+          ],
+          "spawnTags": [
+            "全难度",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与任务目标守卫",
+            "虫族指挥官召唤",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "武斗虫会翻越障碍物，靠近绝地潜兵后用利爪攻击。潜兵试图从旁边跑过时，它们会横移拦截。头部被摧毁后，武斗虫会进入“狂暴”状态，移动速度加快，同时持续失血。",
+            "如果潜兵在攻击范围之外，武斗虫偶尔会钻入地下，再从潜兵身边破土而出，发动突袭。",
+            "武斗虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "横移拦截走位",
+            "断头狂暴加速失血",
+            "超距钻地突袭",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "warrior_claw",
+            "descriptionZh": "武斗虫的利爪由坚硬的几丁质构成，几次挥击便能把与人类体型相近的猎物劈成两半。利爪还能刺穿轻型载具、外骨骼装甲和建筑物。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "任何武器都能击杀武斗虫。射速较高的武器和爆炸武器还能迅速消灭成群的武斗虫。"
+          },
+          {
+            "textZh": "攻击头部能迅速重创武斗虫，但摧毁头部也会使其进入“狂暴”状态。潜兵可以继续开火将其击杀，也可以与它保持距离，等它失血而死。",
+            "subTips": [
+              "打断任意一条腿，就能阻止武斗虫在“狂暴”状态下加速。",
+              "武斗虫受到足够的伤害后，身体会爆裂，绿色黏液四处飞溅，不会留下尸体。手雷、电弧武器和部分战略配备都能造成这种效果。"
+            ]
+          },
+          {
+            "textZh": "即使失去头部，武斗虫也能引发虫族入侵，但往往还没来得及完成呼叫就已失血而死。"
+          },
+          {
+            "textZh": "武斗虫平时移动缓慢，但能横移拦住潜兵的去路。潜兵撤离虫群时需留意两侧的武斗虫。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 2.1,
+              "maxThreshold": 3.3
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.warrior_alpha",
+      "kind": "enemy",
+      "nameZh": "阿尔法武斗虫",
+      "nameEn": "Alpha Warrior",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Alpha Warrior"
+        }
+      ],
+      "summary": "由阿尔法指挥官召唤的武斗虫强化变体，移速更快，高难度面板下更具压迫力。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "warrior_alpha_portrait",
+      "overviewZh": "阿尔法武斗虫是武斗虫的变体，移动速度比普通武斗虫更快，只能由阿尔法指挥官召唤。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "抓挠穿甲值从 AP3 提高至 AP4；抓挠耐久伤害从 80 降至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "抓挠耐久伤害从 55 提高至 80（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "最低/最高点燃阈值从 2/3 提高至 2.1/3.3；头部与躯干耐久度从 0% 提高至 20%（未公布改动）。"
+        }
+      ],
+      "sourceId": "wikigg_warrior_alpha",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "warrior",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 325
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 150
+            },
+            "bleedHealth": 200,
+            "bleedRatePerSecond": 70.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "325 HP，AV1，20% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "150 HP，AV1，20% 耐久度，50% 传导主体；击破后进入狂暴并触发流血（200 体质，70/s）。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏后进入狂暴状态并持续失血（200 体质，70/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血池耗尽后死亡"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，50% 传导主体。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿 (4)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，50% 传导主体；打断任意一条腿可阻止狂暴加速。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏可阻止断头狂暴后的移动加速"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "由阿尔法指挥官召唤的武斗虫变体，速度更快，威胁更大。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 8
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 20
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 8（超级绝地潜兵） 起，阿尔法指挥官会随虫群出现。每次召唤时，都会有三只阿尔法武斗虫加入战斗。"
+          ],
+          "spawnTags": [
+            "难度 8 起",
+            "阿尔法指挥官每次召唤 3 只"
+          ],
+          "difficultyRules": []
+        },
+        "behavior": {
+          "paragraphs": [
+            "阿尔法武斗虫的行为与普通武斗虫相似，但它们移动得更快，能紧追潜兵，连续发动攻击。头部被摧毁后，阿尔法武斗虫会进入“狂暴”状态，移动速度加快，同时持续失血。",
+            "阿尔法武斗虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "高移速连续追击",
+            "断头狂暴冲锋失血",
+            "仅由阿尔法指挥官召唤",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "warrior_claw",
+            "descriptionZh": "阿尔法武斗虫的利爪比普通武斗虫的更具破坏力。它们能在几秒内撕碎人体，或在载具上刺出数十个孔洞，使其报废。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "阿尔法武斗虫失去头部后移动速度大幅提高，往往能在失血而死前追上潜兵并造成伤害。摧毁头部后继续开火将其击杀，可避免它继续追击。"
+          },
+          {
+            "textZh": "任何武器都能击杀武斗虫；攻击头部能迅速重创但会引发狂暴，潜兵也可打断腿部阻止其加速或等待其失血而死。",
+            "subTips": [
+              "打断任意一条腿，就能阻止武斗虫在“狂暴”状态下加速。",
+              "受到足够的伤害后身体会爆裂，手雷、电弧武器和部分战略配备都能造成这种效果。"
+            ]
+          },
+          {
+            "textZh": "即使失去头部，武斗虫也能引发虫族入侵，但往往还没来得及完成呼叫就已失血而死。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 2.1,
+              "maxThreshold": 3.3
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.warrior"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.warrior_spore_burst",
+      "kind": "enemy",
+      "nameZh": "孢裂武斗虫",
+      "nameEn": "Spore Burst Warrior",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Spore Burst Warrior"
+        }
+      ],
+      "summary": "孢裂变种中的武斗虫变体，各部位耐久度大幅提高，死亡时会爆裂释放强力酸液孢子云。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "warrior_spore_burst_portrait",
+      "overviewZh": "孢裂武斗虫是武斗虫在孢裂变种中的变体，属于中型终结族。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "腿部和利爪向主体传导的伤害比例从 50% 降至 40%（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.002.105",
+          "changeType": "added",
+          "descriptionZh": "加入游戏（未记录的新增）。"
+        }
+      ],
+      "sourceId": "wikigg_warrior_spore_burst",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "warrior",
+        "subFactionZh": "孢裂变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 325
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 150
+            },
+            "bleedHealth": 200,
+            "bleedRatePerSecond": 65.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "325 HP，AV1，50% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.4
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "150 HP，AV1，40% 耐久度，100% 传导主体；击破后进入狂暴并触发流血（200 体质，65/s）。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏后进入狂暴状态并持续失血（200 体质，65/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血池耗尽后死亡"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子（2）",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.25
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，25% 耐久度，40% 传导主体。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿（4）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.35
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，35% 耐久度，40% 传导主体；打断任意一条腿可阻止狂暴加速。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏可阻止断头狂暴后的移动加速"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "武斗虫的变体，死亡时会爆炸，释放一团具有杀伤力的孢子云。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 20
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 2（一般） 起，在有孢裂变种出没的星球上，孢裂武斗虫会取代所有普通武斗虫，包括虫族指挥官召来的个体。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "孢裂变种星球",
+            "难度 2 起",
+            "取代普通武斗虫",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "孢裂武斗虫的行为与普通武斗虫相同，但死亡时会爆炸，对附近的绝地潜兵造成伤害。"
+          ],
+          "traits": [
+            "行为同普通武斗虫",
+            "死亡孢子爆裂",
+            "加速附近终结族",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "warrior_claw",
+            "descriptionZh": "武斗虫的利爪由坚硬的几丁质构成，几次挥击便能把与人类体型相近的猎物劈成两半。利爪还能刺穿轻型载具、外骨骼装甲和建筑物。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "mycotic_explosion",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "mycotic_explosion",
+            "descriptionZh": "孢裂武斗虫比孢裂食腐虫体型更大，体内积聚的孢子也更多。死亡时，它会向四周喷出大量含有激素的孢子，腐蚀金属、灼伤皮肤，并使附近的终结族加速。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "explosion",
+                "labelZh": "孢子死亡爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 4.0,
+                "shockwaveRadiusMeters": 8.0
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ],
+                "notes": "爆炸同时使附近终结族移速大幅提升。"
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "孢裂变种的终结族死亡时会释放孢子云，遮挡视线、伤害附近潜兵并大幅提高同类移动速度（包括孢裂吐酸泰坦喷出的孢子云）。",
+            "relatedEntryIds": [
+              "hd2.enemy.bile_titan_spore_burst"
+            ]
+          },
+          {
+            "textZh": "使用毒气或火焰武器阻缓虫群攻势并点燃目标：处于燃烧状态下死亡的孢裂变种不会释放孢子。",
+            "subTips": [
+              "AX/TX-13 腐息、FLAM-40 火焰喷射器和 B/FLAM-80 焚燃者可有效阻缓虫群。",
+              "LAS-5 长柄镰等持续照射激光武器或火焰武器点燃目标后，可避免周围虫群因孢子而加速。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_guard_dog_breath",
+              "hd2.stratagem.sw_flamethrower",
+              "hd2.stratagem.sw_cremator"
+            ]
+          },
+          {
+            "textZh": "使用 MD-8 毒气地雷、A/M-23 电磁冲击波迫击哨戒炮、轨道电磁冲击波攻击和 A/ARC-3 特斯拉塔等控场战略配备，可拦住加速冲来的孢裂变种。",
+            "relatedEntryIds": [
+              "hd2.stratagem.ds_gas_mine",
+              "hd2.stratagem.ds_ems_mortar_sentry",
+              "hd2.stratagem.orbital_ems_strike",
+              "hd2.stratagem.ds_tesla_tower"
+            ]
+          },
+          {
+            "textZh": "避免近战硬拼：容易被接连爆开的孢子击得踉跄甚至阵亡；孢子爆炸伤害较低，对应减伤盔甲被动收益有限。"
+          },
+          {
+            "textZh": "攻击头部可迅速重创但会使其狂暴；打断任意一条腿可阻止狂暴加速，高伤害可使其直接爆裂；遇群时留意两侧横移拦截。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 2.1,
+              "maxThreshold": 3.3
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            },
+            {
+              "statusId": "gloom_haze",
+              "isExtra": true,
+              "labelZh": "阴霾",
+              "minThreshold": 0.0,
+              "maxThreshold": 1.0,
+              "damageMultiplier": 1.0,
+              "durationMultiplier": 1.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.warrior"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.warrior_rupture",
+      "kind": "enemy",
+      "nameZh": "爆裂武斗虫",
+      "nameEn": "Rupture Warrior",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Rupture Warrior"
+        }
+      ],
+      "summary": "爆裂变种中的钻地武斗虫，头部与利爪覆盖 AV3 中甲，会潜行至潜兵脚下破土突袭。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "warrior_rupture_portrait",
+      "quote": {
+        "textZh": "作为“阴霾”引发变异的产物，爆裂武斗虫已经失去了那层能够隔绝紫外线、保护自身内脏免受太阳辐射伤害的几丁质。被捕获的样本更偏好钻地而非在地表活动，这一习性表明它们对自身的不民主行径怀有潜意识的羞耻。",
+        "attributionZh": "《绝地潜兵2》PlayStation 商店页面"
+      },
+      "overviewZh": "爆裂武斗虫是武斗虫在爆裂变种中的变体，属于中型终结族。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.005.000",
+          "changeType": "fix",
+          "descriptionZh": "修复了爆裂武斗虫会卡在哨戒炮下方的问题。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "降低地下移动速度、增加出土频率、略微放慢钻地攻击并缩小地下攻击判定范围；前腿护甲实际降至 AV1；头部与躯干耐久度提高至 20%，腿/爪传导降至 40%。"
+        },
+        {
+          "patchVersion": "1.004.002",
+          "changeType": "fix",
+          "descriptionZh": "修复了爆裂武斗虫对移动中的非房主潜兵追踪不准的问题，使房主与其他潜兵躲避攻击的难度趋于一致。"
+        },
+        {
+          "patchVersion": "1.004.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        },
+        {
+          "patchVersion": "1.003.302",
+          "changeType": "added",
+          "descriptionZh": "正式公布。"
+        }
+      ],
+      "sourceId": "wikigg_warrior_rupture",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "warrior",
+        "subFactionZh": "爆裂变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 110
+            },
+            "bleedHealth": 160,
+            "bleedRatePerSecond": 70.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 75
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "250 HP，AV1，20% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "110 HP，覆盖 AV3 中甲与 20% 耐久度；击破后触发流血（160 体质，70/s）。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏后进入狂暴并持续失血（160 体质，70/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血池耗尽后死亡"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子（2）",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "75 HP，覆盖 AV3 中甲，40% 传导主体。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿（4）",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1 轻甲，40% 传导主体。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏可阻止断头狂暴后的移动加速"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "武斗虫的钻地变体。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 6
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 20
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "在遭爆裂变种入侵的星球上，从 难度 6（极难） 起，爆裂武斗虫会取代所有普通武斗虫。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴、任务目标和次要特殊地点。"
+          ],
+          "spawnTags": [
+            "爆裂变种星球",
+            "难度 6 起",
+            "取代普通武斗虫",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴/目标/次要特殊地点守卫"
+          ],
+          "difficultyRules": []
+        },
+        "behavior": {
+          "paragraphs": [
+            "爆裂武斗虫会钻入地下，从绝地潜兵脚下破土而出，发动突袭。"
+          ],
+          "traits": [
+            "钻地潜行追踪",
+            "脚下破土突袭（双段判定）",
+            "头爪 AV3 中甲"
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "slash_emerge",
+            "nameZh": "抓挠/破土",
+            "imageAssetKey": "rupwarrior_slash",
+            "descriptionZh": "爆裂武斗虫的利爪表面覆有一层致密的几丁质。它能用利爪迅速掘进，接近目标后破土而出，用爪尖刺穿目标。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_slash_emerge",
+                "labelZh": "近战抓挠/破土",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "爆裂武斗虫从地下逼近至约 3m 时会从脚下破土而出，且出土时有前爪破土与后腿离地两次伤害判定，注意不要过早贴近反击。",
+            "subTips": [
+              "等其完全钻地并停留至少 3~4 秒后从正上方冲刺跑过可诱使出土并躲开攻击；使用 CB-9 爆燃弩等爆炸武器轰击地面也可逼出地下目标。",
+              "多只经常一同钻地；重型盔甲、带有“护腿为上”被动的盔甲或 SH-32 防护罩生成包可减轻出土伤害。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_shield_generator_pack"
+            ]
+          },
+          {
+            "textZh": "与普通武斗虫相比，爆裂武斗虫主体血量较低（250 HP），但头部与利爪为 AV3；前腿、躯干和尾部略高于头部，可用轻/中穿武器攻击并在钻地露背时打断或击杀。",
+            "subTips": [
+              "摧毁头部会使其进入狂暴失血状态，打断任意一条腿可阻止其在狂暴状态下加速。"
+            ],
+            "relatedEntryIds": [
+              "hd2.enemy.warrior"
+            ]
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 2.1,
+              "maxThreshold": 3.3
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.warrior"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.warrior_caustic",
+      "kind": "enemy",
+      "nameZh": "腐蚀武斗虫",
+      "nameEn": "Caustic Warrior",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Caustic Warrior"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "吐酸武斗虫"
+        }
+      ],
+      "summary": "腐蚀变种中的武斗虫，主体受到致命伤害时会引发强力酸液爆炸，断头流血击杀可避免自爆。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "warrior_caustic_portrait",
+      "overviewZh": "腐蚀武斗虫是武斗虫的变体，体内储有大量胆汁，死亡时可能发生爆炸。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "changeType": "change",
+          "descriptionZh": "简体中文翻译由“吐酸武斗虫”更改为“腐蚀武斗虫”；与腐蚀吐沫虫、腐蚀喷涌虫一并归入独立变种。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "抓挠穿甲值从 AP3 提高至 AP4；抓挠耐久伤害从 80 降低至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "抓挠耐久伤害从 55 提升至 80（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "最低/最高点燃阈值提高至 2.1/3.3；头部与躯干耐久度提高至 20%；头部向主体传导提高至 100%，腿/爪传导降至 40%（未公布改动）。"
+        }
+      ],
+      "sourceId": "wikigg_warrior_caustic",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "warrior",
+        "subFactionZh": "腐蚀变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 325
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 150
+            },
+            "bleedHealth": 200,
+            "bleedRatePerSecond": 70.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          },
+          {
+            "poolId": "legs_pool",
+            "labelZh": "腿部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "325 HP，AV1，20% 耐久度。主体受到致命伤害时会引发胆汁爆炸。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零击杀并可能引发胆汁爆炸"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.2
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "150 HP，AV1，20% 耐久度；击破后进入狂暴并触发流血（200 体质，70/s），使其失血而死可避免死亡爆炸。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏后进入狂暴并持续失血（200 体质，70/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血池耗尽后死亡（不触发胆汁爆炸）"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子(2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，40% 传导主体。"
+          },
+          {
+            "partId": "legs",
+            "nameZh": "腿(4)",
+            "healthPoolRef": "legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.4
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，40% 传导主体；打断任意一条腿可阻止狂暴加速。",
+            "onBreak": [
+              {
+                "effectType": "disable_ability",
+                "descriptionZh": "腿部破坏可阻止断头狂暴后的移动加速"
+              }
+            ]
+          }
+        ],
+        "infoboxDescriptionZh": "武斗虫的变体，死亡时可能爆炸，对附近的目标造成酸液伤害。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 4
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 20
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 4（充满挑战） 起，腐蚀武斗虫会在遭腐蚀变种入侵的星球上出现。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴、任务目标和次要特殊地点。虫族指挥官也能召来腐蚀武斗虫，每次三只。",
+            "部分刷怪模板中，腐蚀武斗虫会取代普通武斗虫。"
+          ],
+          "spawnTags": [
+            "腐蚀变种星球",
+            "难度 4 起",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "虫族指挥官召唤",
+            "次要特殊地点"
+          ],
+          "difficultyRules": []
+        },
+        "behavior": {
+          "paragraphs": [
+            "腐蚀武斗虫的行为与普通武斗虫相似，但主体受到致命伤害时，体内的胆汁会爆开，伤及附近的终结族和绝地潜兵。",
+            "腐蚀武斗虫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "行为同普通武斗虫",
+            "主体致死时引发酸液爆炸",
+            "断头流血可避开爆炸",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "warrior_claw",
+            "descriptionZh": "武斗虫的利爪由坚硬的几丁质构成，几次挥击便能把与人类体型相近的猎物劈成两半。利爪还能刺穿轻型载具、外骨骼装甲和建筑物。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "death_explosion",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "spitter_death_explosion",
+            "descriptionZh": "与体型较小的腐蚀吐沫虫一样，腐蚀武斗虫身上长满了储存胆汁的囊泡。囊泡被刺破时，喷出的胆汁甚至能腐蚀载具装甲。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "acid_death_explosion",
+                "labelZh": "死亡胆汁爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 85
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 85
+                },
+                "armorPenetrationAngles": [
+                  6,
+                  5,
+                  6
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 2.0,
+                "outerRadiusMeters": 4.0,
+                "shockwaveRadiusMeters": 8.0,
+                "notes": "酸液属性爆炸。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液灼烧",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液灼烧（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "与腐蚀武斗虫拉开距离后再将其击杀，可避免受到胆汁爆炸的波及。",
+            "subTips": [
+              "摧毁腐蚀武斗虫的头部并等它失血而死，可避免引发胆汁爆炸。"
+            ]
+          },
+          {
+            "textZh": "在终结族战线执行“发射洲际弹道导弹”任务时，常能遇到腐蚀武斗虫、腐蚀吐沫虫和腐蚀喷涌虫。",
+            "relatedEntryIds": [
+              "hd2.enemy.caustic_spitter",
+              "hd2.enemy.caustic_spewer"
+            ]
+          },
+          {
+            "textZh": "任何武器都能击杀武斗虫；打断任意一条腿可阻止断头狂暴加速，高伤害可使其爆裂；撤离虫群时需留意两侧横移拦截的武斗虫。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 2.1,
+              "maxThreshold": 3.3
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.warrior"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.hive_guard",
+      "kind": "enemy",
+      "nameZh": "虫窝护卫",
+      "nameEn": "Hive Guard",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Hive Guard"
+        }
+      ],
+      "summary": "正面覆盖 AV3 中甲的防御型中型终结族，受击时会蜷缩格挡正面火力。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "hive_guard_portrait",
+      "overviewZh": "虫窝护卫是一种中型终结族，正面护甲为中甲。它们能蜷起身体，利用头部和前腿的护甲保护躯干。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "抓挠穿甲值从 AP3 提高至 AP4；抓挠耐久伤害从 80 降至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.203",
+          "changeType": "change",
+          "descriptionZh": "主体生命值从 375 提高至 500、护甲从 AV1 提至 AV2；头部与前足跗节护甲从 AV4 降至 AV3；确认利爪护甲降至 AV1。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "头部与前足跗节护甲从 AV3 提至 AV4，主体与利爪降至 AV1，主体生命值降至 375，抓挠/重型利爪耐久伤害提至 80；利爪生命值降至 100、传导降至 25%。"
+        },
+        {
+          "patchVersion": "1.006.100",
+          "changeType": "change",
+          "descriptionZh": "降低前腿未被甲片覆盖处的护甲值（AV3 降至 AV1）；利爪曾因非预期改动暂时调整。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "点燃阈值提高至 2.1/3.3，火焰伤害倍率降至 80%，头部耐久度提至 35%，主体耐久度提至 30%（未公布改动）。"
+        }
+      ],
+      "sourceId": "wikigg_hive_guard",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "hive_guard",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            },
+            "bleedHealth": 200,
+            "bleedRatePerSecond": 75.0
+          },
+          {
+            "poolId": "claws_pool",
+            "labelZh": "爪部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 100
+            }
+          },
+          {
+            "poolId": "foreleg_tarsal_armor_pool",
+            "labelZh": "前足跗节护甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 125
+            }
+          },
+          {
+            "poolId": "forelegs_pool",
+            "labelZh": "前肢血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 125
+            }
+          },
+          {
+            "poolId": "hind_legs_pool",
+            "labelZh": "后肢血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 125
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.3
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "500 HP，AV2 轻甲，30% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.35
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.75
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV3 中甲，35% 耐久度，75% 传导主体；击破后进入狂暴并触发流血（200 体质，75/s）。",
+            "onBreak": [
+              {
+                "effectType": "bleed_out",
+                "descriptionZh": "头部破坏后进入狂暴并持续失血（200 体质，75/s）"
+              },
+              {
+                "effectType": "fatal",
+                "descriptionZh": "流血池耗尽后死亡"
+              }
+            ]
+          },
+          {
+            "partId": "claws",
+            "nameZh": "爪子 (2)",
+            "healthPoolRef": "claws_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.25
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "100 HP，AV1，25% 传导主体。"
+          },
+          {
+            "partId": "foreleg_tarsal_armor",
+            "nameZh": "前足跗节护甲 (2)",
+            "healthPoolRef": "foreleg_tarsal_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.45
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "125 HP，AV3 中甲，45% 传导主体，蜷缩时用于掩护躯干。"
+          },
+          {
+            "partId": "forelegs",
+            "nameZh": "前肢 (2)",
+            "healthPoolRef": "forelegs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.45
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "125 HP，AV1 轻甲，45% 传导主体；未蜷缩时可从正面甲片缝隙打击。"
+          },
+          {
+            "partId": "hind_legs",
+            "nameZh": "后肢 (2)",
+            "healthPoolRef": "hind_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 1
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.35
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "125 HP，AV1 轻甲，35% 传导主体。"
+          }
+        ],
+        "infoboxDescriptionZh": "头部和腿部覆盖中甲的武斗虫变体。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 2
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 20
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "虫窝护卫从 难度 2（一般） 起出现。它们会在虫族入侵时出现，也会从虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "难度 2 起",
+            "虫族入侵",
+            "虫穴",
+            "巡逻队",
+            "巢穴与任务目标守卫",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "虫窝护卫会翻越障碍物，靠近绝地潜兵后用利爪攻击。潜兵试图从旁边跑过时，它们会横移拦截。子弹连续击中虫窝护卫或落在它们身边时，它们会蜷起身体，收拢前腿，保持这一姿势约 3 秒。如果潜兵持续开火，它们会一直蜷缩到潜兵停火。",
+            "虫窝护卫与武斗虫一样，头部被摧毁后也会进入“狂暴”状态。此时头部会喷出绿色液体，移动速度短暂提高，随后因失血而死。",
+            "虫窝护卫会释放黄色烟雾，引发虫族入侵。"
+          ],
+          "traits": [
+            "受击蜷缩正面防御",
+            "头爪甲片覆盖 AV3 中甲",
+            "断头狂暴短暂加速后失血死亡",
+            "释放黄烟呼叫虫族入侵"
+          ],
+          "canCallReinforcements": true
+        },
+        "attacks": [
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "hive_guard_claw",
+            "descriptionZh": "虫窝护卫的利爪比武斗虫及其同类变体的利爪更重。守卫虫族巢穴时，它们会用这对利爪猛击入侵者。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "难以击中虫窝护卫的躯干时，潜兵可以用爆炸武器或穿甲值为 3 的武器从正面攻击；使用 AP2 武器时，可由一人吸引其蜷缩防御，另一人从侧面射击躯干。"
+          },
+          {
+            "textZh": "虫窝护卫蜷缩时，头部与前腿之间仍留有一条窄缝，正面瞄准该空隙也可击中躯干；尚未蜷缩时射击前腿无甲部位可打断前腿削弱防御。",
+            "subTips": [
+              "摧毁虫窝护卫的两只利爪也能将其击杀（Wiki 战术提示）。"
+            ]
+          },
+          {
+            "textZh": "M-1000 重装机枪、MG-43 机枪和 SMG-32 训斥等 AP3 高 DPS 武器能穿透其头部护甲快速击杀。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_maxigun",
+              "hd2.stratagem.sw_machine_gun"
+            ]
+          },
+          {
+            "textZh": "火焰穿透等级为 AP4，FLAM-40 火焰喷射器及燃烧手雷、高燃霰弹枪等点燃类武器均可穿透虫窝护卫护甲。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_flamethrower"
+            ]
+          },
+          {
+            "textZh": "虫窝护卫行动时几乎不出声，忙于应付其他终结族时需防范其偷袭。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": [
+            {
+              "elementId": "fire",
+              "multiplier": 0.8
+            }
+          ]
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 2.1,
+              "maxThreshold": 3.3
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 3.0,
+              "maxThreshold": 5.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 2.0,
+              "maxThreshold": 3.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            }
+          ]
+        }
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.nursing_spewer",
+      "kind": "enemy",
+      "nameZh": "抚育喷涌虫",
+      "nameEn": "Nursing Spewer",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Nursing Spewer"
+        }
+      ],
+      "summary": "中型酸液喷吐单位，全难度保持 AV2 轻甲并在周身释放掩护小型终结族的孢子雾。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "nursing_spewer_portrait",
+      "overviewZh": "抚育喷涌虫是一种中型终结族，能向远处的目标喷吐胆汁，身边常弥漫着一层薄薄的孢子雾。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "酸液喷吐斜角穿甲从 AP4 提至 AP5；抓挠穿甲提至 AP4，耐久伤害从 80 降至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "抓挠耐久伤害从 55 提高至 80（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "changeType": "buff",
+          "descriptionZh": "酸液喷吐正面穿甲值从 AP4 提高至 AP5（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "点燃阈值提至 5/6.5，扩大嘴部命中范围；主体/臀部/后腿耐久度分别提至 50%/100%/30%，嘴部减至 250 HP，后腿增至 250 HP。"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "changeType": "change",
+          "descriptionZh": "腿部生命值从 300 降至 200。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "change",
+          "descriptionZh": "断腿后移速降低；喷吐附加酸液效果（每秒最多造成 4 次伤害）；潜兵受酸液影响仍可冲刺，减速降至 30%、持续 4 秒；背甲传导降至 20%。"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "changeType": "nerf",
+          "descriptionZh": "腐蚀喷涌虫与抚育喷涌虫的移动速度略有降低。"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "changeType": "nerf",
+          "descriptionZh": "腐蚀喷涌虫与抚育喷涌虫的喷吐伤害降低。"
+        }
+      ],
+      "sourceId": "wikigg_nursing_spewer",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "spewer",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "mouth_pool",
+            "labelZh": "嘴部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          },
+          {
+            "poolId": "back_armor_pool",
+            "labelZh": "背部甲壳血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            }
+          },
+          {
+            "poolId": "front_legs_pool",
+            "labelZh": "前腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "hind_legs_pool",
+            "labelZh": "后腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV2，50% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "300 HP，全难度固定 AV2，0% 耐久度，击破立即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "mouth",
+            "nameZh": "嘴部",
+            "healthPoolRef": "mouth_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，完全无甲（AV0），击破立即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "嘴部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "back_armor",
+            "nameZh": "背部甲壳",
+            "healthPoolRef": "back_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "500 HP，AV2，80% 耐久度，20% 传导主体，0% 爆炸抗性，破坏即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "背部甲壳破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "abdomen",
+            "nameZh": "臀部",
+            "healthPoolRef": "abdomen_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV0 无甲但 100% 耐久度，0% 爆炸抗性（非常适合爆炸武器攻击）。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "臀部破坏引爆死亡"
+              }
+            ]
+          },
+          {
+            "partId": "front_legs",
+            "nameZh": "前腿 (2)",
+            "healthPoolRef": "front_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "200 HP，AV2，50% 传导主体；断腿后移动速度降低。"
+          },
+          {
+            "partId": "hind_legs",
+            "nameZh": "后腿 (2)",
+            "healthPoolRef": "hind_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.3
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV2，30% 耐久度，50% 传导主体；断腿后移动速度降低。"
+          }
+        ],
+        "infoboxDescriptionZh": "行动迟缓的终结族，能大范围喷吐腐蚀性胆汁。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 3
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 30
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "抚育喷涌虫从 难度 3（普通） 起出现。它们会在虫族入侵时出现，也会从中型虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。",
+            "只有部分刷怪模板会生成抚育喷涌虫。"
+          ],
+          "spawnTags": [
+            "难度 3 起",
+            "特定刷怪模板",
+            "虫族入侵",
+            "中型虫穴",
+            "巡逻队",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "抚育喷涌虫的行为与腐蚀喷涌虫相似，接近潜兵后喷吐酸液并在近身时挥爪攻击，断腿后会降低移速。",
+            "抚育喷涌虫一出现就会释放孢子雾，掩护附近的食腐虫等小型终结族。抚育喷涌虫死亡后，雾气随即消散。与腐蚀喷涌虫不同，抚育喷涌虫在任何难度下都不会向空中抛射胆汁弹，且全难度护甲均维持在 AV2。"
+          ],
+          "traits": [
+            "释放掩护孢子雾",
+            "全难度保持 AV2（不抛射迫击胆汁）",
+            "断腿减速",
+            "死亡时臀部酸液爆炸"
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "acid_spew",
+            "nameZh": "酸液喷吐",
+            "imageAssetKey": "n_spewer_putrid_regurgitation",
+            "descriptionZh": "抚育喷涌虫原本用胃里的营养液喂养小型终结族，遇袭时也会将它喷向攻击者。这种液体腐蚀性强，能迅速侵蚀血肉和护甲。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "acid_spew_projectile",
+                "labelZh": "酸液喷吐射弹",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  5,
+                  5,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "喷吐时间 2.5 秒，冷却时间 6.5 秒；散布：↔[350.00] ↕[50.00]。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "spewer_heavy_claw",
+            "descriptionZh": "喷涌虫会挥动粗壮的前肢横扫或砸向目标。尽管威力不及其他攻击，每次挥击仍足以击碎骨骼、撕裂皮肉。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "death_rupture",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "n_spewer_death_rupture",
+            "descriptionZh": "喷涌虫体内储存着大量营养液。一旦臀部厚实的外皮破裂，强腐蚀性的胃液就会向四周喷溅，严重灼伤附近的目标。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "death_explosion",
+                "labelZh": "死亡爆裂",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 4.0,
+                "outerRadiusMeters": 10.0,
+                "shockwaveRadiusMeters": 11.0
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "抚育喷涌虫身披轻甲（AV2），任何武器都能对其造成伤害。头部是它的弱点，使用支援武器射击头部能迅速将其击杀。"
+          },
+          {
+            "textZh": "将手雷投到抚育喷涌虫身下或身旁，通常一枚就能将其击杀或重创；两只靠得较近时，一枚 G-16 冲击弹有机会同时击杀两只。",
+            "subTips": [
+              "喷涌虫的臀部耐久值很高（100%），但没有爆炸伤害抗性，用爆炸武器攻击臀部十分有效。"
+            ]
+          },
+          {
+            "textZh": "SG-8 制裁者和 ARC-3 电弧发射器等踉跄力较高的武器能打断喷涌虫的喷吐。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_arc_thrower"
+            ]
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 5.0,
+              "maxThreshold": 6.5
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 15.0,
+              "maxThreshold": 20.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 8.0,
+              "maxThreshold": 10.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            }
+          ]
+        }
+      },
+      "relations": []
+    },
+    {
+      "entryId": "hd2.enemy.caustic_spewer",
+      "kind": "enemy",
+      "nameZh": "腐蚀喷涌虫",
+      "nameEn": "Caustic Spewer",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Caustic Spewer"
+        },
+        {
+          "locale": "zh-CN",
+          "text": "胆汁喷涌虫"
+        }
+      ],
+      "summary": "腐蚀变种的中型炮击单位，难度 6 起部分甲壳升至 AV3 并能像迫击炮一样远程抛射两发高伤胆汁弹。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "caustic_spewer_portrait",
+      "overviewZh": "腐蚀喷涌虫是抚育喷涌虫的变体，属于中型终结族。它的甲壳较厚，能向绝地潜兵喷吐酸性胆汁。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.200",
+          "changeType": "change",
+          "descriptionZh": "简体中文翻译由“胆汁喷涌虫”更改为“腐蚀喷涌虫”；与腐蚀武斗虫、腐蚀吐沫虫一并归入独立变种。"
+        },
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "胆汁喷吐斜角穿甲从 AP4 提至 AP5；抓挠穿甲提至 AP4，耐久伤害从 80 降至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "抓挠耐久伤害从 55 增加至 80（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "changeType": "change",
+          "descriptionZh": "胆汁喷吐直射穿甲提至 AP5；胆汁弹标准与耐久伤害从 800 降至 500（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.005.000",
+          "changeType": "nerf",
+          "descriptionZh": "胆汁弹爆炸击退力从 50 降至 30，冲量从 60 降至 40。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "点燃阈值提至 5/6.5，扩大嘴部判定；主体/臀部/后腿耐久度提至 50%/100%/30%；嘴部降至 250 HP，后腿增至 250 HP。"
+        },
+        {
+          "patchVersion": "1.001.104",
+          "changeType": "change",
+          "descriptionZh": "腿部生命值从 300 降至 200。"
+        },
+        {
+          "patchVersion": "1.001.100",
+          "changeType": "fix",
+          "descriptionZh": "修复了腐蚀喷涌虫的攻击在极少数情况下会导致游戏崩溃的问题。"
+        },
+        {
+          "patchVersion": "1.000.400",
+          "changeType": "change",
+          "descriptionZh": "断腿移速降低；喷吐附加酸液效果；潜兵受酸液影响仍可冲刺，减速降至 30%、持续 4 秒；脊板传导降至 20%。"
+        },
+        {
+          "patchVersion": "1.000.300",
+          "changeType": "nerf",
+          "descriptionZh": "腐蚀喷涌虫与抚育喷涌虫的移动速度略有降低。"
+        },
+        {
+          "patchVersion": "1.000.200",
+          "changeType": "nerf",
+          "descriptionZh": "腐蚀喷涌虫与抚育喷涌虫的喷吐伤害降低。"
+        }
+      ],
+      "sourceId": "wikigg_caustic_spewer",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "spewer",
+        "subFactionZh": "腐蚀变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "mouth_pool",
+            "labelZh": "嘴部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          },
+          {
+            "poolId": "back_armor_pool",
+            "labelZh": "背部甲壳血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            }
+          },
+          {
+            "poolId": "front_legs_pool",
+            "labelZh": "前腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "hind_legs_pool",
+            "labelZh": "后腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2,
+              "condition": "难度 6 及以上护甲提升至 AV3"
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，50% 耐久度；难度 1-5 为 AV2，难度 6 及以上提升至 AV3。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 2,
+              "condition": "难度 6 及以上护甲提升至 AV3"
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "300 HP，0% 耐久度；难度 1-5 为 AV2，难度 6 及以上头甲提升至 AV3，击破立即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "mouth",
+            "nameZh": "嘴部",
+            "healthPoolRef": "mouth_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，全难度 AV0 无甲，击破立即致死，可用轻穿武器绕开头甲射击。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "嘴部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "back_armor",
+            "nameZh": "背部甲壳",
+            "healthPoolRef": "back_armor_pool",
+            "armor": {
+              "status": "known",
+              "value": 2,
+              "condition": "难度 6 及以上护甲提升至 AV3"
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "500 HP，80% 耐久度，20% 传导主体，0% 爆炸抗性；难度 6 及以上护甲提升至 AV3。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "背部甲壳破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "abdomen",
+            "nameZh": "臀部",
+            "healthPoolRef": "abdomen_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV0 无甲，100% 耐久度，0% 爆炸抗性；致死或死后打爆均可引发爆炸。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "臀部破坏引爆死亡"
+              }
+            ]
+          },
+          {
+            "partId": "front_legs",
+            "nameZh": "前腿 (2)",
+            "healthPoolRef": "front_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2,
+              "condition": "难度 6 及以上护甲提升至 AV3"
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "200 HP，50% 传导主体；难度 6 及以上护甲提升至 AV3；断腿会降低移速。"
+          },
+          {
+            "partId": "hind_legs",
+            "nameZh": "后腿 (2)",
+            "healthPoolRef": "hind_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.3
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV2，30% 耐久度，50% 传导主体；断腿会降低移速。"
+          }
+        ],
+        "infoboxDescriptionZh": "抚育喷涌虫的变体，甲壳更厚，能像迫击炮一样抛射胆汁弹。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 3
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 30
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 3（普通） 起，腐蚀喷涌虫会在遭腐蚀变种入侵的星球上出现。它们会在虫族入侵时出现，也会从中型虫穴中钻出、随巡逻队行动，或守卫虫族巢穴和任务目标。",
+            "在 1.007.200 之前，腐蚀喷涌虫会在部分刷怪模板中取代抚育喷涌虫。"
+          ],
+          "spawnTags": [
+            "腐蚀变种星球",
+            "难度 3 起",
+            "虫族入侵",
+            "中型虫穴",
+            "巡逻队",
+            "次要特殊地点"
+          ],
+          "difficultyRules": [
+            {
+              "minDifficulty": 4,
+              "textZh": "从 4 - 充满挑战 起，还会驻守次要特殊地点。"
+            },
+            {
+              "minDifficulty": 6,
+              "textZh": "从 6 - 极难 起，主体、头部、背部甲壳与前腿护甲升至 AV3，并解锁远程胆汁轰炸。"
+            }
+          ]
+        },
+        "behavior": {
+          "paragraphs": [
+            "腐蚀喷涌虫接近绝地潜兵时，会在距离目标 11 至 20m 处喷吐胆汁。距离缩短到 10m 时，它会改用前肢攻击。",
+            "击中腐蚀喷涌虫的臀部并造成致命伤害会引发爆炸，伤及附近的终结族和潜兵。若腐蚀喷涌虫死亡时臀部仍然完好，继续攻击该部位也能引发爆炸。每损失一条腿，移动速度都会进一步降低。",
+            "从 难度 6（极难） 起，腐蚀喷涌虫会在距离潜兵约 30m 处向空中抛射两枚胆汁弹。胆汁弹落地后会爆炸，也可能直接击中潜兵。"
+          ],
+          "traits": [
+            "11~20m 喷吐胆汁",
+            "难度 6 起解锁 30m 迫击胆汁轰炸",
+            "难度 6 起头背升至 AV3",
+            "死后臀部仍可被打爆"
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "corrosive_regurgitation",
+            "nameZh": "胆汁喷吐",
+            "imageAssetKey": "b_spewer_corrosive_regurgitation",
+            "descriptionZh": "长期接触有毒化学物质使腐蚀喷涌虫能喷出大量易挥发、腐蚀性强的胆汁。胆汁能迅速侵蚀血肉和骨骼，甚至能腐蚀载具。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "acid_spit_projectile",
+                "labelZh": "酸液喷吐射弹",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  5,
+                  5,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "喷吐时间 2.5s，冷却时间 6.5s；散布：↔[350.00] ↕[50.00]。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "bile_bombard",
+            "nameZh": "胆汁轰炸",
+            "imageAssetKey": "b_spewer_bile_bombard",
+            "descriptionZh": "腐蚀喷涌虫能收缩胸部肌肉，将浓缩的胆汁弹抛向远处，轰击目标。每次连射 2 发，间隔约 0.5s，射速 120RPM，冷却时间约 15s。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "bombard_projectile",
+                "labelZh": "胆汁弹直击",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 500
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 500
+                },
+                "armorPenetrationAngles": [
+                  8,
+                  7,
+                  6,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 60
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "notes": "连射 2 发，间隔 0.5s（120 RPM），冷却时间 15s；散布：↔[100.00] ↕[100.00]。"
+              },
+              {
+                "componentId": "bombard_explosion",
+                "labelZh": "胆汁弹爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 200
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 200
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  4,
+                  5
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "innerRadiusMeters": 1.0,
+                "outerRadiusMeters": 8.0,
+                "shockwaveRadiusMeters": 14.0,
+                "notes": "酸液属性爆炸。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ],
+                "notes": "射弹直击与落地爆炸均施加酸液飞溅。"
+              }
+            ]
+          },
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "spewer_heavy_claw",
+            "descriptionZh": "喷涌虫会挥动粗壮的前肢横扫或砸向目标。尽管威力不及其他攻击，每次挥击仍足以击碎骨骼、撕裂皮肉。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "death_rupture",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "b_spewer_death_rupture",
+            "descriptionZh": "腐蚀喷涌虫臀部储存的胆汁极易挥发。刺破该部位可能引发爆炸，飞溅的胆汁能在数秒内腐蚀周围目标。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "death_explosion",
+                "labelZh": "死亡爆裂",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 4.0,
+                "outerRadiusMeters": 10.0,
+                "shockwaveRadiusMeters": 11.0,
+                "notes": "酸液属性爆炸。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "腐蚀喷涌虫的头部是弱点。从 难度 6 起，武器穿甲值至少需达到 AP3 才能击穿头甲；也可用爆炸武器攻击背甲或臀部（臀部耐久度高，普通射弹耗时较长）。"
+          },
+          {
+            "textZh": "嘴部为 AV0，任何武器都能造成伤害；若武器仅具 AP2 穿透能力，瞄准嘴部即可绕开头甲。"
+          },
+          {
+            "textZh": "SG-8 制裁者和 ARC-3 电弧发射器等踉跄力较高的武器能打断喷涌虫的喷吐。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_arc_thrower"
+            ]
+          },
+          {
+            "textZh": "臀部耐久值很高但无爆炸伤害抗性，爆炸武器和等离子武器都能有效破坏该部位。"
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 5.0,
+              "maxThreshold": 6.5
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 15.0,
+              "maxThreshold": 20.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 8.0,
+              "maxThreshold": 10.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.nursing_spewer"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.rupture_spewer",
+      "kind": "enemy",
+      "nameZh": "爆裂喷涌虫",
+      "nameEn": "Rupture Spewer",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Rupture Spewer"
+        }
+      ],
+      "summary": "爆裂变种中的钻地喷涌虫，头部与前腿覆盖 AV3 中甲，破土后可喷吐酸液或连射三发胆汁弹幕。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "rupture_spewer_portrait",
+      "quote": {
+        "textZh": "污秽的爆裂喷涌虫从地下窜出，只为向无辜者喷洒它那反民主的瘟疫。据信，它在返回阴暗的巢穴后会吞食自己的同类尸体，以生成更多腐蚀性酸液。",
+        "attributionZh": "《绝地潜兵2》PlayStation 商店页面"
+      },
+      "overviewZh": "爆裂喷涌虫是一种中型终结族，会钻入地下，破土后向目标喷吐胆汁。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.006.300",
+          "changeType": "change",
+          "descriptionZh": "胆汁弹幕爆炸穿甲值提至 AP4；胆汁喷吐斜角穿甲提至 AP5；抓挠穿甲提至 AP4，挥砍耐久伤害降至 65（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.202",
+          "changeType": "change",
+          "descriptionZh": "抓挠耐久伤害从 55 增加至 80（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.006.001",
+          "changeType": "buff",
+          "descriptionZh": "胆汁喷吐直射穿甲值从 AP4 提高至 AP5（未公布改动）。"
+        },
+        {
+          "patchVersion": "1.004.100",
+          "changeType": "change",
+          "descriptionZh": "调整破土后行动速度、扩大嘴部判定、点燃阈值提至 5/6.5；主体/臀部/后腿耐久提至 50%/100%/30%，嘴部减至 250 HP，后腿增至 250 HP。"
+        },
+        {
+          "patchVersion": "1.004.000",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        },
+        {
+          "patchVersion": "1.003.302",
+          "changeType": "added",
+          "descriptionZh": "正式公布。"
+        }
+      ],
+      "sourceId": "wikigg_rupture_spewer",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "spewer",
+        "subFactionZh": "爆裂变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "mouth_pool",
+            "labelZh": "嘴部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          },
+          {
+            "poolId": "spinal_plates_pool",
+            "labelZh": "脊板血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "abdomen_pool",
+            "labelZh": "臀部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            }
+          },
+          {
+            "poolId": "front_legs_pool",
+            "labelZh": "前腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "hind_legs_pool",
+            "labelZh": "后腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV2，50% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "300 HP，AV3 中甲，0% 耐久度，击破立即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "mouth",
+            "nameZh": "嘴部",
+            "healthPoolRef": "mouth_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV0 无甲，击破立即致死，但命中面积较小。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "嘴部破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "spinal_plates",
+            "nameZh": "脊板",
+            "healthPoolRef": "spinal_plates_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "500 HP，AV2，80% 耐久度，20% 传导主体，0% 爆炸抗性，破坏即致死。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "脊板破坏立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "abdomen",
+            "nameZh": "臀部",
+            "healthPoolRef": "abdomen_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV0 无甲，100% 耐久度，0% 爆炸抗性，用爆炸武器极易引爆。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "臀部破坏引爆死亡"
+              }
+            ]
+          },
+          {
+            "partId": "front_legs",
+            "nameZh": "前腿（2）",
+            "healthPoolRef": "front_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 3
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "200 HP，AV3 中甲，50% 传导主体。"
+          },
+          {
+            "partId": "hind_legs",
+            "nameZh": "后腿（2）",
+            "healthPoolRef": "hind_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.3
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV2，30% 耐久度，50% 传导主体。"
+          }
+        ],
+        "infoboxDescriptionZh": "腐蚀喷涌虫的钻地变体。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 6
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 30
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "在遭爆裂变种入侵的星球上，从 难度 6（极难） 起，爆裂喷涌虫会取代所有抚育喷涌虫和部分腐蚀喷涌虫。它们会在虫族入侵时出现，也会随巡逻队行动，或守卫虫族巢穴和任务目标。"
+          ],
+          "spawnTags": [
+            "爆裂变种星球",
+            "难度 6 起",
+            "取代抚育与部分腐蚀喷涌虫",
+            "虫族入侵",
+            "巡逻队",
+            "巢穴与任务目标守卫"
+          ],
+          "difficultyRules": []
+        },
+        "behavior": {
+          "paragraphs": [
+            "发现敌人前，爆裂喷涌虫的行为与抚育喷涌虫相似。若交战时距潜兵较远，它会钻入地下，循着潜兵的移动方向追踪。探出头后，它会向近处的目标喷吐胆汁，或朝远处的目标连射三发胆汁弹。"
+          ],
+          "traits": [
+            "钻地追踪目标",
+            "破土三连胆汁弹幕",
+            "2发远程胆汁轰炸",
+            "地下仍受火/毒/爆伤害"
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "regurgitation",
+            "nameZh": "胆汁喷吐",
+            "imageAssetKey": "rupspewer_regurgitation",
+            "descriptionZh": "爆裂喷涌虫能从胃中喷出强腐蚀性胆汁，甚至能腐蚀载具。喷吐持续约 2.5s，冷却时间约 6.5s。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "acid_spit_projectile",
+                "labelZh": "酸液喷吐射弹",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 50
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  5,
+                  5,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "notes": "喷吐持续约 2.5s，冷却时间约 6.5s；散布：↔[350.00] ↕[50.00]（信息框另注 50+100/s）。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "bile_barrage",
+            "nameZh": "胆汁弹幕",
+            "imageAssetKey": "rupspewer_barrage",
+            "descriptionZh": "爆裂喷涌虫会钻出地面，迅速喷出数发浓缩胆汁弹。胆汁弹爆开后，腐蚀性胆汁如雨落下，喷涌虫随即撤离。每次连射 3 发，间隔约 0.3s，射速 180RPM，冷却时间约 15s。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "barrage_explosion",
+                "labelZh": "胆汁弹幕爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 3.0,
+                "outerRadiusMeters": 5.0,
+                "shockwaveRadiusMeters": 6.0,
+                "notes": "每次连射 3 发，间隔约 0.3s（180 RPM），冷却时间约 15s；酸液属性爆炸。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "bile_bombard",
+            "nameZh": "胆汁轰炸",
+            "imageAssetKey": "rupspewer_bombard",
+            "descriptionZh": "爆裂喷涌虫能收缩胸部肌肉，将浓缩的胆汁弹抛向远处，轰击目标。每次连射 2 发，间隔约 0.5s，射速 120RPM，冷却时间约 15s。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "bombard_projectile",
+                "labelZh": "胆汁弹直击",
+                "damageType": "acid",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 500
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 500
+                },
+                "armorPenetrationAngles": [
+                  8,
+                  7,
+                  6,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 60
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "notes": "连射 2 发，间隔约 0.5s（120 RPM），冷却时间约 15s；散布：↔[100.00] ↕[100.00]。"
+              },
+              {
+                "componentId": "bombard_explosion",
+                "labelZh": "胆汁弹爆炸",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 200
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 200
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  4,
+                  5
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 30
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 40
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 50
+                },
+                "innerRadiusMeters": 1.0,
+                "outerRadiusMeters": 8.0,
+                "shockwaveRadiusMeters": 14.0
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "claw_swipe",
+            "nameZh": "抓挠",
+            "imageAssetKey": "spewer_heavy_claw",
+            "descriptionZh": "喷涌虫会挥动粗壮的前肢横扫或砸向目标。尽管威力不及其他攻击，每次挥击仍足以击碎骨骼、撕裂皮肉。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_claw",
+                "labelZh": "近战抓挠",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "death_rupture",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "b_spewer_death_rupture",
+            "descriptionZh": "与其他喷涌虫一样，爆裂喷涌虫的身体被刺破时可能爆炸，喷出的胆汁会腐蚀附近目标。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "death_explosion",
+                "labelZh": "死亡爆裂",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 300
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 4.0,
+                "outerRadiusMeters": 10.0,
+                "shockwaveRadiusMeters": 11.0,
+                "notes": "酸液属性爆炸。"
+              },
+              {
+                "componentId": "acid_splash",
+                "labelZh": "酸液飞溅",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "armorPenetrationAngles": [
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                "damageSummaryZh": "标准 3/s、耐久 0/s（持续 4 秒，酸液属性）",
+                "inflictedStatusEffects": [
+                  "酸液飞溅（Acid Splash）"
+                ]
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "爆裂喷涌虫会钻入地下躲避非爆炸性弹药并在攻击后迅速撤离，即使钻入地下，毒气、火焰和爆炸仍能对其造成伤害。",
+            "subTips": [
+              "爆炸能将钻地的爆裂喷涌虫逼出地面，打断它的移动和攻击；刚探头时 ARC-12 雷霆等无法使其踉跄，需确保击杀。"
+            ]
+          },
+          {
+            "textZh": "常与同类结伴巡逻，引爆其中一只的酸囊可能引发连锁爆炸，一次消灭多只。"
+          },
+          {
+            "textZh": "头部为 AV3 中甲弱点，具备 AP3 穿透能力的武器可击穿头甲；嘴部为 AV0 但面积较小，SG-8 制裁者或 JAR-5 主宰更容易命中。"
+          },
+          {
+            "textZh": "S-11 矛枪和 ARC-3 电弧发射器等踉跄武器可打断喷吐；臀部无爆炸抗性，R-36 爆裂铳、GL-21 榴弹发射器等爆炸及等离子武器极易将其破坏。",
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_speargun",
+              "hd2.stratagem.sw_arc_thrower",
+              "hd2.stratagem.sw_grenade_launcher"
+            ]
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 5.0,
+              "maxThreshold": 6.5
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 15.0,
+              "maxThreshold": 20.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 8.0,
+              "maxThreshold": 10.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.nursing_spewer"
+        }
+      ]
+    },
+    {
+      "entryId": "hd2.enemy.noxious_spewer",
+      "kind": "enemy",
+      "nameZh": "毒瘴喷涌虫",
+      "nameEn": "Noxious Spewer",
+      "aliases": [
+        {
+          "locale": "en",
+          "text": "Noxious Spewer"
+        }
+      ],
+      "summary": "毒瘴变种中的高机动喷涌虫，能发射强减速蛛网并飞扑撕咬叠加中毒易伤，背甲或尾部破损将引爆黏液。",
+      "iconKey": "ic_terminid",
+      "portraitAssetKey": "noxious_spewer_portrait",
+      "quote": {
+        "textZh": "忘掉你对喷涌虫在地面上缓慢爬行的印象。毒瘴喷涌虫是一头巨型怪物，以令人不安的速度移动，如今战场上遍布的虫网正是它的杰作。",
+        "attributionZh": "《绝地潜兵2》Steam 博客"
+      },
+      "overviewZh": "毒瘴喷涌虫是抚育喷涌虫在毒瘴变种中的变体，属于中型终结族。它喷出的蛛网会减缓绝地潜兵的移动速度。",
+      "changeHistory": [
+        {
+          "patchVersion": "1.007.202",
+          "changeType": "added",
+          "descriptionZh": "加入游戏。"
+        }
+      ],
+      "sourceId": "wikigg_noxious_spewer",
+      "enemy": {
+        "faction": "terminid",
+        "sizeClass": "medium",
+        "familyKey": "spewer",
+        "subFactionZh": "毒瘴变种",
+        "mainPoolId": "main",
+        "pools": [
+          {
+            "poolId": "main",
+            "labelZh": "主体血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            },
+            "isMain": true
+          },
+          {
+            "poolId": "head_pool",
+            "labelZh": "头部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 300
+            }
+          },
+          {
+            "poolId": "mouth_pool",
+            "labelZh": "口部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          },
+          {
+            "poolId": "carapace_pool",
+            "labelZh": "背甲血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 500
+            }
+          },
+          {
+            "poolId": "tail_pool",
+            "labelZh": "尾部血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 750
+            }
+          },
+          {
+            "poolId": "front_legs_pool",
+            "labelZh": "前腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 200
+            }
+          },
+          {
+            "poolId": "hind_legs_pool",
+            "labelZh": "后腿血池",
+            "maxHealth": {
+              "status": "known",
+              "value": 250
+            }
+          }
+        ],
+        "parts": [
+          {
+            "partId": "main",
+            "nameZh": "主体",
+            "healthPoolRef": "main",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.5
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV2，50% 耐久度。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "主体血池归零立即击杀"
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "nameZh": "头部",
+            "healthPoolRef": "head_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "300 HP，AV2，0% 耐久度，击破立即致死且不会引发腹囊爆裂。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "头部破坏立即击杀（不引爆腹囊）"
+              }
+            ]
+          },
+          {
+            "partId": "mouth",
+            "nameZh": "口部",
+            "healthPoolRef": "mouth_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 1.0
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV0 无甲，击破立即致死且不会引发腹囊爆裂。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "口部破坏立即击杀（不引爆腹囊）"
+              }
+            ]
+          },
+          {
+            "partId": "carapace",
+            "nameZh": "背甲",
+            "healthPoolRef": "carapace_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.8
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.2
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "500 HP，AV2，80% 耐久度，20% 传导主体，0% 爆炸抗性；击毁会引爆腹囊并减速周围目标。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "背甲破坏引爆腹囊并击杀"
+              }
+            ]
+          },
+          {
+            "partId": "tail",
+            "nameZh": "尾部",
+            "healthPoolRef": "tail_pool",
+            "armor": {
+              "status": "known",
+              "value": 0
+            },
+            "durability": {
+              "status": "known",
+              "value": 1.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.6
+            },
+            "damageCapToMain": true,
+            "explosionResistance": {
+              "status": "known",
+              "value": 0.0
+            },
+            "notes": "750 HP，AV0 无甲，100% 耐久度，0% 爆炸抗性；击毁会引爆腹囊并减速周围目标。",
+            "onBreak": [
+              {
+                "effectType": "fatal",
+                "descriptionZh": "尾部破坏引爆腹囊并击杀"
+              }
+            ]
+          },
+          {
+            "partId": "front_legs",
+            "nameZh": "前腿（2）",
+            "healthPoolRef": "front_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.0
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "200 HP，AV2，50% 传导主体。"
+          },
+          {
+            "partId": "hind_legs",
+            "nameZh": "后腿（2）",
+            "healthPoolRef": "hind_legs_pool",
+            "armor": {
+              "status": "known",
+              "value": 2
+            },
+            "durability": {
+              "status": "known",
+              "value": 0.3
+            },
+            "toMainRatio": {
+              "status": "known",
+              "value": 0.5
+            },
+            "damageCapToMain": false,
+            "explosionResistance": {
+              "status": "known",
+              "value": 1.0
+            },
+            "notes": "250 HP，AV2，30% 耐久度，50% 传导主体。"
+          }
+        ],
+        "infoboxDescriptionZh": "抚育喷涌虫的变体，能喷吐黏性蛛网，减缓目标的移动速度。",
+        "minDifficulty": {
+          "status": "known",
+          "value": 5
+        },
+        "staggerThreshold": {
+          "status": "known",
+          "value": 30
+        },
+        "spawning": {
+          "summaryParagraphs": [
+            "从 难度 5（困难） 起，毒瘴喷涌虫会在遭毒瘴变种入侵的星球上出现，它们会取代抚育喷涌虫或腐蚀喷涌虫。它们会与毒瘴食腐虫一同巡逻，也会在虫族入侵时从地下涌出。"
+          ],
+          "spawnTags": [
+            "毒瘴变种星球",
+            "难度 5 起",
+            "取代抚育与腐蚀喷涌虫",
+            "与毒瘴食腐虫巡逻",
+            "虫族入侵"
+          ],
+          "difficultyRules": []
+        },
+        "behavior": {
+          "paragraphs": [
+            "巡逻时，毒瘴喷涌虫的移动速度与抚育喷涌虫相同。进入战斗后，其基础移动速度比抚育喷涌虫高 25%。",
+            "毒瘴喷涌虫能从背部的喷口向约 5 至 16 米外的绝地潜兵喷射黏性蛛网。蛛网不会使潜兵中毒，但被击中的潜兵在 4 秒内无法冲刺，移动速度也会大幅降低。当目标距离约 4.5 至 6.5 米时，它能纵身扑向目标，用巨颚撕咬（与 5 至 6.5 米的喷网范围有所重叠）；在约 2 米的近战范围内，会用利爪刺击或巨颚撕咬。",
+            "近身撕咬和飞扑撕咬造成的中毒效果均取决于目标被咬前的中毒易伤层数：不足 2 层时施加中毒，达到 2 层或以上时施加重度中毒，两种中毒均持续 6 秒，且每次咬中都会施加 2 层中毒易伤。",
+            "击毁毒瘴喷涌虫的背甲或尾部都会导致腹囊爆裂，四处飞溅的黏液会伤及附近的绝地潜兵和终结族，并使其大幅减速。仅击毁头部或口部不会引发腹囊爆裂。"
+          ],
+          "traits": [
+            "交战后移速提升 25%",
+            "5~16m 喷射强减速蛛网",
+            "4.5~6.5m 飞扑撕咬叠毒",
+            "击毁头/口不会引爆腹囊"
+          ]
+        },
+        "attacks": [
+          {
+            "attackId": "claw_pierce",
+            "nameZh": "利爪穿刺",
+            "imageAssetKey": "defiler_spewer_claws",
+            "descriptionZh": "与其他喷涌虫相比，毒瘴喷涌虫的前肢更纤细，行动也更灵活。它的利爪依然能刺穿护甲，连装甲载具也难以抵挡它的连续刺击。",
+            "isPrimary": true,
+            "components": [
+              {
+                "componentId": "melee_claw_pierce",
+                "labelZh": "近战利爪穿刺",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 55
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 65
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              }
+            ]
+          },
+          {
+            "attackId": "venom_bite",
+            "nameZh": "毒液撕咬",
+            "imageAssetKey": "defiler_spewer_bite_light",
+            "descriptionZh": "毒瘴喷涌虫和毒瘴食腐虫都会在撕咬猎物时注入毒瘴变种特有的神经毒素。喷涌虫的体型比食腐虫大得多，每次注入的毒素也更多。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_bite",
+                "labelZh": "近战毒液撕咬",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              },
+              {
+                "componentId": "poison_status",
+                "labelZh": "中毒与中毒易伤",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "damageSummaryZh": "2/s 酸液伤害（持续 6 秒）+ 中毒易伤（2 层）",
+                "inflictedStatusEffects": [
+                  "中毒（酸液，2/s，持续 6 秒）",
+                  "中毒易伤（2 层）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "venom_bite_heavy",
+            "nameZh": "毒液撕咬（重度）",
+            "imageAssetKey": "defiler_spewer_bite_heavy",
+            "descriptionZh": "毒瘴喷涌虫会纵身扑向猎物，借着冲势用巨颚咬穿护甲，撕开大片血肉。它注入的酸性毒液甚至能将血肉和护甲一并溶解。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "melee_bite_heavy",
+                "labelZh": "重度毒液撕咬",
+                "damageType": "melee",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 25
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 35
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  0,
+                  0,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 20
+                }
+              },
+              {
+                "componentId": "heavy_poison_status",
+                "labelZh": "重度中毒与中毒易伤",
+                "damageType": "status",
+                "standardDamage": {
+                  "status": "unknown"
+                },
+                "durableDamage": {
+                  "status": "unknown"
+                },
+                "damageSummaryZh": "2/s 酸液伤害（持续 6 秒）+ 中毒易伤（2 层）",
+                "inflictedStatusEffects": [
+                  "重度中毒（酸液，2/s，持续 6 秒）",
+                  "中毒易伤（2 层）"
+                ]
+              }
+            ]
+          },
+          {
+            "attackId": "web_arbalest",
+            "nameZh": "蛛网喷射",
+            "imageAssetKey": "defiler_spewer_web_arbalest",
+            "descriptionZh": "毒瘴喷涌虫的胸部上方长有一个特殊的器官，能像重弩一样射出一团团黏性蛛网。猎物一旦被蛛网缠住，便几乎无法动弹。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "web_projectile",
+                "labelZh": "毒瘴蛛网射弹",
+                "damageType": "special",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 10
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "armorPenetrationAngles": [
+                  5,
+                  5,
+                  5,
+                  0
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "inflictedStatusEffects": [
+                  "减速（大幅降低绝地潜兵移动速度并禁止冲刺，持续 4 秒）"
+                ],
+                "notes": "射速：12 RPM / 5.0s（实际），120 RPM（理论）；散布：↔[0.00] ↕[0.00]；毒瘴属性（信息框另注射弹 15）。"
+              }
+            ]
+          },
+          {
+            "attackId": "web_annihilation",
+            "nameZh": "死亡时爆炸",
+            "imageAssetKey": "defiler_spewer_web_annihilation",
+            "descriptionZh": "毒瘴喷涌虫的腹囊内储满了喷射蛛网所需的黏液。腹囊破裂时，黏液和内脏碎片会溅向四周。附近的生物往往会被黏液裹住，难以移动。",
+            "isPrimary": false,
+            "components": [
+              {
+                "componentId": "web_explosion",
+                "labelZh": "腹囊爆裂",
+                "damageType": "explosive",
+                "standardDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "durableDamage": {
+                  "status": "known",
+                  "value": 15
+                },
+                "armorPenetrationAngles": [
+                  4,
+                  3,
+                  4
+                ],
+                "staggerForce": {
+                  "status": "known",
+                  "value": 20
+                },
+                "pushForce": {
+                  "status": "known",
+                  "value": 10
+                },
+                "demolitionForce": {
+                  "status": "known",
+                  "value": 0
+                },
+                "innerRadiusMeters": 4.0,
+                "outerRadiusMeters": 12.0,
+                "shockwaveRadiusMeters": 11.0,
+                "inflictedStatusEffects": [
+                  "减速（大幅降低绝地潜兵移动速度，持续 4 秒）"
+                ],
+                "notes": "毒瘴属性爆炸，也会波及并减速附近的终结族。"
+              }
+            ]
+          }
+        ],
+        "tacticalTips": [
+          {
+            "textZh": "毒瘴喷涌虫能跳向潜兵并使其重度中毒，喷出的蛛网还会让潜兵几乎无法移动并禁止冲刺，务必保持距离。",
+            "subTips": [
+              "喷射背包、传送背包和悬浮背包能帮助拉开距离。",
+              "防护罩生成包和防弹护盾背包能挡住毒瘴变种攻击，防止中毒。",
+              "强化资源“肌肉强化”能减轻毒瘴变种造成的减速效果，便于摆脱追击。",
+              "腹部破裂时喷出的蛛网也会伤及附近的终结族并使其减速。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.bp_jump_pack",
+              "hd2.stratagem.bp_warp_pack",
+              "hd2.stratagem.bp_hover_pack",
+              "hd2.stratagem.bp_shield_generator_pack",
+              "hd2.stratagem.bp_ballistic_shield_backpack"
+            ]
+          },
+          {
+            "textZh": "头部为轻甲弱点（AV2），使用支援武器射击头部可迅速击杀；仅击毁头部或口部不会引发腹囊爆裂。",
+            "subTips": [
+              "手雷与 G-16 冲击弹等爆炸武器可有效破坏高耐久尾部；SG-8 制裁者与 ARC-3 电弧发射器等踉跄武器可打断其喷吐。"
+            ],
+            "relatedEntryIds": [
+              "hd2.stratagem.sw_arc_thrower"
+            ]
+          }
+        ],
+        "elementalProfile": {
+          "useDefaultBaseline": true,
+          "overrides": []
+        },
+        "statusEffectProfile": {
+          "baselineId": "standard_small",
+          "overrides": [
+            {
+              "statusId": "fire",
+              "minThreshold": 5.0,
+              "maxThreshold": 6.5
+            },
+            {
+              "statusId": "fire_panic",
+              "minThreshold": 15.0,
+              "maxThreshold": 20.0
+            },
+            {
+              "statusId": "flamethrower_slow",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "stun_1_4",
+              "minThreshold": 8.0,
+              "maxThreshold": 10.0
+            },
+            {
+              "statusId": "radiation_heavy",
+              "minThreshold": 90.0,
+              "maxThreshold": 120.0
+            },
+            {
+              "statusId": "radiation_light",
+              "minThreshold": 30.0,
+              "maxThreshold": 45.0
+            },
+            {
+              "statusId": "gas_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            },
+            {
+              "statusId": "gas_confusion_1_2",
+              "minThreshold": 1.0,
+              "maxThreshold": 1.0
+            }
+          ]
+        }
+      },
+      "relations": [
+        {
+          "type": "variant_of",
+          "targetId": "hd2.enemy.nursing_spewer"
+        }
+      ]
+    }
+  ]
+}
