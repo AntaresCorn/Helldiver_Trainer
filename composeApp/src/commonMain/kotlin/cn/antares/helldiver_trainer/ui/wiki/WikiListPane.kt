@@ -54,7 +54,6 @@ fun WikiListPane(
     isSearching: Boolean,
     searchError: String?,
     selectedDetailId: String?,
-    onSelectKind: (WikiKind?) -> Unit,
     onSelectStratagemCategory: (StratagemCategory?) -> Unit,
     onSelectWeaponSlot: (WeaponSlot?) -> Unit,
     onSelectWeaponClass: (WeaponClass?) -> Unit,
@@ -100,31 +99,9 @@ fun WikiListPane(
     }
 
     Column(modifier = modifier.fillMaxSize()) {
-        // 大类切换条
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            WikiFilterChip(
-                label = "全部",
-                selected = query.selectedKind == null,
-                onClick = { onSelectKind(null) },
-            )
-            WikiKind.entries.forEach { kind ->
-                WikiFilterChip(
-                    label = kind.labelZh,
-                    selected = query.selectedKind == kind,
-                    onClick = { onSelectKind(kind) },
-                )
-            }
-        }
-
-        // 细分筛选项
+        // 细分筛选项（大类入口仅在资料库首页选择，分类页内不提供大类切换）
         when (query.selectedKind) {
             WikiKind.STRATAGEM -> {
-                Spacer(Modifier.height(8.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -144,10 +121,10 @@ fun WikiListPane(
                         )
                     }
                 }
+                Spacer(Modifier.height(10.dp))
             }
 
             WikiKind.WEAPON -> {
-                Spacer(Modifier.height(8.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -190,10 +167,10 @@ fun WikiListPane(
                         }
                     }
                 }
+                Spacer(Modifier.height(10.dp))
             }
 
             WikiKind.ENEMY -> {
-                Spacer(Modifier.height(8.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -233,12 +210,13 @@ fun WikiListPane(
                         )
                     }
                 }
+                Spacer(Modifier.height(10.dp))
             }
 
             null -> Unit
         }
 
-        Spacer(Modifier.height(10.dp))
+        val showResultCount = query.queryText.isNotBlank()
 
         if (aiOverviewContent != null) {
             LazyColumn(
@@ -312,12 +290,14 @@ fun WikiListPane(
                     }
 
                     else -> {
-                        item(key = "wiki_result_count") {
-                            Text(
-                                text = "共 ${results.size} 条结果",
-                                color = Color.LightGray,
-                                fontSize = 12.sp,
-                            )
+                        if (showResultCount) {
+                            item(key = "wiki_result_count") {
+                                Text(
+                                    text = "共 ${results.size} 条结果",
+                                    color = Color.LightGray,
+                                    fontSize = 12.sp,
+                                )
+                            }
                         }
                         wikiResultItems(
                             results = results,
@@ -376,12 +356,14 @@ fun WikiListPane(
                 }
 
                 else -> {
-                    Text(
-                        text = "共 ${results.size} 条结果",
-                        color = Color.LightGray,
-                        fontSize = 12.sp,
-                    )
-                    Spacer(Modifier.height(6.dp))
+                    if (showResultCount) {
+                        Text(
+                            text = "共 ${results.size} 条结果",
+                            color = Color.LightGray,
+                            fontSize = 12.sp,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                    }
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.fillMaxSize(),

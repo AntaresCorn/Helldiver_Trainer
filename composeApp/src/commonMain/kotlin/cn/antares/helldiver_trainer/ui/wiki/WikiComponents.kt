@@ -286,13 +286,14 @@ fun DirectionArrowRow(
 }
 
 /**
- * 资料库搜索栏组件，支持名称/型号/俗称文本检索与底部快捷方向符号追加（用于战备指令反查）。
+ * 资料库搜索栏组件，支持名称/型号/俗称文本检索；在战备分类页按需展示底部快捷方向符号（用于战备指令反查）。
  */
 @Composable
 fun WikiSearchBar(
     queryText: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    showDirectionShortcuts: Boolean = false,
     onSubmitSearch: () -> Unit = {},
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -312,7 +313,11 @@ fun WikiSearchBar(
             keyboardActions = KeyboardActions(onSearch = { triggerSubmit() }),
             placeholder = {
                 Text(
-                    "搜索名称、型号、俗称、方向，或回车提问",
+                    if (showDirectionShortcuts) {
+                        "搜索战备名称、方向，或回车提问"
+                    } else {
+                        "搜索名称、型号、俗称，或回车提问"
+                    },
                     color = Color.LightGray,
                     fontSize = 13.sp,
                 )
@@ -368,26 +373,28 @@ fun WikiSearchBar(
                     }
                 },
         )
-        Spacer(Modifier.height(6.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text("方向反查：", color = Color.LightGray, fontSize = 12.sp)
-            listOf("↑", "↓", "←", "→").forEach { symbol ->
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(WikiPanelBg)
-                        .border(1.dp, WikiBorderColor, RoundedCornerShape(6.dp))
-                        .clickable { onQueryChange(queryText + symbol) }
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        symbol,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold,
-                    )
+        if (showDirectionShortcuts) {
+            Spacer(Modifier.height(6.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text("方向反查：", color = Color.LightGray, fontSize = 12.sp)
+                listOf("↑", "↓", "←", "→").forEach { symbol ->
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(WikiPanelBg)
+                            .border(1.dp, WikiBorderColor, RoundedCornerShape(6.dp))
+                            .clickable { onQueryChange(queryText + symbol) }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            symbol,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
         }

@@ -33,6 +33,7 @@ import cn.antares.helldiver_trainer.bridge.PlatformBackHandler
 import cn.antares.helldiver_trainer.data.wiki.assistant.DisambiguationOption
 import cn.antares.helldiver_trainer.data.wiki.model.EnemyPartState
 import cn.antares.helldiver_trainer.data.wiki.model.RecommendationGoal
+import cn.antares.helldiver_trainer.data.wiki.model.WikiKind
 import cn.antares.helldiver_trainer.ui.LocalNavController
 import cn.antares.helldiver_trainer.util.widget.SuperDialog
 import cn.antares.helldiver_trainer.util.widget.SuperScaffoldTopBar
@@ -230,6 +231,7 @@ private fun NarrowWikiContent(
                         onDismissAiOverview()
                     }
                 },
+                showDirectionShortcuts = uiState.query.selectedKind == WikiKind.STRATAGEM,
                 onSubmitSearch = { onSubmitAiQuery(uiState.query.queryText) },
             )
             Spacer(Modifier.height(12.dp))
@@ -245,7 +247,6 @@ private fun NarrowWikiContent(
                     isSearching = uiState.isSearching,
                     searchError = uiState.searchError,
                     selectedDetailId = null,
-                    onSelectKind = vm::selectKind,
                     onSelectStratagemCategory = vm::updateStratagemCategory,
                     onSelectWeaponSlot = vm::updateWeaponSlot,
                     onSelectWeaponClass = vm::updateWeaponClass,
@@ -315,6 +316,7 @@ private fun WideWikiContent(
                         onDismissAiOverview()
                     }
                 },
+                showDirectionShortcuts = uiState.query.selectedKind == WikiKind.STRATAGEM,
                 onSubmitSearch = { onSubmitAiQuery(uiState.query.queryText) },
             )
             Spacer(Modifier.height(12.dp))
@@ -330,7 +332,6 @@ private fun WideWikiContent(
                     isSearching = uiState.isSearching,
                     searchError = uiState.searchError,
                     selectedDetailId = uiState.currentDetailId,
-                    onSelectKind = vm::selectKind,
                     onSelectStratagemCategory = vm::updateStratagemCategory,
                     onSelectWeaponSlot = vm::updateWeaponSlot,
                     onSelectWeaponClass = vm::updateWeaponClass,
